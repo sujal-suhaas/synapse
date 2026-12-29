@@ -558,7 +558,7 @@ Connect the coordinator to a typed, authenticated snapshot and event API.
 
 Deliver navigable, truthful screens while job services mature.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P1-M02-T001
 - **Specifications** [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [28](specs/28-testing-strategy.md), [31](specs/31-github-workflow.md)
 - **Deliverables** frontend/, .github/workflows/, tests/ui/
@@ -572,7 +572,7 @@ Deliver navigable, truthful screens while job services mature.
 
 Let an operator diagnose the host and manage a real synthetic job through the browser.
 
-- **Status** NOT_STARTED
+- **Status** IN_PROGRESS
 - **Depends on** P2-M01-T002, P2-M02-T001
 - **Specifications** [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [22](specs/22-backend-api.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md)
 - **Deliverables** frontend/src/operations/, src/synapse/monitoring/, tests/integration/

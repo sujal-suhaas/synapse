@@ -17,7 +17,10 @@ def directory(root: Path, *parts: str, create: bool = True) -> Path:
     device = root.stat().st_dev
     target = root
     for part in parts:
-        if part in ("", ".", "..") or not part.replace("-", "").replace(".", "").isalnum():
+        if (
+            part in ("", ".", "..")
+            or not part.replace("-", "").replace(".", "").replace("_", "").isalnum()
+        ):
             raise Fault("unsafe_location", 503)
         target = target / part
         if create:

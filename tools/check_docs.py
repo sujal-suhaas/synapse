@@ -13,7 +13,7 @@ from urllib.parse import unquote
 PLAN = "IMPLEMENTATION_PLAN.md"
 INDEX = "specs/README.md"
 BRIEF = "MASTER_PROMPT.md"
-PUBLIC_TREES = {"docs", ".github", "specs", "tools", "scripts", "src", "tests", "configs"}
+PUBLIC_TREES = {"docs", ".github", "specs", "tools", "scripts", "src", "tests", "configs", "frontend"}
 ISSUE_CONFIGS = {".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/config.yaml"}
 REQUIRED = {
     PLAN, INDEX, BRIEF, "AGENTS.md", "state.md", "README.md", "ROADMAP.md",
@@ -70,6 +70,8 @@ def inventory(root: Path) -> set[str]:
                 continue
             name = path.relative_to(root).as_posix()
             if folder == root / "configs" and name != "configs/hardware":
+                continue
+            if folder == root / "frontend" and path.name in {"dist", "node_modules", ".vite", "coverage"}:
                 continue
             names.add(name)
             if folder == root and name not in PUBLIC_TREES:

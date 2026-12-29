@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 1 · Local environment.** Run a [Windows inventory](docs/benchmarks/host-inventory.md), check the CPU and CUDA profiles, or inspect [measured laptop performance](docs/benchmarks/phase-1.md). The command center, simulator, replay dataset and trained models are future work.
+> **Phase 2 · Local command center.** [Run a motion check in the browser](docs/tutorials/command-center.md), follow saved progress and inspect the result. The diagnostic uses generated paths. Replay intake, simulation and model training are future work.
 
 ## Why start with movement?
 
@@ -51,10 +51,10 @@ Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen wo
 
 ## Quick start for this checkout
 
-The default branch contains the foundation. For a new checkout with the Phase 1 tools, run these commands from the directory where you want to keep the project.
+The default branch contains the foundation. For a new checkout with the Phase 1 tools and Phase 2 console, run these commands from the directory where you want to keep the project.
 
 ```powershell
-git clone --branch feat/phase-1 --single-branch https://github.com/sujal-suhaas/synapse.git
+git clone --branch feat/phase-2 --single-branch https://github.com/sujal-suhaas/synapse.git
 Set-Location synapse
 ```
 
@@ -66,6 +66,10 @@ python -m unittest discover -s tools -p "test_*.py"
 ```
 
 The first command checks structure, links, specification coverage, task dependencies and graph agreement. The second exercises the validator with synthetic cases. See [what the checks cover](docs/development/checks.md) and [how to resolve a failure](docs/troubleshooting/README.md). For a new coding session, read [state.md](state.md) first, then [AGENTS.md](AGENTS.md).
+
+### Use the browser console
+
+Follow [the Windows walkthrough](docs/tutorials/command-center.md) to build the local client and pair with the terminal. Start a quick CPU check, pause at a saved boundary, then close and reopen the tab. [The worker](docs/tutorials/job-recovery.md) owns the job independently of the browser. No tensor installation or game client is required.
 
 ### Check the local hardware
 

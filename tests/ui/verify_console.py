@@ -1,0 +1,168 @@
+"""Exercise the production console against an isolated, normally paced CPU worker."""
+
+from __future__ import annotations
+
+import argparse
+import time
+
+from browser_support import assert_width, browser_session, navigate, screenshot, server
+from playwright.sync_api import BrowserContext, Page, expect
+
+
+def keyboard(page: Page, preview: bool) -> None:
+    for width, height in ((1920, 1080), (1366, 768), (683, 384), (390, 844), (320, 568)):
+        page.set_viewport_size({"width": width, "height": height})
+        assert_width(page)
+        if width > 950:
+            page.get_by_role("link", name="Jobs", exact=True).focus()
+        else:
+            menu = page.get_by_role("button", name="Open navigation")
+            menu.focus()
+            page.keyboard.press("Enter")
+            expect(page.get_by_role("dialog")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(menu).to_be_focused()
+            page.keyboard.press("Enter")
+            page.get_by_role("navigation").get_by_role("link", name="Jobs", exact=True).focus()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("heading", name="Jobs", exact=True)).to_be_visible()
+        expect(page.locator("#main")).to_be_focused()
+        page.keyboard.press("Tab")
+        start = page.get_by_role("button", name="New motion check")
+        expect(start).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("dialog")).to_be_visible()
+        assert_width(page)
+        if preview and width == 1366:
+            screenshot(page, "launch")
+        page.keyboard.press("Escape")
+        expect(start).to_be_focused()
+        navigate(page, "Project")
+        page.get_by_role("link", name="Training", exact=False).click()
+        expect(page.get_by_text("Planned for Phase 7")).to_be_visible()
+        assert_width(page)
+        page.get_by_role("link", name="Back to overview").click()
+        expect(page.get_by_role("heading", name="Overview", exact=True)).to_be_visible()
+        assert_width(page)
+    page.set_viewport_size({"width": 1366, "height": 768})
+    style = page.get_by_role("button", name="New motion check").evaluate(
+        "b=>getComputedStyle(b).transitionDuration"
+    )
+    assert set(style.split(", ")) == {"0s"}
+    print("Keyboard, routes, reduced motion and widths verified.", flush=True)
+
+
+def preferences(ctx: BrowserContext, page: Page, origin: str, preview: bool) -> None:
+    navigate(page, "Settings")
+    limit = page.get_by_label("GPU temperature alert", exact=False)
+    limit.fill("81")
+    expect(page.get_by_role("button", name="Review changes")).to_be_disabled()
+    limit.fill("77")
+    if preview:
+        screenshot(page, "settings")
+    other = ctx.new_page()
+    other.goto(origin + "/settings")
+    other.get_by_label("Compact layout", exact=False).check()
+    other.get_by_role("button", name="Review changes").click()
+    other.get_by_role("button", name="Save preferences").click()
+    expect(other.get_by_text("Saved revision 2")).to_be_visible()
+    expect(page.get_by_text("Preferences changed in another tab")).to_be_visible()
+    expect(limit).to_have_value("77")
+    page.get_by_role("button", name="Keep my edits").click()
+    expect(page.get_by_label("Compact layout", exact=False)).to_be_checked()
+    page.get_by_role("button", name="Review changes").click()
+    page.get_by_role("button", name="Save preferences").click()
+    expect(page.get_by_text("Saved revision 3")).to_be_visible()
+    expect(other.get_by_label("GPU temperature alert", exact=False)).to_have_value("77")
+    other.close()
+    print("Validation and two-tab conflict handling verified.", flush=True)
+
+
+def start(page: Page) -> None:
+    page.get_by_role("button", name="New motion check").click()
+    page.get_by_role("button", name="Start check").click()
+    expect(page.get_by_role("dialog")).to_have_count(0)
+
+
+def workflow(ctx: BrowserContext, page: Page, origin: str, preview: bool) -> Page:
+    navigate(page, "Jobs")
+    start(page)
+    running = page.locator("article.job").filter(has_text="Running")
+    expect(running).to_have_count(1)
+    start(page)
+    queued = page.locator("article.job").filter(has_text="Queued")
+    expect(queued.get_by_text("Queue position 1")).to_be_visible()
+    if preview:
+        screenshot(page, "queue")
+    queued.get_by_role("button", name="Stop", exact=True).click()
+    page.get_by_role("button", name="Cancel").click()
+    expect(queued).to_have_count(1)
+    queued.get_by_role("button", name="Stop", exact=True).click()
+    page.get_by_role("button", name="Stop job").click()
+    expect(page.get_by_role("button", name="Retry", exact=True)).to_have_count(1)
+    running.get_by_role("button", name="Pause").click()
+    expect(page.locator("article.job").get_by_text("Paused", exact=True)).to_be_visible()
+    page.get_by_role("button", name="Resume", exact=True).click()
+    expect(running).to_have_count(1)
+    job_id = running.locator(".job-name code").inner_text()
+    before_close = int(running.locator("progress").get_attribute("value"))
+    page.close()
+    # Wait at least two normal block boundaries without any open tab.
+    time.sleep(1.5)
+    page = ctx.new_page()
+    page.goto(origin + "/jobs")
+    same = page.locator("article.job").filter(has_text=job_id)
+    expect(same.get_by_text("Running", exact=True)).to_be_visible()
+    assert int(same.locator("progress").get_attribute("value")) > before_close
+    page.get_by_role("button", name="Retry", exact=True).click()
+    page.get_by_role("button", name="Start new attempt").click()
+    expect(page.get_by_text("Queue position 1")).to_be_visible()
+    queued = page.locator("article.job").filter(has_text="Queued")
+    queued.get_by_role("button", name="Stop", exact=True).click()
+    page.get_by_role("button", name="Stop job").click()
+    expect(page.get_by_role("button", name="Retry", exact=True)).to_have_count(2)
+    expect(same.get_by_text("Completed", exact=True)).to_be_visible(timeout=25000)
+    expect(same.get_by_text("mean absolute error", exact=False)).to_be_visible()
+    same.locator("summary").click()
+    if preview:
+        screenshot(page, "result")
+    page.get_by_label("Filter jobs").fill("invalid")
+    expect(page.get_by_text("No matches")).to_be_visible()
+    page.get_by_role("button", name="Clear filters").click()
+    expect(page.locator("article.job")).to_have_count(3)
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert_width(page)
+    page.set_viewport_size({"width": 1366, "height": 768})
+    print("Queue, stop, pause, resume, tab closure, retry and output verified.", flush=True)
+    return page
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--preview", action="store_true", help="Keep private layout checks in .runtime/qa."
+    )
+    preview = p.parse_args().preview
+    with server() as local, browser_session(local) as ctx:
+        page = ctx.new_page()
+        page.goto(local.origin + "/training")
+        expect(page.locator("#code")).to_be_visible()
+        if preview:
+            screenshot(page, "pairing")
+        local.pair(page, "/training")
+        expect(page.get_by_text("Planned for Phase 7")).to_be_visible()
+        page.get_by_role("link", name="Back to overview").click()
+        expect(page.get_by_text("Ready for a motion check")).to_be_visible()
+        if preview:
+            screenshot(page, "overview")
+        keyboard(page, preview)
+        preferences(ctx, page, local.origin, preview)
+        page = workflow(ctx, page, local.origin, preview)
+        page.get_by_role("button", name="Sign out", exact=True).click()
+        page.get_by_role("dialog").get_by_role("button", name="Sign out", exact=True).click()
+        expect(page.locator("#code")).to_be_visible()
+        print("Sign-out and local-only browser checks passed.")
+
+
+if __name__ == "__main__":
+    main()

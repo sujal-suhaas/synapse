@@ -1,0 +1,394 @@
+.pad {
+  padding: var(--pad);
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.stack,
+.overview-grid {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.overview-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.subline {
+  margin: 6px 0 16px;
+}
+.first-job,
+.job-name,
+.job-progress,
+.activity li,
+.filters,
+.filters label,
+.roadmap a,
+.presets label,
+.saved {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.first-job {
+  gap: 18px;
+  padding: 8px 0;
+}
+.first-job > svg,
+.job-name > svg,
+.roadmap svg {
+  color: var(--accent);
+}
+.first-job .empty {
+  max-width: 52ch;
+}
+.job {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.job:first-of-type {
+  margin-top: 14px;
+}
+.job:last-child {
+  padding-bottom: 0;
+}
+.job-name {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.job-name svg {
+  width: 18px;
+}
+.job-name code,
+.job-progress span,
+.activity code,
+.activity time,
+.row-bottom small,
+.settings-actions {
+  font-size: 13px;
+  color: var(--sub);
+}
+.job-progress {
+  margin: 16px 0 10px;
+}
+.job-progress span {
+  flex-shrink: 0;
+}
+.job progress {
+  display: block;
+  appearance: none;
+  height: 6px;
+  background: var(--line);
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.job progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.job progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.job progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.row-bottom {
+  margin-top: 12px;
+}
+.row-bottom small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.job-result strong,
+.saved {
+  color: var(--healthy);
+}
+.job-result {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.job details {
+  margin-top: 10px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+  min-height: 32px;
+  width: fit-content;
+}
+summary::before {
+  content: "›";
+  font-size: 18px;
+  line-height: 1;
+}
+details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 20px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.facts dt {
+  color: var(--sub);
+}
+.facts dd {
+  overflow-wrap: anywhere;
+}
+.activity ol {
+  margin: 12px 0 0;
+  list-style: none;
+  padding: 0;
+}
+.activity li {
+  padding: 10px 0;
+  border-top: 1px solid var(--faint);
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.activity li:last-child {
+  padding-bottom: 0;
+}
+.activity code {
+  margin-left: auto;
+}
+.activity time {
+  font-family: var(--mono);
+}
+.activity li:first-child time {
+  color: var(--accent);
+}
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 38px;
+}
+.roadmap a {
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 500;
+}
+.roadmap a:hover {
+  color: var(--accent);
+}
+.roadmap small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.filters {
+  margin: 18px 0 14px;
+  flex-wrap: wrap;
+}
+.filters label {
+  position: relative;
+  min-width: 0;
+}
+.filters svg {
+  position: absolute;
+  left: 12px;
+  color: var(--sub);
+  pointer-events: none;
+}
+.filters input[type="search"],
+.filters select {
+  padding-left: 38px;
+  min-height: 38px;
+  max-width: 100%;
+}
+.filters input[type="search"] {
+  width: 248px;
+}
+.filters input::placeholder {
+  color: var(--sub);
+}
+.filters small {
+  margin-left: auto;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+legend {
+  font-weight: 600;
+  padding: 0;
+}
+.presets {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 16px;
+}
+.presets legend {
+  margin-bottom: 10px;
+}
+.presets label {
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  font-weight: 550;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.presets input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.presets label:has(input:checked) {
+  background: #18353f;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.presets small {
+  margin-left: auto;
+  font-weight: 400;
+}
+.dialog-note,
+.queue-note,
+.dialog-body .error {
+  margin-top: 14px;
+}
+.empty button {
+  margin-top: 12px;
+}
+.settings {
+  max-width: 910px;
+}
+.settings legend {
+  font-size: 18px;
+  line-height: 24px;
+  margin-bottom: 16px;
+}
+.settings fieldset + fieldset {
+  margin-top: 18px;
+}
+.field {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 154px;
+  min-height: 68px;
+  padding-block: 14px;
+  border-top: 1px solid var(--faint);
+  font-weight: 550;
+}
+.field small {
+  display: block;
+  margin-top: 4px;
+  max-width: 60ch;
+  font-weight: 400;
+}
+.field [aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.field input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  justify-self: end;
+  margin-right: 4px;
+  cursor: pointer;
+}
+.field:has(input[type="checkbox"]) {
+  cursor: pointer;
+}
+.settings-actions {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 16px;
+}
+.settings-actions button {
+  font-size: 14px;
+}
+.changes {
+  display: block;
+  margin-block: 18px;
+  font-size: 14px;
+}
+.changes div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+}
+.conflict {
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  padding: 18px;
+  margin-block: 16px;
+}
+.conflict p {
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .overview-grid,
+  .roadmap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 610px) {
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .field:has(input[type="checkbox"]) {
+    grid-template-columns: minmax(0, 1fr) 36px;
+  }
+  .filters small {
+    margin: 0;
+  }
+  .filters label,
+  .filters select,
+  .filters input[type="search"] {
+    width: 100%;
+  }
+  .settings-actions .actions {
+    gap: 8px;
+  }
+  .settings-actions button {
+    padding-inline: 9px;
+  }
+  .first-job > svg {
+    display: none;
+  }
+  .facts {
+    grid-template-columns: auto;
+    gap: 4px;
+  }
+  .facts dd {
+    margin-bottom: 8px;
+  }
+  .roadmap a {
+    gap: 8px;
+  }
+  .row-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .job-name,
+  .activity li {
+    gap: 8px;
+  }
+}
+@media (forced-colors: active) {
+  .job progress {
+    appearance: auto;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

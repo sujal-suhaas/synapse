@@ -127,6 +127,53 @@ def browser(tmp_path: Path) -> Iterator[Browser]:
         yield client
 
 
+def test_local_client(tmp_path: Path, browser: Browser) -> None:
+    def fetch(route: str, status: int, mime: str | None = None) -> bytes:
+        conn = http.client.HTTPConnection("127.0.0.1", browser.port, timeout=5)
+        try:
+            conn.request("GET", route)
+            response = conn.getresponse()
+            assert response.status == status, route
+            assert response.getheader("cache-control") == "no-store"
+            assert response.getheader("x-frame-options") == "DENY"
+            assert response.getheader("x-content-type-options") == "nosniff"
+            if mime:
+                assert response.getheader("content-type").startswith(mime)
+            return response.read()
+        finally:
+            conn.close()
+
+    assert b"client_unavailable" in fetch("/", 503)
+    dist = tmp_path / "frontend" / "dist"
+    assets = dist / "assets"
+    assets.mkdir(parents=True)
+    (dist / "index.html").write_bytes(b"entry")
+    (dist / "mark.svg").write_bytes(b"icon")
+    (assets / "index-Dxa_02.css").write_bytes(b"style")
+    (assets / "index-a0.js").write_bytes(b"script")
+    (assets / "private.json").write_bytes(b"private-data")
+    for route in ("/", "/jobs", "/inspector", "/unknown-route"):
+        assert fetch(route, 200, "text/html") == b"entry"
+    assert fetch("/assets/index-Dxa_02.css", 200, "text/css") == b"style"
+    assert fetch("/assets/index-a0.js", 200, "text/javascript") == b"script"
+    assert fetch("/mark.svg", 200, "image/svg+xml") == b"icon"
+    for path in (
+        "/assets/private.json",
+        "/assets/index-a0.js.map",
+        "/assets/..%5cindex.html",
+        "/%2e%2e/.env",
+        "/.runtime",
+        "/configs/local/host.json",
+        "/index.html",
+    ):
+        assert b"private-data" not in fetch(path, 404)
+    fetch("/api/v1/jobs", 401)
+    browser.pair()
+    browser.call("/missing", expected=404)
+    browser.call("/missing", "POST", {}, expected=404)
+    browser.call("/system", "POST", {}, expected=405)
+
+
 def test_boundary_and_expiration(browser: Browser) -> None:
     assert browser.call("/snapshot", expected=401)["code"] == "session_required"
     code = browser.session.issue()

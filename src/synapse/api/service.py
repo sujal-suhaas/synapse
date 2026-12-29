@@ -6,6 +6,7 @@ import asyncio
 import sqlite3
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, FastAPI, Query, Request, Response, WebSocket, WebSocketDisconnect
@@ -24,12 +25,15 @@ from synapse.storage.schema import VERSION
 from . import models as m
 from .boundary import PREFIX, Guard, key, parse, problem, revision
 from .session import Sessions
+from .static import mount_client
 
 Limit = Annotated[int, Query(ge=1, le=200)]
 Page = Annotated[str | None, Query(max_length=66)]
 
 
-def build(book: Catalog, sessions: Sessions, *, interval: float = 0.5) -> FastAPI:
+def build(
+    book: Catalog, sessions: Sessions, *, interval: float = 0.5, workspace: Path | None = None
+) -> FastAPI:
     owner = Supervisor(book, interval=interval)
 
     @asynccontextmanager
@@ -105,7 +109,7 @@ def build(book: Catalog, sessions: Sessions, *, interval: float = 0.5) -> FastAP
                 "synthetic_motion": owner.fault,
                 "cleanup": "review_only",
                 "import": "phase_3",
-                "training": "phase_6",
+                "training": "phase_7",
                 "simulation": "phase_9",
             },
         }
@@ -191,4 +195,5 @@ def build(book: Catalog, sessions: Sessions, *, interval: float = 0.5) -> FastAP
             await ws.close(1013)
 
     app.include_router(api)
+    mount_client(app, workspace or book.root)
     return app

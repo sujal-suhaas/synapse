@@ -37,12 +37,13 @@ jobs:
           .venv/bin/python tools/check_lock.py
       - name: Lint, types and CPU tests
         run: |
-          .venv/bin/ruff check src tests scripts/bench scripts/check_protocol.py tools/check_lock.py
-          .venv/bin/ruff format --check src tests scripts/bench scripts/check_protocol.py tools/check_lock.py
+          .venv/bin/ruff check src tests scripts/bench scripts/check_protocol.py scripts/prepare_console.py tools/check_lock.py
+          .venv/bin/ruff format --check src tests scripts/bench scripts/check_protocol.py scripts/prepare_console.py tools/check_lock.py
           .venv/bin/mypy src/synapse
           .venv/bin/python -m pytest -q
           .venv/bin/synapse doctor
           .venv/bin/python scripts/check_protocol.py
+          .venv/bin/python scripts/prepare_console.py
       - name: Test the inventory with synthetic providers
         shell: pwsh
         run: ./tests/host/test-inventory.ps1

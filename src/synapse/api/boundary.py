@@ -23,6 +23,7 @@ PREFIX = "/api/v1"
 MAX_BODY = 256 * 1024
 
 MESSAGES = {
+    "client_unavailable": "Build the local console first. See the command center walkthrough.",
     "session_required": "Pair this browser with the local launcher.",
     "pairing_expired": "Request a new code from the local launcher.",
     "pairing_refused": "Check the code in the launcher and try again.",

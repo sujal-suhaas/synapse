@@ -21,7 +21,15 @@ ROOTS = {
     "recordings": ("recordings", "captures"),
     "checkpoints": ("checkpoints",),
     "simulation": ("storage/simulation",),
-    "dependencies": (".venv", ".venv-cpu", ".venv-cuda", ".uv-cache", ".runtime/install"),
+    "dependencies": (
+        ".venv",
+        ".venv-cpu",
+        ".venv-cuda",
+        ".uv-cache",
+        ".runtime/install",
+        "frontend/node_modules",
+        "frontend/dist",
+    ),
     "temporary": (
         "logs",
         "tmp",

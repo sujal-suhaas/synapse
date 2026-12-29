@@ -180,14 +180,18 @@ class RepositoryChecks(unittest.TestCase):
 
     def test_code_links_exclude_local_configuration(self) -> None:
         names = ("scripts/host/probe.ps1", "tests/host/check.ps1",
-                 "src/synapse/core/cli.py", "configs/hardware/default.json")
+                 "src/synapse/core/cli.py", "configs/hardware/default.json", "frontend/src/main.tsx")
         for name in names:
             self.write(name, "fixture")
         self.write("README.md", "\n".join(f"[code]({name})" for name in names))
         self.write("configs/local/private.md", "[invalid](private-file.md)")
         self.write("configs/private/private.md", "[invalid](private-file.md)")
+        self.write("frontend/dist/local.md", "[invalid](sensitive.md)")
+        self.write("frontend/node_modules/example/README.md", "[invalid](vendor.md)")
         self.assertEqual("", self.errors())
         self.assertNotIn("configs/local", checks.inventory(self.root))
+        self.assertNotIn("frontend/dist", checks.inventory(self.root))
+        self.assertNotIn("frontend/node_modules", checks.inventory(self.root))
         self.write("README.md", "[code](scripts/HOST/probe.ps1)")
         self.assertIn("missing or wrongly cased", self.errors())
 

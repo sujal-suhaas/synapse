@@ -15,13 +15,13 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | Owner report | Windows 11, AMD Ryzen 5 7000 series, RTX 3050 Laptop with 6 GB dedicated VRAM, 24 GB RAM, roughly 300 GB free with a possible extra 60–150 GB. Steam and CS2 reported installed. |
 | Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for the foundation checks. |
 | [P1 inventory](docs/benchmarks/host-inventory.md) | Windows 11 x64 26300.10253, Ryzen 5 7235HS (4 cores, 8 logical), 24 GiB installed RAM, RTX 3050 Laptop 6 GiB, 356.740 GB free on project volume. NVIDIA 617.42 reports CUDA 13.4, nvcc 13.4.92. Existing PyTorch metadata 2.15.0+cpu, no framework execution during inventory. |
-| Project runtime | [Locked development profile](docs/tutorials/local-setup.md) uses CPython 3.12.16 x64, SQLite 3.55.0, uv 0.14.0, Ruff 0.17.8, mypy 2.5.0 and pytest 9.2.0. Node selection remains future work. |
+| Project runtime | [Locked development profile](docs/tutorials/local-setup.md) uses CPython 3.12.16 x64, SQLite 3.55.0, uv 0.14.0, Ruff 0.17.8, mypy 2.5.0 and pytest 9.2.0. The locked frontend uses Node.js 26.13.1, npm 11.20.0, React 19.3.1, TypeScript 7.1.2 and Vite 8.4.6. Chromium 158.0.8127.18 was exercised with local Playwright 1.65.1. |
 | [Qualified profiles](docs/benchmarks/qualification.md) | Separate CPU and CUDA 13.4 PyTorch 2.16.0 wheels, compute capability 8.6, 6,441,926,656 bytes visible to CUDA. Combined managed dependencies 4,116,731,095 bytes at qualification. |
 | [Measured workload](docs/benchmarks/phase-1.md) | Seed 17, 32 steps, 16 channels, batch 32, FP32. One GPU trial averaged 7,993.6 sequences/s over 600.025 timed seconds. Peak GPU temperature 72 °C. CPU temperature unavailable. |
 
 ## C. Current development status
 
-S010 · Codex, sole owner · `feat/phase-2` from `6f5bf3f`. Owner requested continuation into Phase 2. Both P2-M01 tasks passed. P2-M02-T001 is active in `frontend/`, `tests/ui/`, workflow and setup. Verify keyboard routing and a clean production build before connecting the full console. One owner maintains the integration.
+S010 · Codex, sole owner · `feat/phase-2`. P2-M02-T001 completed in `feat: build the accessible local command center shell` following `43a882a`. P2-M02-T002 is active. Next checkpoint is a bounded read-only monitor and sanitized project projection in `src/synapse/monitoring/` and `src/synapse/api/`, then live views in `frontend/src/operations/`, tests in `tests/integration/` and `tests/ui/` and a measured local report. No other active owners, pending installs or worker jobs.
 
 The shared Phase 0 checkpoint is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -55,7 +55,8 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | Task | Evidence | Remaining limit |
 | --- | --- | --- |
 | P2-M01-T001 | [Windows process, transaction and recovery tests](docs/tutorials/job-recovery.md) passed. | One CPU slot and generated input. Restore rehearsal is isolated. |
-| P2-M01-T002 | [Local operations API](docs/api/local-v1.md) and [generated protocol](docs/api/v1.json). Six socket tests passed. | One trusted local owner. Research operations remain unavailable. |
+| P2-M01-T002 | [Local operations API](docs/api/local-v1.md) and [generated protocol](docs/api/v1.json). Seven socket tests passed. | One trusted local owner. Research operations remain unavailable. |
+| P2-M02-T001 | [Locked console](docs/tutorials/command-center.md), 9 frontend tests, keyboard, responsive navigation and browser worker checks. | The live resource and project feeds belong to P2-M02-T002. |
 
 ## E. Pending work
 
@@ -63,8 +64,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). T
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P2-M02-T001 · P2-M02 | 3 · M · IN_PROGRESS | P1-M02-T001 complete | Responsive, keyboard accessible shell and locked build. |
-| P2-M02-T002 · P2-M02 | 4 · L · NOT_STARTED | Both preceding tracks | Connect real data, disconnect, reconnect and measure. |
+| P2-M02-T002 · P2-M02 | 4 · L · IN_PROGRESS | Shell and service complete | Connect real data, disconnect, reconnect and measure. |
 
 ## F. Important architectural decisions
 
@@ -76,7 +76,7 @@ Recorded 2026-12-29. The [decision index](docs/decisions/README.md) links status
 | [ADR-002](docs/decisions/ADR-002-pytorch-framework.md) · FP32 diagnostics | Explicit CPU and GPU profiles passed the 15-value operation test. Use batch 32 only for this measured workload. |
 | [ADR-003](docs/decisions/ADR-003-parquet-dataset-storage.md) · Parquet candidate | Store rows once instead of duplicating windows. Validate bounded scans across chunk edges. |
 | [ADR-004](docs/decisions/ADR-004-gru-initial-model.md) · Small GRU candidate | Compare recurrence with formula, linear and feedforward controls before a larger model. |
-| [ADR-005](docs/decisions/ADR-005-react-command-center.md) · Browser client candidate | A shared timeline connects more views than a CLI. Budget browser latency and reconnection. |
+| [ADR-005](docs/decisions/ADR-005-react-command-center.md) · Local browser client | A single loopback origin serves the locked client and API. Preserve cursor recovery, keyboard access and the latency budget. |
 | [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) · SQLite catalog | One rollback transaction commits the slot and reservation. Verify small staged outputs separately. |
 | [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) · Purpose and evidence separation | A combined replay table risks leakage. Restrict reader access and delay truth until forecasts are committed. |
 | [ADR-008](docs/decisions/ADR-008-original-simulation.md) · Original world | A controlled simulator enables repeatable actions beyond fixed recordings. Measure domain gaps. No commercial game control. |
@@ -108,6 +108,8 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 
 - S010 · A manifest change left only the editable package out of sync in both tensor environments. Charging a full 11 GB CUDA install in addition to the existing 4.16 GB would exceed the budget. An offline dependency-only check now allows a 128 MiB refresh reservation before an exact sync. Missing dependencies retain the original full estimate. The first in-process test client warned about a deprecated adapter. Removed that dependency and tested the production transport on loopback instead.
 
+- S010 · The first SPA fallback made `POST /api/v1/training` return 405. Restricting it to one segment preserved the 404 contract. In `python -B tests/ui/verify_console.py`, a blocking test pipe stalled a spawned worker in PREPARING on Windows. A nonblocking Python 3.12 pipe check fixed dispatch. An interactive terminal check separately reached RUNNING in 1.83 s and exited normally with `q`. The browser test scopes “Paused” to the job because the filter can also contain that label. A CSS import in Vitest supplied no token values. The palette test now reads the actual source directly.
+
 ## J. Next session instructions
 
 1. Read [AGENTS.md](AGENTS.md), the [Phase 1 handoff](IMPLEMENTATION_PLAN.md#p1--local-environment), the [next milestone](IMPLEMENTATION_PLAN.md#p2--command-center-foundation) and [specification index](specs/README.md). Verify that the Phase 1 commits are present. The public default branch is the foundation.
@@ -126,7 +128,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). The Phase 1 measurements already exist. Review them without starting another workload. Keep the local profile, reservation database and trace files private.
-5. Continue on `feat/phase-2` from the reviewed Phase 1 work. Read [04](specs/04-system-architecture.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [27](specs/27-storage-management.md), [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) and [the reservation code](src/synapse/core/resources.py). Start in `src/synapse/storage/`, `src/synapse/core/jobs/` and `tests/storage/`. Test concurrent claims, stale owners, migration rollback, interrupted writes and backup/restore on Windows with `.\.venv\Scripts\python.exe -B -m pytest tests/storage -q` before running the full suite.
+5. Continue P2-M02-T002 on `feat/phase-2`. Read [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [22](specs/22-backend-api.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md) and the [operating guide](docs/tutorials/command-center.md). Check availability, gaps, real timestamps, pressure and missing Git metadata. Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build). Measure the active-worker path at both laptop sizes. Push only the authorized feature branch. P3 requires a separate decision.
 
 ## K. Session history
 
@@ -147,3 +149,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
   - The setup guide and section J commands passed Ruff, strict mypy, 68 pytest cases with 15 subtests, 34 inventory assertions and 19 documentation tests. The 13 host Python tests are included in the pytest count. Rechecked `python -B -m src.synapse.core.provision dev --offline` and the equivalent CPU and CUDA commands. At 10:26:50 UTC `.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py --cuda` again matched all 15 values and refused the hidden device. The monitored workload left no holds. Next is owner review of the branch.
 - **S010 · 2026-12-29 · Codex · P2-M01-T001 · feat/phase-2.** `feat: persist and recover bounded local diagnostic jobs`. A clean `6f5bf3f` checkout had no active holds or other worktrees. Baseline 68 tests and offline lock verification passed. Added schema 1, command receipts, recovery, durable events and the spawned CPU worker. `.\.venv\Scripts\python.exe -B -m pytest tests/storage -q` passed twice with 11 cases. The full run passed 79 cases with 15 subtests and strict mypy on 25 files. Windows uses `PipeConnection` for the spawned channel. The initial generic annotation failed strict typing and was replaced with a platform-specific alias. See the [recovery drill](docs/tutorials/job-recovery.md). Next is P2-M01-T002.
 - **S010 continued · 2026-12-29 · Codex · P2-M01-T002 · feat/phase-2.** [Hosted environment](https://github.com/sujal-suhaas/synapse/actions/runs/52504870431) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52504870980) passed at `1d9d92e`. `feat: authenticate the loopback service and replay durable events` introduces [local browser sessions and the event feed](docs/api/local-v1.md). `.\.venv\Scripts\python.exe -B -m pytest tests/api tests/core -W error -q` passed 23 cases, including two concurrent HTTP clients. `.\.venv\Scripts\python.exe -B scripts/check_protocol.py` validates the exported schema. All three offline profiles are synchronized. Next is P2-M02-T001.
+- **S010 continued · 2026-12-29 · Codex · P2-M02-T001 · feat/phase-2.** At `43a882a` [environment](https://github.com/sujal-suhaas/synapse/actions/runs/52506357385) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52506357327) passed. `feat: build the accessible local command center shell` implements [local operation](docs/tutorials/command-center.md). Ran the setup script with `--install` and again with `--install --offline`. All 102 lock entries passed review, 47 packages installed and both builds produced the same asset names. Lint, typecheck and 9 Vitest tests passed. Vite reports two Lucide client-only directives when bundling this browser-only application. The [browser check](tests/ui/verify_console.py) passed with and without private previews, using 1920×1080, 1366×768, 683×384 for 200% reflow, 390×844 and 320×568. A real job progressed with all tabs closed. The Python suite passed 96 cases and 15 subtests, Ruff 52 files, strict mypy 32 sources, inventory 34 assertions and documentation validator 19 tests. The protocol, lock rejection and recovery checks passed. Next is P2-M02-T002.

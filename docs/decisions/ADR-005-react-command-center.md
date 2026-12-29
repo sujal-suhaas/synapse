@@ -1,6 +1,6 @@
 # ADR-005 · A browser command center from the first usable jobs
 
-[Decision index](README.md) · Recorded 2026-12-29 · **Status** Proposed
+[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for local operations
 
 ## Context
 
@@ -16,7 +16,7 @@ CLI and notebooks are useful for isolated inspection. Server-rendered forms woul
 
 ## Decision
 
-Plan a React and TypeScript client built with Vite. Start with truthful diagnostics, project progress, settings and a small job. Add charts, trajectory replay and a bounded graph inspector as underlying capabilities arrive.
+Use a [React and TypeScript client](../../frontend/src/main.tsx) built with Vite. Serve a production bundle from the same loopback origin as the authenticated API. No separate browser development server is needed to operate the console. Start with diagnostics and settings. Add inspection tools as evidence becomes available.
 
 ## Reasoning
 
@@ -32,7 +32,7 @@ A second toolchain, stale event handling, graphics accessibility and the local w
 
 ## Consequences
 
-Keep client-side data bounded. Render labels and tables alongside charts. Require a validated server receipt for expensive actions. Test both laptop sizes and keyboard navigation before publishing screenshots.
+Keep client-side data bounded. Render labels and tables alongside charts. Require a validated server receipt for expensive actions. The [Windows browser check](../../tests/ui/verify_console.py) exercised both laptop sizes and narrow reflow, focus restoration, a stale edit and a running worker through tab closure. [Reproduce the build](../tutorials/command-center.md). The production bundle is disposable. No screenshots or browser state belong in Git.
 
 ## Reconsideration criteria
 

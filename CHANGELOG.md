@@ -6,6 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- A [local command center](docs/tutorials/command-center.md) with one-time pairing, job controls, confirmed progress, keyboard navigation, preference review and a locked Windows build.
 - [Local API v1](docs/api/local-v1.md) with one-use browser pairing, typed commands, durable event replay and real loopback tests.
 
 - A [durable synthetic CPU job and recovery drill](docs/tutorials/job-recovery.md) with exclusive claims, pause, resume, verified output, ordered events and isolated backup checks.

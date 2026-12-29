@@ -23,4 +23,6 @@ Maintain clear headings, skip link, logical focus, visible focus ring, Escape di
 
 ## Validate
 
+The [style sheet](../frontend/src/base.css) owns shared tokens and responsive navigation. The [shell](../frontend/src/Shell.tsx) owns route focus, guide, status and sign-out. [Session handling](../frontend/src/connection.ts) owns the snapshot, replay cursor and write headers. [Operations](../frontend/src/operations) owns workspace-specific views and controls. [Palette tests](../frontend/src/palette.test.js) read the delivered source colors. The [operator walkthrough](../docs/tutorials/command-center.md) lists the locked checks.
+
 First test the empty view and a single valid record. Test dense histories, long names, no connection, missing sensors, validation errors, keyboard-only operation and 200% zoom. Measure input latency with a worker running. Show timestamps, source, denominator and unit for every chart, with a text alternative and accessible data. See [layout studies and control flows](../docs/architecture/command-center.md).

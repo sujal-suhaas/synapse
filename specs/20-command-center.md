@@ -26,6 +26,8 @@ The operator should be able to answer what is running, which evidence it uses an
 
 ## End-to-end contract
 
+P2 adds the dedicated `/jobs` route alongside the fifteen workspaces. It shows a priority window of 50 jobs, state and text filters, available controls and a paginated history for larger catalogs. [Project](../frontend/src/operations/Home.tsx) links the deferred workspaces and their prerequisites. Unavailable deep links never start jobs. The [operating guide](../docs/tutorials/command-center.md) covers connection, preferences and recovery.
+
 An operator can progress from a permitted source through quality review, grouped splits, an experiment draft, a monitored run and a reproducible report without editing source files. Keep dataset, run, checkpoint, timestamp and split context across linked views via opaque IDs. Never serialize secrets or raw paths into URLs. Distinguish draft, requested, accepted, running, paused, completed and failed states with server acknowledgements.
 
 The signature interaction is a synchronized history, forecast and reveal timeline. Connect what the model saw to its output, then to the actual error. Educational mode explains measured data with definitions, units, limitations and a proposed check. It must remain optional and keyboard accessible.

@@ -8,7 +8,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-002 · PyTorch with an independent CPU reference](ADR-002-pytorch-framework.md) | Accepted for FP32 diagnostics |
 | [ADR-003 · Immutable Parquet partitions and lazy windows](ADR-003-parquet-dataset-storage.md) | Proposed |
 | [ADR-004 · A small GRU after three controls](ADR-004-gru-initial-model.md) | Proposed |
-| [ADR-005 · A browser command center from the first usable jobs](ADR-005-react-command-center.md) | Proposed |
+| [ADR-005 · A browser command center from the first usable jobs](ADR-005-react-command-center.md) | Accepted for local operations |
 | [ADR-006 · A local SQLite catalog with one writer](ADR-006-sqlite-metadata-storage.md) | Accepted for local diagnostics |
 | [ADR-007 · Check rights and separate four data views](ADR-007-permissions-and-observations.md) | Accepted for planning |
 | [ADR-008 · Keep interaction inside an original simulation](ADR-008-original-simulation.md) | Accepted for planning |
