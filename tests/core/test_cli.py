@@ -1,0 +1,69 @@
+"""CLI and setup tests use no native framework, downloads or private inventory."""
+
+import json
+import subprocess
+import sys
+from importlib.metadata import PackageNotFoundError
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from synapse.core import cli, provision
+from synapse.core.resources import Profile, Refused
+
+
+def test_version_help_and_fresh_interpreter() -> None:
+    for flag, expected in [("--help", "doctor"), ("--version", "0.1.0.dev0"), ("doctor", '"ok"')]:
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-m", "synapse", flag],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        assert expected in result.stdout
+        assert str(Path.home()) not in result.stdout
+
+
+def test_no_framework_is_a_valid_control(capsys: pytest.CaptureFixture[str]) -> None:
+    with patch.object(cli, "version", side_effect=PackageNotFoundError):
+        assert cli.main(["doctor"]) == 0
+    stdout, stderr = capsys.readouterr()
+    assert "absent" in stderr
+    report = json.loads(stdout)
+    assert report["accelerator"] == "not_probed"
+    assert report["torch_distribution"] is None
+    assert report["cpu_control"] is True
+
+
+def test_unsupported_architecture() -> None:
+    with patch.object(cli.struct, "calcsize", return_value=4):
+        assert cli.main(["doctor"]) == 2
+
+
+def test_reject_invalid_command() -> None:
+    with pytest.raises(SystemExit) as error:
+        cli.main(["unknown"])
+    assert error.value.code == 2
+
+
+def test_project_environment(tmp_path: Path) -> None:
+    with patch.dict("os.environ", {"UV_INDEX_URL": "private", "PYTHONPATH": "foreign"}):
+        env = provision._environment(tmp_path, ".venv")
+    assert "UV_INDEX_URL" not in env and "PYTHONPATH" not in env
+    for key in ("TEMP", "TMP", "UV_CACHE_DIR", "UV_PROJECT_ENVIRONMENT", "UV_PYTHON_INSTALL_DIR"):
+        assert Path(env[key]).is_relative_to(tmp_path)
+    with pytest.raises(Refused, match="offline"):
+        provision._bootstrap(env, tmp_path, offline=True)
+
+
+def test_unmanaged_environment_is_preserved(tmp_path: Path) -> None:
+    profile = Profile.load(Path("configs/hardware/laptop.json"))
+    folder = tmp_path / ".venv"
+    folder.mkdir()
+    original = folder / "keep.txt"
+    original.write_text("untouched", encoding="utf8")
+    with patch.object(provision, "_preflight", return_value=profile):
+        with pytest.raises(Refused, match="unmanaged"):
+            provision.provision(tmp_path, "dev", True)
+    assert original.read_text(encoding="utf8") == "untouched"

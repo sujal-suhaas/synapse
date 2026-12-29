@@ -15,11 +15,11 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | Owner report | Windows 11, AMD Ryzen 5 7000 series, RTX 3050 Laptop with 6 GB dedicated VRAM, 24 GB RAM, roughly 300 GB free with a possible extra 60–150 GB. Steam and CS2 reported installed. |
 | Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for checks. No project virtual environment, package manifest or training lock yet. |
 | [P1 inventory](docs/benchmarks/host-inventory.md) | Windows 11 x64 26300.10253, Ryzen 5 7235HS (4 cores, 8 logical), 24 GiB installed RAM, RTX 3050 Laptop 6 GiB, 356.740 GB free on project volume. NVIDIA 617.42 reports CUDA 13.4, nvcc 13.4.92. Existing PyTorch metadata 2.15.0+cpu, no framework execution during inventory. |
-| Proposed only | CPython 3.12 x64, uv with locked profiles, a supported Node LTS and one frontend lock. Use the [compatibility review](docs/research/compatibility.md) and [benchmark protocol](docs/benchmarks/README.md). |
+| Project runtime | [Locked development profile](docs/tutorials/local-setup.md) uses CPython 3.12.16 x64, SQLite 3.55.0, uv 0.14.0, Ruff 0.17.8, mypy 2.5.0 and pytest 9.2.0. Node selection remains future work. |
 
 ## C. Current development status
 
-S006 · Codex, sole owner · P1-M01-T002 complete · `feat/phase-1`. The owner authorized isolated CPU and CUDA environments within 15 GB and the synthetic checks including a ten-minute stability test. Preserve the existing interpreter, drivers and power settings. P1-M02-T001 is next. No model training or release work.
+S007 · Codex, sole owner · P1-M02-T001 complete · `feat/phase-1`. The owner authorized isolated CPU and CUDA environments within 15 GB and the synthetic checks including a ten-minute stability test. Preserve the existing interpreter, drivers and power settings. Next is P1-M02-T002. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -44,6 +44,7 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | --- | --- | --- |
 | P1-M01-T001 | [Inventory](docs/benchmarks/host-inventory.md) and 34 passing assertions. See S005 for the commit. | Snapshot only. No framework qualification. |
 | P1-M01-T002 | [Resource setup](docs/tutorials/local-setup.md) and [measured fit](docs/devlogs/001-inventory.md). Ten resource tests passed ten times. | One checkout, project volume only. Interrupted holds need explicit reconciliation. |
+| P1-M02-T001 | [Development environment](docs/tutorials/local-setup.md#offline-verification-and-lock-maintenance) and [CLI](src/synapse/core/cli.py). Fresh offline install and deliberate drift recovery passed. | System Python and global packages untouched. Accelerator untested at this step. |
 
 ## E. Pending work
 
@@ -51,8 +52,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). K
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M02-T001 · P1-M02 | 2 · M · READY | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
-| P1-M02-T002 · P1-M02 | 3 · M · NOT_STARTED | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
+| P1-M02-T002 · P1-M02 | 3 · M · READY | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
 | P1-M03-T001 · P1-M03 | 4 · M · NOT_STARTED | P1-M02-T002 and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
 
 ## F. Important architectural decisions
@@ -89,6 +89,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 - Several horizontal graphs parsed but rendered too small at a 960 px reading width. Vertical views split by destination phase fixed the issue. Keep visual review separate from syntax checks.
 - A temporary diagram dependency install resolved to a parent npm project. The install log identified all additions. They were isolated and the original three package records checked against the unchanged lockfile. Use an explicit temporary prefix for future external review tools.
 - Windows PowerShell 5.1 rejected an inline conditional inside a hash literal. Subexpressions resolved it. The validator also rejected the first four links into code because its traversal stopped at the P0 directories. Extended only public trees and added a regression test that private configuration stays outside the walk.
+- uv creates a Windows junction for the managed interpreter's minor version. The first reconciliation refused the link. Skip only the verified alias to the exact pinned sibling, count its actual files once and refuse any redirected target. The initial workflow command contained an unquoted colon in a YAML scalar. A block scalar passed local parsing.
 
 ## J. Next session instructions
 
@@ -107,7 +108,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 ```
 
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
-4. Run `python -B -W error -m unittest discover -s tests/host -p "test_*.py"` and the [local fit check](docs/tutorials/local-setup.md). Reserve P1-M02-T001, review specs 05, 28 and 31, inspect `src/synapse/core/` and create a minimal project manifest, lock, tests and CLI. Validate clean setup, offline diagnostics, lint, types and deliberate drift.
+4. Repeat the [local fit, lock and development tests](docs/tutorials/local-setup.md). Reserve P1-M02-T002, review specs 03, 05, 26 and 28, inspect `pyproject.toml`, `uv.lock` and `src/synapse/monitoring/`. Test isolated CPU and CUDA builds with finite forward and backward controls and an unavailable-device fixture before benchmarking.
 
 ## K. Session history
 
@@ -118,3 +119,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S005 · 2026-12-29 · Codex · GH-001 complete · docs/GH-001-publication.** In `docs: confirm public hosting and private vulnerability reporting` recorded the approved destination, scope and license decision. Verified public visibility, no license, private reporting enabled and read-only default workflow permissions. The first push contained only the root commit. `git ls-remote --symref origin HEAD refs/heads/main` matched `bd9d58b`, the GitHub commit tree matched `git rev-parse 'main^{tree}'` and the [hosted checks passed](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868). Phase 1 work proceeds on a separate branch.
 - **S005 continued · 2026-12-29 · Codex · P1-M01-T001 · feat/P1-M01-T001-inventory.** `feat: inspect Windows hardware without exposing host identifiers`. [Inventory evidence](docs/benchmarks/host-inventory.md) includes independent checks, 34 assertions, failure and recovery. Section J validation passed with 19 documentation tests. Public [hosting guidance checks](https://github.com/sujal-suhaas/synapse/actions/runs/52454964661) passed. Next is the resource profile.
 - **S006 · 2026-12-29 · Codex · P1-M01-T002 · feat/phase-1.** Based on [verified inventory](https://github.com/sujal-suhaas/synapse/actions/runs/52455711087). `feat: guard laptop storage with durable project reservations`. The [fit check](docs/tutorials/local-setup.md) measured 56,740,222,976 surplus bytes before provisioning. Ignored local aliases select the project volume and verified GPU. Section J checks passed. Next is the CPU runtime.
+- **S007 · 2026-12-29 · Codex · P1-M02-T001 · feat/phase-1.** `feat: lock the Windows runtime and add offline CPU diagnostics`. [Section J and setup commands](docs/tutorials/local-setup.md) passed with 34 inventory assertions, 19 documentation tests, 17 runtime tests, Ruff and strict mypy. A disposable version change failed lock validation and restoration passed. Managed bytes after offline dev sync were 180,484,425. The [resource branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52456369501) passed. Next is framework qualification.

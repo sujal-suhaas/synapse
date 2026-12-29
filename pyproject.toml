@@ -1,0 +1,45 @@
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "synapse-offline"
+version = "0.1.0.dev0"
+description = "Local environment and diagnostic tools for offline movement research"
+readme = "README.md"
+requires-python = ">=3.12.16,<3.13"
+dependencies = []
+
+[project.scripts]
+synapse = "synapse.core.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.uv]
+required-version = "==0.14.0"
+default-groups = []
+
+[tool.uv.build-backend]
+module-name = "synapse"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/synapse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+pythonpath = [".", "src"]

@@ -20,6 +20,10 @@ Choose a narrow stack per task. [Version and compatibility evidence](../docs/res
 | Metrics | psutil and optional NVML via nvidia-ml-py, durable job metrics | Unavailable sensors are normal. TensorBoard export is optional, never a second run registry. |
 | Quality | pytest, Ruff, mypy, Vitest, Playwright | Standard-library documentation checks now. Add application checks with the code they exercise. |
 
+## Adopted environment
+
+P1-M02-T001 uses [CPython 3.12.16](https://www.python.org/downloads/release/python-31216/) and [uv 0.14.0](https://pypi.org/project/uv/0.14.0/) in a project-local environment. The base CLI requires no third-party runtime package. The development group adds pytest, Ruff and mypy. Use the [setup and lock procedure](../docs/tutorials/local-setup.md) and [CI checks](../.github/workflows/environment.yml). A successful base diagnostic only covers interpreter and arithmetic behavior.
+
 ## Reproduction contract
 
 Commit the Python project and lock at P1 and a single frontend lock at P2. Record versions of the package manager, Python, Node, installed distributions, runtime, drivers, DB and schema. Choose a supported Node LTS satisfying tool peer constraints. Fail CI on lock drift, incompatible peers or unreviewed indexes. Avoid installing parsing, vision and RL groups for lighter tasks.

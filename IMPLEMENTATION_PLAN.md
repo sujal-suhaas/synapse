@@ -478,7 +478,7 @@ Convert inventory into conservative local reservations and a non-destructive sto
 
 Provide a reproducible Windows entry point before adding optional accelerator packages.
 
-- **Status** READY
+- **Status** COMPLETED
 - **Depends on** P1-M01-T001
 - **Specifications** [05](specs/05-technology-stack.md), [28](specs/28-testing-strategy.md), [31](specs/31-github-workflow.md)
 - **Deliverables** pyproject.toml, uv.lock, src/synapse/core/, tests/core/, .github/workflows/
@@ -492,7 +492,7 @@ Provide a reproducible Windows entry point before adding optional accelerator pa
 
 Determine whether an approved Windows wheel actually runs on the selected adapter.
 
-- **Status** NOT_STARTED
+- **Status** READY
 - **Depends on** P1-M02-T001, P1-M01-T002
 - **Specifications** [03](specs/03-hardware-constraints.md), [05](specs/05-technology-stack.md), [26](specs/26-hardware-optimization.md), [28](specs/28-testing-strategy.md)
 - **Deliverables** pyproject.toml, uv.lock, src/synapse/monitoring/, tests/smoke/

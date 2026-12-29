@@ -66,6 +66,15 @@ On a trusted Windows checkout run `powershell -NoProfile -File scripts/inspect-h
 
 Follow [local setup](docs/tutorials/local-setup.md) to choose the project volume and check the 300 GB plan. The [first hardware journal entry](docs/devlogs/001-inventory.md) explains why two memory readings disagreed and how concurrent storage requests are handled.
 
+With a reviewed local selection, 64-bit Python 3.12+ and uv on Windows, install the isolated [development tools](docs/tutorials/local-setup.md#provision-the-development-tools) and check the CPU path.
+
+```powershell
+python -B -m src.synapse.core.provision dev
+.\.venv\Scripts\synapse.exe doctor
+```
+
+The base CLI runs offline after setup. Use `--help` to see commands. GPU checks require their own profile.
+
 ### Preparing data and running training
 
 Importer and training commands are future work. Keep demos, private recordings, consent records, credentials and weights out of this repository. A source must allow the intended operation. In particular, [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.

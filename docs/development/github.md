@@ -64,7 +64,7 @@ A tracked issue includes the linked plan section, dependencies, scope, acceptanc
 | Stage | Checks | Limit |
 | --- | --- | --- |
 | Foundation | [Documentation workflow](../../.github/workflows/documentation.yml) runs validator tests and offline checks on push, pull request and manual dispatch. | Read-only contents, pinned upstream action commits, no persisted Git credentials, no GPU or project dependencies. [Initial push passed](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868). |
-| P1 | Locked dependency resolution, Ruff, type checks and Python unit tests. | Add when a project manifest and tests exist. Keep the CPU control profile independent of GPU wheels. |
+| P1 | [Locked CPU diagnostics](../../.github/workflows/environment.yml), offline drift and recovery, Ruff, type checks, unit tests and synthetic PowerShell fixtures. | No private hardware configuration or accelerator wheels on hosted runners. |
 | P2 | Locked frontend install, lint, type checking, Vitest, build and a bounded Playwright navigation check. | Run a Windows-specific subset when platform behavior matters. |
 | P3–P6 | Synthetic parser, leakage and recovery tests, then a tiny CPU autograd and model-shape smoke test. | No real replay, private recording, trained weight download or hardware secrets. |
 | Later | Contract, simulation, privacy and release verification. | Keep extended benchmark and GPU evidence local, link a sanitized verification record. |

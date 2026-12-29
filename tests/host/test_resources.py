@@ -22,12 +22,20 @@ class ResourceTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.profile = Profile.load(CONFIG)
-        self.choice = {"schema": 1, "storage": "project", "device": "gpu-0",
-                       "expected_model": "sample", "minimum_dedicated_bytes": 6 * GB}
+        self.choice = {
+            "schema": 1,
+            "storage": "project",
+            "device": "gpu-0",
+            "expected_model": "sample",
+            "minimum_dedicated_bytes": 6 * GB,
+        }
         self.host = {
-            "schema": 1, "complete": True, "selected_device": "gpu-0",
-            "adapters": [{"model": "sample", "alias": "gpu-0",
-                          "dedicated_bytes": 6 * GB, "nvidia_index": 1}],
+            "schema": 1,
+            "complete": True,
+            "selected_device": "gpu-0",
+            "adapters": [
+                {"model": "sample", "alias": "gpu-0", "dedicated_bytes": 6 * GB, "nvidia_index": 1}
+            ],
             "volumes": {"project": {"total_bytes": 500 * GB, "available_bytes": 300 * GB}},
         }
 
@@ -37,10 +45,16 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(result.nvidia_index, 1)
         self.assertTrue(result.fits_full_plan)
         self.assertEqual(result.surplus_bytes, 0)
-        self.assertEqual(select(self.profile, self.host, self.choice, existing=100).surplus_bytes, 100)
-        for override in ({"device": "gpu-1"}, {"expected_model": "other"},
-                         {"minimum_dedicated_bytes": 7 * GB}, {"storage": "system"},
-                         {"root": "../not-allowed"}):
+        self.assertEqual(
+            select(self.profile, self.host, self.choice, existing=100).surplus_bytes, 100
+        )
+        for override in (
+            {"device": "gpu-1"},
+            {"expected_model": "other"},
+            {"minimum_dedicated_bytes": 7 * GB},
+            {"storage": "system"},
+            {"root": "../not-allowed"},
+        ):
             with self.subTest(override=override), self.assertRaises(Refused):
                 select(self.profile, self.host, {**self.choice, **override})
 
@@ -61,7 +75,9 @@ class ResourceTests(unittest.TestCase):
             with self.subTest(free=free), self.assertRaisesRegex(Refused, message):
                 assess(self.profile, request, free=free, used=0, held={})
         with self.assertRaisesRegex(Refused, "quota"):
-            assess(self.profile, request, free=300 * GB, used=10 * GB, held={"dependencies": 2 * GB})
+            assess(
+                self.profile, request, free=300 * GB, used=10 * GB, held={"dependencies": 2 * GB}
+            )
 
     def test_invalid_values(self) -> None:
         for value in (-1, True, 1.5, None, 0, 2**63, "100"):
@@ -73,8 +89,13 @@ class ResourceTests(unittest.TestCase):
     def test_profile_rejects_corruption(self) -> None:
         path = self.root / "profile.json"
         data = json.loads(CONFIG.read_text(encoding="utf-8"))
-        for override in ({"reserve_bytes": 0}, {"floor_bytes": 1}, {"envelope_bytes": 1},
-                         {"categories": {}}, {"schema": 2}):
+        for override in (
+            {"reserve_bytes": 0},
+            {"floor_bytes": 1},
+            {"envelope_bytes": 1},
+            {"categories": {}},
+            {"schema": 2},
+        ):
             path.write_text(json.dumps({**data, **override}), encoding="utf-8")
             with self.assertRaises(Refused):
                 Profile.load(path)
@@ -147,3 +168,17 @@ class ResourceTests(unittest.TestCase):
         with patch.object(Path, "is_junction", return_value=True):
             with self.assertRaisesRegex(Refused, "junction"):
                 usage(self.root, "demos")
+
+    def test_uv_alias_must_target_exact_sibling(self) -> None:
+        folder = self.root / ".runtime/install/python"
+        runtime = folder / "cpython-3.12.16-windows-x86_64-none"
+        alias = folder / "cpython-3.12-windows-x86_64-none"
+        runtime.mkdir(parents=True)
+        (runtime / "runtime").write_bytes(b"abc")
+        alias.mkdir()
+        with patch.object(Path, "is_junction", autospec=True, side_effect=lambda p: p == alias):
+            with patch("os.readlink", return_value=str(runtime)):
+                self.assertEqual(usage(self.root, "dependencies"), 3)
+            with patch("os.readlink", return_value=str(self.root)):
+                with self.assertRaisesRegex(Refused, "junction"):
+                    usage(self.root, "dependencies")

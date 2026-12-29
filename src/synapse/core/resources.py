@@ -61,9 +61,14 @@ class Profile:
                 return byte_count(config[key], positive=True)
 
             result = cls(
-                size("envelope_bytes"), size("reserve_bytes"), size("floor_bytes"),
-                MappingProxyType(limits), size("system_ram_headroom_bytes"),
-                size("process_limit_bytes"), size("gpu_headroom_bytes"), size("gpu_limit_bytes"),
+                size("envelope_bytes"),
+                size("reserve_bytes"),
+                size("floor_bytes"),
+                MappingProxyType(limits),
+                size("system_ram_headroom_bytes"),
+                size("process_limit_bytes"),
+                size("gpu_headroom_bytes"),
+                size("gpu_limit_bytes"),
             )
         except (OSError, KeyError, UnicodeError, json.JSONDecodeError):
             raise Refused("profile unavailable or malformed") from None
@@ -126,6 +131,21 @@ def _check_path(path: Path, device: int) -> os.stat_result:
     return status
 
 
+def _managed_python_alias(root: Path, path: Path) -> bool:
+    """uv creates one minor-version junction. Count its real sibling exactly once."""
+    directory = root / ".runtime/install/python"
+    if path != directory / "cpython-3.12-windows-x86_64-none" or not path.is_junction():
+        return False
+    target = Path(os.readlink(path).removeprefix("\\\\?\\"))
+    expected = directory / "cpython-3.12.16-windows-x86_64-none"
+    return (
+        target == expected
+        and not expected.is_junction()
+        and not expected.is_symlink()
+        and expected.is_dir()
+    )
+
+
 def usage(root: Path, category: str) -> int:
     """Charge hard-linked cache and environment files once within a category."""
     if category not in ROOTS:
@@ -148,6 +168,8 @@ def usage(root: Path, category: str) -> int:
                 stack = [base]
                 while stack:
                     for path in stack.pop().iterdir():
+                        if category == "dependencies" and _managed_python_alias(root, path):
+                            continue
                         status = _check_path(path, device)
                         if path.is_dir():
                             stack.append(path)

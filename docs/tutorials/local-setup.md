@@ -32,7 +32,7 @@ This reads both the private selection and the [public limits](../../configs/hard
 
 The [storage plan](../../specs/27-storage-management.md) uses decimal bytes. It reserves 75 GB for the system and recovery. Requests projected below that level are refused by the default profile. Below 50 GB the separate protective floor applies. Inspection still works. The 225 GB category limits include 15 GB for dependencies. All managed work uses the project volume. Space on another drive cannot satisfy a reservation here.
 
-[Managed roots](../../src/synapse/core/resources.py) separate demos, datasets, recordings, checkpoints, simulation, temporary outputs and environments. They are created only when needed. The estimator counts hard-linked files once per category. It rejects links to other directories, missing counters and unsupported file types. Logical file bytes and live filesystem availability are separate constraints. Filesystem metadata, sparse files and compression can make them differ.
+[Managed roots](../../src/synapse/core/resources.py) separate demos, datasets, recordings, checkpoints, simulation, temporary outputs and environments. They are created only when needed. The estimator counts hard-linked files once per category. It rejects directory links except uv's verified alias to the exact sibling interpreter. It skips that alias and counts the actual directory once. Missing counters and unsupported file types block admission. Logical file bytes and live filesystem availability are separate constraints. Filesystem metadata, sparse files and compression can make them differ.
 
 Before writing, reserve the worst additional bytes for final output, staging and recovery together. The SQLite book in `.runtime/reservations/` serializes writers using rollback journaling and an immediate transaction. The estimate alone grants no reservation. Outstanding work remains charged after a crash. Once a job has stopped, verify its artifacts and measured usage, then release the matching token. Never remove the book to clear a hold. Quotas cover one checkout. Multiple independent checkouts require coordinated limits.
 
@@ -44,3 +44,35 @@ python -B -W error -m unittest discover -s tests/host -p "test_*.py"
 ```
 
 The tests use synthetic devices, temporary directories and byte counts. No large test files are created.
+
+## Provision the development tools
+
+Use the system's trusted 64-bit Python (3.12 or later), Windows PowerShell 5.1 and an existing uv executable. The first setup needs network access. After the selection above passes, run from the repository root.
+
+```powershell
+python -B -m src.synapse.core.provision dev
+.\.venv\Scripts\synapse.exe --help
+.\.venv\Scripts\synapse.exe --version
+.\.venv\Scripts\synapse.exe doctor
+```
+
+The [provisioner](../../src/synapse/core/provision.py) checks capacity, reserves space, verifies the [uv 0.14.0 wheel](../../scripts/uv-bootstrap.txt), and uses the local package manager to install CPython 3.12.16 under `.runtime/install/` without a PATH or registry change. It syncs the [lock](../../uv.lock) with the development group into `.venv/`. A shared project cache lives in `.uv-cache/`. Do not activate a different environment in this shell. Keep installer logs private. If a folder already exists without the managed marker, inspect it and use another checkout. Never delete an unrecognized environment.
+
+The base CLI uses only the standard library. Its CPU check verifies the interpreter, a synthetic arithmetic result and a JSON round trip. Missing PyTorch is expected here. `synapse profile` accepts a fresh inventory on standard input when invoked from the checkout root. The first host inventory describes the system tools. `synapse doctor` describes the selected project interpreter.
+
+### Offline verification and lock maintenance
+
+```powershell
+python -B -m src.synapse.core.provision dev --offline
+.\.venv\Scripts\python.exe -B tools/check_lock.py
+.\.venv\Scripts\ruff.exe check src tests tools/check_lock.py
+.\.venv\Scripts\ruff.exe format --check src tests tools/check_lock.py
+.\.venv\Scripts\mypy.exe src/synapse
+.\.venv\Scripts\python.exe -B -m pytest -q
+```
+
+[The lock test](../../tools/check_lock.py) rebuilds a fresh base environment from the cache. It checks help, version and CPU output, changes the manifest in the disposable copy, expects rejection, then restores and rechecks. For an intentional dependency change, review the package and index, edit [pyproject.toml](../../pyproject.toml), set `$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'` in a dedicated shell, and run `.\.runtime\install\bootstrap\bin\uv.exe lock --python .\.runtime\install\python\cpython-3.12.16-windows-x86_64-none\python.exe`. Inspect every changed source and digest. Reprovision, repeat the tests and commit the manifest and lock together.
+
+### Removal
+
+Close the project processes and check for unfinished reservations. After verifying ownership, remove only the disposable environments, `.uv-cache/` and `.runtime/install/` from this checkout. Removing the cache requires downloading packages again. Keep the local selection, reservation book, reports and research files separate. No system uninstaller is needed.

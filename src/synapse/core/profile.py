@@ -7,7 +7,7 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from .resources import ROOTS, Profile, Refused, byte_count
+from .resources import ROOTS, Profile, Refused, byte_count, usage
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,11 @@ def select(
     if not isinstance(selection, dict) or selection.get("schema") != 1:
         raise Refused("invalid local selection")
     if selection.get("storage") != "project" or set(selection) - {
-        "schema", "storage", "device", "expected_model", "minimum_dedicated_bytes"
+        "schema",
+        "storage",
+        "device",
+        "expected_model",
+        "minimum_dedicated_bytes",
     }:
         raise Refused("only the reviewed project volume is supported")
     try:
@@ -49,8 +53,10 @@ def select(
             if not device.startswith("gpu-") or not device[4:].isdecimal():
                 raise Refused("unknown adapter alias")
             adapters = [item for item in inventory["adapters"] if item["alias"] == device]
-            if len(adapters) != 1 or not adapters[0]["model"] or (
-                adapters[0]["model"] != selection["expected_model"]
+            if (
+                len(adapters) != 1
+                or not adapters[0]["model"]
+                or (adapters[0]["model"] != selection["expected_model"])
             ):
                 raise Refused("adapter changed or ambiguous")
             if byte_count(adapters[0]["dedicated_bytes"]) < byte_count(
@@ -64,17 +70,24 @@ def select(
     if byte_count(existing) > total_plan:
         raise Refused("existing allocation exceeds the plan")
     surplus = free - (total_plan - existing) - profile.reserve
-    return Capacity("project", device, index, free, total_plan, profile.reserve, surplus, surplus >= 0)
+    return Capacity(
+        "project", device, index, free, total_plan, profile.reserve, surplus, surplus >= 0
+    )
 
 
-def local_capacity(root: Path, inventory: object) -> Capacity:
-    from .resources import usage
-
-    profile = Profile.load(root / "configs/hardware/laptop.json")
+def local_selection(root: Path) -> dict[str, object]:
     try:
         choice = json.loads((root / "configs/local/host.json").read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         raise Refused("local selection missing or invalid") from None
+    if not isinstance(choice, dict):
+        raise Refused("invalid selection")
+    return choice
+
+
+def local_capacity(root: Path, inventory: object) -> Capacity:
+    profile = Profile.load(root / "configs/hardware/laptop.json")
+    choice = local_selection(root)
     consumed = 0
     for name in ROOTS:
         size = usage(root, name)
@@ -88,7 +101,9 @@ def main() -> int:
     try:
         result = local_capacity(Path.cwd(), json.load(sys.stdin))
     except (Refused, UnicodeError, json.JSONDecodeError):
-        print("Profile unavailable. Check the local selection and fresh inventory.", file=sys.stderr)
+        print(
+            "Profile unavailable. Check the local selection and fresh inventory.", file=sys.stderr
+        )
         return 2
     print(json.dumps(asdict(result), indent=2))
     return 0 if result.fits_full_plan else 2
