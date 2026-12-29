@@ -15,6 +15,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Changed
 
+- The owner approved Phase 1. Its first task is a read-only Windows inventory.
 - The proposed professional-data path requires documented permission for each use. Development can use synthetic fixtures while access is unresolved.
 
 ### Improved
@@ -35,4 +36,4 @@ Nothing in this foundation.
 
 ### Known limitations
 
-No runtime, measurements, licensed professional cohort, trained weights or hosted checks exist. Hardware verification and the project environment begin in Phase 1 after review. License, publication and reporting arrangements await owner decisions.
+Hardware verification and the project environment begin in Phase 1. There is no licensed professional cohort, trained model, runtime release or distribution license.

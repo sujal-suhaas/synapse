@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Scope of the founding session** · P0 only. Stop after the local foundation commit. The next task is `P1-M01-T001` after the owner reviews and authorizes Phase 1. No project runtime, training, data acquisition, game interaction or publication is part of the current work.
+**Current scope** · The foundation is complete. The owner requested GitHub publication and authorized Phase 1 on 2026-12-29. Start with `P1-M01-T001`. Keep private diagnostics local. Data acquisition, model training, game interaction and releases are outside this assignment.
 
 ## Find a phase
 
@@ -448,7 +448,7 @@ Leave one reviewable local checkpoint with a precise P1 handoff.
 
 Establish what the actual laptop exposes before selecting a runtime or workload.
 
-- **Status** BLOCKED
+- **Status** READY
 - **Depends on** P0-M03-T002
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** scripts/inspect-host.ps1, tests/host/, docs/benchmarks/host-inventory.md

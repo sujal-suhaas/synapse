@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 0 · Foundation under review.** This repository contains the research plan, engineering specifications, proposed interfaces and documentation checks. There is no installed application, playable simulator, trained model, dataset or release. Hardware benchmarks and learning results have yet to be collected.
+> **Phase 1 · Local environment.** The research plan and engineering specifications are complete. The next step is a read-only laptop inventory before any benchmark. The application, simulator, dataset and trained models are future work.
 
 ## Why start with movement?
 
@@ -101,4 +101,4 @@ Readers can help by reviewing timing assumptions, proposing reproducible counter
 
 The research notes credit the authors of [prior movement and imitation studies](docs/research/learning-from-trajectories.md) and the maintainers of [the replay tools](docs/research/demos-and-rights.md). SYNAPSE is independent of Valve, tournament organizers and data providers.
 
-**License pending.** The owner has not selected a public software license or authorized publication. No open-source license is granted by this draft. Third-party rights remain separate.
+**License pending.** No open-source license has been granted. Third-party rights remain separate.

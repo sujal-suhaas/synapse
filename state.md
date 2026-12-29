@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 0 is complete. Stop for owner review before P1.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 0 is complete. The owner authorized Phase 1.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-29 · v0.0.1 foundation target, unreleased · P0-M03 completed · P1-M01 awaiting review.** No application, remote, distribution license or release tag.
+**2026-12-29 · v0.0.1 foundation target, unreleased · P0-M03 completed · P1-M01 ready.** No application, distribution license or release tag.
 
 ## B. Environment information
 
@@ -19,7 +19,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S003 · Codex integration owner · local `main` · P0-M03-T002 complete. S001 began from an empty unversioned directory. S002 integrated the design, public documentation and checks. S003 reconciled the plan and ledger, reviewed the tree and closed the foundation. No active writers, running jobs or files reserved for edits. First pending task is P1-M01-T001. No Phase 1 work has started.
+S004 · Codex, sole owner · GH-001 · `docs/GH-001-publication`. The owner requested GitHub publication followed by P1. The project ledger, plan and public guidance record the updated scope. The foundation passed preflight. GH-001 awaits confirmation of the hosting settings. Next checkpoint is the confirmed destination, private disclosure route and remote tree comparison. No training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -40,11 +40,11 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 
 ## E. Pending work
 
-Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). Keep its status and this queue synchronized. P1 is outside the founding assignment.
+Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). Keep its status and this queue synchronized. The new assignment starts with the local environment.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M01-T001 · P1-M01 | 1 · S · BLOCKED | P0-M03-T002 done. Owner review and authorization to begin P1 needed. | Sanitized read-only inventory, real cross-check and missing-provider tests. |
+| P1-M01-T001 · P1-M01 | 1 · S · READY | P0-M03-T002 complete. Owner authorized P1. | Sanitized read-only inventory, real cross-check and missing-provider tests. |
 | P1-M01-T002 · P1-M01 | 2 · S · NOT_STARTED | P1-M01-T001, measured free space and device selection | Profile protects reservations and rejects unsafe growth without changing user data. |
 | P1-M02-T001 · P1-M02 | 2 · M · NOT_STARTED | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
 | P1-M02-T002 · P1-M02 | 3 · M · NOT_STARTED | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
@@ -75,7 +75,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 | --- | --- | --- |
 | K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional training is recorded. | Use synthetic fixtures. Obtain purpose-specific written clearance or a separately authorized source before real intake. |
 | K05 · high · NOT_STARTED | No target device profile or sustained benchmark is present. | Avoid performance claims. Complete P1 inventory, compatibility and pressure tests. |
-| K14 · medium · BLOCKED for publishing | No confirmed GitHub owner, name, visibility, license decision or public reporting route. | Remain local. Confirm publishing choices before creating a remote. No funding or LFS configuration. |
+| K14 · medium · BLOCKED for publishing | The connected account and proposed name were checked. Confirmation of the exact destination, visibility and license decision remains pending. | Continue authorized local work. Verify the private reporting route before the first push. No funding or LFS configuration. |
 
 ## I. Failed approaches
 
@@ -100,7 +100,7 @@ python -B -W error tools/check_docs.py
 python -B -W error -m unittest discover -s tools -p "test_*.py"
 ```
 
-3. **Wait for owner review and explicit P1 authorization.** When authorized, reserve P1-M01-T001 on `feat/P1-M01-T001-inventory`. Inspect any existing `scripts/` and `tests/host/` before creating `scripts/inspect-host.ps1`, host fixtures and a sanitized `docs/benchmarks/host-inventory.md`.
+3. The owner authorized P1 on 2026-12-29. Reserve P1-M01-T001 on `feat/P1-M01-T001-inventory`. Inspect any existing `scripts/` and `tests/host/` before creating `scripts/inspect-host.ps1`, host fixtures and a sanitized `docs/benchmarks/host-inventory.md`.
 4. Test missing sensors, two adapters, denied storage and redaction. Cross-check the actual CPU, GPU, VRAM, RAM, OS and storage. Record tool versions separately from usable runtime evidence. Do not install training dependencies as part of inventory.
 
 ## K. Session history
@@ -108,3 +108,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S001 · 2026-12-28 · Codex · P0 · pre-Git.** Began in an empty directory. Created the ledger first, agent procedure, preserved brief, feasibility notes, specifications, plan and diagrams. Three contributors split command center, service contracts and validator work. Initial 12 tests passed. Public files and integration remained pending after interruption. Integrated in the foundation root commit.
 - **S002 · 2026-12-29 · Codex · P0 · pre-Git to main.** Resumed with original reviewers. Corrected timing, holdout, self-play, control and validator gaps. Added decisions, public pages, templates, workflow and journal. Reviewed 17 diagrams and 18 passing tests. All agent work ended. No commit at interruption. Integrated in the foundation root commit.
 - **S003 · 2026-12-29 · Codex · P0 · main.** Sole integration owner verified the recovered tree, completed plan status and this ledger, reviewed privacy and checked the local foundation commit described in C. Documentation audit and 18 tests passed. Hosted CI and real hardware remain unverified. Next is owner review, then P1-M01-T001.
+- **S004 · 2026-12-29 · Codex · GH-001 · docs/GH-001-publication.** Recorded P1 authorization in `docs: record Phase 1 authorization and publication preflight`. The two GitHub clients agreed on the account. Reviewed all 88 files at `bd9d58b`, commit metadata, reporting policy and workflow. Git integrity, 18 validator tests and local link audit passed using the commands in J. Remote creation awaits the owner's hosting settings. P1-M01-T001 can proceed locally.

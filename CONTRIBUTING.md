@@ -1,6 +1,6 @@
 # Contributing to SYNAPSE
 
-The repository is in its specification phase. Local review is welcome. The owner has yet to choose a license or authorize a public repository. Do not publish a fork, submit third-party material or assume permission to redistribute this work.
+The current focus is local environment setup. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The owner has yet to choose a license. Do not submit third-party material or assume permission to redistribute this work.
 
 ## Useful first reviews
 
@@ -10,7 +10,7 @@ The repository is in its specification phase. Local review is welcome. The owner
 
 ## Working locally
 
-1. Read [state.md](state.md), [AGENTS.md](AGENTS.md), the plan and the relevant [specifications](specs/README.md). Check status, history and current ownership. Respect the Phase 0 review boundary.
+1. Read [state.md](state.md), [AGENTS.md](AGENTS.md), the plan and the relevant [specifications](specs/README.md). Check status, history and current ownership. Confirm your task is in scope.
 2. Choose one scoped task. Record ownership and use a focused branch, for example `docs/clarify-horizon`. Preserve unrelated changes. Discuss a contract change with its other consumers.
 3. Write the smallest reproducible example of the issue. Change related requirements, decision records, plan and behavior together. For a scientific change name the control, evidence, units and condition that could refute it.
 4. Run the following checks from the repository root with Python 3.12 and Git. They require no project dependencies.
@@ -31,4 +31,4 @@ Make failures reproducible. State the affected task and link to the specificatio
 
 Keep private material outside the tree. Do not submit source files from matches, recordings, identities, credentials, tokens, machine paths, model weights, proprietary images or unreviewed generated outputs. For sensitive findings use [the security process](SECURITY.md). Follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-Once the owner authorizes hosting, use the [issue and milestone process](docs/development/github.md) and [pull request checklist](.github/PULL_REQUEST_TEMPLATE.md). No remote action is required to check the foundation locally.
+For hosted work, use the [issue and milestone process](docs/development/github.md) and [pull request checklist](.github/PULL_REQUEST_TEMPLATE.md). No remote action is required to check the foundation locally.

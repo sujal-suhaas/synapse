@@ -2,7 +2,7 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**At the foundation review** · The repository contains research, specifications and planning tools. There is no application, trained agent or published release. The owner reviews this foundation before any environment setup.
+**Current milestone** · The owner authorized environment setup after the foundation review. The first step is a read-only inventory. There is no trained agent or published release.
 
 | Proposed version | Phase | What becomes possible | Evidence needed |
 | --- | --- | --- | --- |
