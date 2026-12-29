@@ -1,8 +1,8 @@
 # Git and GitHub operating plan
 
-The foundation is local. No organization, remote, public issue, hosted workflow run, release, license, sponsor or funding account is implied. [GitHub workflow](../../specs/31-github-workflow.md) sets the policy. [The implementation plan](../../IMPLEMENTATION_PLAN.md) is authoritative for IDs and acceptance tests.
+The owner approved [sujal-suhaas/synapse](https://github.com/sujal-suhaas/synapse) as a public repository without a license on 2026-12-29. The initial `main` commit matched the reviewed local tree. [Private reporting](../../SECURITY.md) is enabled. There is no release tag, funding setup or LFS policy. [GitHub workflow](../../specs/31-github-workflow.md) sets the policy. [The implementation plan](../../IMPLEMENTATION_PLAN.md) is authoritative for IDs and acceptance tests.
 
-## Before hosting
+## Checklist for a new destination
 
 1. Get explicit owner approval for the GitHub owner, repository name, visibility, licensing decision and scope of the first push. Establish a verified private disclosure channel and check rights for the exact tree.
 2. Inspect all history, author metadata, ignored artifacts and release contents. Check links, entry points and attribution from a clean checkout. Keep restricted game material, local paths, raw measurements, credentials, datasets and weights out of every commit.
@@ -63,7 +63,7 @@ A tracked issue includes the linked plan section, dependencies, scope, acceptanc
 
 | Stage | Checks | Limit |
 | --- | --- | --- |
-| Foundation | [Documentation workflow](../../.github/workflows/documentation.yml) runs validator tests and offline checks on push, pull request and manual dispatch. | Read-only contents, pinned upstream action commits, no persisted Git credentials, no GPU or project dependencies. Hosted execution remains unverified. |
+| Foundation | [Documentation workflow](../../.github/workflows/documentation.yml) runs validator tests and offline checks on push, pull request and manual dispatch. | Read-only contents, pinned upstream action commits, no persisted Git credentials, no GPU or project dependencies. [Initial push passed](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868). |
 | P1 | Locked dependency resolution, Ruff, type checks and Python unit tests. | Add when a project manifest and tests exist. Keep the CPU control profile independent of GPU wheels. |
 | P2 | Locked frontend install, lint, type checking, Vitest, build and a bounded Playwright navigation check. | Run a Windows-specific subset when platform behavior matters. |
 | P3–P6 | Synthetic parser, leakage and recovery tests, then a tiny CPU autograd and model-shape smoke test. | No real replay, private recording, trained weight download or hardware secrets. |

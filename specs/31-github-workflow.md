@@ -1,12 +1,12 @@
 # 31 · GitHub workflow
 
-[Index](README.md) · Local P0 · publication gated · [Delivery plan](../IMPLEMENTATION_PLAN.md)
+[Index](README.md) · [Hosted repository](https://github.com/sujal-suhaas/synapse) · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
 ## Repository and ownership
 
 Use local `main` as the reviewed integration line. Branch by scoped task using `feat/`, `fix/`, `docs/`, `research/`, `experiment/` or `refactor/` and a descriptive suffix. Include the plan ID when applicable. Assign one owner per task and coordinate changes to shared schemas, ledger and lockfiles. Use focused conventional commits and inspect the complete staged diff.
 
-Publication requires explicit owner confirmation of GitHub account or organization, repository name, visibility and licensing decision. Review commit metadata, history, source permissions, contributor policy and contact route first. Do not create a remote, issue, milestone, tag, funding configuration or LFS policy as part of P0. Public readiness does not itself grant a license.
+Publication requires explicit owner confirmation of GitHub account or organization, repository name, visibility and licensing decision. Review commit metadata, history, source permissions, contributor policy and contact route first. The [initial hosting decision](../docs/development/github.md) came after P0. A new remote, change of visibility, license, release, funding configuration or LFS policy requires its own decision.
 
 ## Tracking after approval
 

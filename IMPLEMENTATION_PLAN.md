@@ -448,7 +448,7 @@ Leave one reviewable local checkpoint with a precise P1 handoff.
 
 Establish what the actual laptop exposes before selecting a runtime or workload.
 
-- **Status** READY
+- **Status** IN_PROGRESS
 - **Depends on** P0-M03-T002
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** scripts/inspect-host.ps1, tests/host/, docs/benchmarks/host-inventory.md

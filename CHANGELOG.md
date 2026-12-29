@@ -11,11 +11,12 @@ This log records changes to the repository. Proposed milestones live in the [roa
 - Feasibility research, architecture decisions, initial risk register and local resource budget.
 - Proposed command center, API, relational catalog, recovery rules and educational walkthrough.
 - A movement pilot protocol, benchmark procedure, experiment template and development journal.
-- Contribution and security guidance, GitHub templates, local documentation checks and a proposed CI workflow.
+- Contribution and security guidance, GitHub templates, local documentation checks and a [verified documentation workflow](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868).
 
 ### Changed
 
 - The owner approved Phase 1. Its first task is a read-only Windows inventory.
+- Published the reviewed foundation on GitHub with private vulnerability reporting enabled and no software license or release tag.
 - The proposed professional-data path requires documented permission for each use. Development can use synthetic fixtures while access is unresolved.
 
 ### Improved

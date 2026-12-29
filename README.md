@@ -101,4 +101,4 @@ Readers can help by reviewing timing assumptions, proposing reproducible counter
 
 The research notes credit the authors of [prior movement and imitation studies](docs/research/learning-from-trajectories.md) and the maintainers of [the replay tools](docs/research/demos-and-rights.md). SYNAPSE is independent of Valve, tournament organizers and data providers.
 
-**License pending.** No open-source license has been granted. Third-party rights remain separate.
+**License.** The owner has chosen to publish this repository without a software license for now. Third-party rights remain separate.

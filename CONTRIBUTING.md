@@ -1,6 +1,6 @@
 # Contributing to SYNAPSE
 
-The current focus is local environment setup. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The owner has yet to choose a license. Do not submit third-party material or assume permission to redistribute this work.
+The current focus is local environment setup. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The repository has no software license. Do not submit third-party material or assume permission to redistribute this work.
 
 ## Useful first reviews
 

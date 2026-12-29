@@ -6,7 +6,7 @@
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-29 · v0.0.1 foundation target, unreleased · P0-M03 completed · P1-M01 ready.** No application, distribution license or release tag.
+**2026-12-29 · v0.0.1 foundation target, unreleased · P0-M03 completed · P1-M01 in progress.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
 
 ## B. Environment information
 
@@ -19,7 +19,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S004 · Codex, sole owner · GH-001 · `docs/GH-001-publication`. The owner requested GitHub publication followed by P1. The project ledger, plan and public guidance record the updated scope. The foundation passed preflight. GH-001 awaits confirmation of the hosting settings. Next checkpoint is the confirmed destination, private disclosure route and remote tree comparison. No training or release work.
+S005 · Codex, sole owner · P1-M01-T001 · `feat/P1-M01-T001-inventory`. Implementing the read-only Windows inventory under `scripts/` with synthetic fixtures in `tests/host/`. Own `docs/benchmarks/host-inventory.md`, the hardware spec, public guides, changelog, plan and ledger. Next checkpoint is an allowlisted report compared with independent host and vendor readings. GH-001 completed on the publication branch. No training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -44,7 +44,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). K
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M01-T001 · P1-M01 | 1 · S · READY | P0-M03-T002 complete. Owner authorized P1. | Sanitized read-only inventory, real cross-check and missing-provider tests. |
+| P1-M01-T001 · P1-M01 | 1 · S · IN_PROGRESS | P0-M03-T002 complete. Owner authorized P1. | Sanitized read-only inventory, real cross-check and missing-provider tests. |
 | P1-M01-T002 · P1-M01 | 2 · S · NOT_STARTED | P1-M01-T001, measured free space and device selection | Profile protects reservations and rejects unsafe growth without changing user data. |
 | P1-M02-T001 · P1-M02 | 2 · M · NOT_STARTED | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
 | P1-M02-T002 · P1-M02 | 3 · M · NOT_STARTED | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
@@ -75,7 +75,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 | --- | --- | --- |
 | K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional training is recorded. | Use synthetic fixtures. Obtain purpose-specific written clearance or a separately authorized source before real intake. |
 | K05 · high · NOT_STARTED | No target device profile or sustained benchmark is present. | Avoid performance claims. Complete P1 inventory, compatibility and pressure tests. |
-| K14 · medium · BLOCKED for publishing | The connected account and proposed name were checked. Confirmation of the exact destination, visibility and license decision remains pending. | Continue authorized local work. Verify the private reporting route before the first push. No funding or LFS configuration. |
+| K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
 
@@ -109,3 +109,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S002 · 2026-12-29 · Codex · P0 · pre-Git to main.** Resumed with original reviewers. Corrected timing, holdout, self-play, control and validator gaps. Added decisions, public pages, templates, workflow and journal. Reviewed 17 diagrams and 18 passing tests. All agent work ended. No commit at interruption. Integrated in the foundation root commit.
 - **S003 · 2026-12-29 · Codex · P0 · main.** Sole integration owner verified the recovered tree, completed plan status and this ledger, reviewed privacy and checked the local foundation commit described in C. Documentation audit and 18 tests passed. Hosted CI and real hardware remain unverified. Next is owner review, then P1-M01-T001.
 - **S004 · 2026-12-29 · Codex · GH-001 · docs/GH-001-publication.** Recorded P1 authorization in `docs: record Phase 1 authorization and publication preflight`. The two GitHub clients agreed on the account. Reviewed all 88 files at `bd9d58b`, commit metadata, reporting policy and workflow. Git integrity, 18 validator tests and local link audit passed using the commands in J. Remote creation awaits the owner's hosting settings. P1-M01-T001 can proceed locally.
+- **S005 · 2026-12-29 · Codex · GH-001 complete · docs/GH-001-publication.** In `docs: confirm public hosting and private vulnerability reporting` recorded the approved destination, scope and license decision. Verified public visibility, no license, private reporting enabled and read-only default workflow permissions. The first push contained only the root commit. `git ls-remote --symref origin HEAD refs/heads/main` matched `bd9d58b`, the GitHub commit tree matched `git rev-parse 'main^{tree}'` and the [hosted checks passed](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868). Phase 1 work proceeds on a separate branch.

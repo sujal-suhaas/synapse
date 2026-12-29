@@ -1,10 +1,10 @@
 # Security and privacy
 
-SYNAPSE is a local research design. There are no supported runtime releases, hosted service, active bounty program or validated security guarantees. The documentation checker is the only executable project tooling in Phase 0.
+SYNAPSE is a local research project. There are no supported runtime releases, hosted service, active bounty program or validated security guarantees.
 
 ## Report a concern privately
 
-Do not post a suspected vulnerability, real credentials, personal information, unredacted paths, dumps, replays or exploit material in a public issue. There is currently no published reporting endpoint. Use a verified private channel to the repository owner if one already exists. If none is available, request a private reporting route without describing the sensitive details. The owner should establish the route before hosting.
+Use [GitHub private vulnerability reporting](https://github.com/sujal-suhaas/synapse/security/advisories/new) for this repository. If the form is unavailable, request a private route without describing the sensitive details. Do not post a suspected vulnerability, real credentials, personal information, unredacted paths, dumps, replays or exploit material in a public issue.
 
 A useful private report identifies the affected document or component, revision, expected boundary, observed impact, a harmless synthetic reproduction and a possible containment step. Omit personal identifiers and restricted artifacts. The maintainer should acknowledge receipt, limit disclosure, reproduce with controlled fixtures, agree on remediation and disclose a sanitized summary only after review.
 
