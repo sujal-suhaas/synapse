@@ -1,0 +1,54 @@
+"""Exercise migrations from a real predecessor, including an isolated v1 restore."""
+
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from synapse.core.jobs.domain import Fault, uid
+from synapse.core.resources import Profile, Reservations
+from synapse.storage import schema
+from synapse.storage.catalog import Catalog
+from synapse.storage.recovery import backup, restore_check
+
+
+@pytest.fixture
+def previous(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Catalog:
+    monkeypatch.setattr(Reservations, "_free", lambda _: 300_000_000_000)
+    book = Catalog(tmp_path, Profile.load(Path("configs/hardware/laptop.json")))
+    with patch.object(schema, "VERSION", 1):
+        book.initialize()
+        book.command(uid(), "create", preset="quick")
+    return book
+
+
+def test_upgrade_preserves_history_and_legacy_restore(previous: Catalog) -> None:
+    with patch.object(schema, "VERSION", 1):
+        label = backup(previous)
+    before = previous.snapshot()
+    previous.initialize()
+    assert previous.snapshot() == before
+    with previous.read() as db:
+        assert db.execute("PRAGMA user_version").fetchone()[0] == schema.VERSION
+        assert db.execute("SELECT count(*) FROM sources").fetchone()[0] == 0
+    assert len(list((previous.root / ".runtime/console/backups").glob("*/catalog.json"))) == 2
+    restored = restore_check(previous, label)
+    copy = Catalog(previous.root / ".runtime/console/restores" / restored, previous.profile)
+    assert copy.snapshot()["total"] == 1
+    with copy.read() as db:
+        assert db.execute("PRAGMA user_version").fetchone()[0] == schema.VERSION
+
+
+def test_upgrade_fault_rolls_back_and_rejects_drift(previous: Catalog) -> None:
+    with (
+        patch.object(schema, "verify", side_effect=[None, RuntimeError]),
+        pytest.raises(RuntimeError),
+    ):
+        previous.initialize()
+    with previous.write() as db:
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 1
+        assert db.execute("SELECT count(*) FROM jobs").fetchone()[0] == 1
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='sources'").fetchone()
+        db.execute("UPDATE migrations SET digest='wrong' WHERE version=1")
+    with pytest.raises(Fault, match="schema_mismatch"):
+        previous.initialize()

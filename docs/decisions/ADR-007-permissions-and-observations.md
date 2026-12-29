@@ -1,6 +1,6 @@
 # ADR-007 · Check rights and separate four data views
 
-[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for planning
+[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for intake, later views planned
 
 ## Context
 
@@ -33,6 +33,12 @@ Fewer examples may be eligible. Multiple projections, permissions and holdout tr
 ## Consequences
 
 Block unknown uses. Use synthetic fixtures for CI. Require applicable written permission for HLTV material. Enforce causal features and access to sealed truth separately from data availability.
+
+### 2026-12-30 · Bind each origin independently
+
+A content-wide permission flag loses the terms of a second source. A live lookup by purpose alone could silently substitute a different review after a withdrawal. Store the original selection scope and freeze the exact intake and purpose review IDs. On every use compare them with the latest valid reviews in one transaction. A restored catalog rotates its epoch, requiring a fresh decision for each positive grant. The cost is deliberate re-review after recovery or a change of source.
+
+See the [review checklist](../tutorials/source-review.md), [mixed-grant and restore cases](../../tests/acquisition/test_rights.py) and [upgrade tests](../../tests/acquisition/test_upgrade.py). No downstream reader is authorized by these tests.
 
 ## Reconsideration criteria
 

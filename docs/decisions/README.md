@@ -10,7 +10,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-004 · A small GRU after three controls](ADR-004-gru-initial-model.md) | Proposed |
 | [ADR-005 · A browser command center from the first usable jobs](ADR-005-react-command-center.md) | Accepted for local operations |
 | [ADR-006 · A local SQLite catalog with one writer](ADR-006-sqlite-metadata-storage.md) | Accepted for local diagnostics |
-| [ADR-007 · Check rights and separate four data views](ADR-007-permissions-and-observations.md) | Accepted for planning |
+| [ADR-007 · Check rights and separate four data views](ADR-007-permissions-and-observations.md) | Accepted for intake, later views planned |
 | [ADR-008 · Keep interaction inside an original simulation](ADR-008-original-simulation.md) | Accepted for planning |
 
 ## Revising a choice

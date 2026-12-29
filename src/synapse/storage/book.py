@@ -42,13 +42,13 @@ class Book:
         )
 
     def initialize(self) -> None:
-        """Extend only an empty, quiescent v0 book. Preserve its prior database."""
+        """Back up an idle supported predecessor before upgrading the catalog."""
         if os.path.lexists(self.path):
             with self.read() as db:
                 version = db.execute("PRAGMA user_version").fetchone()[0]
-                if version not in (0, schema.VERSION):
+                if version not in range(schema.VERSION + 1):
                     raise Fault("unsupported_schema", 503)
-                if version == 0:
+                if version < schema.VERSION:
                     self.preflight(2 * inspect_file(self.path) + MIB, db)
                     if db.execute("SELECT COUNT(*) FROM holds").fetchone()[0]:
                         raise Fault("migration_requires_idle_book", 503)

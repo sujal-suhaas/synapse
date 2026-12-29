@@ -4,6 +4,8 @@
 
 ## Source policy
 
+Start with the [review checklist and field dictionary](../docs/tutorials/source-review.md). The catalog binds the exact selection and purpose-specific decisions. A new grant cannot silently repair an older frozen permission. [ADR-007](../docs/decisions/ADR-007-permissions-and-observations.md) records the recovery rule.
+
 Mirage professional demos are the preferred research target. HLTV is a potential source **only after clearance**. Its [terms, §§3.3–3.7](https://www.hltv.org/terms) reserve mining rights and restrict automated access. A local file or download button alone establishes no grant. Track provider, basis, scope, permitted operations, expiry, evidence reference, reviewer and review date separately for analysis, training and disclosure. Unknown permissions default to blocked. Recheck permission on every derivative job. See [source review](../docs/research/demos-and-rights.md).
 
 Separate professional, personal and simulated namespaces. Support role, player, team, map, date and game-build filters. Treat names as optional local aliases. Never infer roles from fame or assume every demo contains the same roster. Keep source links stripped of tokens and private evidence outside Git.

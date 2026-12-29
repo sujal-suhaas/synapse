@@ -13,19 +13,22 @@ from .book import CATALOG_LIMIT, MIB, snapshot
 from .catalog import Catalog
 from .files import directory, gate, inspect_file, output_path, write_new
 from .schema import VERSION, verify
+from .sources import SOURCE_TABLES
 
 TABLES = ("jobs", "attempts", "intents", "receipts", "events", "holds", "slot")
 
 
 def inventory(db: sqlite3.Connection) -> Object:
-    counts = {k: db.execute(f"SELECT COUNT(*) FROM {k}").fetchone()[0] for k in TABLES}
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    tables = TABLES + (SOURCE_TABLES if version >= 2 else ())
+    counts = {k: db.execute(f"SELECT COUNT(*) FROM {k}").fetchone()[0] for k in tables}
     if counts["holds"] or counts["slot"]:
         raise Fault("operation_requires_idle_book")
     items = [
         dict(row)
         for row in db.execute("SELECT id,digest,size FROM intents WHERE status='ready' ORDER BY id")
     ]
-    return {"schema": VERSION, "counts": counts, "items": items}
+    return {"schema": version, "counts": counts, "items": items}
 
 
 def _read(path: Path, limit: int, expected: str | None = None) -> bytes:
@@ -71,7 +74,7 @@ def restore_check(book: Catalog, backup_id: str) -> str:
             book.root, ".runtime", "console", "backups", identifier(backup_id), create=False
         )
         manifest = json.loads(_read(origin / "manifest.json", 16 * MIB))
-        if not isinstance(manifest, dict) or manifest.get("schema") != VERSION:
+        if not isinstance(manifest, dict) or manifest.get("schema") not in range(1, VERSION + 1):
             raise Fault("unsupported_schema")
         data = _read(origin / "catalog.sqlite3", CATALOG_LIMIT + 2 * MIB, manifest["catalog"])
         label = uid()
@@ -84,10 +87,10 @@ def restore_check(book: Catalog, backup_id: str) -> str:
             destination = Catalog(dest, book.profile)
             directory(dest, ".runtime", "reservations")
             write_new(destination.path, data)
-            destination.initialize()
             with destination.read() as restored:
                 if inventory(restored) != {k: v for k, v in manifest.items() if k != "catalog"}:
                     raise Fault("backup_mismatch")
+            destination.initialize()
             for item in manifest["items"]:
                 target = output_path(dest, item["id"])
                 write_new(target, _read(origin / target.name, 4096, item["digest"]))

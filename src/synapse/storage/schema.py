@@ -1,4 +1,4 @@
-"""Version one extends the existing reservation book in one rollback transaction."""
+"""Apply ordered, fingerprinted migrations in one rollback transaction."""
 
 from __future__ import annotations
 
@@ -15,7 +15,9 @@ from synapse.core.jobs.domain import (
     uid,
 )
 
-VERSION = 1
+from .sources import SOURCE_SCHEMA
+
+VERSION = 2
 STATEMENTS = (
     """CREATE TABLE migrations(
         version INTEGER PRIMARY KEY, digest TEXT NOT NULL, installed TEXT NOT NULL,
@@ -54,7 +56,7 @@ STATEMENTS = (
         code TEXT, created TEXT NOT NULL)""",
     "CREATE INDEX job_events ON events(job,seq)",
 )
-FINGERPRINT = digest(encoded(STATEMENTS))
+MIGRATIONS = {1: STATEMENTS, 2: SOURCE_SCHEMA}
 
 
 def verify(conn: sqlite3.Connection) -> None:
@@ -68,23 +70,29 @@ def migrate(conn: sqlite3.Connection) -> None:
     if not conn.in_transaction or conn.execute("PRAGMA foreign_keys").fetchone()[0] != 1:
         raise Fault("unsafe_migration", 503)
     version = conn.execute("PRAGMA user_version").fetchone()[0]
-    if version == VERSION:
-        row = conn.execute("SELECT digest FROM migrations WHERE version=?", (version,)).fetchone()
-        if row is None or row[0] != FINGERPRINT:
-            raise Fault("schema_mismatch", 503)
-        verify(conn)
-        return
-    if version != 0:
+    if version not in range(VERSION + 1):
         raise Fault("unsupported_schema", 503)
-    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    if tables != {"holds"} or conn.execute("SELECT 1 FROM holds LIMIT 1").fetchone():
+    if version == 0:
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if tables != {"holds"}:
+            raise Fault("migration_requires_idle_book", 503)
+    else:
+        applied = dict(conn.execute("SELECT version,digest FROM migrations"))
+        expected = {i: digest(encoded(MIGRATIONS[i])) for i in range(1, version + 1)}
+        if applied != expected:
+            raise Fault("schema_mismatch", 503)
+    if version != VERSION and conn.execute("SELECT 1 FROM holds LIMIT 1").fetchone():
         raise Fault("migration_requires_idle_book", 503)
-    for statement in STATEMENTS:
-        conn.execute(statement)
-    conn.execute("INSERT INTO info VALUES(1,?,?,1)", (uid(), encoded(DEFAULTS).decode()))
-    conn.execute(
-        "INSERT INTO migrations VALUES(?,?,?,?)",
-        (VERSION, FINGERPRINT, stamp(), sqlite3.sqlite_version),
-    )
+    for number in range(version + 1, VERSION + 1):
+        statements = MIGRATIONS[number]
+        for statement in statements:
+            conn.execute(statement)
+        if number == 1:
+            conn.execute("INSERT INTO info VALUES(1,?,?,1)", (uid(), encoded(DEFAULTS).decode()))
+        conn.execute(
+            "INSERT INTO migrations VALUES(?,?,?,?)",
+            (number, digest(encoded(statements)), stamp(), sqlite3.sqlite_version),
+        )
     verify(conn)
-    conn.execute(f"PRAGMA user_version={VERSION}")
+    if version != VERSION:
+        conn.execute(f"PRAGMA user_version={VERSION}")

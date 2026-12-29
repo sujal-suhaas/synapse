@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner authorized GitHub publication and Phase 1 on 2026-12-29. The foundation is public. All five environment tasks passed on the [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1). Review [the measurements](docs/benchmarks/phase-1.md) before proceeding. The owner requested continuation into the Phase 2 command center. Data acquisition, training, game interaction and releases remain outside this assignment.
+**Current scope** · The owner approved [Phase 3](#p3--demo-intake), including finding cleared demo files online and pushing `feat/phase-3` separately. Preserve `main` and earlier branches. Each source needs an independent rights review. No training, game interaction, redistribution or release is authorized.
 
 ## Find a phase
 
@@ -594,7 +594,7 @@ Let an operator diagnose the host and manage a real synthetic job through the br
 
 Keep provenance and eligibility attached to every input.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P2-M01-T001
 - **Specifications** [06](specs/06-data-acquisition.md), [23](specs/23-database-design.md), [30](specs/30-security-and-privacy.md), [33](specs/33-risk-assessment.md)
 - **Deliverables** src/synapse/acquisition/rights/, tests/acquisition/
@@ -608,7 +608,7 @@ Keep provenance and eligibility attached to every input.
 
 Build resumable, bounded ingestion for single, batch, folder and ZIP sources.
 
-- **Status** NOT_STARTED
+- **Status** IN_PROGRESS
 - **Depends on** P3-M01-T001, P2-M01-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [07](specs/07-demo-parsing.md), [27](specs/27-storage-management.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/acquisition/, tests/acquisition/, src/synapse/api/

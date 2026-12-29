@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Intake permission reviews](docs/tutorials/source-review.md) with a separate record per origin and purpose, expiry, withdrawal and safe restoration of older catalog backups.
+
 - [Phase 2 measurements](docs/benchmarks/phase-2.md) and a reproducible latency chart covering 900 keyboard actions, 300 snapshot reads and 1,487 ordered events. The slowest keyboard p95 was 38.7 ms. [Recovery journal](docs/devlogs/004-command-center.md).
 
 - A keyboard-accessible [hardware timeline](docs/tutorials/command-center.md#inspect-the-same-moment-across-counters), read-only storage estimates and project status from reviewed fields. The local scheduler [pauses at a saved block](docs/tutorials/job-recovery.md#when-dispatch-is-on-hold) under pressure.

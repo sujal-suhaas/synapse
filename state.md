@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 2 is complete on the feature branch. Await owner review before Phase 3.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 3 is authorized on feat/phase-3. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-30 · v0.1.0 console target, unreleased · [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-30 · v0.1.0 console target, unreleased · Phase 3 in development from the [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -22,7 +22,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S010 · Codex, sole integration owner · `feat/phase-2`. All four Phase 2 tasks completed. The [tested implementation](https://github.com/sujal-suhaas/synapse/commit/6ab9fdb8366249a6d097b6b465009e32277a6c68) passed local and hosted checks. Resolve the report commit with `git log -1 --format=%H --grep="^docs: publish the Phase 2 console measurements$"`. There are 17 completed, 45 unstarted and one deferred task. No active worker or outstanding reservation remained after verification. Next is owner review of the [console](docs/tutorials/command-center.md) and [measurements](docs/benchmarks/phase-2.md). The owner requested a separate feature branch. The default branch stays at `e8e8713`.
+S011 · Codex, sole owner and integrator · `feat/phase-3` from `8550b56`. Owner approved Phase 3, publishing this branch only and finding downloadable demos for private intake. Keep `main` and prior feature branches unchanged. P3-M01-T002 is active in `src/synapse/acquisition/`, `src/synapse/storage/`, `src/synapse/api/` and `tests/acquisition/` plus their guides. Next checkpoint is scoped selection, bounded inspection, interrupted import and retry with synthetic fixtures. Keep internet acquisition a separate private operation. No prior edits, interrupted jobs, reservations or other worktrees at start.
 
 The shared Phase 0 checkpoint is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -60,13 +60,21 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P2-M02-T001 | [Locked console](docs/tutorials/command-center.md), 9 frontend tests, keyboard, responsive navigation and browser worker checks. | The live resource and project feeds belong to P2-M02-T002. |
 | P2-M02-T002 | [Live readings, storage and project](docs/api/local-v1.md#read-operating-data), [browser recovery](docs/devlogs/004-command-center.md) and [a full timing run](docs/benchmarks/phase-2.md). All six local feedback p95 values were below 100 ms. | One Windows laptop. CPU temperature unavailable. Headless Chromium and reduced viewport reflow. Storage inventory is read only. |
 
+### Phase 3
+
+| Task | Verified outcome | Boundary |
+| --- | --- | --- |
+| P3-M01-T001 | [Source decisions](docs/tutorials/source-review.md), upgrade from prior catalogs, mixed authorization, revocation and restore tests. | A local reviewer verifies the private grant. No permission follows from a digest. |
+
 ## E. Pending work
 
-Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). The owner authorized publishing tested Phase 2 work on `feat/phase-2` only. Leave `main` unchanged. The delivered scope is a local console with synthetic jobs. Real intake and model training remain out of scope.
+See the [plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) for the approved scope. The owner requested a private acquisition check using internet sources. Source permissions remain independent of that request. Keep raw files, evidence and source locations out of Git. No training, game interaction, remote intake service or redistribution.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P3-M01-T001 · P3-M01 | Next · M · NOT_STARTED | P2-M01-T001 complete. Requires owner authorization to begin P3. | [Enforce source permissions](IMPLEMENTATION_PLAN.md#p3-m01-t001--enforce-source-permissions) on synthetic allowed, denied, mixed and withdrawn grants. |
+| P3-M01-T002 · P3-M01 | 2 · L · IN_PROGRESS | Permission gate, P2 service | Bounded local previews, verification, duplicate handling, interruption and retry. |
+| P3-M01-T003 · P3-M01 | Conditional · M · DEFERRED | Separate reader or provider review | RAR and direct-link adapters stay disabled. |
+| P3-M02-T001 · P3-M02 | 3 · M · NOT_STARTED | Import, P2 monitor, one eligible Mirage demo | Exercise registry, repeat import, compare original bytes. |
 
 ## F. Important architectural decisions
 
@@ -80,7 +88,7 @@ Recorded 2026-12-29. The [decision index](docs/decisions/README.md) links status
 | [ADR-004](docs/decisions/ADR-004-gru-initial-model.md) · Small GRU candidate | Compare recurrence with formula, linear and feedforward controls before a larger model. |
 | [ADR-005](docs/decisions/ADR-005-react-command-center.md) · Local browser client | A single loopback origin serves the locked client and API. Job events and ephemeral hardware sequences have separate cursors. Recheck the [latency budget](docs/benchmarks/console-protocol.md) when workloads change. |
 | [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) · SQLite catalog | One rollback transaction commits the slot and reservation. Verify small staged outputs separately. |
-| [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) · Purpose and evidence separation | A combined replay table risks leakage. Restrict reader access and delay truth until forecasts are committed. |
+| [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) · Purpose and evidence separation | Bind exact review IDs to one selection and purpose. A restored copy needs re-review. Delay truth until forecasts are committed. |
 | [ADR-008](docs/decisions/ADR-008-original-simulation.md) · Original world | A controlled simulator enables repeatable actions beyond fixed recordings. Measure domain gaps. No commercial game control. |
 
 ## G. Machine learning state
@@ -114,6 +122,8 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 
 - S010 · The first narrow hardware chart could overlap time labels when the initial reading arrived before a chart existed. Bind the width observer when the graph becomes available and test label bounds at six widths. A test wait that relied on dynamic evaluation was refused by the browser policy. Keep that policy and wait on observable chart state. On 2026-12-29 at 18:23 UTC the selected GPU reported 89 °C and thermal slowdown before the full benchmark. Preflight refused to launch and left zero holds. After the warning cleared, repeat inventory, rehearsal and full trial passed with no vendor changes. Keep the preflight before every repeat.
 
+- **S011 · Source terms.** Several apparent fixture leads either point back to professional collections or grant rights to metadata alone. Check provenance and actual permitted operations before downloading. Limit the reviewed regression package to private format testing. Reconsider broader use only with independent clearance.
+
 ## J. Next session instructions
 
 1. Read [AGENTS.md](AGENTS.md), the [Phase 2 handoff](IMPLEMENTATION_PLAN.md#p2--command-center-foundation), the [next milestone](IMPLEMENTATION_PLAN.md#p3--demo-intake) and [specification index](specs/README.md). Verify that `6ab9fdb` and the report commit in C are present. Preserve the current local worktree and public default branch.
@@ -132,8 +142,8 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build) when verifying functionality. Review both benchmark reports before starting another workload. Keep host selection, pairing material, catalog, previews and traces private.
-5. Await owner review and P3 scope approval. No permission to merge, push another branch, download data or train a model is implied. Once approved, record the new session and branch for P3-M01-T001. Read [06](specs/06-data-acquisition.md), [23](specs/23-database-design.md), [30](specs/30-security-and-privacy.md), [33](specs/33-risk-assessment.md), [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) and the [source review](docs/research/demos-and-rights.md).
-6. The first P3 deliverables are purpose, evidence, expiry and withdrawal checks in `src/synapse/acquisition/rights/`, synthetic cases in `tests/acquisition/` and a rights field dictionary. Include unknown, expired, revoked, duplicate and mixed grants plus withdrawal after manifest creation. Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/acquisition` once those tests exist. Require separate clearance before using any real source.
+5. Phase 3 work and a push to `feat/phase-3` only are approved. Read [06](specs/06-data-acquisition.md), [23](specs/23-database-design.md), [30](specs/30-security-and-privacy.md), [33](specs/33-risk-assessment.md), [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) and the [source review](docs/research/demos-and-rights.md). Review each source before acquiring it. No owner approval for merging or training.
+6. Continue P3-M01-T002. Read [06](specs/06-data-acquisition.md), [07](specs/07-demo-parsing.md), [27](specs/27-storage-management.md) and [source review](docs/tutorials/source-review.md). Verify safe previews, bounded ZIP handling, digest publication, withdrawal and retry with `.\.venv\Scripts\python.exe -B -m pytest -q tests/acquisition tests/storage`. Real files stay outside public checks.
 
 ## K. Session history
 
@@ -148,3 +158,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S010 close · 2026-12-30 · Codex · P2-M02-T002 · feat/phase-2.** `docs: publish the Phase 2 console measurements`. The [implementation](https://github.com/sujal-suhaas/synapse/commit/6ab9fdb8366249a6d097b6b465009e32277a6c68) matched GitHub's tree. [Environment](https://github.com/sujal-suhaas/synapse/actions/runs/52604247750), [frontend](https://github.com/sujal-suhaas/synapse/actions/runs/52604247486) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52604247586) passed. The remote default stayed at `e8e8713`.
   - `python -B tests/ui/measure_console.py` completed in 743.795 s on the trial clock. The [review commands](docs/benchmarks/console-protocol.md#evidence-boundary) accepted trial `0131e995eb504ace8f8ca70755efcb0d`. The [report](docs/benchmarks/phase-2.md) covers 50 verified quick checks, two active extended checks, 1,200 timed actions and reads, 1,487 events, zero gaps or duplicates and 737 hardware frames. Independent percentile calculation, SVG byte comparison, XML parsing and a rendered chart check passed. No raw trace or screenshot is tracked.
   - Exported `6ab9fdb` with `git archive --format=zip` to an isolated project directory. An offline `uv sync --locked --group dev --offline` with the pinned interpreter and project cache, CPU-only selection, `scripts/prepare_console.py --install --offline`, production build and `python -B tests/ui/verify_console.py` passed without Git metadata. The export used 517,299,790 managed dependency bytes and reproduced the measured JavaScript and CSS digests. Removed only the temporary export, verified zero holds and preserved every S001–S009 entry in the linked archive. Next is owner review before Phase 3.
+- **S011 · 2026-12-30 · Codex · P3-M01-T001 · feat/phase-3.** `feat: bind source permissions to reviewed scopes and purposes`. Began at clean `8550b56` after 130 Python tests and 15 subtests, 34 host assertions, 19 validator tests and lock checks. At 20:39 UTC the project volume had 352,034,324,480 bytes available. Added catalog v2, [review policy](docs/tutorials/source-review.md) and [recovery checks](tests/acquisition/test_upgrade.py). First mypy run found two untyped SQLite results. Explicit row annotations resolved both. Ruff checked 70 files, strict mypy 43 sources, `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short` passed 139 tests and 15 subtests. No public test reads actual demos. Next is P3-M01-T002.
