@@ -12,6 +12,7 @@ from synapse.core.resources import Refused
 from .book import CATALOG_LIMIT, MIB, snapshot
 from .catalog import Catalog
 from .files import directory, gate, inspect_file, output_path, write_new
+from .intake import INTAKE_TABLES
 from .schema import VERSION, verify
 from .sources import SOURCE_TABLES
 
@@ -21,8 +22,10 @@ TABLES = ("jobs", "attempts", "intents", "receipts", "events", "holds", "slot")
 def inventory(db: sqlite3.Connection) -> Object:
     version = db.execute("PRAGMA user_version").fetchone()[0]
     tables = TABLES + (SOURCE_TABLES if version >= 2 else ())
+    if version >= 3:
+        tables += INTAKE_TABLES
     counts = {k: db.execute(f"SELECT COUNT(*) FROM {k}").fetchone()[0] for k in tables}
-    if counts["holds"] or counts["slot"]:
+    if counts["holds"] or counts["slot"] or counts.get("intake_slot"):
         raise Fault("operation_requires_idle_book")
     items = [
         dict(row)
@@ -99,6 +102,11 @@ def restore_check(book: Catalog, backup_id: str) -> str:
             with destination.write() as db:
                 db.execute("UPDATE info SET epoch=?,revision=revision+1", (uid(),))
                 db.execute("UPDATE jobs SET revision=revision+1")
+                db.execute("UPDATE demos SET availability='recheck'")
+                db.execute(
+                    """UPDATE import_items SET revision=revision+1,state='interrupted',
+                       reason='restore_recheck' WHERE state IN ('queued','copying','cancelling')"""
+                )
                 destination.event(db, "catalog.restored")
                 verify(db)
             write_new(dest / "verified.json", encoded({"source": backup_id, "verified": stamp()}))

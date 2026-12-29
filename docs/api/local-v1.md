@@ -30,6 +30,24 @@ All operations use `/api/v1`. The generated contract is authoritative for fields
 
 Include `X-Synapse-CSRF` on every authenticated POST and PATCH. Resource mutations also need an `Idempotency-Key` of 16–96 letters, digits, hyphens or underscores. Use a fresh random key per intent. Actions and preference changes require `If-Match` with the exact strong revision ETag from the addressed resource. A repeat with an identical request returns the original receipt even after progress. A different request reusing a key receives 409. A stale revision receives 412 with `current_revision`. Refresh, review and issue a new command deliberately. An accepted retry of a terminal job creates a linked job. See [worker recovery](../tutorials/job-recovery.md).
 
+## Review and import
+
+Follow the [source checklist](../tutorials/source-review.md) and [local intake guide](../tutorials/demo-intake.md). All operations require a paired owner. The inbox is a fixed local root. No endpoint accepts file bytes, a filesystem location or an external URL.
+
+| Operation | Contract |
+| --- | --- |
+| `GET /inbox` | Session-bound availability list, labels for the local picker, handles, count, size, modification time and exclusions. Never save a listing in a URL. |
+| `GET /sources`, `POST /sources`, `GET /sources/{id}` | Register reviewed handles, category, provider and retention. Inspect the latest decisions, UTC dates and private evidence references. A new source has no grant. |
+| `POST /sources/{id}/reviews` | Append an allow, deny or withdrawal for exactly one purpose. Requires the current source revision. |
+| `POST /imports/preview` | Supply the source and its revision. A new preview reads and hashes only that selection. Repeat the key within its lifetime to recover the result. No bytes are staged. |
+| `POST /imports/preview/cancel` | Submit the same source and preview key from that session to request cancellation. No persistent job is created. |
+| `POST /imports` | Confirm a single-use preview with the same source and revision. Optional `ordinals` select one or more valid entries. Omission selects every valid entry. HTTP 202 acknowledges a batch, with individual results available from the batch endpoint. |
+| `GET /imports`, `GET /imports/{id}` | Active batches first, then history. Member state, attempted bytes, generation, latest update, reason and current actions. Use the member revision for commands. |
+| `POST /imports/items/{id}/commands` | Cancel or independently retry that member. Wait for a confirmed terminal state. A retry preserves the item and creates a new attempt. |
+| `GET /demos`, `GET /demos/{id}` | One row per digest with independent source links. Order by `recent`, `oldest` or `largest`. Details include explicit metadata gaps, pending group review and parse and training status. |
+
+Send the revision as a quoted `If-Match` value such as `"r2"`. Resource commands use durable receipts. Preview keys are temporary and scoped to the session. Lists use `limit` from 1 to 100 and `offset` from zero. Invalidation events begin with `source.` or `intake.`. Refresh the affected list on an event, a reconnect or a permission cutoff. The general job list continues to describe diagnostics. Intake state and commands live under `/imports`.
+
 ## Read operating data
 
 The three operating views require pairing. Each has its own `observed_at`. They are sampled independently from the transactional job snapshot. Keep their timestamps when presenting an older value or reporting a fault.

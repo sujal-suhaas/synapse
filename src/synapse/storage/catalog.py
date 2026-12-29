@@ -62,7 +62,7 @@ def owned(db: sqlite3.Connection, claim: Claim) -> sqlite3.Row:
 class Catalog(Commands):
     def claim(self, *, hold: str | None = None) -> Claim | None:
         with self.write() as db:
-            if current(db) is not None:
+            if current(db) is not None or db.execute("SELECT 1 FROM intake_slot").fetchone():
                 return None
             first = db.execute(
                 "SELECT id FROM jobs WHERE state='QUEUED' ORDER BY created,id LIMIT 1"

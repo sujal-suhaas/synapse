@@ -22,7 +22,7 @@ Wait for the job to reach `PAUSED` and the warning to clear. Resume explicitly t
 
 ## Catalog and file recovery
 
-[Schema 1](../../src/synapse/storage/schema.py) extends the original SQLite reservation book. A new install has no prior state. An existing version-zero book must have no outstanding holds and gets a consistent snapshot before the upgrade. The migration checks schema identity, integrity and foreign keys in a rollback-journal transaction. Newer unknown versions are refused. Preserve both the source and the snapshot if the upgrade fails.
+[Schema 3](../../src/synapse/storage/schema.py) extends the original SQLite reservation book. A new install has no prior state. An existing version 0, 1 or 2 book must have no outstanding holds and gets a consistent snapshot before the upgrade. Restore rehearsal keeps [demo bytes and evidence separate](demo-intake.md#interruptions-and-recovery) and invalidates prior approvals. The migration checks schema identity, integrity and foreign keys in a rollback-journal transaction. Newer unknown versions are refused. Preserve both the source and the snapshot if the upgrade fails.
 
 Claims bind the job, an attempt ID, its generation, the CPU slot, an output intent and a 2 MiB peak reservation. A child never opens the database. The coordinator validates progress and alone can publish. On Windows the coordinator and worker each hold a separate operating-system byte lock. Reopening requires exclusive ownership and proof the prior worker released its lock. If either lock is busy, wait for that instance to exit. Do not remove lock files or release holds by hand.
 

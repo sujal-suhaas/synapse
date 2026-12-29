@@ -608,7 +608,7 @@ Keep provenance and eligibility attached to every input.
 
 Build resumable, bounded ingestion for single, batch, folder and ZIP sources.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P3-M01-T001, P2-M01-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [07](specs/07-demo-parsing.md), [27](specs/27-storage-management.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/acquisition/, tests/acquisition/, src/synapse/api/
@@ -638,7 +638,7 @@ Add RAR or a permitted direct link only when justified independently.
 
 Make ingestion evidence visible and review one eligible file.
 
-- **Status** NOT_STARTED
+- **Status** IN_PROGRESS
 - **Depends on** P3-M01-T002, P2-M02-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [20](specs/20-command-center.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md)
 - **Deliverables** frontend/src/datasets/, src/synapse/storage/, tests/integration/

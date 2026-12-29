@@ -34,4 +34,6 @@ The [laptop profile](../configs/hardware/laptop.json) puts all managed roots on 
 
 ## Lifecycle
 
+The [P3 pilot](../docs/tutorials/demo-intake.md) charges inbox files, retained packages and generated vault objects to the demo category. Previews project final, staging and recovery bytes. Each new attempt reserves its peak before writing. Rejected links below the inbox count no target bytes. Never traverse them. Unfinished objects remain charged and excluded pending review.
+
 Separate original, derived, regenerable, temporary, protected and unknown files. Pin in-use and referenced artifacts. Show a dry-run inventory with dates, bytes reclaimable after shared references, affected experiments and recovery source. Require confirmation for removal, recheck digest, ownership and active use at execution. Never auto-delete originals, models or unknown files. Archive by copy, verify restore and request separate authorization to remove any source. Test duplicate references, concurrent reservations, interrupted copy, missing volume, lock errors and quota overflow.

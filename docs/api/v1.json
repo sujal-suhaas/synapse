@@ -1,6 +1,27 @@
 {
   "components": {
     "schemas": {
+      "Accepted": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "title": "Accepted",
+        "type": "object"
+      },
       "Artifact": {
         "additionalProperties": false,
         "properties": {
@@ -53,77 +74,155 @@
         "title": "Artifact",
         "type": "object"
       },
-      "Category": {
+      "Basis": {
+        "enum": [
+          "written_consent",
+          "own_recording",
+          "fixture_terms",
+          "original",
+          "insufficient",
+          "rescinded"
+        ],
+        "type": "string"
+      },
+      "Batch": {
         "additionalProperties": false,
         "properties": {
-          "category": {
-            "enum": [
-              "demos",
-              "datasets",
-              "recordings",
-              "checkpoints",
-              "simulation",
-              "dependencies",
-              "temporary"
-            ],
-            "title": "Category",
+          "allowed": {
+            "title": "Allowed",
+            "type": "boolean"
+          },
+          "created": {
+            "title": "Created",
             "type": "string"
           },
-          "held_bytes": {
+          "id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ImportItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "source": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "created",
+          "allowed",
+          "items"
+        ],
+        "title": "Batch",
+        "type": "object"
+      },
+      "CandidateView": {
+        "additionalProperties": false,
+        "properties": {
+          "build": {
             "anyOf": [
               {
-                "minimum": 0.0,
                 "type": "integer"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Held Bytes"
+            "title": "Build"
           },
-          "issue": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "existing": {
             "anyOf": [
               {
-                "enum": [
-                  "scan_limit",
-                  "unavailable",
-                  "pending"
-                ],
+                "pattern": "^[0-9a-f]{32}$",
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Issue"
+            "title": "Existing"
           },
-          "limit_bytes": {
-            "exclusiveMinimum": 0.0,
-            "title": "Limit Bytes",
-            "type": "integer"
-          },
-          "used_bytes": {
+          "map_name": {
             "anyOf": [
               {
-                "minimum": 0.0,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "member": {
+            "anyOf": [
+              {
                 "type": "integer"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Used Bytes"
+            "title": "Member"
+          },
+          "ordinal": {
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "same_as": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Same As"
           }
         },
         "required": [
-          "category",
-          "limit_bytes",
-          "used_bytes",
-          "held_bytes",
-          "issue"
+          "ordinal",
+          "member",
+          "bytes",
+          "map_name",
+          "build",
+          "reason",
+          "existing",
+          "same_as"
         ],
-        "title": "Category",
+        "title": "CandidateView",
         "type": "object"
+      },
+      "Category-Input": {
+        "enum": [
+          "professional",
+          "personal",
+          "simulated"
+        ],
+        "type": "string"
       },
       "Change": {
         "additionalProperties": false,
@@ -212,6 +311,68 @@
         "title": "Change",
         "type": "object"
       },
+      "Check": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "Check",
+        "type": "object"
+      },
+      "Choice": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "folder": {
+            "title": "Folder",
+            "type": "boolean"
+          },
+          "handle": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Handle",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "modified_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modified Ms"
+          }
+        },
+        "required": [
+          "handle",
+          "label",
+          "folder",
+          "count",
+          "bytes",
+          "modified_ms"
+        ],
+        "title": "Choice",
+        "type": "object"
+      },
       "Command": {
         "additionalProperties": false,
         "properties": {
@@ -230,6 +391,180 @@
           "action"
         ],
         "title": "Command",
+        "type": "object"
+      },
+      "Confirm": {
+        "additionalProperties": false,
+        "properties": {
+          "ordinals": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordinals"
+          },
+          "preview": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Preview",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "preview"
+        ],
+        "title": "Confirm",
+        "type": "object"
+      },
+      "Decision": {
+        "enum": [
+          "allow",
+          "deny",
+          "withdraw"
+        ],
+        "type": "string"
+      },
+      "Demo": {
+        "additionalProperties": false,
+        "properties": {
+          "build": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build"
+          },
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "gaps": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Gaps",
+            "type": "object"
+          },
+          "id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "imported": {
+            "title": "Imported",
+            "type": "string"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "match_review": {
+            "const": "required",
+            "title": "Match Review",
+            "type": "string"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/components/schemas/Origin"
+            },
+            "title": "Origins",
+            "type": "array"
+          },
+          "parse_status": {
+            "const": "not_parsed",
+            "title": "Parse Status",
+            "type": "string"
+          },
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          },
+          "protocol": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol"
+          },
+          "quality": {
+            "const": "header_only",
+            "title": "Quality",
+            "type": "string"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "recheck",
+              "damaged",
+              "restricted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "training_eligible": {
+            "const": false,
+            "title": "Training Eligible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "bytes",
+          "imported",
+          "sha256",
+          "map_name",
+          "protocol",
+          "build",
+          "profile",
+          "origins",
+          "gaps",
+          "parse_status",
+          "training_eligible",
+          "quality",
+          "match_review"
+        ],
+        "title": "Demo",
         "type": "object"
       },
       "Event": {
@@ -800,6 +1135,174 @@
         "title": "Hardware",
         "type": "object"
       },
+      "ImportCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/ItemAction"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ImportCommand",
+        "type": "object"
+      },
+      "ImportItem": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ItemAction"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "demo": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demo"
+          },
+          "generation": {
+            "title": "Generation",
+            "type": "integer"
+          },
+          "id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "ordinal": {
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "progress": {
+            "title": "Progress",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "copying",
+              "cancelling",
+              "cancelled",
+              "interrupted",
+              "failed",
+              "quarantined",
+              "imported",
+              "duplicate"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "updated": {
+            "title": "Updated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ordinal",
+          "state",
+          "bytes",
+          "progress",
+          "updated",
+          "revision",
+          "generation",
+          "map_name",
+          "reason",
+          "demo",
+          "actions"
+        ],
+        "title": "ImportItem",
+        "type": "object"
+      },
+      "Inbox": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "file_limit": {
+            "title": "File Limit",
+            "type": "integer"
+          },
+          "listing": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Listing",
+            "type": "string"
+          },
+          "ttl_seconds": {
+            "title": "Ttl Seconds",
+            "type": "integer"
+          },
+          "warnings": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Warnings",
+            "type": "object"
+          }
+        },
+        "required": [
+          "listing",
+          "ttl_seconds",
+          "file_limit",
+          "choices",
+          "warnings"
+        ],
+        "title": "Inbox",
+        "type": "object"
+      },
+      "ItemAction": {
+        "enum": [
+          "cancel",
+          "retry"
+        ],
+        "type": "string"
+      },
       "Job": {
         "additionalProperties": false,
         "properties": {
@@ -1040,6 +1543,126 @@
         "title": "Logs",
         "type": "object"
       },
+      "Origin": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "title": "Allowed",
+            "type": "boolean"
+          },
+          "category": {
+            "$ref": "#/components/schemas/synapse__acquisition__rights__policy__Category"
+          },
+          "imported": {
+            "title": "Imported",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "review": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Review",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "review",
+          "category",
+          "provider",
+          "imported",
+          "allowed"
+        ],
+        "title": "Origin",
+        "type": "object"
+      },
+      "Page_Batch_": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "offset"
+        ],
+        "title": "Page[Batch]",
+        "type": "object"
+      },
+      "Page_Demo_": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Demo"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "offset"
+        ],
+        "title": "Page[Demo]",
+        "type": "object"
+      },
+      "Page_Source_": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "offset"
+        ],
+        "title": "Page[Source]",
+        "type": "object"
+      },
       "Pair": {
         "additionalProperties": false,
         "properties": {
@@ -1053,6 +1676,166 @@
           "code"
         ],
         "title": "Pair",
+        "type": "object"
+      },
+      "Permission": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Basis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose"
+          },
+          "reviewed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reviewer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          }
+        },
+        "required": [
+          "purpose",
+          "status",
+          "id",
+          "basis",
+          "evidence",
+          "reviewer",
+          "reviewed",
+          "expires"
+        ],
+        "title": "Permission",
+        "type": "object"
+      },
+      "PreviewView": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "peak": {
+            "title": "Peak",
+            "type": "integer"
+          },
+          "remaining": {
+            "title": "Remaining",
+            "type": "integer"
+          },
+          "reserve": {
+            "title": "Reserve",
+            "type": "integer"
+          },
+          "source": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Source",
+            "type": "string"
+          },
+          "ttl_seconds": {
+            "title": "Ttl Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "items",
+          "eligible",
+          "bytes",
+          "peak",
+          "remaining",
+          "reserve",
+          "issue",
+          "ttl_seconds"
+        ],
+        "title": "PreviewView",
         "type": "object"
       },
       "Progress": {
@@ -1154,6 +1937,25 @@
         "title": "Project",
         "type": "object"
       },
+      "Provider": {
+        "enum": [
+          "tournament",
+          "hltv",
+          "recording",
+          "test_fixture",
+          "simulator"
+        ],
+        "type": "string"
+      },
+      "Purpose": {
+        "enum": [
+          "intake",
+          "analysis",
+          "training",
+          "disclosure"
+        ],
+        "type": "string"
+      },
       "Receipt": {
         "additionalProperties": false,
         "properties": {
@@ -1200,6 +2002,101 @@
         ],
         "title": "Receipt",
         "type": "object"
+      },
+      "Register": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/Category-Input"
+          },
+          "handles": {
+            "items": {
+              "pattern": "^[0-9a-f]{32}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Handles",
+            "type": "array"
+          },
+          "listing": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Listing",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "retention": {
+            "$ref": "#/components/schemas/Retention"
+          }
+        },
+        "required": [
+          "listing",
+          "handles",
+          "category",
+          "provider",
+          "retention"
+        ],
+        "title": "Register",
+        "type": "object"
+      },
+      "Retention": {
+        "enum": [
+          "until_review",
+          "until_expiry"
+        ],
+        "type": "string"
+      },
+      "ReviewChange": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "$ref": "#/components/schemas/Basis"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "evidence": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Evidence",
+            "type": "string"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose"
+          },
+          "reviewer": {
+            "$ref": "#/components/schemas/Reviewer",
+            "default": "local_owner"
+          }
+        },
+        "required": [
+          "decision",
+          "purpose",
+          "basis",
+          "evidence"
+        ],
+        "title": "ReviewChange",
+        "type": "object"
+      },
+      "Reviewer": {
+        "enum": [
+          "local_owner",
+          "project_agent"
+        ],
+        "type": "string"
       },
       "SessionView": {
         "additionalProperties": false,
@@ -1348,6 +2245,57 @@
         "title": "Snapshot",
         "type": "object"
       },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/synapse__acquisition__rights__policy__Category"
+          },
+          "created": {
+            "title": "Created",
+            "type": "string"
+          },
+          "file_count": {
+            "title": "File Count",
+            "type": "integer"
+          },
+          "id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "retention": {
+            "$ref": "#/components/schemas/Retention"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            },
+            "title": "Reviews",
+            "type": "array"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "provider",
+          "retention",
+          "created",
+          "revision",
+          "file_count",
+          "reviews"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
       "Start": {
         "additionalProperties": false,
         "properties": {
@@ -1367,12 +2315,23 @@
         "title": "Start",
         "type": "object"
       },
+      "Status": {
+        "enum": [
+          "allowed",
+          "denied",
+          "withdrawn",
+          "expired",
+          "unknown",
+          "recheck"
+        ],
+        "type": "string"
+      },
       "Storage": {
         "additionalProperties": false,
         "properties": {
           "categories": {
             "items": {
-              "$ref": "#/components/schemas/Category"
+              "$ref": "#/components/schemas/synapse__api__operations__Category"
             },
             "maxItems": 7,
             "minItems": 7,
@@ -1646,6 +2605,86 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "synapse__acquisition__rights__policy__Category": {
+        "enum": [
+          "professional",
+          "personal",
+          "simulated"
+        ],
+        "type": "string"
+      },
+      "synapse__api__operations__Category": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "enum": [
+              "demos",
+              "datasets",
+              "recordings",
+              "checkpoints",
+              "simulation",
+              "dependencies",
+              "temporary"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "held_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held Bytes"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "enum": [
+                  "scan_limit",
+                  "unavailable",
+                  "pending"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "limit_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Limit Bytes",
+            "type": "integer"
+          },
+          "used_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Used Bytes"
+          }
+        },
+        "required": [
+          "category",
+          "limit_bytes",
+          "used_bytes",
+          "held_bytes",
+          "issue"
+        ],
+        "title": "Category",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -1663,6 +2702,115 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/demos": {
+      "get": {
+        "operationId": "demos_api_v1_demos_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1000000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "recent",
+              "enum": [
+                "recent",
+                "oldest",
+                "largest"
+              ],
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Demo_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Demos"
+      }
+    },
+    "/api/v1/demos/{demo}": {
+      "get": {
+        "operationId": "demo_detail_api_v1_demos__demo__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "demo",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Demo",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Demo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Demo Detail"
+      }
+    },
     "/api/v1/diagnostics": {
       "post": {
         "operationId": "start_api_v1_diagnostics_post",
@@ -1823,6 +2971,378 @@
           }
         },
         "summary": "Readings"
+      }
+    },
+    "/api/v1/imports": {
+      "get": {
+        "operationId": "batches_api_v1_imports_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1000000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Batch_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Batches"
+      },
+      "post": {
+        "operationId": "begin_api_v1_imports_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Begin"
+      }
+    },
+    "/api/v1/imports/items/{item}/commands": {
+      "post": {
+        "operationId": "import_control_api_v1_imports_items__item__commands_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Item",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Import Control"
+      }
+    },
+    "/api/v1/imports/preview": {
+      "post": {
+        "operationId": "preview_api_v1_imports_preview_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Check"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview"
+      }
+    },
+    "/api/v1/imports/preview/cancel": {
+      "post": {
+        "operationId": "cancel_preview_api_v1_imports_preview_cancel_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Check"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Cancel Preview Api V1 Imports Preview Cancel Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Preview"
+      }
+    },
+    "/api/v1/imports/{batch}": {
+      "get": {
+        "operationId": "batch_detail_api_v1_imports__batch__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Batch",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Batch Detail"
+      }
+    },
+    "/api/v1/inbox": {
+      "get": {
+        "operationId": "inbox_api_v1_inbox_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inbox"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Inbox"
       }
     },
     "/api/v1/jobs": {
@@ -2325,6 +3845,228 @@
           }
         },
         "summary": "Snapshot"
+      }
+    },
+    "/api/v1/sources": {
+      "get": {
+        "operationId": "sources_api_v1_sources_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1000000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Source_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sources"
+      },
+      "post": {
+        "operationId": "register_api_v1_sources_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register"
+      }
+    },
+    "/api/v1/sources/{source}": {
+      "get": {
+        "operationId": "source_detail_api_v1_sources__source__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Source",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Source Detail"
+      }
+    },
+    "/api/v1/sources/{source}/reviews": {
+      "post": {
+        "operationId": "review_api_v1_sources__source__reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review"
       }
     },
     "/api/v1/storage": {

@@ -32,7 +32,9 @@ def protocol() -> str:
             headers = ["X-Synapse-CSRF"]
             if not path.endswith("/sign-out"):
                 headers.append("Idempotency-Key")
-            if method == "patch" or path.endswith("/commands"):
+            if method == "patch" or path.endswith(
+                ("/commands", "/reviews", "/imports", "/imports/preview")
+            ):
                 headers.append("If-Match")
             operation.setdefault("parameters", []).extend(
                 {"in": "header", "name": name, "required": True, "schema": {"type": "string"}}

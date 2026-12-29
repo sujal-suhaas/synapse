@@ -12,6 +12,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-006 · A local SQLite catalog with one writer](ADR-006-sqlite-metadata-storage.md) | Accepted for local diagnostics |
 | [ADR-007 · Check rights and separate four data views](ADR-007-permissions-and-observations.md) | Accepted for intake, later views planned |
 | [ADR-008 · Keep interaction inside an original simulation](ADR-008-original-simulation.md) | Accepted for planning |
+| [ADR-009 · Local inbox and fenced import attempts](ADR-009-local-intake.md) | Accepted for Phase 3 |
 
 ## Revising a choice
 

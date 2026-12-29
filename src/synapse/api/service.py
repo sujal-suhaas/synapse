@@ -15,6 +15,7 @@ from pydantic import ValidationError
 from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
+from synapse.acquisition.intake import Intake
 from synapse.core.cli import distribution
 from synapse.core.jobs.domain import Fault, Object, stamp
 from synapse.core.jobs.supervisor import Supervisor
@@ -25,6 +26,7 @@ from synapse.monitoring.space import Inventory
 from synapse.storage.catalog import Catalog
 from synapse.storage.schema import VERSION
 
+from . import intake
 from . import models as m
 from . import operations as views
 from .boundary import PREFIX, Guard, key, parse, problem, revision
@@ -122,7 +124,7 @@ def build(
                 "storage": None,
                 "project": None,
                 "cleanup": "review_only",
-                "import": "phase_3",
+                "import": owner.fault,
                 "training": "phase_7",
                 "simulation": "phase_9",
             },
@@ -226,6 +228,7 @@ def build(
         except (TimeoutError, sqlite3.Error, Refused, OSError):
             await ws.close(1013)
 
+    api.include_router(intake.router(Intake(owner)))
     app.include_router(api)
     mount_client(app, root)
     return app

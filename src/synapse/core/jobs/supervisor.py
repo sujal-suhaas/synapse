@@ -7,10 +7,13 @@ import sqlite3
 from collections.abc import Callable
 from contextlib import ExitStack
 from multiprocessing.process import BaseProcess
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 from time import monotonic
 from types import TracebackType
 
+from synapse.acquisition import scheduler, worker
+from synapse.acquisition.inspection import Candidate
+from synapse.acquisition.rights.ledger import Grant, recheck
 from synapse.core.jobs import runner
 from synapse.core.jobs.domain import Fault
 from synapse.core.resources import Refused
@@ -30,6 +33,8 @@ class Supervisor:
         self.dispatch_hold = dispatch_hold or (lambda: None)
         self.interval = interval
         self.closing = Event()
+        self.dispatch = Lock()
+        self.prefer_import = False
         self.active: BaseProcess | None = None
         self.fault: str | None = None
         self._locks = ExitStack()
@@ -40,6 +45,7 @@ class Supervisor:
             self._locks.enter_context(gate(self.book.root, "owner"))
             self.book.initialize()
             self.book.recover()
+            scheduler.recover(self.book)
             self.thread.start()
             return self
         except BaseException:
@@ -62,16 +68,76 @@ class Supervisor:
                     queued = db.execute(
                         "SELECT 1 FROM jobs WHERE state='QUEUED' LIMIT 1"
                     ).fetchone()
-                claim = self.book.claim(hold=self.dispatch_hold()) if queued else None
-                if claim is None:
-                    self.closing.wait(0.2 if not queued else 1)
+                    pending = db.execute(
+                        "SELECT 1 FROM import_items WHERE state='queued' LIMIT 1"
+                    ).fetchone()
+                if not (queued or pending) or not self.dispatch.acquire(blocking=False):
+                    self.closing.wait(0.2)
                     continue
-                self._process(claim)
-                self.fault = None
+                try:
+                    hold = self.dispatch_hold()
+                    if pending and (self.prefer_import or not queued):
+                        self.prefer_import = False
+                        job = scheduler.claim(self.book, hold)
+                        if job is not None:
+                            self._import(job)
+                            continue
+                    if queued:
+                        self.prefer_import = True
+                        claim = self.book.claim(hold=hold)
+                        if claim is not None:
+                            self._process(claim)
+                            continue
+                finally:
+                    self.dispatch.release()
+                self.closing.wait(0.5)
             except (Fault, Refused, OSError, sqlite3.Error, ValueError):
                 # A failed commit or uncertain owner leaves its reservation in place.
                 self.fault = "recovery_required"
                 return
+
+    def inspect(
+        self, ids: list[str], grant: Grant, cancelled: Callable[[], bool]
+    ) -> list[Candidate]:
+        def service(_: int | None) -> None:
+            if self.closing.is_set() or cancelled():
+                raise Fault("cancelled")
+            if self.fault or self.dispatch_hold():
+                raise Fault("resource_pressure", 503)
+            with self.book.read() as db:
+                recheck(db, [grant], "intake")
+
+        if not self.dispatch.acquire(blocking=False):
+            raise Fault("worker_busy", 409)
+        try:
+            service(None)
+            return worker.execute(self.book.root, ids, None, service)
+        finally:
+            self.dispatch.release()
+
+    def _import(self, job: scheduler.Attempt) -> None:
+        def service(amount: int | None) -> None:
+            if self.closing.is_set():
+                raise Fault("worker_stopped")
+            if self.dispatch_hold():
+                raise Fault("resource_pressure")
+            if amount is not None:
+                scheduler.progress(self.book, job, amount)
+            else:
+                with self.book.read() as db:
+                    row = scheduler.row_for(db, job.item)
+                    if row["state"] == "cancelling":
+                        raise Fault("cancelled")
+                    recheck(db, [scheduler.grant_for(row)], "intake")
+
+        error = None
+        try:
+            worker.execute(self.book.root, [], job, service)
+        except Fault as exc:
+            if exc.code == "worker_still_active":
+                raise
+            error = exc.code
+        scheduler.finish(self.book, job, error)
 
     def _process(self, claim: Claim) -> None:
         ctx = mp.get_context("spawn")

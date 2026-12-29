@@ -48,7 +48,14 @@ def project(db: sqlite3.Connection, row: sqlite3.Row) -> Object:
             "SELECT count(*) FROM jobs WHERE state='QUEUED' AND (created,id)<=(?,?)",
             (row["created"], row["id"]),
         ).fetchone()[0]
-        if queue > 1 or db.execute("SELECT 1 FROM slot").fetchone():
+        if (
+            queue > 1
+            or db.execute("SELECT 1 FROM slot").fetchone()
+            or (
+                db.execute("PRAGMA user_version").fetchone()[0] >= 3
+                and db.execute("SELECT 1 FROM intake_slot").fetchone()
+            )
+        ):
             blocked = "cpu_busy"
         elif row["fault"]:
             blocked = row["fault"]

@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Local demo intake](docs/tutorials/demo-intake.md) for one or more inbox files, folders and bounded ZIP members. The [authenticated endpoints](docs/api/local-v1.md#review-and-import) preview space, persist per-item recovery and retain separate origins for identical bytes.
+
 - [Intake permission reviews](docs/tutorials/source-review.md) with a separate record per origin and purpose, expiry, withdrawal and safe restoration of older catalog backups.
 
 - [Phase 2 measurements](docs/benchmarks/phase-2.md) and a reproducible latency chart covering 900 keyboard actions, 300 snapshot reads and 1,487 ordered events. The slowest keyboard p95 was 38.7 ms. [Recovery journal](docs/devlogs/004-command-center.md).

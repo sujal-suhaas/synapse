@@ -12,18 +12,22 @@ from synapse.storage.catalog import Catalog
 from synapse.storage.recovery import backup, restore_check
 
 
-@pytest.fixture
-def previous(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Catalog:
+@pytest.fixture(params=[1, 2])
+def previous(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest
+) -> Catalog:
     monkeypatch.setattr(Reservations, "_free", lambda _: 300_000_000_000)
     book = Catalog(tmp_path, Profile.load(Path("configs/hardware/laptop.json")))
-    with patch.object(schema, "VERSION", 1):
+    with patch.object(schema, "VERSION", request.param):
         book.initialize()
         book.command(uid(), "create", preset="quick")
     return book
 
 
 def test_upgrade_preserves_history_and_legacy_restore(previous: Catalog) -> None:
-    with patch.object(schema, "VERSION", 1):
+    with previous.read() as db:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+    with patch.object(schema, "VERSION", version):
         label = backup(previous)
     before = previous.snapshot()
     previous.initialize()
@@ -40,15 +44,20 @@ def test_upgrade_preserves_history_and_legacy_restore(previous: Catalog) -> None
 
 
 def test_upgrade_fault_rolls_back_and_rejects_drift(previous: Catalog) -> None:
+    with previous.read() as db:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
     with (
         patch.object(schema, "verify", side_effect=[None, RuntimeError]),
         pytest.raises(RuntimeError),
     ):
         previous.initialize()
     with previous.write() as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 1
+        assert db.execute("PRAGMA user_version").fetchone()[0] == version
         assert db.execute("SELECT count(*) FROM jobs").fetchone()[0] == 1
-        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='sources'").fetchone()
+        assert bool(db.execute("SELECT 1 FROM sqlite_master WHERE name='sources'").fetchone()) == (
+            version == 2
+        )
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='imports'").fetchone()
         db.execute("UPDATE migrations SET digest='wrong' WHERE version=1")
     with pytest.raises(Fault, match="schema_mismatch"):
         previous.initialize()

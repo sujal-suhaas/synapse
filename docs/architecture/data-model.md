@@ -6,6 +6,8 @@
 
 ## How to read the catalog
 
+The [local schema](../../src/synapse/storage/schema.py) now includes [purpose-specific reviews](../../src/synapse/storage/sources.py) and [intake](../../src/synapse/storage/intake.py). Schema 3 stores selection fingerprints, batches, per-member attempts, one intake slot, verified demos and source links. It uses separate job tables for imports and diagnostics. The coordinator serializes both on the same CPU. The planned general artifact graph, match groups and dataset versions below are still future work.
+
 - Unless a composite primary key is shown, each row has an opaque text `id` primary key. Each `→` denotes a foreign key to the named table's primary key or the indicated unique columns. `PK` marks a composite primary key and `U` a unique constraint. `?` allows null. All other key columns are explicitly required. Prefer restricted deletes. Preserve historical IDs after a reviewed archival or removal action.
 - Names, codes, versions, labels, local aliases, exact provider IDs and digests are TEXT. Constrain enumerations, validate lowercase SHA-256 digests and enforce size limits. Normalized UTC timestamps end in `Z`. Revisions, generations, ordinals, counts, bytes, steps, offsets in microseconds and durations in milliseconds are INTEGER. Sizes and durations are nonnegative. Booleans are constrained to 0 or 1. Seeds use a declared integer range or a versioned stream descriptor.
 - Measurements are finite REALs or INTEGERs as declared by the metric. Null requires an explicit missing reason. JSON means a bounded, versioned, validated TEXT object. Normalize searchable keys outside JSON. Store no raw tokens, process output, frames, trajectory rows, training tensors or identity maps in this catalog.

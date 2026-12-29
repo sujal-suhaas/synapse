@@ -15,9 +15,10 @@ from synapse.core.jobs.domain import (
     uid,
 )
 
+from .intake import INTAKE_SCHEMA
 from .sources import SOURCE_SCHEMA
 
-VERSION = 2
+VERSION = 3
 STATEMENTS = (
     """CREATE TABLE migrations(
         version INTEGER PRIMARY KEY, digest TEXT NOT NULL, installed TEXT NOT NULL,
@@ -56,7 +57,7 @@ STATEMENTS = (
         code TEXT, created TEXT NOT NULL)""",
     "CREATE INDEX job_events ON events(job,seq)",
 )
-MIGRATIONS = {1: STATEMENTS, 2: SOURCE_SCHEMA}
+MIGRATIONS = {1: STATEMENTS, 2: SOURCE_SCHEMA, 3: INTAKE_SCHEMA}
 
 
 def verify(conn: sqlite3.Connection) -> None:

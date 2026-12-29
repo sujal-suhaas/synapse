@@ -203,6 +203,14 @@ def usage(root: Path, category: str, *, visit: Callable[[], None] | None = None)
                             visit()
                         if category == "dependencies" and _managed_python_alias(root, path):
                             continue
+                        # The untrusted inbox picker rejects these entries. Charge no
+                        # bytes from their targets, even during an unrelated import.
+                        if (
+                            category == "demos"
+                            and root / "demos" / "inbox" in path.parents
+                            and (path.is_symlink() or path.is_junction())
+                        ):
+                            continue
                         try:
                             status = _check_path(path, device)
                         except FileNotFoundError:

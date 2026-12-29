@@ -15,7 +15,7 @@ Use foreign keys enabled and checked on every connection, explicit unique keys, 
 
 ## First local implementation
 
-[Schema 1](../src/synapse/storage/schema.py) uses the shared reservation book and one CPU slot. The [recovery procedure](../docs/tutorials/job-recovery.md) describes generations, process locks, durable boundaries, backup contents and a separate restore rehearsal. The research tables remain proposals.
+[Schema 3](../src/synapse/storage/schema.py) uses the shared reservation book and one CPU slot. Versions 2 and 3 add source reviews and [import attempts](../src/synapse/storage/intake.py) to the original job schema. The [recovery procedure](../docs/tutorials/job-recovery.md) describes generations, process locks, durable boundaries, backup contents and a separate restore rehearsal. No catalog restore revives an older grant. The research tables remain proposals.
 
 ## Commit and migration boundaries
 

@@ -12,6 +12,8 @@ Separate professional, personal and simulated namespaces. Support role, player, 
 
 ## Admission protocol
 
+The [implemented profile](../docs/tutorials/demo-intake.md) covers inbox selections, ordinary files and classic ZIP archives. See [ADR-009](../docs/decisions/ADR-009-local-intake.md) for the trust boundary and [the queue tests](../tests/acquisition/test_queue.py) for recovery. In P3 every candidate requires group review. No match identity is inferred from a filename or header.
+
 1. Accept one or multiple local files, a user-selected folder through a scoped handle, or ZIP. Scan a bounded depth without following links. Show candidates and total projected bytes before copying. RAR remains conditional on a reviewed isolated reader. Decline unsupported, nested, encrypted or multi-volume containers explicitly.
 2. Reserve final and staging space. Limit expanded size, per-member size, member count and time. Inspect file contents, reject path traversal, absolute paths, links, alternate streams and conflicting names. Extract selected regular demo bytes into fresh generated names. Never invoke a shell from a filename.
 3. Stream bytes to local staging while computing SHA-256. Check length, Source 2 header and parser-readable metadata, then verify the final digest. Quarantine damaged files with a reason. Preserve user originals.

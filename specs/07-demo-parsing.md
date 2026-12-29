@@ -4,6 +4,8 @@
 
 ## Adapter contract
 
+The earlier [P3 header reader](../src/synapse/acquisition/header.py) checks file structure and exposes only safe map, protocol and build values. It cannot validate packet coverage or establish parsing eligibility. A P4 adapter still needs independent permission and field tests.
+
 Input is one eligible content ID and a parser profile with version, requested columns, event set and limits. Validate the candidate Source 2 signature `PBDEMS2` plus a zero byte and parse header and packet evidence. An extension or matching signature alone cannot prove integrity. Preserve original bytes. Compare demoparser2 with Awpy on a permitted file before selecting the production adapter. Pin the chosen version and record exceptions by game build.
 
 Emit ordered replay tables keyed by content, match, map, round, player when applicable, source tick and event ordinal. Preserve raw ticks and the derived local monotonic time in integer microseconds with its calibration method and error. Check timebase changes, pauses, restarts and duplicate timestamps. Never assume a universal native tick rate or original physical inputs.
