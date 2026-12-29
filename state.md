@@ -19,7 +19,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S007 · Codex, sole owner · P1-M02-T001 complete · `feat/phase-1`. The owner authorized isolated CPU and CUDA environments within 15 GB and the synthetic checks including a ten-minute stability test. Preserve the existing interpreter, drivers and power settings. Next is P1-M02-T002. No model training or release work.
+S008 · Codex, sole owner · P1-M02-T002 · `feat/phase-1` based on `a2c3632`. Implementing isolated PyTorch CPU and CUDA profiles in `pyproject.toml`, `uv.lock`, `src/synapse/core/`, `src/synapse/monitoring/` and `tests/smoke/`. Update benchmark notes, specs, plan, ledger and guidance. Next checkpoint is matched arithmetic and autograd on the selected device under the 15 GB local dependency ceiling. Preserve the existing interpreter, drivers and power settings. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -52,7 +52,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). K
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M02-T002 · P1-M02 | 3 · M · READY | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
+| P1-M02-T002 · P1-M02 | 3 · M · IN_PROGRESS | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
 | P1-M03-T001 · P1-M03 | 4 · M · NOT_STARTED | P1-M02-T002 and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
 
 ## F. Important architectural decisions
@@ -90,6 +90,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 - A temporary diagram dependency install resolved to a parent npm project. The install log identified all additions. They were isolated and the original three package records checked against the unchanged lockfile. Use an explicit temporary prefix for future external review tools.
 - Windows PowerShell 5.1 rejected an inline conditional inside a hash literal. Subexpressions resolved it. The validator also rejected the first four links into code because its traversal stopped at the P0 directories. Extended only public trees and added a regression test that private configuration stays outside the walk.
 - uv creates a Windows junction for the managed interpreter's minor version. The first reconciliation refused the link. Skip only the verified alias to the exact pinned sibling, count its actual files once and refuse any redirected target. The initial workflow command contained an unquoted colon in a YAML scalar. A block scalar passed local parsing.
+- The [first Linux lock check](https://github.com/sujal-suhaas/synapse/actions/runs/52457383087) did not observe the expected stale-lock error from a version-only mutation. The local Windows check had passed. Change an actual base dependency, check failure and restoration separately, and retain the original lock bytes. Verify on both hosts.
 
 ## J. Next session instructions
 
@@ -120,3 +121,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S005 continued · 2026-12-29 · Codex · P1-M01-T001 · feat/P1-M01-T001-inventory.** `feat: inspect Windows hardware without exposing host identifiers`. [Inventory evidence](docs/benchmarks/host-inventory.md) includes independent checks, 34 assertions, failure and recovery. Section J validation passed with 19 documentation tests. Public [hosting guidance checks](https://github.com/sujal-suhaas/synapse/actions/runs/52454964661) passed. Next is the resource profile.
 - **S006 · 2026-12-29 · Codex · P1-M01-T002 · feat/phase-1.** Based on [verified inventory](https://github.com/sujal-suhaas/synapse/actions/runs/52455711087). `feat: guard laptop storage with durable project reservations`. The [fit check](docs/tutorials/local-setup.md) measured 56,740,222,976 surplus bytes before provisioning. Ignored local aliases select the project volume and verified GPU. Section J checks passed. Next is the CPU runtime.
 - **S007 · 2026-12-29 · Codex · P1-M02-T001 · feat/phase-1.** `feat: lock the Windows runtime and add offline CPU diagnostics`. [Section J and setup commands](docs/tutorials/local-setup.md) passed with 34 inventory assertions, 19 documentation tests, 17 runtime tests, Ruff and strict mypy. A disposable version change failed lock validation and restoration passed. Managed bytes after offline dev sync were 180,484,425. The [resource branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52456369501) passed. Next is framework qualification.
+- **S008 · 2026-12-29 · Codex · P1-M02-T001 follow-up · feat/phase-1.** `test: exercise a real dependency change in the offline lock check`. A Windows retry using a direct dependency instead of only a version string passed the negative and recovery cases. Hosted recheck pending. P1-M02-T002 has begun on the same branch.

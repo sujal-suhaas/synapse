@@ -28,6 +28,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Fixed
 
+- The lock regression test now changes a direct dependency so the clean environment and the manifest require different packages.
 - The host report checks 64-bit dedicated memory against vendor readings. The target adapter's legacy counter understated capacity.
 - The documentation validator now resolves code links without inspecting private configuration.
 - The design now distinguishes observation availability from future-label validity and measures a self-play challenger from its own perspective.

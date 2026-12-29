@@ -57,13 +57,17 @@ def main() -> int:
         manifest = tree / "pyproject.toml"
         original = manifest.read_text(encoding="utf-8")
         lines = original.splitlines()
-        index = next(i for i, line in enumerate(lines) if line.startswith("version = "))
-        lines[index] = 'version = "0.0.0.dev999"'
+        # Use a package already present in the cached dev graph. A version-only edit
+        # can leave the dependency set unchanged and pass a fast lock check.
+        index = lines.index("dependencies = []")
+        lines[index] = 'dependencies = ["typing-extensions==4.16.0"]'
         manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         check = [uv, "lock", "--offline", "--check", "--python", sys._base_executable]
         drift = subprocess.run(check, cwd=tree, env=env, capture_output=True, text=True)
-        if drift.returncode == 0 or "lock" not in drift.stderr.lower():
-            raise RuntimeError("expected an explicit lock error after changing the test manifest")
+        if drift.returncode == 0:
+            raise RuntimeError("the stale lock was accepted after changing a dependency")
+        if "lock" not in (drift.stderr + drift.stdout).lower():
+            raise RuntimeError(f"lock test returned an unrelated error (exit {drift.returncode})")
         if (tree / "uv.lock").read_bytes() != (root / "uv.lock").read_bytes():
             raise RuntimeError("lock check modified the test lock")
         manifest.write_text(original, encoding="utf-8")
