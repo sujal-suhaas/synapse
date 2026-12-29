@@ -1,6 +1,6 @@
 # Local API contracts
 
-**Proposed for P2 onward.** Phase 0 defines behavior and test cases. No server or endpoints are available yet. The [job state specification](../../specs/22-backend-api.md) governs transitions. The [data model](../architecture/data-model.md) governs atomicity and lineage. See [the command center](../architecture/command-center.md) for operator workflows.
+**Proposed for P2 onward.** See the [implemented subset and differences](local-v1.md) and [generated schema](v1.json) for the local service. The [job state specification](../../specs/22-backend-api.md) governs transitions. The [data model](../architecture/data-model.md) governs atomicity and lineage. See [the command center](../architecture/command-center.md) for operator workflows.
 
 ## Session and wire rules
 

@@ -26,6 +26,8 @@ P1-M02-T001 uses [CPython 3.12.16](https://www.python.org/downloads/release/pyth
 
 P1-M02-T002 adds [separate Windows x64 CPU and CUDA profiles](../docs/benchmarks/qualification.md) with PyTorch 2.16.0, NumPy 2.6.0 and psutil 7.2.2. CUDA also uses nvidia-ml-py 13.620.70. Accelerator packages are optional, excluded from development CI and constrained to the reviewed indexes. Retest the independently derived control after a wheel, driver or adapter change.
 
+P2 uses the development group for the local console. It includes FastAPI 0.170.1, Pydantic 2.14.4, Uvicorn 0.58.0, websockets 17.4 and psutil 7.2.2. The Windows environment includes NVML bindings. The loopback tests use actual connections to the same server as the launcher. [API notes](../docs/api/local-v1.md) describe the trusted browser pairing step.
+
 ## Reproduction contract
 
 Commit the Python project and lock at P1 and a single frontend lock at P2. Record versions of the package manager, Python, Node, installed distributions, runtime, drivers, DB and schema. Choose a supported Node LTS satisfying tool peer constraints. Fail CI on lock drift, incompatible peers or unreviewed indexes. Avoid installing parsing, vision and RL groups for lighter tasks.

@@ -73,6 +73,8 @@ python -B -m src.synapse.core.provision dev --offline
 
 [The lock test](../../tools/check_lock.py) rebuilds a fresh base environment from the cache. It checks help, version and CPU output, changes the manifest in the disposable copy, expects rejection, then restores and rechecks. For an intentional dependency change, review the package and index, edit [pyproject.toml](../../pyproject.toml), set `$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'` in a dedicated shell, and run `.\.runtime\install\bootstrap\bin\uv.exe lock --python .\.runtime\install\python\cpython-3.12.16-windows-x86_64-none\python.exe`. Inspect every changed source and digest. Reprovision, repeat the tests and commit the manifest and lock together.
 
+The development group also includes the [local command center service](../api/local-v1.md). The base CLI and tensor profiles remain independent. After a project metadata change, re-run the relevant provision commands with `--offline` if their dependencies are cached. A managed profile with verified current dependencies reserves 128 MiB for the local package refresh, then performs an exact locked sync. If a dependency is missing, the normal full installation budget still applies.
+
 ## Optional tensor profiles
 
 Provision the development tools first. With approval for large downloads, provision the CPU profile. Use the CUDA profile only on a reviewed NVIDIA host with the matching driver capability, available headroom and a current local selection. These commands use separate directories and the same reviewed lock. They leave system Python and the installed CUDA toolkit alone.

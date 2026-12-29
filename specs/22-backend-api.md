@@ -4,6 +4,8 @@
 
 ## Local control surface
 
+P2 implements a [single-owner loopback subset](../docs/api/local-v1.md). The [generated schemas](../docs/api/v1.json) and [socket tests](../tests/api/test_service.py) define the current operations. Pairing and session revocation are ephemeral. Job and settings commands have durable receipts.
+
 Serve a same-origin application on loopback by default with an exact host and origin policy, local session authentication and CSRF protection for mutations. Validate WebSocket handshakes. Reject arbitrary commands, file paths, SQL and user-supplied code. Use typed request and response schemas, UTC timestamps, opaque IDs, bounded page cursors, explicit units and nullable unavailable readings with reasons. Unrecognized write fields fail validation. Detailed routes and examples live in [API contracts](../docs/api/contracts.md).
 
 Every mutation carries an idempotency key bound to actor, route and body digest. For existing resources also require the last known revision. Authorize first, then replay a matching prior receipt before rejecting a stale revision. A changed body with a reused key is a conflict. Persist the receipt, revision, state transition and durable event in one transaction. A job receipt acknowledges acceptance only.

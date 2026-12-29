@@ -28,9 +28,18 @@ synapse = "synapse.core.cli:main"
 
 [dependency-groups]
 dev = [
+    { include-group = "console" },
     "mypy==2.5.0",
     "pytest==9.2.0",
     "ruff==0.17.8",
+]
+console = [
+    "fastapi==0.170.1",
+    "pydantic==2.14.4",
+    "uvicorn==0.58.0",
+    "websockets==17.4",
+    "psutil==7.2.2",
+    "nvidia-ml-py==13.620.70 ; sys_platform == 'win32'",
 ]
 
 [tool.uv]

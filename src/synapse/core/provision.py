@@ -97,11 +97,14 @@ def _bootstrap(env: dict[str, str], install: Path, offline: bool) -> tuple[str, 
     return str(uv), str(python)
 
 
-def _current(install: Path, env: dict[str, str], options: list[str]) -> bool:
+def _current(
+    install: Path, env: dict[str, str], options: list[str], *, dependencies_only: bool = False
+) -> bool:
     """Check an owned environment locally before reserving for an entire reinstall."""
     uv, python = _bootstrap(env, install, offline=True)
+    checks = ["--no-install-project", "--inexact"] if dependencies_only else []
     result = subprocess.run(
-        [uv, "sync", "--locked", "--check", "--offline", "--python", python, *options],
+        [uv, "sync", "--locked", "--check", "--offline", "--python", python, *options, *checks],
         env=env,
         capture_output=True,
     )
@@ -125,6 +128,11 @@ def provision(root: Path, name: str, offline: bool) -> None:
         _run(doctor, env)
         print("Locked environment already current.")
         return
+    # An edited project manifest can stale only the editable package. If all required
+    # dependencies are already present, budget for metadata and local cache writes.
+    # The actual sync stays exact and offline, including verification of the lock.
+    if marker.is_file() and offline and _current(install, env, options, dependencies_only=True):
+        estimate = 128 * 1024**2
     book = Reservations(root, limits)
     token, _ = book.reserve(Request("dependencies", estimate))
     try:

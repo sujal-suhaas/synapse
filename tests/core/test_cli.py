@@ -95,3 +95,37 @@ def test_gpu_install_requires_gpu_selection(tmp_path: Path) -> None:
         pytest.raises(Refused, match="NVIDIA"),
     ):
         provision.provision(tmp_path, "cuda", False)
+
+
+@pytest.mark.parametrize(
+    ("offline", "current", "size"),
+    [
+        (True, True, 128 * 1024**2),
+        (True, False, 11_000_000_000),
+        (False, True, 11_000_000_000),
+    ],
+)
+def test_metadata_refresh_only_when_dependencies_verified(
+    tmp_path: Path,
+    offline: bool,
+    current: bool,
+    size: int,
+) -> None:
+    profile = Profile.load(Path("configs/hardware/laptop.json"))
+    dest = tmp_path / ".venv-cuda"
+    dest.mkdir()
+    (dest / ".synapse-profile").write_text("cuda", encoding="ascii")
+    with (
+        patch.object(provision, "_preflight", return_value=profile),
+        patch.object(provision, "local_selection", return_value={"device": "gpu-0"}),
+        patch.object(provision, "_current", side_effect=[False, current]),
+        patch.object(provision, "_bootstrap", return_value=("uv", "python")),
+        patch.object(provision, "_run") as run,
+        patch.object(provision, "Reservations") as book,
+    ):
+        book.return_value.reserve.return_value = ("token", None)
+        provision.provision(tmp_path, "cuda", offline)
+        assert book.return_value.reserve.call_args.args[0].peak == size
+        sync, environment = run.call_args_list[0].args
+        assert "--locked" in sync and "--inexact" not in sync
+        assert ("UV_OFFLINE" in environment) is offline

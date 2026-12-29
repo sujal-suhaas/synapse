@@ -21,7 +21,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S010 · Codex, sole owner · `feat/phase-2` from `6f5bf3f`. Owner requested continuation into Phase 2. P2-M01-T001 passed. P2-M01-T002 is next in `src/synapse/api/`, `tests/api/`, `docs/api/`, CLI, lock and setup. Implement the authenticated loopback service, then check two clients and event recovery. One owner maintains all shared files.
+S010 · Codex, sole owner · `feat/phase-2` from `6f5bf3f`. Owner requested continuation into Phase 2. Both P2-M01 tasks passed. P2-M02-T001 is active in `frontend/`, `tests/ui/`, workflow and setup. Verify keyboard routing and a clean production build before connecting the full console. One owner maintains the integration.
 
 The shared Phase 0 checkpoint is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -55,6 +55,7 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | Task | Evidence | Remaining limit |
 | --- | --- | --- |
 | P2-M01-T001 | [Windows process, transaction and recovery tests](docs/tutorials/job-recovery.md) passed. | One CPU slot and generated input. Restore rehearsal is isolated. |
+| P2-M01-T002 | [Local operations API](docs/api/local-v1.md) and [generated protocol](docs/api/v1.json). Six socket tests passed. | One trusted local owner. Research operations remain unavailable. |
 
 ## E. Pending work
 
@@ -62,8 +63,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). T
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P2-M01-T002 · P2-M01 | 2 · M · IN_PROGRESS | P2-M01-T001 | Authenticated snapshot, commands and replayable event stream. |
-| P2-M02-T001 · P2-M02 | 3 · M · READY | P1-M02-T001 complete | Responsive, keyboard accessible shell and locked build. |
+| P2-M02-T001 · P2-M02 | 3 · M · IN_PROGRESS | P1-M02-T001 complete | Responsive, keyboard accessible shell and locked build. |
 | P2-M02-T002 · P2-M02 | 4 · L · NOT_STARTED | Both preceding tracks | Connect real data, disconnect, reconnect and measure. |
 
 ## F. Important architectural decisions
@@ -106,6 +106,8 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 - An older drift test waiting on shared cache entries exited with an unrelated error during the accelerator install. Isolation of the test index avoids that contention. The revised [hosted environment check](https://github.com/sujal-suhaas/synapse/actions/runs/52458002043) passed and the fresh offline run also passed with the optional profiles in the lock.
 - In S009, `.\.venv\Scripts\python.exe -B -m pytest tests/smoke/test_comparison.py -q` first accepted three deliberately inconsistent reports. Matching timing totals alone missed changes in completion stage, total step count and loader workers. The [reader](src/synapse/monitoring/review.py) now checks those fields, sequential block numbers and the recorded timing policy. Keep these cases when adding a schema.
 
+- S010 · A manifest change left only the editable package out of sync in both tensor environments. Charging a full 11 GB CUDA install in addition to the existing 4.16 GB would exceed the budget. An offline dependency-only check now allows a 128 MiB refresh reservation before an exact sync. Missing dependencies retain the original full estimate. The first in-process test client warned about a deprecated adapter. Removed that dependency and tested the production transport on loopback instead.
+
 ## J. Next session instructions
 
 1. Read [AGENTS.md](AGENTS.md), the [Phase 1 handoff](IMPLEMENTATION_PLAN.md#p1--local-environment), the [next milestone](IMPLEMENTATION_PLAN.md#p2--command-center-foundation) and [specification index](specs/README.md). Verify that the Phase 1 commits are present. The public default branch is the foundation.
@@ -144,3 +146,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
   - [Environment](https://github.com/sujal-suhaas/synapse/actions/runs/52500600204) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52500600190) passed at `60dc429`. A disposable Windows checkout at that revision passed the [CPU-only selection, fresh dev install and offline checks](docs/tutorials/local-setup.md) with 176,229,791 managed bytes after setup. The lock test refused a changed dependency and accepted restoration. The temporary checkout was removed after verification.
   - The setup guide and section J commands passed Ruff, strict mypy, 68 pytest cases with 15 subtests, 34 inventory assertions and 19 documentation tests. The 13 host Python tests are included in the pytest count. Rechecked `python -B -m src.synapse.core.provision dev --offline` and the equivalent CPU and CUDA commands. At 10:26:50 UTC `.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py --cuda` again matched all 15 values and refused the hidden device. The monitored workload left no holds. Next is owner review of the branch.
 - **S010 · 2026-12-29 · Codex · P2-M01-T001 · feat/phase-2.** `feat: persist and recover bounded local diagnostic jobs`. A clean `6f5bf3f` checkout had no active holds or other worktrees. Baseline 68 tests and offline lock verification passed. Added schema 1, command receipts, recovery, durable events and the spawned CPU worker. `.\.venv\Scripts\python.exe -B -m pytest tests/storage -q` passed twice with 11 cases. The full run passed 79 cases with 15 subtests and strict mypy on 25 files. Windows uses `PipeConnection` for the spawned channel. The initial generic annotation failed strict typing and was replaced with a platform-specific alias. See the [recovery drill](docs/tutorials/job-recovery.md). Next is P2-M01-T002.
+- **S010 continued · 2026-12-29 · Codex · P2-M01-T002 · feat/phase-2.** [Hosted environment](https://github.com/sujal-suhaas/synapse/actions/runs/52504870431) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52504870980) passed at `1d9d92e`. `feat: authenticate the loopback service and replay durable events` introduces [local browser sessions and the event feed](docs/api/local-v1.md). `.\.venv\Scripts\python.exe -B -m pytest tests/api tests/core -W error -q` passed 23 cases, including two concurrent HTTP clients. `.\.venv\Scripts\python.exe -B scripts/check_protocol.py` validates the exported schema. All three offline profiles are synchronized. Next is P2-M02-T001.

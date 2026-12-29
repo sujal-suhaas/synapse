@@ -54,6 +54,8 @@ def main(argv: list[str] | None = None) -> int:
         version="%(prog)s " + (distribution("synapse-offline") or "source"),
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    serve = commands.add_parser("console", help="launch the local command center")
+    serve.add_argument("--port", type=int, default=8765)
     catalog = commands.add_parser("catalog", help="back up or verify a separate catalog restore")
     catalog.add_argument("operation", choices=("backup", "restore-check"))
     catalog.add_argument("backup_id", nargs="?")
@@ -75,6 +77,13 @@ def main(argv: list[str] | None = None) -> int:
         help="required only in sustained mode (600 seconds)",
     )
     args = parser.parse_args(argv)
+    if args.command == "console":
+        try:
+            from synapse.api.launcher import launch
+        except ImportError:
+            print("The console needs the development profile.", file=sys.stderr)
+            return 2
+        return launch(Path.cwd(), args.port)
     if args.command == "catalog":
         from synapse.storage.recovery import maintenance
 

@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Local API v1](docs/api/local-v1.md) with one-use browser pairing, typed commands, durable event replay and real loopback tests.
+
 - A [durable synthetic CPU job and recovery drill](docs/tutorials/job-recovery.md) with exclusive claims, pause, resume, verified output, ordered events and isolated backup checks.
 
 - [Measured CPU and GPU throughput](docs/benchmarks/phase-1.md), a ten-minute stability record and a reproducible SVG chart derived from paired sweeps.

@@ -542,7 +542,7 @@ Establish a recoverable coordinator with exclusive resource ownership.
 
 Connect the coordinator to a typed, authenticated snapshot and event API.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P2-M01-T001
 - **Specifications** [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/api/, tests/api/, docs/api/
@@ -550,7 +550,7 @@ Connect the coordinator to a typed, authenticated snapshot and event API.
 - **Steps** Implement local sessions, status, settings, job commands, logs and versioned stream. Add origin checks and payload limits.
 - **Accept** Two clients converge, duplicate keys have one effect, unsupported operations are rejected and a closed browser leaves work active.
 - **Verify** Test out-of-order delivery, expired cursor, malformed input, unauthorized origin, stale revision and coordinator restart.
-- **Document** Publish the generated protocol diff and errors.
+- **Document** [Implemented protocol and errors](docs/api/local-v1.md), [generated contract](docs/api/v1.json).
 
 ### P2-M02 · First operating console
 
@@ -558,7 +558,7 @@ Connect the coordinator to a typed, authenticated snapshot and event API.
 
 Deliver navigable, truthful screens while job services mature.
 
-- **Status** READY
+- **Status** IN_PROGRESS
 - **Depends on** P1-M02-T001
 - **Specifications** [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [28](specs/28-testing-strategy.md), [31](specs/31-github-workflow.md)
 - **Deliverables** frontend/, .github/workflows/, tests/ui/
