@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The foundation is complete. The owner requested GitHub publication and authorized Phase 1 on 2026-12-29. Start with `P1-M01-T001`. Keep private diagnostics local. Data acquisition, model training, game interaction and releases are outside this assignment.
+**Current scope** · The owner authorized GitHub publication and Phase 1 on 2026-12-29. The foundation is public. All five environment tasks passed on the [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1). Review [the measurements](docs/benchmarks/phase-1.md) before proceeding. Phase 2, data acquisition, model training, game interaction and releases are outside this assignment.
 
 ## Find a phase
 
@@ -508,7 +508,7 @@ Determine whether an approved Windows wheel actually runs on the selected adapte
 
 Select a safe starting workload from repeatable measurements.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P1-M02-T002
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/monitoring/, scripts/bench/, configs/hardware/, docs/benchmarks/
@@ -516,7 +516,7 @@ Select a safe starting workload from repeatable measurements.
 - **Steps** Implement the fixed synthetic shape sweep, warm-up and sustained pass. Measure runtime, resources and pressure handling. Expose a machine-readable report.
 - **Accept** A repeat run gives comparable units, configuration, variability and peaks. Chosen limits have measured headroom and bounded retry behavior.
 - **Verify** Run the benchmark protocol, trigger simulated memory pressure, compare cold and warm runs and inspect sensor gaps.
-- **Document** Record evidence, profile choice and first setup tutorial.
+- **Document** [Measurements and headroom](docs/benchmarks/phase-1.md), [selection decision](docs/devlogs/003-batch-size.md) and [setup tutorial](docs/tutorials/local-setup.md).
 
 ## P2 · Command center foundation
 
@@ -528,8 +528,9 @@ Select a safe starting workload from repeatable measurements.
 
 Establish a recoverable coordinator with exclusive resource ownership.
 
-- **Status** NOT_STARTED
+- **Status** BLOCKED
 - **Depends on** P1-M02-T001, P1-M01-T002
+- **Scope** Both technical dependencies are complete. Await owner authorization for Phase 2.
 - **Specifications** [04](specs/04-system-architecture.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [27](specs/27-storage-management.md)
 - **Deliverables** src/synapse/storage/, src/synapse/core/jobs/, tests/storage/
 - **Effort** L · **Resources** C

@@ -22,6 +22,8 @@ If the run explicitly permits adaptive recovery, halve the microbatch to at leas
 
 The [fixed protocol](../docs/benchmarks/environment-protocol.md) isolates calculations on resident synthetic inputs. Use the [review tool](../scripts/bench/compare.py) to compare independent trials and check checksums. Real timed trials stop on pressure and do not retry. The labelled pressure exercise injects two refusals and caps retries at two. No training checkpoint or retry behavior for model updates is implied.
 
+The [first completed measurement](../docs/benchmarks/phase-1.md) selects batch 32 only for this diagnostic. For a repeat, validate independent run IDs, terminal stage, cold and warm step counts, block order, timing totals, device and software settings before selecting a batch. Review the complete minute series alongside the first-to-last change.
+
 ## Conditional improvements
 
 Compare mixed precision only with finite-gradient and accuracy parity tests. Use activation checkpointing only when the memory saving justifies extra compute. Evaluate cached embeddings, quantization and headless simulation on separate workloads. Preserve a simple fallback. Verify simulated memory pressure, exhausted retries, unsupported sensors, cancellation, sustained thermals and clean resumption. Report throughput with stability and variance.

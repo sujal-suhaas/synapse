@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 548" role="img" aria-labelledby="title description">
+<title id="title">Synthetic throughput by batch size</title>
+<desc id="description">CPU and CUDA, two trials per batch. Bars show the arithmetic mean in sequences per second. Exact trials are listed to the right.</desc>
+<rect width="1100" height="548" fill="#101417"/>
+<g font-family="Segoe UI, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="35" y="50" font-size="30" fill="#F0F4F6" text-anchor="start" font-weight="650">Throughput by batch size</text>
+<text x="35" y="83" font-size="19" fill="#AEBCC5" text-anchor="start" font-weight="400">FP32 forward and backward passes  ·  32 steps  ×  16 inputs  ·  two runs per device</text>
+<text x="35" y="132" font-size="17" fill="#F0F4F6" text-anchor="start" font-weight="600">Batch</text>
+<text x="956" y="132" font-size="17" fill="#F0F4F6" text-anchor="end" font-weight="600">Run 1</text>
+<text x="1064" y="132" font-size="17" fill="#F0F4F6" text-anchor="end" font-weight="600">Run 2</text>
+<path d="M164 146V474" stroke="#36444D" stroke-width="1"/>
+<text x="164" y="132" font-size="17" fill="#AEBCC5" text-anchor="middle" font-weight="400">0</text>
+<path d="M292 146V474" stroke="#36444D" stroke-width="1"/>
+<text x="292" y="132" font-size="17" fill="#AEBCC5" text-anchor="middle" font-weight="400">2,000</text>
+<path d="M420 146V474" stroke="#36444D" stroke-width="1"/>
+<text x="420" y="132" font-size="17" fill="#AEBCC5" text-anchor="middle" font-weight="400">4,000</text>
+<path d="M548 146V474" stroke="#36444D" stroke-width="1"/>
+<text x="548" y="132" font-size="17" fill="#AEBCC5" text-anchor="middle" font-weight="400">6,000</text>
+<path d="M676 146V474" stroke="#36444D" stroke-width="1"/>
+<text x="676" y="132" font-size="17" fill="#AEBCC5" text-anchor="middle" font-weight="400">8,000</text>
+<path d="M804 146V474" stroke="#36444D" stroke-width="1"/>
+<text x="804" y="132" font-size="17" fill="#AEBCC5" text-anchor="middle" font-weight="400">10,000</text>
+<text x="59" y="192" font-size="22" fill="#F0F4F6" text-anchor="middle" font-weight="600">1</text>
+<text x="150" y="176" font-size="16" fill="#F4BF68" text-anchor="end" font-weight="600">CPU</text>
+<rect x="164" y="161" width="6.922" height="16" fill="#F4BF68"/>
+<text x="956" y="176" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">107.6</text>
+<text x="1064" y="176" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">108.7</text>
+<text x="150" y="208" font-size="16" fill="#62D8F4" text-anchor="end" font-weight="600">CUDA</text>
+<rect x="164" y="193" width="18.451" height="16" fill="#62D8F4"/>
+<text x="956" y="208" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">308.5</text>
+<text x="1064" y="208" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">268.1</text>
+<text x="59" y="274" font-size="22" fill="#F0F4F6" text-anchor="middle" font-weight="600">8</text>
+<path d="M35 228H1064" stroke="#273239"/>
+<text x="150" y="258" font-size="16" fill="#F4BF68" text-anchor="end" font-weight="600">CPU</text>
+<rect x="164" y="243" width="44.396" height="16" fill="#F4BF68"/>
+<text x="956" y="258" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">707.0</text>
+<text x="1064" y="258" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">680.4</text>
+<text x="150" y="290" font-size="16" fill="#62D8F4" text-anchor="end" font-weight="600">CUDA</text>
+<rect x="164" y="275" width="148.786" height="16" fill="#62D8F4"/>
+<text x="956" y="290" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">2,316.8</text>
+<text x="1064" y="290" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">2,332.8</text>
+<text x="59" y="356" font-size="22" fill="#F0F4F6" text-anchor="middle" font-weight="600">16</text>
+<path d="M35 310H1064" stroke="#273239"/>
+<text x="150" y="340" font-size="16" fill="#F4BF68" text-anchor="end" font-weight="600">CPU</text>
+<rect x="164" y="325" width="88.327" height="16" fill="#F4BF68"/>
+<text x="956" y="340" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">1,324.1</text>
+<text x="1064" y="340" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">1,436.1</text>
+<text x="150" y="372" font-size="16" fill="#62D8F4" text-anchor="end" font-weight="600">CUDA</text>
+<rect x="164" y="357" width="256.780" height="16" fill="#62D8F4"/>
+<text x="956" y="372" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">4,318.3</text>
+<text x="1064" y="372" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">3,706.1</text>
+<text x="59" y="438" font-size="22" fill="#F0F4F6" text-anchor="middle" font-weight="600">32</text>
+<path d="M35 392H1064" stroke="#273239"/>
+<text x="150" y="422" font-size="16" fill="#F4BF68" text-anchor="end" font-weight="600">CPU</text>
+<rect x="164" y="407" width="152.142" height="16" fill="#F4BF68"/>
+<text x="956" y="422" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">2,321.1</text>
+<text x="1064" y="422" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">2,433.4</text>
+<text x="150" y="454" font-size="16" fill="#62D8F4" text-anchor="end" font-weight="600">CUDA</text>
+<rect x="164" y="439" width="525.579" height="16" fill="#62D8F4"/>
+<text x="956" y="454" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">8,734.6</text>
+<text x="1064" y="454" font-size="19" fill="#F0F4F6" text-anchor="end" font-weight="500">7,689.8</text>
+<path d="M35 484H1064" stroke="#36444D"/>
+<text x="35" y="522" font-size="18" fill="#AEBCC5" text-anchor="start" font-weight="400">Sequences per second  ·  bars show the mean of both runs</text>
+<text x="1064" y="522" font-size="16" fill="#AEBCC5" text-anchor="end" font-weight="600">SYNAPSE    /    P1</text>
+</g></svg>

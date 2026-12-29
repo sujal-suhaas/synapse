@@ -24,6 +24,8 @@ The [Windows inventory](host-inventory.md) records capacity and tool availabilit
 
 The [frozen Phase 1 procedure](environment-protocol.md) specifies workload, seeds, stop conditions, comparison rules and duration before measurement. Keep all traces in ignored local storage.
 
+The [first laptop measurements](phase-1.md) include two timed sweeps per device at batches 1, 8, 16 and 32. The [reproduction instructions](../tutorials/local-setup.md#reproduce-the-synthetic-workload) describe profile selection, private traces and paired comparisons.
+
 For a repeatable microbenchmark start with 10 warm-up iterations, then five timed blocks of at least 30 iterations each, extending short blocks until timing noise is small. Record cold start separately. Synchronize device work before and after timed blocks. For file pipelines use three independent passes and label cache state. Never flush system caches unsafely. For sustained operation run the selected configuration for at least 10 minutes when safe and compare first and last stable intervals. A stopped trial is recorded with its partial duration.
 
 Sample host and device metrics roughly once a second when supported. Reset measured allocator peaks at trial boundaries. Record process-tree resident memory, system availability, GPU allocated/reserved and whole-device use separately. Compute throughput from total completed units divided by elapsed active seconds, p50/p95 latencies with sample counts, across-block spread, failures, thermal warnings and free-byte minimum. Averages can hide memory spikes.

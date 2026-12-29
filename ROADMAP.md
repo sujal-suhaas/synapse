@@ -2,7 +2,7 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**Current milestone** · The [read-only laptop inventory](docs/benchmarks/host-inventory.md) and [isolated runtime](docs/tutorials/local-setup.md) are available. The [CPU and GPU controls](docs/benchmarks/qualification.md) passed. A sustained benchmark comes next. There is no trained agent or published release.
+**Phase 1 complete** · The [read-only laptop inventory](docs/benchmarks/host-inventory.md) and [isolated runtime](docs/tutorials/local-setup.md) are available. The [CPU and GPU controls](docs/benchmarks/qualification.md) and [ten-minute GPU test](docs/benchmarks/phase-1.md) passed. The next planned milestone is recoverable local jobs in Phase 2. There is no trained agent or published release.
 
 | Proposed version | Phase | What becomes possible | Evidence needed |
 | --- | --- | --- | --- |

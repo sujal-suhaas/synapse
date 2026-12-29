@@ -1,6 +1,6 @@
 # Set up a local research environment
 
-Start at the repository root on Windows. Read the [safety policy](../../SECURITY.md) and [host inventory guide](../benchmarks/host-inventory.md). Use a trusted local checkout on a fixed drive. Keep the working directory out of synced folders. No game client, credentials or real data are needed.
+Start at the root of a [Phase 1 checkout](../../README.md#quick-start-for-this-checkout) on Windows. Read the [safety policy](../../SECURITY.md) and [host inventory guide](../benchmarks/host-inventory.md). Use a trusted local checkout on a fixed drive. Keep the working directory out of synced folders. No game client, credentials or real data are needed.
 
 ## Select this checkout and one device
 
@@ -89,6 +89,38 @@ Omit the last three commands for CPU-only use and run `.\.venv\Scripts\python.ex
 
 The setup reserves a conservative 1.5 GB for each new dev or CPU profile and 11 GB for a new CUDA profile. A current environment can be checked without charging a second install. The 15 GB category cap still applies to their combined measured footprint. After interruption check for a stopped installer and measure usage before releasing an outstanding hold. A checkout without an ownership marker is never overwritten automatically.
 
-### Removal
+## Reproduce the synthetic workload
+
+Run the [qualification check](../benchmarks/qualification.md) first. Read the [timing and stop rules](../benchmarks/environment-protocol.md). Use external power, preserve normal cooling and leave the device accessible. Run one command at a time. Each prints JSON and stores a private event trace under `.runtime/diagnostics/`. No training data, checkpoint or model is written.
+
+```powershell
+.\.venv-cpu\Scripts\synapse.exe benchmark --device cpu --mode pressure
+.\.venv-cuda\Scripts\synapse.exe benchmark --device cuda --mode pressure
+.\.venv-cpu\Scripts\synapse.exe benchmark --device cpu --mode sweep
+.\.venv-cpu\Scripts\synapse.exe benchmark --device cpu --mode sweep
+.\.venv-cuda\Scripts\synapse.exe benchmark --device cuda --mode sweep
+.\.venv-cuda\Scripts\synapse.exe benchmark --device cuda --mode sweep
+```
+
+The pressure exercise injects two refusals without filling memory. Its last step uses actual finite tensor operations. Each sweep covers four batch sizes in a fresh process. Read the `status` and `run_id` from each response. Put the two CPU and two CUDA **sweep** IDs into the PowerShell variables used below. Keep each pair in time order. Different IDs are required for each trial.
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/bench/compare.py --cpu $cpuA $cpuB --cuda $cudaA $cudaB
+```
+
+The reader checks timing totals, batch coverage, hardware, workload and lock digests and numerical agreement. It refuses duplicate or incomplete reports. The optional `--svg` flag prints a chart of the reviewed rates as UTF-8. Preserve the original reports and review the chart before sharing. The [reference measurements](../benchmarks/phase-1.md) belong to one host and cannot establish a result on another.
+
+### Sustained check
+
+Run the sustained command only after checking the current telemetry, available budget and explicit approval for the workload. The [selection rule](../benchmarks/environment-protocol.md#decision-rule) chose 32 on the reference laptop. Substitute the measured GPU batch if your result differs. After the run, assign its ID to `$stable` for the comparison.
+
+```powershell
+.\.venv-cuda\Scripts\synapse.exe benchmark --device cuda --mode sustained --batch 32
+.\.venv\Scripts\python.exe -B scripts/bench/compare.py --cpu $cpuA $cpuB --cuda $cudaA $cudaB --sustained $stable
+```
+
+The command takes at least ten minutes and exits 2 on a stopped or failed trial. Press Ctrl+C to request interruption. After a stop, review the last recorded stage, reason, elapsed time and completed steps. Never combine partial trials. A clean stop releases the reservation. After a hard kill, first verify the job has ended, inspect the incomplete private trace and reconcile recorded holds. The benchmark never silently lowers a batch, disables a thermal safeguard or changes power settings.
+
+## Removal
 
 Close the project processes and check for unfinished reservations. After verifying ownership, remove only the disposable environments, `.uv-cache/` and `.runtime/install/` from this checkout. Removing the cache requires downloading packages again. Keep the local selection, reservation book, reports and research files separate. No system uninstaller is needed.

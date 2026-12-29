@@ -32,6 +32,8 @@ Large binary dependencies, driver constraints, device-specific kernels and RNG d
 
 ## Consequences
 
+The [laptop measurements](../benchmarks/phase-1.md) support a batch of 32 for the fixed FP32 diagnostic. Both devices selected it across repeated sweeps and the GPU completed ten minutes within the specified limits. Keep the CPU reference. Do not transfer this choice to a training workload without measuring data movement, sampling, updates and recovery costs.
+
 Record exact wheel source, runtime, driver and profile. Require finite forward and backward checks, restore tests and measured memory before enabling mixed precision. Add vision and reinforcement packages only when their stages need them.
 
 ## Reconsideration criteria

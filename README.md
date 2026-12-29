@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 1 · Local environment.** The [Windows inventory](docs/benchmarks/host-inventory.md) is verified. The application, simulator, dataset and trained models are future work.
+> **Phase 1 · Local environment.** Run a [Windows inventory](docs/benchmarks/host-inventory.md), check the CPU and CUDA profiles, or inspect [measured laptop performance](docs/benchmarks/phase-1.md). The command center, simulator, replay dataset and trained models are future work.
 
 ## Why start with movement?
 
@@ -43,7 +43,7 @@ flowchart TD
     GPU -->|Metrics| Jobs
 ```
 
-One local application coordinates separate processes for expensive work. A job can keep running when its browser closes. Training has a verified checkpoint boundary. A new session checks the artifact, data version and next sample before continuing. A supervised recording must stop if consent or supervision is lost.
+In the proposed design, one local application will coordinate separate processes so a job can keep running when its browser closes. Training will resume only from a verified checkpoint after checking the artifact, data version and next sample. A supervised recording must stop if consent or supervision is lost.
 
 The learning pipeline separates complete replay evidence, the player's permitted observations, training targets and sealed evaluation truth. The planned command center lets a learner inspect one forecast without exposing the answer beforehand. Its layer inspector will show measured shapes and distributions. Its training controls will show requested and effective settings, checkpoint state and resource warnings.
 
@@ -51,7 +51,14 @@ Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen wo
 
 ## Quick start for this checkout
 
-Read the documentation directly. To check it locally, use Git and Python 3.12 from the repository root. The checks use the Python standard library. No package installation, game client, GPU or network connection is needed to run them.
+The default branch contains the foundation. For a new checkout with the Phase 1 tools, run these commands from the directory where you want to keep the project.
+
+```powershell
+git clone --branch feat/phase-1 --single-branch https://github.com/sujal-suhaas/synapse.git
+Set-Location synapse
+```
+
+To check the documentation locally, use Git and Python 3.12 from the repository root. The checks use the Python standard library. No package installation, game client, GPU or network connection is needed to run them.
 
 ```powershell
 python tools/check_docs.py
@@ -75,7 +82,17 @@ python -B -m src.synapse.core.provision dev
 
 The base CLI runs offline after setup. Use `--help` to see commands. The [optional CPU and CUDA profiles](docs/tutorials/local-setup.md#optional-tensor-profiles) passed a [15-value arithmetic and gradient check](docs/benchmarks/qualification.md) on the target laptop. No trained weights or private data are needed.
 
-### Preparing data and running training
+## What the laptop measured
+
+On a fixed synthetic 32-step workload at batch 32, the RTX 3050 Laptop GPU averaged **8,212 sequences/s** across two short runs. The Ryzen 5 7235HS averaged **2,377 sequences/s** using one intra-op thread.
+
+Over [ten minutes](docs/benchmarks/phase-1.md#ten-minutes-at-batch-32), the GPU averaged **7,994 sequences/s** and peaked at **72 °C**. These measurements cover forward and backward computation on resident inputs. A training pipeline would also have to read data, update parameters and write checkpoints.
+
+![CPU and CUDA throughput for four synthetic batch sizes](docs/benchmarks/throughput.svg)
+
+[View exact measurements and limitations](docs/benchmarks/phase-1.md) · [Reproduce the benchmark](docs/tutorials/local-setup.md#reproduce-the-synthetic-workload)
+
+## Preparing data and running training
 
 Importer and training commands are future work. Keep demos, private recordings, consent records, credentials and weights out of this repository. A source must allow the intended operation. In particular, [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.
 

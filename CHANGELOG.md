@@ -6,6 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Measured CPU and GPU throughput](docs/benchmarks/phase-1.md), a ten-minute stability record and a reproducible SVG chart derived from paired sweeps.
 - A [bounded synthetic workload](docs/benchmarks/environment-protocol.md), explicit pressure checks, private telemetry and repeat comparison for Phase 1.
 - Separate PyTorch CPU and CUDA environments, exact wheel and index checks, and a verified [arithmetic and autograd comparison](docs/benchmarks/qualification.md).
 - A locked CPython 3.12.16 environment, offline CPU diagnostic CLI and clean-install checks with deliberate manifest drift.
@@ -20,7 +21,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Changed
 
-- The owner approved Phase 1. Its first task is a read-only Windows inventory.
+- Completed the authorized Phase 1 environment work on a separate branch. The [local setup guide](docs/tutorials/local-setup.md) covers inventory, offline checks and diagnostic runs.
 - Published the reviewed foundation on GitHub with private vulnerability reporting enabled and no software license or release tag.
 - The proposed professional-data path requires documented permission for each use. Development can use synthetic fixtures while access is unresolved.
 
@@ -31,6 +32,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Fixed
 
+- The comparison rejects inconsistent completion stages, worker settings, total steps and block order before summarizing private results.
 - The lock regression test now changes a direct dependency so the clean environment and the manifest require different packages.
 - The host report checks 64-bit dedicated memory against vendor readings. The target adapter's legacy counter understated capacity.
 - The documentation validator now resolves code links without inspecting private configuration.
@@ -46,4 +48,4 @@ Nothing in this foundation.
 
 ### Known limitations
 
-Hardware verification and the project environment begin in Phase 1. There is no licensed professional cohort, trained model, runtime release or distribution license.
+The hardware results cover a synthetic FP32 workload on one laptop. CPU temperature was unavailable. There is no licensed professional cohort, trained model, runtime release or distribution license.
