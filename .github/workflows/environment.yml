@@ -37,8 +37,8 @@ jobs:
           .venv/bin/python tools/check_lock.py
       - name: Lint, types and CPU tests
         run: |
-          .venv/bin/ruff check src tests tools/check_lock.py
-          .venv/bin/ruff format --check src tests tools/check_lock.py
+          .venv/bin/ruff check src tests scripts/bench tools/check_lock.py
+          .venv/bin/ruff format --check src tests scripts/bench tools/check_lock.py
           .venv/bin/mypy src/synapse
           .venv/bin/python -m pytest -q
           .venv/bin/synapse doctor

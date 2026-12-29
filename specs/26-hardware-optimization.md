@@ -18,6 +18,10 @@ Record the attempted shape, device context, peaks, step and last committed state
 
 If the run explicitly permits adaptive recovery, halve the microbatch to at least one, adjust accumulation to preserve effective batch where possible, reweight partial batches correctly and log old/new settings and potential numerical differences. Notify the operator. If the effective batch changes, require a reviewed fork. Cap at two smaller attempts per failing configuration lineage, then fail visibly. Never silently change architecture, precision or device.
 
+## Phase 1 diagnostic
+
+The [fixed protocol](../docs/benchmarks/environment-protocol.md) isolates calculations on resident synthetic inputs. Use the [review tool](../scripts/bench/compare.py) to compare independent trials and check checksums. Real timed trials stop on pressure and do not retry. The labelled pressure exercise injects two refusals and caps retries at two. No training checkpoint or retry behavior for model updates is implied.
+
 ## Conditional improvements
 
 Compare mixed precision only with finite-gradient and accuracy parity tests. Use activation checkpointing only when the memory saving justifies extra compute. Evaluate cached embeddings, quantization and headless simulation on separate workloads. Preserve a simple fallback. Verify simulated memory pressure, exhausted retries, unsupported sensors, cancellation, sustained thermals and clean resumption. Report throughput with stability and variance.

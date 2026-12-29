@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "seed": 17,
+  "steps": 32,
+  "channels": 16,
+  "projection": 32,
+  "hidden": 64,
+  "batches": [1, 8, 16, 32],
+  "warmup": 10,
+  "blocks": 5,
+  "minimum_steps": 30,
+  "minimum_block_seconds": 0.5,
+  "sample_seconds": 1.0,
+  "sustained_seconds": 600,
+  "temperature_stop_c": 80,
+  "recovery_attempts": 2
+}

@@ -62,7 +62,22 @@ def main(argv: list[str] | None = None) -> int:
         "qualify", help="test optional tensor arithmetic and gradients"
     )
     qualify_cmd.add_argument("--device", choices=("cpu", "cuda"), required=True)
+    bench_cmd = commands.add_parser("benchmark", help="time a bounded synthetic workload")
+    bench_cmd.add_argument("--device", choices=("cpu", "cuda"), required=True)
+    bench_cmd.add_argument("--mode", choices=("sweep", "pressure", "sustained"), default="sweep")
+    bench_cmd.add_argument(
+        "--batch",
+        type=int,
+        choices=(1, 8, 16, 32),
+        help="required only in sustained mode (600 seconds)",
+    )
     args = parser.parse_args(argv)
+    if args.command == "benchmark":
+        from synapse.monitoring.benchmark import benchmark
+
+        status, report = benchmark(Path.cwd(), args.device, args.mode, args.batch)
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return status
     if args.command == "qualify":
         from synapse.monitoring.qualification import qualify
 

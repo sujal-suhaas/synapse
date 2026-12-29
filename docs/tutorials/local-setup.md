@@ -65,8 +65,8 @@ The base CLI uses only the standard library. Its CPU check verifies the interpre
 ```powershell
 python -B -m src.synapse.core.provision dev --offline
 .\.venv\Scripts\python.exe -B tools/check_lock.py
-.\.venv\Scripts\ruff.exe check src tests tools/check_lock.py
-.\.venv\Scripts\ruff.exe format --check src tests tools/check_lock.py
+.\.venv\Scripts\ruff.exe check src tests scripts/bench tools/check_lock.py
+.\.venv\Scripts\ruff.exe format --check src tests scripts/bench tools/check_lock.py
 .\.venv\Scripts\mypy.exe src/synapse
 .\.venv\Scripts\python.exe -B -m pytest -q
 ```

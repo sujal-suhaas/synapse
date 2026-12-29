@@ -6,7 +6,7 @@
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-29 · v0.1.0 environment target, unreleased · P1-M02 completed · P1-M03 ready.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
+**2026-12-29 · v0.1.0 environment target, unreleased · P1-M02 completed · P1-M03 in progress.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
 
 ## B. Environment information
 
@@ -20,7 +20,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S008 · Codex, sole owner · P1-M02-T002 complete · `feat/phase-1`. The owner approved isolated installations and synthetic checks including a ten-minute stability test. All three environments are present and the installer released its hold. The 15 GB dependency budget covers the three project environments, interpreter and shared cache. Next is P1-M03-T001. No model training or release work.
+S009 · Codex, sole owner · P1-M03-T001 · `feat/phase-1` based on `ee65eb9`. The owner approved isolated installations and the synthetic checks including a ten-minute stability test. Work covers `configs/hardware/`, `src/synapse/monitoring/`, CLI, `scripts/bench/`, synthetic tests, benchmark and setup notes, specs, plan, ledger, public documentation and journal. Next checkpoint is repeated CPU and GPU sweeps with safety and recovery tests before a bounded sustained run. All three environments are present and the installer released its hold. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -54,7 +54,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). K
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M03-T001 · P1-M03 | 4 · M · READY | P1-M02-T002 complete and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
+| P1-M03-T001 · P1-M03 | 4 · M · TESTING | P1-M02-T002 complete and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
 
 ## F. Important architectural decisions
 
@@ -115,6 +115,8 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 4. Repeat the [local fit, lock, development and tensor tests](docs/tutorials/local-setup.md). Reserve P1-M03-T001. Review specs 03, 26, 27, 28 and 29, then inspect `src/synapse/monitoring/`, `scripts/bench/`, the profile and the [benchmark protocol](docs/benchmarks/README.md). Require safe telemetry, repeated sweeps and a sustained pass. Keep raw traces private.
 
 ## K. Session history
+
+**Active verification · S009 · 2026-12-29 · Codex · P1-M03-T001 · feat/phase-1.** `feat: add bounded CPU and GPU diagnostics with pressure guards` fixes the [protocol](docs/benchmarks/environment-protocol.md) before the timed runs. Ran `synapse.exe benchmark --device cpu --mode pressure` and the equivalent CUDA command from their matching profiles. Both injected two synthetic refusals, then passed the actual batch-eight step. The [hosted qualification branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52496588279) passed. Sweeps and stability pending.
 
 - **S001 · 2026-12-28 · Codex · P0 · pre-Git.** Began in an empty directory. Created the ledger first, agent procedure, preserved brief, feasibility notes, specifications, plan and diagrams. Three contributors split command center, service contracts and validator work. Initial 12 tests passed. Public files and integration remained pending after interruption. Integrated in the foundation root commit.
 - **S002 · 2026-12-29 · Codex · P0 · pre-Git to main.** Resumed with original reviewers. Corrected timing, holdout, self-play, control and validator gaps. Added decisions, public pages, templates, workflow and journal. Reviewed 17 diagrams and 18 passing tests. All agent work ended. No commit at interruption. Integrated in the foundation root commit.

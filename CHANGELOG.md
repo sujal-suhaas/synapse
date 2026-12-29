@@ -6,6 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- A [bounded synthetic workload](docs/benchmarks/environment-protocol.md), explicit pressure checks, private telemetry and repeat comparison for Phase 1.
 - Separate PyTorch CPU and CUDA environments, exact wheel and index checks, and a verified [arithmetic and autograd comparison](docs/benchmarks/qualification.md).
 - A locked CPython 3.12.16 environment, offline CPU diagnostic CLI and clean-install checks with deliberate manifest drift.
 - A [read-only Windows host report](docs/benchmarks/host-inventory.md) with device selection, optional sensor handling and inventory tests.

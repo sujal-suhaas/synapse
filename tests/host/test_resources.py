@@ -149,6 +149,16 @@ class ResourceTests(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "unknown"):
             reopened.release(next_token)
 
+    @patch.object(Reservations, "_free", return_value=300 * GB)
+    def test_exclusive_diagnostic(self, _free: object) -> None:
+        book = Reservations(self.root, self.profile)
+        first, _ = book.reserve(Request("temporary", 4096), exclusive=True)
+        with self.assertRaisesRegex(Refused, "already reserved"):
+            book.reserve(Request("temporary", 4096), exclusive=True)
+        book.release(first)
+        second, _ = book.reserve(Request("temporary", 4096), exclusive=True)
+        book.release(second)
+
     def test_existing_bytes_and_hardlinks(self) -> None:
         folder = self.root / ".venv"
         folder.mkdir()

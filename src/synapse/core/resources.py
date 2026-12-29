@@ -242,12 +242,14 @@ class Reservations:
         except (OSError, sqlite3.Error):
             raise Refused("reservation book unavailable or busy") from None
 
-    def reserve(self, request: Request) -> tuple[str, Decision]:
+    def reserve(self, request: Request, *, exclusive: bool = False) -> tuple[str, Decision]:
         # Reject statically unsafe requests even before creating a reservation book.
         assess(self.profile, request, free=self._free(), used=0, held={})
         token = uuid4().hex
         with self._writer() as conn:
             held = dict(conn.execute("SELECT category, SUM(peak) FROM holds GROUP BY category"))
+            if exclusive and request.category in held:
+                raise Refused("category already reserved")
             used = usage(self.root, request.category)
             decision = assess(self.profile, request, free=self._free(), used=used, held=held)
             conn.execute(

@@ -508,7 +508,7 @@ Determine whether an approved Windows wheel actually runs on the selected adapte
 
 Select a safe starting workload from repeatable measurements.
 
-- **Status** READY
+- **Status** TESTING
 - **Depends on** P1-M02-T002
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/monitoring/, scripts/bench/, configs/hardware/, docs/benchmarks/
