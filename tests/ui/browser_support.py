@@ -20,7 +20,8 @@ class LocalService:
         self.process = process
         assert process.stdout
         self.origin = process.stdout.readline().strip()
-        assert re.fullmatch(r"http://127\.0\.0\.1:\d+", self.origin)
+        if not re.fullmatch(r"http://127\.0\.0\.1:\d+", self.origin):
+            raise RuntimeError("No local test service. Check the preflight and storage budget.")
 
     def pair(self, page: Page, path: str = "/") -> None:
         page.goto(self.origin + path)
@@ -36,10 +37,13 @@ class LocalService:
 
 
 @contextmanager
-def server() -> Iterator[LocalService]:
+def server(*, timed: bool = False) -> Iterator[LocalService]:
     profile = ".venv/Scripts/python.exe" if sys.platform == "win32" else ".venv/bin/python"
+    args = [str(ROOT / profile), "-B", str(Path(__file__).with_name("serve_console.py"))]
+    if timed:
+        args.append("--timed")
     with subprocess.Popen(
-        [str(ROOT / profile), "-B", str(Path(__file__).with_name("serve_console.py"))],
+        args,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         text=True,
@@ -56,7 +60,8 @@ def server() -> Iterator[LocalService]:
                 proc.terminate()
                 proc.wait(timeout=10)
                 raise
-            assert result == 0, "Test service failed to exit cleanly"
+            if result and sys.exc_info()[0] is None:
+                raise RuntimeError("Test service failed to exit cleanly")
 
 
 @contextmanager

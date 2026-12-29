@@ -2,29 +2,41 @@ import { createRoot } from "react-dom/client";
 import { Pairing } from "./Pairing";
 import { Shell, Unavailable } from "./Shell";
 import { useConsole } from "./connection";
-import { Jobs } from "./operations/Jobs";
+import { Jobs, type Workspace } from "./operations/Jobs";
 import { Settings } from "./operations/Settings";
-import { Overview, Project } from "./operations/Home";
+import { Storage } from "./operations/Storage";
+import { Project } from "./operations/Home";
+import { Alerts, Overview, HardwareView } from "./operations/Hardware";
+import { useHardware } from "./operations/data";
 import "./base.css";
 import "./operations/operations.css";
+import "./operations/monitor.css";
+import "./operations/inventory.css";
 
 function App() {
   const service = useConsole();
   const info = service.snapshot;
   if (!info || !service.session) return <Pairing service={service} />;
-  const workspace = { service, info };
+  return <Dashboard service={service} info={info} />;
+}
+function Dashboard(workspace: Workspace) {
+  const readings = useHardware(workspace.service.state === "connected");
   return (
-    <Shell {...workspace}>
+    <Shell {...workspace} notices={<Alerts info={workspace.info} readings={readings} />}>
       {(route) => {
         switch (route.path) {
           case "/":
-            return <Overview {...workspace} />;
+            return <Overview {...workspace} readings={readings} />;
+          case "/hardware":
+            return <HardwareView {...workspace} readings={readings} />;
           case "/jobs":
             return <Jobs {...workspace} />;
           case "/settings":
             return <Settings {...workspace} />;
+          case "/storage":
+            return <Storage {...workspace} />;
           case "/project":
-            return <Project />;
+            return <Project {...workspace} />;
           default:
             return <Unavailable route={route} />;
         }

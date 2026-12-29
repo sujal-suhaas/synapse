@@ -12,6 +12,14 @@ Quick, standard and extended jobs contain 24, 60 and 120 blocks. A worker waits 
 - **Stop** is terminal. An accepted stop wins a race with publication. A retry creates a new job linked to the stopped or failed one.
 - **Disconnect** leaves the worker running. Closing the local service can leave a job `INTERRUPTED`. Reopen, review the last confirmed block, then explicitly resume or stop it. A missed heartbeat is a warning. A live worker still owns its slot.
 
+## When dispatch is on hold
+
+Check the banner, **Hardware** and the job's saved block. A queued job waits without a reservation until the monitor has a recent RAM reading and the scheduler can claim the CPU slot. If the monitor goes stale or loses the available-memory counter, the worker pauses at a block boundary. The laptop profile also pauses after two available RAM readings below 4 GB. A missing GPU selection or CPU temperature alone does not suspend a CPU check.
+
+An active driver thermal slowdown or hardware power brake is enough to pause. Let the machine cool or resolve the power issue. The previous warning must explicitly clear in a subsequent driver reading. A missing reading cannot clear it. Preserve the laptop's automatic protections. Editing alert thresholds has no effect on admission.
+
+Wait for the job to reach `PAUSED` and the warning to clear. Resume explicitly to continue from its saved prefix. A different queued job can claim the released slot when resources recover. A confirmed stop takes precedence over a simultaneous pause. If the job reports a storage issue, inspect **Storage** and all outstanding holds before retrying. A fall below the recovery reserve during a block can leave the job `INTERRUPTED`.
+
 ## Catalog and file recovery
 
 [Schema 1](../../src/synapse/storage/schema.py) extends the original SQLite reservation book. A new install has no prior state. An existing version-zero book must have no outstanding holds and gets a consistent snapshot before the upgrade. The migration checks schema identity, integrity and foreign keys in a rollback-journal transaction. Newer unknown versions are refused. Preserve both the source and the snapshot if the upgrade fails.

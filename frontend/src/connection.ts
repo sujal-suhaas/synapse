@@ -101,7 +101,7 @@ export function useConsole() {
       const data = await ask<Snapshot>("/snapshot");
       if (!active || id !== ticket) return;
       if (data.schema !== 1) throw new ApiError(409, "This service needs a newer browser build.");
-      cursor = data.event_cursor;
+      if (socket?.readyState !== WebSocket.OPEN) cursor = data.event_cursor;
       setSnapshot(data);
     };
     const pull = async () => {
@@ -157,7 +157,10 @@ export function useConsole() {
               disconnected(new Error());
               return;
             }
-            if (next !== cursor) void pull();
+            if (next !== cursor) {
+              cursor = next;
+              void pull();
+            }
           } catch {
             disconnected(new Error());
           }

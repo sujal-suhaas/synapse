@@ -34,6 +34,12 @@ A second toolchain, stale event handling, graphics accessibility and the local w
 
 Keep client-side data bounded. Render labels and tables alongside charts. Require a validated server receipt for expensive actions. The [Windows browser check](../../tests/ui/verify_console.py) exercised both laptop sizes and narrow reflow, focus restoration, a stale edit and a running worker through tab closure. [Reproduce the build](../tutorials/command-center.md). The production bundle is disposable. No screenshots or browser state belong in Git.
 
+## Live data · 2026-12-30
+
+Keep job changes in the durable event stream. Advancing the stream cursor when an HTTP response arrives can skip an event still in transit. Use separate cursors while connected and take a fresh snapshot after a gap. Sensor frames are replaceable, so the client requests only new frames from a 300-reading buffer. Persisting them alongside job changes would grow the catalog even with no jobs. Keep storage and project reads on demand and show the age of each source.
+
+The timeline uses SVG geometry for irregular sample times, a native range control for keyboard inspection and a table for direct lookup. Revisit the renderer if [dense-history measurements](../benchmarks/console-protocol.md) exceed the interaction budget. Keep service time and browser feedback separate.
+
 ## Reconsideration criteria
 
 Revisit rendering choices if interaction latency misses the proposed budget after profiling, or if a simpler shell meets the same inspection and recovery needs.

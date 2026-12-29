@@ -11,7 +11,7 @@ from uuid import uuid4
 
 Object = dict[str, Any]
 PRESETS = {"quick": 24, "standard": 60, "extended": 120}
-DEFAULTS = {
+DEFAULTS: Object = {
     "default_preset": "quick",
     "sample_seconds": 2,
     "temperature_alert_c": 75,

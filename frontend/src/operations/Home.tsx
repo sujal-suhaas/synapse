@@ -1,26 +1,16 @@
-import { ChevronRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronRight,
+  CircleCheck,
+  CircleDashed,
+  GitCommitHorizontal,
+} from "lucide-react";
+import { useProject, type Tracker, type Task } from "./data";
+import type { Workspace } from "./Jobs";
+import { sentence, when } from "../model";
+import { FeedStatus } from "./FeedStatus";
 import { PageTitle } from "../components";
 import { routes } from "../navigation";
-import { when } from "../model";
-import { Start } from "./Controls";
-import { Activity, Current, type Workspace } from "./Jobs";
-
-export function Overview({ info, service }: Workspace) {
-  return (
-    <>
-      <PageTitle
-        title="Overview"
-        description={`Local diagnostics · Snapshot at ${when(info.system.observed_at)}`}
-      >
-        <Start service={service} />
-      </PageTitle>
-      <div className="overview-grid">
-        <Current info={info} service={service} />
-        <Activity info={info} />
-      </div>
-    </>
-  );
-}
 
 export function Roadmap() {
   return (
@@ -44,11 +34,202 @@ export function Roadmap() {
   );
 }
 
-export function Project() {
+const phases = [
+  "Project foundation",
+  "Local environment",
+  "Command center foundation",
+  "Demo intake",
+  "Demo parsing and visualization",
+  "Dataset engineering",
+  "First neural network",
+  "Training command center",
+  "Advanced imitation",
+  "Original simulation",
+  "Reinforcement learning",
+  "Self-play",
+  "Computer vision",
+  "Multi-agent intelligence",
+  "Offline evaluation",
+  "Long-term research",
+];
+const issues = {
+  K01: "No permission for professional training data is recorded. Stay with generated paths until a source is approved.",
+  K05: "The laptop qualification covers the measured Phase 1 workload. Each new workload needs a separate resource check.",
+  K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
+};
+const repo = "https://github.com/sujal-suhaas/synapse";
+const branch = `${repo}/blob/feat/phase-2/`;
+const evidence = [
+  ["P2-M01-T001", "SQLite and durable jobs", "docs/decisions/ADR-006-sqlite-metadata-storage.md"],
+  ["P2-M01-T002", "Local API and session recovery", "docs/api/local-v1.md"],
+  ["P2-M02-T001", "Browser interface decision", "docs/decisions/ADR-005-react-command-center.md"],
+  ["P2-M02-T002", "Operating the console", "docs/tutorials/command-center.md"],
+  ["P1-M03-T001", "Why time ten minutes?", "docs/devlogs/003-batch-size.md"],
+] as const;
+const reviewed: Record<string, string> = {
+  "9708b8bdaf671112052cc8ac08eb5d4a0a7133dd": "P2-M02-T001 · Browser shell",
+  "43a882a6d1e58fc0caefcaa8c7dd8dc73a9d1b79": "P2-M01-T002 · Local sessions",
+  "1d9d92eca6ab86550a3868b2195d436429d7fe78": "P2-M01-T001 · Recoverable jobs",
+  "6f5bf3fa78e78efd5da59a6eb513b85b5eceb062": "P1-M03-T001 · Laptop measurements",
+};
+
+function Tasks({ items }: { items: Task[] }) {
+  return (
+    <ul className="task-list">
+      {items.map((task) => {
+        const Icon = task.status === "COMPLETED" ? CircleCheck : CircleDashed;
+        return (
+          <li key={task.id} data-done={task.status === "COMPLETED"}>
+            <Icon size={16} aria-hidden />
+            <code>{task.id}</code>
+            <span>{task.title}</span>
+            <small>{sentence(task.status)}</small>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Milestones({ data }: { data: Tracker }) {
+  const current = data.tasks.filter((task) => task.id.startsWith("P2-"));
+  const done = current.filter((task) => task.status === "COMPLETED").length;
+  const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
+  const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
+  return (
+    <section className="panel pad milestones">
+      <div className="between">
+        <h2>Phase 2 · Command center</h2>
+        {current.length > 0 && (
+          <small>
+            {done} of {current.length} complete
+          </small>
+        )}
+      </div>
+      {!current.length ? (
+        <p className="warning subline">
+          The local plan is missing or differs from its reviewed structure. Check
+          IMPLEMENTATION_PLAN.md.
+        </p>
+      ) : (
+        <>
+          <Tasks items={current} />
+          {pending && (
+            <p className="next">
+              Next open task · <strong>{pending.id}</strong> · {pending.title}
+            </p>
+          )}
+          <details className="all-phases">
+            <summary>
+              Full plan · {total} of {data.tasks.length} tasks complete
+            </summary>
+            {phases.map((name, index) => {
+              const tasks = data.tasks.filter((t) => t.id.startsWith(`P${index}-`));
+              return (
+                <details key={name}>
+                  <summary>
+                    Phase {index} · {name}
+                  </summary>
+                  <Tasks items={tasks} />
+                </details>
+              );
+            })}
+          </details>
+        </>
+      )}
+    </section>
+  );
+}
+
+function Sources({ data }: { data: Tracker }) {
+  return (
+    <section className="panel pad sources">
+      <h2>Source revision</h2>
+      {data.revisions[0] && (
+        <div className="revision">
+          <GitCommitHorizontal size={19} />
+          <code>{data.revisions[0].slice(0, 12)}</code>
+        </div>
+      )}
+      <p>
+        {data.source === "matched"
+          ? "The local plan and ledger match this commit."
+          : data.source === "local_edits"
+            ? "Local edits differ from this commit. Statuses reflect the reviewed fields in the working files."
+            : "Git metadata or public documents could not be verified."}
+      </p>
+      {data.source !== "matched" && (
+        <p className="hint">
+          Last verified reference · <code>{data.last_verified.slice(0, 12)}</code>
+        </p>
+      )}
+      <h3>Reviewed commits</h3>
+      {data.revisions
+        .filter((id) => id in reviewed)
+        .map((id) => (
+          <a key={id} href={`${repo}/commit/${id}`} target="_blank" rel="noreferrer">
+            <code>{id.slice(0, 7)}</code>
+            {reviewed[id]}
+            <ArrowUpRight size={15} />
+          </a>
+        ))}
+      {!data.revisions.some((id) => id in reviewed) && (
+        <p className="hint">No recent commit matches the public reference list.</p>
+      )}
+      <h3>Decisions and journal</h3>
+      {evidence.map(([task, name, doc]) => (
+        <a key={doc} href={branch + doc} target="_blank" rel="noreferrer">
+          <span>
+            <small>{task}</small>
+            {name}
+          </span>
+          <ArrowUpRight size={15} />
+        </a>
+      ))}
+      <p className="hint">These references open the public repository on GitHub.</p>
+    </section>
+  );
+}
+
+export function Project({ service }: Workspace) {
+  const feed = useProject(service.state === "connected");
+  const data = feed.data;
   return (
     <>
-      <PageTitle title="Project" description="Offline movement research and its prerequisites." />
-      <Roadmap />
+      <PageTitle
+        title="Project"
+        description={
+          data
+            ? `Development tracker · Last checked at ${when(data.observed_at)}`
+            : "Development tracker"
+        }
+      />
+      <FeedStatus feed={feed} title="Project tracker" />
+      <div className="tracker-grid">
+        <div className="stack">
+          {data && (
+            <>
+              <Milestones data={data} />
+              <section className="panel pad">
+                <h2>Known issues and decisions</h2>
+                {!data.ledger_complete && (
+                  <p className="warning">The public issue list is incomplete. Review state.md.</p>
+                )}
+                <dl className="issues">
+                  {data.issues.map((id) => (
+                    <div key={id}>
+                      <dt>{id}</dt>
+                      <dd>{issues[id]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            </>
+          )}
+          <Roadmap />
+        </div>
+        {data && <Sources data={data} />}
+      </div>
     </>
   );
 }

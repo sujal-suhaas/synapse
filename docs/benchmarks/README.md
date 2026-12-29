@@ -14,7 +14,7 @@ The [Windows inventory](host-inventory.md) records capacity and tool availabilit
 | Phase | Workload | Measurement and control |
 | --- | --- | --- |
 | P1 | Generated 32-step, 16-channel batches. A small projection and recurrent-shaped diagnostic with no real data or saved model. | CPU then eligible GPU. Try batch 1, 8, 16 and 32 within admission. Time forward and a disposable backward step separately. Compare precision only after FP32 passes. |
-| P2 | Synthetic job, local API and browser under telemetry load | p50/p95 snapshot response, keyboard or selection feedback, event lag, dropped points and replay after reconnect. |
+| P2 | [Synthetic jobs, local API and browser under telemetry load](console-protocol.md) | p50/p95 snapshot response, keyboard or selection feedback, event lag, dropped points and replay after reconnect. |
 | P4–P5 | One authorized replay, then the authorized pilot | Cold/warm parse s, records/s, bytes per player-minute, quality yield, peak working set and temporary space. Scan bounded batches across shard edges. |
 | P6 | Same frozen model, batch profile and sample ordering | Examples/s, step latency, data wait, transfer, validation, checkpoint write/verify and restart time. Compare batch-one inference separately. |
 | P9–P11 | Fixed seeded headless episodes | Steps/s, episodes/s and p95 decision time at 1, 2, 4, 8 and conditionally 16 environments. Include startup cost and replay agreement. |

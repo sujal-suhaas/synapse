@@ -1,0 +1,249 @@
+.capacity,
+.tracker-grid,
+.task-list li,
+.issues > div {
+  display: grid;
+  gap: var(--gap);
+}
+.capacity {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: 22px 18px;
+}
+.capacity small,
+.capacity strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.capacity strong {
+  font-size: clamp(17px, 1.5vw, 24px);
+  letter-spacing: -0.4px;
+  margin-top: 4px;
+}
+.capacity > div:first-child strong {
+  color: var(--accent);
+}
+.volume meter {
+  height: 10px;
+  margin: 8px 0;
+}
+.volume meter::-webkit-meter-bar {
+  height: 10px;
+}
+.reserve-context,
+.quota,
+.byte-switch,
+.revision,
+.sources a,
+.task-list li {
+  align-items: center;
+}
+.reserve-context,
+.quota,
+.byte-switch,
+.revision,
+.sources a {
+  display: flex;
+  gap: 10px;
+}
+.reserve-context {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--healthy);
+}
+.reserve-context p {
+  max-width: none;
+}
+.byte-switch {
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  min-height: 36px;
+}
+.byte-switch input {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+}
+.scroll-table {
+  overflow: auto;
+  margin-block: 14px;
+}
+.categories th,
+.categories td {
+  padding-block: 10px;
+}
+.categories th[scope="row"] {
+  color: var(--text);
+  font-weight: 500;
+}
+.categories tbody tr:last-child > * {
+  border: 0;
+}
+.categories tbody tr:hover > * {
+  background: var(--hover);
+}
+.quota {
+  justify-content: flex-end;
+  font-family: var(--mono);
+  font-size: 13px;
+  display: grid;
+  grid-template-columns: minmax(52px, 130px) 64px;
+}
+.quota meter {
+  margin: 0;
+}
+.estimate p {
+  margin-top: 10px;
+  max-width: 95ch;
+}
+.tracker-grid {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 30%);
+}
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+.task-list li {
+  grid-template-columns: 18px max-content minmax(0, 1fr) max-content;
+  gap: 10px;
+  border-top: 1px solid var(--faint);
+  min-height: 48px;
+  padding-block: 8px;
+}
+.task-list code,
+.task-list svg,
+.issues dt {
+  color: var(--sub);
+  font: 13px var(--mono);
+}
+.task-list li[data-done="true"] svg,
+.task-list li[data-done="true"] small {
+  color: var(--healthy);
+}
+.milestones .next {
+  padding-top: 16px;
+  border-top: 1px solid var(--faint);
+}
+.all-phases {
+  margin-top: 12px;
+}
+.all-phases details {
+  padding: 6px 0 6px 16px;
+}
+.all-phases summary {
+  font-size: 14px;
+}
+.all-phases details summary {
+  color: var(--text);
+  font-weight: 500;
+}
+.issues {
+  margin-top: 14px;
+}
+.issues > div {
+  grid-template-columns: max-content minmax(0, 1fr);
+  padding-block: 12px 6px;
+  border-top: 1px solid var(--faint);
+  gap: 16px;
+}
+.issues > div + div {
+  margin-top: 6px;
+}
+.issues dt {
+  padding-top: 3px;
+  color: var(--warn);
+}
+.issues dd {
+  color: var(--sub);
+}
+.revision {
+  color: var(--accent);
+  margin-block: 14px 6px;
+}
+.sources p {
+  font-size: 13px;
+  margin-block: 8px;
+}
+.sources h3 {
+  margin-top: 26px;
+  padding-bottom: 10px;
+}
+.sources a {
+  padding-block: 10px;
+  border-top: 1px solid var(--faint);
+  font-size: 13px;
+  color: var(--text);
+}
+.sources a svg {
+  color: var(--accent);
+  margin-left: auto;
+}
+.sources a small,
+.sources a code {
+  display: block;
+  color: var(--sub);
+}
+.sources a small {
+  margin-bottom: 3px;
+}
+.sources a:hover {
+  color: var(--accent);
+}
+.tracker-grid .roadmap a {
+  gap: 8px;
+}
+@media (max-width: 1220px) {
+  .tracker-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .capacity {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .task-list li {
+    grid-template-columns: 18px minmax(0, 1fr) max-content;
+    row-gap: 4px;
+    padding-block: 12px;
+  }
+  .task-list li > span {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .task-list li > small {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .capacity {
+    gap: 16px;
+  }
+  .categories th,
+  .categories td {
+    padding: 8px;
+  }
+  .categories .between {
+    gap: 0;
+  }
+  .reserve-context {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 410px) {
+  .all-phases details {
+    padding-left: 4px;
+  }
+  .task-list li {
+    column-gap: 6px;
+  }
+  .task-list code,
+  .task-list li small {
+    font-size: 12px;
+  }
+  .capacity > div small {
+    min-height: 36px;
+  }
+}

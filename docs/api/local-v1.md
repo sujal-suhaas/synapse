@@ -24,8 +24,25 @@ All operations use `/api/v1`. The generated contract is authoritative for fields
 | `POST /jobs/{id}/commands` | Accept a single supported `action` from pause, resume, stop and retry. The returned revision acknowledges the request. Wait for confirmation before assuming the transition is finished. |
 | `GET /settings`, `PATCH /settings` | Read the ETag and preferences or change only the allowed fields. Sensor alerts never change vendor controls. |
 | `GET /logs`, `GET /events` | Read bounded, allowlisted activity or replay durable updates. Filter logs by `job_id`. No process output or raw request bodies are exposed. |
+| `GET /hardware` | Return timestamped host and selected GPU counters, unavailable reasons, age, scheduler hold and a sequence for incremental reads. |
+| `GET /storage` | Return current space, active reservations, recovery limits and a bounded inventory of the seven managed categories. Read only. |
+| `GET /project` | Project public task fields, issue codes and up to six local revision IDs. No caller-specified file, ref or command. |
 
 Include `X-Synapse-CSRF` on every authenticated POST and PATCH. Resource mutations also need an `Idempotency-Key` of 16–96 letters, digits, hyphens or underscores. Use a fresh random key per intent. Actions and preference changes require `If-Match` with the exact strong revision ETag from the addressed resource. A repeat with an identical request returns the original receipt even after progress. A different request reusing a key receives 409. A stale revision receives 412 with `current_revision`. Refresh, review and issue a new command deliberately. An accepted retry of a terminal job creates a linked job. See [worker recovery](../tutorials/job-recovery.md).
+
+## Read operating data
+
+The three operating views require pairing. Each has its own `observed_at`. They are sampled independently from the transactional job snapshot. Keep their timestamps when presenting an older value or reporting a fault.
+
+**Hardware.** Start with `/hardware?after=0&limit=300`. The service keeps the newest 300 frames in memory, in increasing sequence order. Poll with the returned `sequence` as `after`. The default limit is 300 and the valid range is 1–300. On `reset` replace the local window. A cursor ahead of the producer or too far behind the requested window cannot be continued. Clear history on a new service session. These sequence numbers are independent of the catalog event cursor.
+
+Each frame includes UTC `recorded_at` and `interval_s`. A null counter has a reason in `missing`. The `last_valid_at` map keeps the most recent valid time since service start. Initial CPU load and disk rates need two readings. RAM and disk space use bytes, disk activity uses bytes/s, temperatures use °C and device power uses watts. The service reports host-wide activity and the uniquely matched configured adapter. Missing GPU counters are expected on a CPU selection. No framework or user process list is loaded.
+
+`stale` is true before the first frame or when monotonic age exceeds the larger of five seconds and three sampling intervals. `dispatch_hold` names a startup, unavailable monitor, vendor thermal or power warning, or sustained low-memory condition. See [pressure recovery](../tutorials/job-recovery.md#when-dispatch-is-on-hold). An alert preference cannot disable these guards.
+
+**Storage.** `projected_free_bytes` subtracts outstanding holds from current project-volume free space. Category counts are logical file bytes. The first read starts one background scan. Reuse the result for 60 seconds, then show the old result as stale during refresh. A scan visits at most 150,000 entries and checks a 25-second deadline between visits. Pending, inaccessible and scan-limited results have an issue and an unknown byte count. A projection is advisory. Admission checks current bytes and reservations in a transaction.
+
+**Project.** The [reader](../../src/synapse/monitoring/project.py) checks only the reviewed plan headings, status values and ledger issue IDs. A changed task list fails closed. A partial issue list is flagged. The response distinguishes matching public documents, local edits and unavailable metadata, with a known revision for reference. The 30-second cache includes no branch subjects, author details, raw prose, arbitrary links or paths. A match describes the plan and ledger only.
 
 ## Recover a subscription
 
@@ -33,4 +50,4 @@ Start at the snapshot's `event_cursor`. Connect to `/api/v1/events` by WebSocket
 
 History replay uses the last 2,048 committed events in the current catalog epoch. Older cursors, future cursors and restored databases require a new snapshot. HTTP 410 and socket close 4410 indicate expiry. Re-pair on HTTP 401 or socket close 4401. A slow feed can close with 1013. Use capped backoff and refresh before enabling conflicting controls. Paginated jobs and logs use 50 items by default and up to 200. Their page cursors expire on a new committed event. The underlying activity history is kept locally.
 
-[Loopback tests](../../tests/api/test_service.py) exercise real sockets, concurrent clients, repeated requests, disconnect, stale revisions, invalid inputs, session expiry, server restart and bounded replay.
+The browser tracks the socket cursor separately from snapshot reads. A newer HTTP snapshot may arrive before a previously committed event. Only contiguous stream delivery advances the connected socket's cursor. Reconnection starts from a new snapshot. [Loopback tests](../../tests/api/test_service.py) exercise real sockets, concurrent clients, repeated requests, disconnect, stale revisions, invalid inputs, session expiry, server restart and bounded replay. [Operating tests](../../tests/integration/test_operations.py) cover missing counters, stale readings, storage limits and rejected metadata.

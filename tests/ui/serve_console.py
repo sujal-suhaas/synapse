@@ -7,15 +7,50 @@ import socket
 import sys
 import tempfile
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from threading import Thread
 
 from synapse.api.launcher import server_for
 from synapse.api.service import build
 from synapse.api.session import Sessions
-from synapse.core.resources import Profile
+from synapse.core.resources import Profile, Refused, Request, Reservations
+from synapse.monitoring.sensors import Sensors
 from synapse.storage.catalog import Catalog
 from synapse.storage.files import directory
+
+
+@contextmanager
+def budget(root: Path, limits: Profile) -> Iterator[None]:
+    if "--timed" not in sys.argv:
+        yield
+        return
+    source = Sensors(root)
+    try:
+        data = source.sample()
+        if (
+            data["plugged"] is not True
+            or (data["ram_available_bytes"] or 0) < limits.ram_headroom
+            or source.gpu.issue not in (None, "cpu_selected")
+            or source.gpu.alias
+            and (
+                data["thermal_throttle"] is not False
+                or data["power_brake"] is not False
+                or data["gpu_temperature_c"] is None
+                or data["gpu_temperature_c"] >= 75
+            )
+        ):
+            raise Refused("Timing preflight requires external power, cooling and headroom.")
+    finally:
+        source.close()
+    ledger = Reservations(root, limits)
+    token, _ = ledger.reserve(Request("temporary", 32 * 1024**2), exclusive=True)
+    try:
+        directory(root, ".runtime", "diagnostics", "console")
+        yield
+    finally:
+        ledger.release(token)
 
 
 def main() -> None:
@@ -24,7 +59,11 @@ def main() -> None:
     root = Path.cwd().resolve()
     limits = Profile.load(root / "configs/hardware/laptop.json")
     scratch = directory(root, ".runtime", "qa")
-    with tempfile.TemporaryDirectory(dir=scratch) as folder, socket.socket() as sock:
+    with (
+        budget(root, limits),
+        tempfile.TemporaryDirectory(dir=scratch) as folder,
+        socket.socket() as sock,
+    ):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
         sessions = Sessions(port)
@@ -60,4 +99,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Refused as error:
+        raise SystemExit(str(error)) from None

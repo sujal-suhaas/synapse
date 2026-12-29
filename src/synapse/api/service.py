@@ -19,10 +19,14 @@ from synapse.core.cli import distribution
 from synapse.core.jobs.domain import Fault, Object, stamp
 from synapse.core.jobs.supervisor import Supervisor
 from synapse.core.resources import Refused
+from synapse.monitoring.live import Stream
+from synapse.monitoring.project import Tracker
+from synapse.monitoring.space import Inventory
 from synapse.storage.catalog import Catalog
 from synapse.storage.schema import VERSION
 
 from . import models as m
+from . import operations as views
 from .boundary import PREFIX, Guard, key, parse, problem, revision
 from .session import Sessions
 from .static import mount_client
@@ -34,12 +38,19 @@ Page = Annotated[str | None, Query(max_length=66)]
 def build(
     book: Catalog, sessions: Sessions, *, interval: float = 0.5, workspace: Path | None = None
 ) -> FastAPI:
-    owner = Supervisor(book, interval=interval)
+    root = workspace or book.root
+    hardware = Stream(book, root)
+    owner = Supervisor(book, interval=interval, dispatch_hold=hardware.dispatch_hold)
+    inventory = Inventory(book, root)
+    tracker = Tracker(root)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        with owner:
-            yield
+        with owner, hardware:
+            try:
+                yield
+            finally:
+                inventory.close()
 
     app = FastAPI(
         title="SYNAPSE local operations",
@@ -107,6 +118,9 @@ def build(
             "observed_at": stamp(),
             "capabilities": {
                 "synthetic_motion": owner.fault,
+                "hardware": None,
+                "storage": None,
+                "project": None,
                 "cleanup": "review_only",
                 "import": "phase_3",
                 "training": "phase_7",
@@ -117,6 +131,21 @@ def build(
     @api.get("/snapshot", response_model=m.Snapshot)
     def snapshot() -> Object:
         return {**book.snapshot(), "system": system()}
+
+    @api.get("/hardware", response_model=views.Hardware)
+    def readings(
+        after: Annotated[int, Query(ge=0, le=2**53 - 1)] = 0,
+        limit: Annotated[int, Query(ge=1, le=300)] = 300,
+    ) -> Object:
+        return hardware.snapshot(after, limit)
+
+    @api.get("/storage", response_model=views.Storage)
+    def storage() -> Object:
+        return inventory.snapshot()
+
+    @api.get("/project", response_model=views.Project)
+    def project() -> Object:
+        return tracker.snapshot()
 
     @api.get("/jobs", response_model=m.Jobs)
     def jobs(limit: Limit = 50, after: Page = None, state: m.State | None = None) -> Object:
@@ -144,7 +173,10 @@ def build(
         changes = body.model_dump(exclude_unset=True)
         if not changes or None in changes.values():
             raise Fault("invalid_settings", 422)
-        return book.command(key(request), "settings", revision=revision(request), changes=changes)
+        result = book.command(key(request), "settings", revision=revision(request), changes=changes)
+        if "sample_seconds" in changes:
+            hardware.wake.set()
+        return result
 
     @api.post("/diagnostics", status_code=202, response_model=m.Receipt)
     def start(body: m.Start, request: Request) -> Object:
@@ -195,5 +227,5 @@ def build(
             await ws.close(1013)
 
     app.include_router(api)
-    mount_client(app, workspace or book.root)
+    mount_client(app, root)
     return app

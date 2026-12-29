@@ -3,10 +3,128 @@
 from __future__ import annotations
 
 import argparse
+import re
 import time
 
 from browser_support import assert_width, browser_session, navigate, screenshot, server
-from playwright.sync_api import BrowserContext, Page, expect
+from playwright.sync_api import BrowserContext, Page, Route, expect
+
+
+def monitoring(page: Page, preview: bool) -> None:
+    navigate(page, "Storage")
+    expect(page.get_by_text("Inventory measured at", exact=False)).to_be_visible(timeout=35000)
+    expect(page.locator(".categories tbody tr")).to_have_count(7)
+    page.get_by_label("Exact bytes").check()
+    expect(page.locator(".capacity strong").first).to_contain_text(" B")
+    if preview:
+        screenshot(page, "storage")
+    page.set_viewport_size({"width": 320, "height": 568})
+    assert_width(page)
+    page.get_by_label("Exact bytes").focus()
+    page.keyboard.press("Tab")
+    region = page.get_by_role("region", name="Storage categories")
+    expect(region).to_be_focused()
+    page.keyboard.press("ArrowRight")
+    page.wait_for_timeout(300)
+    assert region.evaluate("element=>element.scrollLeft>0")
+    navigate(page, "Project")
+    expect(page.locator(".milestones h2")).to_be_visible()
+    expect(page.locator(".milestones > .task-list > li")).to_have_count(4)
+    page.locator(".all-phases > summary").click()
+    expect(page.locator(".all-phases .task-list li")).to_have_count(63)
+    assert_width(page)
+    page.set_viewport_size({"width": 1366, "height": 768})
+    if preview:
+        screenshot(page, "plan")
+    navigate(page, "Hardware")
+    slider = page.get_by_role("slider", name="Inspect sample")
+    expect(slider).to_have_attribute("max", re.compile("^(?:[3-9]|[1-9][0-9]+)$"), timeout=15000)
+    slider.focus()
+    page.keyboard.press("Home")
+    expect(slider).to_have_value("0")
+    page.keyboard.press("ArrowRight")
+    expect(slider).to_have_value("1")
+    picked = page.locator(".legend time").get_attribute("datetime")
+    page.get_by_role("button", name="Details", exact=True).click()
+    drawer = page.get_by_role("dialog")
+    expect(drawer.locator(".sensor-list time")).to_have_attribute("datetime", picked)
+    expect(drawer.get_by_text("verified CPU temperature sensor", exact=False)).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("button", name="Details", exact=True)).to_be_focused()
+    page.get_by_role("button", name="Table", exact=True).click()
+    assert page.locator(".sample-table tbody tr").count() >= 4
+    expect(page.locator('tr[data-picked="true"] button')).to_have_attribute("aria-pressed", "true")
+    page.get_by_role("button", name="Chart", exact=True).click()
+    slider.focus()
+    page.keyboard.press("End")
+    expect(page.locator(".fresh")).to_have_text("Live")
+    for w, h in ((1920, 1080), (1366, 768), (960, 540), (683, 384), (390, 844), (320, 568)):
+        page.set_viewport_size({"width": w, "height": h})
+        page.evaluate(
+            "()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))"
+        )
+        assert_width(page)
+        assert page.locator(".x-axis span").evaluate_all(
+            """labels => labels.length>=2 && labels.every((n,i) => i===0 ||
+                n.getBoundingClientRect().left >= labels[i-1].getBoundingClientRect().right+3)"""
+        ), f"Time labels overlap at {w}"
+        if w == 1920:
+            width = page.get_by_role("slider", name="Detail width", exact=False)
+            width.focus()
+            page.keyboard.press("ArrowRight")
+            expect(width).to_have_value("380")
+        if preview:
+            screenshot(page, f"hardware-{w}")
+    page.set_viewport_size({"width": 1366, "height": 768})
+    print("Storage, plan, sensor details, timeline, table and axis spacing verified.", flush=True)
+
+
+def lost_receipt(page: Page, origin: str) -> None:
+    # Commit the first local write but simulate loss of the response. The browser
+    # must recover the same receipt and there must be only one job.
+    url = origin + "/api/v1/diagnostics"
+    attempts = 0
+
+    def lose(route: Route) -> None:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            result = route.fetch()
+            assert result.status == 202
+            result.dispose()
+            route.abort()
+        else:
+            route.continue_()
+
+    page.route(url, lose)
+    try:
+        start(page)
+        expect(page.locator("article.job")).to_have_count(1)
+        assert attempts == 2
+    finally:
+        page.unroute(url, lose)
+
+
+def reconnect(page: Page, origin: str) -> None:
+    url = origin + "/api/v1/snapshot"
+
+    def outage(route: Route) -> None:
+        route.abort()
+
+    job = page.locator("article.job").filter(has_text="Running")
+    blocks = int(job.locator("progress").get_attribute("value"))
+    page.route(url, outage)
+    try:
+        expect(page.get_by_text("Reconnecting", exact=True)).to_be_visible(timeout=6000)
+        expect(page.get_by_role("button", name="New motion check")).to_be_disabled()
+        expect(job.get_by_role("button", name="Pause")).to_be_disabled()
+        page.wait_for_timeout(900)
+    finally:
+        page.unroute(url, outage)
+    expect(page.get_by_text("Connected", exact=True)).to_be_visible(timeout=9000)
+    assert int(job.locator("progress").get_attribute("value")) > blocks
+    expect(page.get_by_role("button", name="New motion check")).to_be_enabled()
+    print("Lost receipt, stale control lockout and event catch-up verified.", flush=True)
 
 
 def keyboard(page: Page, preview: bool) -> None:
@@ -86,9 +204,10 @@ def start(page: Page) -> None:
 
 def workflow(ctx: BrowserContext, page: Page, origin: str, preview: bool) -> Page:
     navigate(page, "Jobs")
-    start(page)
+    lost_receipt(page, origin)
     running = page.locator("article.job").filter(has_text="Running")
-    expect(running).to_have_count(1)
+    expect(running).to_have_count(1, timeout=14000)
+    reconnect(page, origin)
     start(page)
     queued = page.locator("article.job").filter(has_text="Queued")
     expect(queued.get_by_text("Queue position 1")).to_be_visible()
@@ -103,7 +222,7 @@ def workflow(ctx: BrowserContext, page: Page, origin: str, preview: bool) -> Pag
     running.get_by_role("button", name="Pause").click()
     expect(page.locator("article.job").get_by_text("Paused", exact=True)).to_be_visible()
     page.get_by_role("button", name="Resume", exact=True).click()
-    expect(running).to_have_count(1)
+    expect(running).to_have_count(1, timeout=14000)
     job_id = running.locator(".job-name code").inner_text()
     before_close = int(running.locator("progress").get_attribute("value"))
     page.close()
@@ -157,6 +276,7 @@ def main() -> None:
             screenshot(page, "overview")
         keyboard(page, preview)
         preferences(ctx, page, local.origin, preview)
+        monitoring(page, preview)
         page = workflow(ctx, page, local.origin, preview)
         page.get_by_role("button", name="Sign out", exact=True).click()
         page.get_by_role("dialog").get_by_role("button", name="Sign out", exact=True).click()

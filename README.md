@@ -71,6 +71,8 @@ The first command checks structure, links, specification coverage, task dependen
 
 Follow [the Windows walkthrough](docs/tutorials/command-center.md) to build the local client and pair with the terminal. Start a quick CPU check, pause at a saved boundary, then close and reopen the tab. [The worker](docs/tutorials/job-recovery.md) owns the job independently of the browser. No tensor installation or game client is required.
 
+Open [Hardware](docs/tutorials/command-center.md#inspect-the-same-moment-across-counters) to inspect CPU and selected GPU activity at a specific time. [Storage and Project](docs/tutorials/command-center.md#check-capacity-and-project-status) show space after reservations, planned work and the source revision. Missing counters carry an explanation. A driver warning can pause a job even after the tab closes.
+
 ### Check the local hardware
 
 On a trusted Windows checkout run `powershell -NoProfile -File scripts/inspect-host.ps1`. The JSON lists device aliases, memory and storage in bytes, available tools, and unavailable readings. Keep snapshots private. The [inventory guide](docs/benchmarks/host-inventory.md) explains how to select an adapter and interpret discrepancies.

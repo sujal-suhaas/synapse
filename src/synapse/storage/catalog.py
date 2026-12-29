@@ -60,7 +60,7 @@ def owned(db: sqlite3.Connection, claim: Claim) -> sqlite3.Row:
 
 
 class Catalog(Commands):
-    def claim(self) -> Claim | None:
+    def claim(self, *, hold: str | None = None) -> Claim | None:
         with self.write() as db:
             if current(db) is not None:
                 return None
@@ -73,6 +73,11 @@ class Catalog(Commands):
             row = one(db, job)
             if row["total"] != PRESETS[row["preset"]]:
                 transition(db, row, "FAILED", "incompatible_cursor")
+                return None
+            if hold:
+                if row["fault"] != hold:
+                    db.execute("UPDATE jobs SET fault=?,updated=? WHERE id=?", (hold, stamp(), job))
+                    self.event(db, "job.blocked", row, code=hold)
                 return None
             try:
                 token, _ = self.budget.reserve_in(
@@ -98,15 +103,20 @@ class Catalog(Commands):
             transition(db, row, "PREPARING")
             return current(db)
 
-    def started(self, claim: Claim) -> str:
+    def started(self, claim: Claim, *, hold: str | None = None) -> str:
         with self.write() as db:
             row = owned(db, claim)
             if row["state"] == "STOPPING":
                 return "STOPPING"
-            transition(db, row, "RUNNING")
+            running = transition(db, row, "RUNNING")
+            if hold:
+                transition(db, running, "PAUSING", hold)
+                return "PAUSING"
             return "RUNNING"
 
-    def progress(self, claim: Claim, completed: int, block_error: int) -> str:
+    def progress(
+        self, claim: Claim, completed: int, block_error: int, *, hold: str | None = None
+    ) -> str:
         if (
             type(completed) is not int
             or not 1 <= completed <= claim.total
@@ -127,7 +137,11 @@ class Catalog(Commands):
                 "UPDATE jobs SET completed=?,error_mm=error_mm+?,updated=? WHERE id=?",
                 (completed, block_error, now, claim.job),
             )
-            self.event(db, "job.progress", one(db, claim.job))
+            updated = one(db, claim.job)
+            self.event(db, "job.progress", updated)
+            if row["state"] == "RUNNING" and hold:
+                transition(db, updated, "PAUSING", hold)
+                return "PAUSING"
             return str(row["state"])
 
     def finish(self, claim: Claim, *, outcome: str) -> None:
@@ -150,6 +164,7 @@ class Catalog(Commands):
                 target, code = "FAILED", "worker_failed"
             elif state == "PAUSING" and outcome in ("boundary", "complete"):
                 target = "PAUSED"
+                code = row["fault"]
             elif state == "RUNNING" and outcome == "complete" and row["completed"] == row["total"]:
                 target = "COMPLETED"
                 expected = result_bytes(claim.job, row["total"], row["error_mm"])

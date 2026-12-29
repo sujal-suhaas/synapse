@@ -1,6 +1,6 @@
 # Command center design
 
-**Proposed interface · P0-M02-T003.** This is the design for a local research instrument. The wireframes describe future interactions. The first operating console belongs to P2.
+**Design and delivery · P0-M02-T003 through P2-M02-T002.** The [operating guide](../tutorials/command-center.md) covers Overview, Jobs, Hardware, Storage, Project and Settings. [Local API v1](../api/local-v1.md) lists the implemented operations. The remaining workspaces and research wireframes describe later phases.
 
 A learner should be able to point at a failed forecast, see exactly what the model received and compare it with a simple rule. An operator should be able to close the browser during training, return later and verify which update was saved. Those two workflows determine the screen hierarchy.
 
@@ -263,7 +263,7 @@ Educational mode opens a contextual explanation without changing the selection. 
 
 ## Acceptance checks for implementation
 
-These tests describe future verification. Use synthetic fixtures in public CI and reserve the laptop, scoped recordings and authorized matches for private checks. Record the actual environment and evidence for each pass.
+Apply each test to the delivered scope. P2 uses synthetic motion checks, a saved block cursor, read-only storage inventory and a sensor timeline. File selection, neural checkpoints, forecast reveal, simulation and cleanup need later implementation. Use synthetic fixtures in public CI and reserve the laptop, scoped recordings and authorized matches for private checks. Record the actual environment and evidence for each pass.
 
 | Test | Exercise | Required observation |
 | --- | --- | --- |

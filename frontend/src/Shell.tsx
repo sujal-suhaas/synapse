@@ -52,7 +52,9 @@ export function Sidebar({
                   <Icon aria-hidden />
                   {name}
                   {path === "/jobs" && info.active > 0 && (
-                    <span className="count">{info.active}</span>
+                    <span className="count" aria-hidden>
+                      {info.active}
+                    </span>
                   )}
                 </a>
               ))}
@@ -134,10 +136,12 @@ export function Unavailable({ route }: { route: Route }) {
 export function Shell({
   service,
   info,
+  notices,
   children,
 }: {
   service: ConsoleState;
   info: Snapshot;
+  notices?: ReactNode;
   children: (route: Route) => ReactNode;
 }) {
   const route = useRoute();
@@ -231,6 +235,7 @@ export function Shell({
               </button>
             </div>
           )}
+          {notices}
           {children(route)}
         </main>
       </div>

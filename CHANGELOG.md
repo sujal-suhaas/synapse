@@ -6,6 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- A keyboard-accessible [hardware timeline](docs/tutorials/command-center.md#inspect-the-same-moment-across-counters), read-only storage estimates and project status from reviewed fields. The local scheduler [pauses at a saved block](docs/tutorials/job-recovery.md#when-dispatch-is-on-hold) under pressure.
 - A [local command center](docs/tutorials/command-center.md) with one-time pairing, job controls, confirmed progress, keyboard navigation, preference review and a locked Windows build.
 - [Local API v1](docs/api/local-v1.md) with one-use browser pairing, typed commands, durable event replay and real loopback tests.
 

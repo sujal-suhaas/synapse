@@ -29,11 +29,24 @@ Build only in this project's disposable `frontend/dist` directory. Keep personal
 
 The shell leaves controls disabled while disconnected. It fetches an authoritative snapshot before restoring actions. If the launcher was restarted, pair again. Never share codes, cookies, terminal output or private workspace paths. This is a trusted, single-owner machine interface. Do not expose it through a proxy or tunnel.
 
+## Inspect the same moment across counters
+
+1. Open **Hardware**. Wait for two readings. Choose **1 min**, **3 min** or **5 min**. The solid line with a round marker shows CPU use. The dashed line with a square marker shows GPU use when the selected adapter is available. Both include work outside SYNAPSE. The timeline contains at most 300 readings from this service session.
+2. Focus **Inspect sample** and use the arrow keys. Home selects the oldest visible reading. End, Escape or **Latest** returns to live display. Clicking or dragging selects the nearest timestamp. A fixed point stays selected until it leaves the visible window. **Table** exposes the values as text.
+3. Check memory, power, disk rates and temperature for the selected time in the side panel. Resize it with **Detail width**, or open **Details** on a smaller screen. A missing sensor has a reason and, where known, the most recent valid time. This provider has no verified CPU temperature reading. Gaps are left open.
+4. Under **Settings**, choose a 1, 2 or 5 second interval and review the GPU temperature and disk space alerts. A stale view keeps its last known time. Wait for fresh data before interpreting it. Follow [the hold instructions](job-recovery.md#when-dispatch-is-on-hold) if the scheduler pauses a job.
+
+## Check capacity and project status
+
+- **Storage** shows current free space, outstanding holds and the amount left after protecting 75 GB for recovery. Choose **Exact bytes** for precise counts. At narrow widths, tab to the labelled category table and use the arrow keys to scroll across it. Managed category totals count logical bytes. Other files and applications also use the volume.
+- **Next motion check** estimates the effect of a 2 MiB temporary hold. Wait for the first inventory to finish. A stale scan, inaccessible category or missing reservation count can prevent an estimate. The worker rechecks admission. Cleanup, automatic deletion and forecasts for replay files are unavailable.
+- **Project** displays the four Phase 2 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
+
 ## Verify a build
 
 ```powershell
 .\.venv\Scripts\python.exe -B scripts/prepare_console.py
-.\.venv\Scripts\python.exe -B -m pytest -q tests/ui tests/api
+.\.venv\Scripts\python.exe -B -m pytest -q tests/ui tests/api tests/integration tests/storage
 npm.cmd --prefix frontend --cache .runtime/install/npm run lint
 npm.cmd --prefix frontend --cache .runtime/install/npm run typecheck
 npm.cmd --prefix frontend --cache .runtime/install/npm test
@@ -41,6 +54,8 @@ npm.cmd --prefix frontend --cache .runtime/install/npm run build
 python -B tests/ui/verify_console.py
 ```
 
-The final command is an optional local integration test using an existing Python Playwright and matching Chromium installation. The [driver](../../tests/ui/verify_console.py) starts a real service on an ephemeral loopback port, a disposable catalog and a private browser context. It checks keyboard navigation, narrow layouts, two-tab conflicts, queueing, pause, resume, stop, retry, tab closure and completion. It never resets the working catalog. The test launches no game or training workload. Use `--preview` only for private layout checks in `.runtime/qa`. Keep those files out of reports and Git.
+The final command is an optional local integration test using an existing Python Playwright and matching Chromium installation. The [driver](../../tests/ui/verify_console.py) starts a real service on an ephemeral loopback port, a disposable catalog and a private browser context. It checks keyboard navigation, narrow layouts, sensor selection, the inventory, plan, two-tab conflicts, a lost response, reconnection, queueing, pause, resume, stop, retry, tab closure and completion. It never resets the working catalog. The test launches no game or training workload. Use `--preview` only for private layout checks in `.runtime/qa`. Keep those files out of reports and Git.
+
+Use the separate [responsiveness protocol](../benchmarks/console-protocol.md) for a dense timeline and a full 50-job window. It requires stable external power, cooling and available memory. An ordinary browser check produces no benchmark result.
 
 The [frontend workflow](../../.github/workflows/frontend.yml) runs the locked client build, lint, type and unit checks on Linux. [Environment checks](../../.github/workflows/environment.yml) cover the Python lock, frontend lock review and loopback tests. The Windows browser check remains separate.

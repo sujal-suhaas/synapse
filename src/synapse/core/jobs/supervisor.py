@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import multiprocessing as mp
 import sqlite3
+from collections.abc import Callable
 from contextlib import ExitStack
 from multiprocessing.process import BaseProcess
 from threading import Event, Thread
@@ -18,8 +19,15 @@ from synapse.storage.files import gate
 
 
 class Supervisor:
-    def __init__(self, book: Catalog, *, interval: float = 0.5) -> None:
+    def __init__(
+        self,
+        book: Catalog,
+        *,
+        interval: float = 0.5,
+        dispatch_hold: Callable[[], str | None] | None = None,
+    ) -> None:
         self.book = book
+        self.dispatch_hold = dispatch_hold or (lambda: None)
         self.interval = interval
         self.closing = Event()
         self.active: BaseProcess | None = None
@@ -54,7 +62,7 @@ class Supervisor:
                     queued = db.execute(
                         "SELECT 1 FROM jobs WHERE state='QUEUED' LIMIT 1"
                     ).fetchone()
-                claim = self.book.claim() if queued else None
+                claim = self.book.claim(hold=self.dispatch_hold()) if queued else None
                 if claim is None:
                     self.closing.wait(0.2 if not queued else 1)
                     continue
@@ -115,12 +123,12 @@ class Supervisor:
                 return "storage"
             if not ready and message == ["ready", claim.attempt, claim.generation]:
                 ready = True
-                state = self.book.started(claim)
+                state = self.book.started(claim, hold=self.dispatch_hold())
             elif ready and len(message) == 3 and message[0] == "step":
                 completed, value = message[1:]
                 if type(completed) is not int or type(value) is not int:
                     return "failed"
-                state = self.book.progress(claim, completed, value)
+                state = self.book.progress(claim, completed, value, hold=self.dispatch_hold())
             elif ready and message == ["complete"]:
                 return "complete"
             else:

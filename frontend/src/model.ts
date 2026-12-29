@@ -89,14 +89,20 @@ export function sentence(value: string) {
   const text = value.toLowerCase().replaceAll("_", " ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
+const localTime = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
 export function when(value: string | null) {
-  return value ? new Date(value).toLocaleTimeString("en-GB", { hour12: false }) : "Unavailable";
+  return value ? localTime.format(new Date(value)) : "Unavailable";
 }
 export function bytes(value: number | null, base = 1000) {
   if (value === null) return "Unavailable";
   const units = base === 1000 ? ["B", "kB", "MB", "GB", "TB"] : ["B", "KiB", "MiB", "GiB", "TiB"];
   let i = 0;
-  while (i < units.length - 1 && value >= base ** (i + 1)) i++;
+  while (i < units.length - 1 && Math.abs(value) >= base ** (i + 1)) i++;
   const rounded = Number((value / base ** i).toFixed(i ? 2 : 0));
   return `${rounded} ${units[i]}`;
 }

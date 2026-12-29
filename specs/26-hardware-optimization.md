@@ -24,6 +24,12 @@ The [fixed protocol](../docs/benchmarks/environment-protocol.md) isolates calcul
 
 The [first completed measurement](../docs/benchmarks/phase-1.md) selects batch 32 only for this diagnostic. For a repeat, validate independent run IDs, terminal stage, cold and warm step counts, block order, timing totals, device and software settings before selecting a batch. Review the complete minute series alongside the first-to-last change.
 
+## Phase 2 monitor
+
+The [monitor](../src/synapse/monitoring/live.py) keeps 300 readings at a requested 1, 2 or 5 second interval. Use aggregate CPU, memory, disk and power counters. Require a unique reviewed adapter before displaying device-wide GPU readings. CPU temperature, model allocator usage and application-specific GPU utilization have no verified provider here.
+
+A fresh RAM reading is required before dispatch. Two readings below 4 GB of available host RAM, a stale or missing memory reading, a vendor thermal slowdown or a hardware power brake hold dispatch and pause active work at a saved boundary. A vendor warning requires an explicit clear reading. Resume is deliberate. [User alerts](../docs/tutorials/command-center.md#inspect-the-same-moment-across-counters) do not alter safety thresholds. The [timing protocol](../docs/benchmarks/console-protocol.md) sets additional limits for sustained tests.
+
 ## Conditional improvements
 
 Compare mixed precision only with finite-gradient and accuracy parity tests. Use activation checkpointing only when the memory saving justifies extra compute. Evaluate cached embeddings, quantization and headless simulation on separate workloads. Preserve a simple fallback. Verify simulated memory pressure, exhausted retries, unsupported sensors, cancellation, sustained thermals and clean resumption. Report throughput with stability and variance.

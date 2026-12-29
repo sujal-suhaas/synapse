@@ -7,7 +7,7 @@ import os
 import shutil
 import sqlite3
 import stat
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -171,7 +171,13 @@ def _managed_python_alias(root: Path, path: Path) -> bool:
     )
 
 
-def usage(root: Path, category: str) -> int:
+def _entries(folder: Path) -> Iterator[Path]:
+    with os.scandir(folder) as children:
+        for entry in children:
+            yield Path(entry.path)
+
+
+def usage(root: Path, category: str, *, visit: Callable[[], None] | None = None) -> int:
     """Charge hard-linked cache and environment files once within a category."""
     if category not in ROOTS:
         raise Refused("unconfigured category")
@@ -192,7 +198,9 @@ def usage(root: Path, category: str) -> int:
             else:
                 stack = [base]
                 while stack:
-                    for path in stack.pop().iterdir():
+                    for path in _entries(stack.pop()):
+                        if visit is not None:
+                            visit()
                         if category == "dependencies" and _managed_python_alias(root, path):
                             continue
                         try:

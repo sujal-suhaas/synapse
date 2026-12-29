@@ -15,18 +15,20 @@ import { Commands, Start } from "./Controls";
 
 export type Workspace = { info: Snapshot; service: ConsoleState };
 export const short = (id: string) => id.slice(0, 7);
+const localDateTime = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
 export function clock(value: string) {
-  return new Date(value).toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  return localDateTime.format(new Date(value));
 }
 
 export function description(log: LogEntry) {
   if (log.kind === "settings.changed") return `Preferences updated · revision ${log.revision}`;
+  if (log.kind === "artifact.unavailable") return `Output ${log.code ?? "unavailable"}`;
   if (log.kind === "job.progress") return `Block ${log.completed} saved`;
   if (log.kind === "job.blocked") return `Waiting · ${sentence(log.code ?? "resource busy")}`;
   return log.state
@@ -68,6 +70,12 @@ export function Activity({ info }: { info: Snapshot }) {
   );
 }
 const reasons: Record<string, string> = {
+  monitor_starting: "Waiting for the first hardware check.",
+  monitor_unavailable: "No recent memory reading. Check Hardware before resuming.",
+  thermal_throttle:
+    "GPU thermal slowdown. Check Hardware and allow the device to cool before resuming.",
+  power_brake: "The device reported a power limit. Check Hardware before resuming.",
+  system_memory: "Available RAM fell below the headroom limit. Wait for memory to recover.",
   cpu_busy: "The CPU slot is occupied. This job will start when it is free.",
   reservation_busy: "Another task holds a reservation. The worker will check again.",
   storage_pressure: "Review the available storage and pending reservations before continuing.",
@@ -215,6 +223,8 @@ export function matches(job: Job, filter: string, query: string) {
 
 function History({ service }: { service: ConsoleState }) {
   const [data, setData] = useState<Page<Job> | null>(null);
+  const [observed, setObserved] = useState<string | null>(null);
+  const stale = !!data && observed !== service.snapshot?.event_cursor;
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   async function load(cursor: string | null) {
@@ -226,6 +236,7 @@ function History({ service }: { service: ConsoleState }) {
           `/jobs?limit=20${cursor ? `&after=${encodeURIComponent(cursor)}` : ""}`,
         ),
       );
+      setObserved(service.snapshot?.event_cursor ?? null);
     } catch (e) {
       setError(message(e));
     } finally {
@@ -241,14 +252,20 @@ function History({ service }: { service: ConsoleState }) {
             {data ? "Refresh from newest" : "Browse history"}
           </button>
           {data?.next_cursor && (
-            <button type="button" disabled={busy} onClick={() => void load(data.next_cursor)}>
+            <button
+              type="button"
+              disabled={busy || stale}
+              onClick={() => void load(data.next_cursor)}
+            >
               Older jobs
             </button>
           )}
         </div>
       </div>
       <p className="hint">
-        Pages are ordered by creation time. Refresh for updated records before choosing an action.
+        {stale
+          ? "The catalog changed. Refresh to browse newer records or issue a command."
+          : "Pages are ordered by creation time."}
       </p>
       {error && (
         <p role="alert" className="error">
@@ -256,7 +273,7 @@ function History({ service }: { service: ConsoleState }) {
         </p>
       )}
       {data?.items.map((j) => (
-        <JobCard key={j.id} job={j} service={service} />
+        <JobCard key={j.id} job={j} service={stale ? { ...service, disabled: true } : service} />
       ))}
     </section>
   );

@@ -28,6 +28,10 @@ Measure unique physical bytes, logical references, compression ratio, temporary 
 
 The [laptop profile](../configs/hardware/laptop.json) puts all managed roots on the project volume. [Admission](../src/synapse/core/resources.py) checks a single request's final, staging and recovery bytes together, counts pending reservations across categories and serializes the decision using [rollback journaling](../docs/decisions/ADR-006-sqlite-metadata-storage.md). Re-evaluate current usage before releasing a hold. This protects cooperating work in one checkout. Recheck headroom during long jobs because unrelated applications can still consume space. Follow the [setup procedure](../docs/tutorials/local-setup.md).
 
+## Phase 2 inventory
+
+[Storage](../frontend/src/operations/Storage.tsx) shows logical category sizes, current project-volume free space, active holds and the projection for one more diagnostic. The [inventory](../src/synapse/monitoring/space.py) shares one bounded scan between tabs and refreshes after 60 seconds on demand. The initial read can be pending. Mark missing or over-budget counts explicitly. Never infer reclaimable physical bytes from this view. Revalidate the temporary quota, exclusive slot and recovery reserve before dispatch.
+
 ## Lifecycle
 
 Separate original, derived, regenerable, temporary, protected and unknown files. Pin in-use and referenced artifacts. Show a dry-run inventory with dates, bytes reclaimable after shared references, affected experiments and recovery source. Require confirmation for removal, recheck digest, ownership and active use at execution. Never auto-delete originals, models or unknown files. Archive by copy, verify restore and request separate authorization to remove any source. Test duplicate references, concurrent reservations, interrupted copy, missing volume, lock errors and quota overflow.

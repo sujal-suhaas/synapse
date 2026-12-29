@@ -174,6 +174,45 @@ def test_local_client(tmp_path: Path, browser: Browser) -> None:
     browser.call("/system", "POST", {}, expected=405)
 
 
+def test_read_only_operating_views(browser: Browser) -> None:
+    for route in ("/project", "/hardware", "/storage"):
+        browser.call(route, expected=401)
+    browser.pair()
+    for route in ("/project", "/hardware", "/storage"):
+        browser.call(route, "POST", {}, expected=405)
+    system = browser.call("/system")
+    assert all(system["capabilities"][k] is None for k in ("storage", "project", "hardware"))
+    browser.call("/hardware?limit=301", expected=422)
+    browser.call("/hardware?after=-1", expected=422)
+    browser.call("/hardware?after=1&after=2", expected=422)
+    deadline = time.monotonic() + 8
+    while not (data := browser.call("/hardware?limit=1"))["items"]:
+        assert time.monotonic() < deadline
+        time.sleep(0.05)
+    frame = data["items"][0]
+    assert frame["recorded_at"] and frame["sequence"] == data["sequence"]
+    assert frame["missing"]["gpu_power_w"] == "selection_missing"
+    assert frame["gpu_power_w"] is None
+    old = browser.call("/settings")
+    browser.call("/settings", "PATCH", {"sample_seconds": 1}, key=uid(), revision=old["revision"])
+    while browser.call("/hardware?limit=1")["sample_seconds"] != 1:
+        assert time.monotonic() < deadline
+        time.sleep(0.05)
+    page = browser.call("/hardware?after=" + str(frame["sequence"]))
+    assert page["items"] and page["items"][0]["sequence"] == frame["sequence"] + 1
+    assert not page["reset"]
+    assert browser.call("/hardware?after=999999&limit=1")["reset"]
+    first = browser.call("/storage")
+    assert first["volume"] == "project" and len(first["categories"]) == 7
+    while (data := browser.call("/storage"))["scanning"]:
+        assert time.monotonic() < deadline
+        time.sleep(0.05)
+    assert data["measured_at"] and not data["stale"]
+    project = browser.call("/project")
+    assert not project["tasks"] and project["source"] == "unavailable"
+    assert not any(key in json.dumps(project) for key in ("host.json", "csrf", "HOME"))
+
+
 def test_boundary_and_expiration(browser: Browser) -> None:
     assert browser.call("/snapshot", expected=401)["code"] == "session_required"
     code = browser.session.issue()

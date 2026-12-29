@@ -45,6 +45,29 @@ def test_slot_survives_coordinator_shutdown(store: Catalog) -> None:
         assert store.audit_outputs() == 0
 
 
+def test_pressure_pauses_a_running_worker_and_requires_explicit_resume(store: Catalog) -> None:
+    from threading import Event
+
+    hot = Event()
+    with Supervisor(
+        store, interval=0.04, dispatch_hold=lambda: "thermal_throttle" if hot.is_set() else None
+    ) as owner:
+        job = store.command(uid(), "create", preset="quick")["job_id"]
+        until(store, job, "RUNNING", 1)
+        hot.set()
+        paused = until(store, job, "PAUSED", 1)
+        assert paused["fault"] == "thermal_throttle"
+        assert paused["progress"]["completed"] < paused["progress"]["total"]
+        with store.read() as db:
+            assert not db.execute("SELECT 1 FROM holds").fetchone()
+        hot.clear()
+        assert store.job(job)["allowed_actions"] == ["resume", "stop"]
+        store.command(uid(), "resume", job=job, revision=paused["revision"])
+        result = until(store, job, "COMPLETED")
+        assert result["generation"] == 2 and result["artifact"]["status"] == "ready"
+        assert owner.fault is None
+
+
 def test_killed_worker_and_paused_job(store: Catalog) -> None:
     with Supervisor(store, interval=0.04) as owner:
         first = store.command(uid(), "create", preset="quick")["job_id"]

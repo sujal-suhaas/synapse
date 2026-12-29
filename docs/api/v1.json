@@ -53,6 +53,78 @@
         "title": "Artifact",
         "type": "object"
       },
+      "Category": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "enum": [
+              "demos",
+              "datasets",
+              "recordings",
+              "checkpoints",
+              "simulation",
+              "dependencies",
+              "temporary"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "held_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held Bytes"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "enum": [
+                  "scan_limit",
+                  "unavailable",
+                  "pending"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "limit_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Limit Bytes",
+            "type": "integer"
+          },
+          "used_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Used Bytes"
+          }
+        },
+        "required": [
+          "category",
+          "limit_bytes",
+          "used_bytes",
+          "held_bytes",
+          "issue"
+        ],
+        "title": "Category",
+        "type": "object"
+      },
       "Change": {
         "additionalProperties": false,
         "properties": {
@@ -291,6 +363,295 @@
         "title": "Events",
         "type": "object"
       },
+      "Frame": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_percent": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpu Percent"
+          },
+          "cpu_temperature_c": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cpu Temperature C"
+          },
+          "disk_free_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disk Free Bytes"
+          },
+          "disk_total_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disk Total Bytes"
+          },
+          "gpu_percent": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Percent"
+          },
+          "gpu_power_w": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Power W"
+          },
+          "gpu_temperature_c": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Temperature C"
+          },
+          "interval_s": {
+            "enum": [
+              1,
+              2,
+              5
+            ],
+            "title": "Interval S",
+            "type": "integer"
+          },
+          "missing": {
+            "additionalProperties": {
+              "enum": [
+                "selection_missing",
+                "cpu_selected",
+                "driver_unavailable",
+                "device_mismatch",
+                "first_sample",
+                "sensor_unavailable",
+                "counter_reset",
+                "no_cpu_thermometer"
+              ],
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "cpu_percent",
+                "cpu_temperature_c",
+                "ram_total_bytes",
+                "ram_available_bytes",
+                "plugged",
+                "disk_free_bytes",
+                "disk_total_bytes",
+                "read_bytes_s",
+                "write_bytes_s",
+                "gpu_percent",
+                "gpu_temperature_c",
+                "gpu_power_w",
+                "vram_total_bytes",
+                "vram_used_bytes",
+                "vram_free_bytes",
+                "thermal_throttle",
+                "power_brake"
+              ]
+            },
+            "title": "Missing",
+            "type": "object"
+          },
+          "plugged": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plugged"
+          },
+          "power_brake": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Power Brake"
+          },
+          "ram_available_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ram Available Bytes"
+          },
+          "ram_total_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ram Total Bytes"
+          },
+          "read_bytes_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read Bytes S"
+          },
+          "recorded_at": {
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "sequence": {
+            "exclusiveMinimum": 0.0,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "thermal_throttle": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thermal Throttle"
+          },
+          "vram_free_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Free Bytes"
+          },
+          "vram_total_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Total Bytes"
+          },
+          "vram_used_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Used Bytes"
+          },
+          "write_bytes_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Write Bytes S"
+          }
+        },
+        "required": [
+          "sequence",
+          "recorded_at",
+          "interval_s",
+          "cpu_percent",
+          "cpu_temperature_c",
+          "gpu_percent",
+          "gpu_temperature_c",
+          "gpu_power_w",
+          "ram_total_bytes",
+          "ram_available_bytes",
+          "vram_total_bytes",
+          "vram_used_bytes",
+          "vram_free_bytes",
+          "disk_free_bytes",
+          "disk_total_bytes",
+          "read_bytes_s",
+          "write_bytes_s",
+          "plugged",
+          "thermal_throttle",
+          "power_brake",
+          "missing"
+        ],
+        "title": "Frame",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -302,6 +663,141 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Hardware": {
+        "additionalProperties": false,
+        "properties": {
+          "adapter": {
+            "anyOf": [
+              {
+                "pattern": "^gpu-[0-9]{1,3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adapter"
+          },
+          "age_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age S"
+          },
+          "capacity": {
+            "const": 300,
+            "title": "Capacity",
+            "type": "integer"
+          },
+          "dispatch_hold": {
+            "anyOf": [
+              {
+                "enum": [
+                  "monitor_starting",
+                  "monitor_unavailable",
+                  "thermal_throttle",
+                  "power_brake",
+                  "system_memory"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispatch Hold"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Frame"
+            },
+            "maxItems": 300,
+            "title": "Items",
+            "type": "array"
+          },
+          "last_valid_at": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "cpu_percent",
+                "cpu_temperature_c",
+                "ram_total_bytes",
+                "ram_available_bytes",
+                "plugged",
+                "disk_free_bytes",
+                "disk_total_bytes",
+                "read_bytes_s",
+                "write_bytes_s",
+                "gpu_percent",
+                "gpu_temperature_c",
+                "gpu_power_w",
+                "vram_total_bytes",
+                "vram_used_bytes",
+                "vram_free_bytes",
+                "thermal_throttle",
+                "power_brake"
+              ]
+            },
+            "title": "Last Valid At",
+            "type": "object"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "reset": {
+            "title": "Reset",
+            "type": "boolean"
+          },
+          "sample_seconds": {
+            "enum": [
+              1,
+              2,
+              5
+            ],
+            "title": "Sample Seconds",
+            "type": "integer"
+          },
+          "schema": {
+            "const": 1,
+            "title": "Schema",
+            "type": "integer"
+          },
+          "sequence": {
+            "minimum": 0.0,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "schema",
+          "observed_at",
+          "dispatch_hold",
+          "adapter",
+          "sample_seconds",
+          "capacity",
+          "sequence",
+          "age_s",
+          "stale",
+          "reset",
+          "last_valid_at",
+          "items"
+        ],
+        "title": "Hardware",
         "type": "object"
       },
       "Job": {
@@ -584,6 +1080,80 @@
         "title": "Progress",
         "type": "object"
       },
+      "Project": {
+        "additionalProperties": false,
+        "properties": {
+          "issues": {
+            "items": {
+              "enum": [
+                "K01",
+                "K05",
+                "K14"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Issues",
+            "type": "array"
+          },
+          "last_verified": {
+            "pattern": "^[a-f0-9]{40}$",
+            "title": "Last Verified",
+            "type": "string"
+          },
+          "ledger_complete": {
+            "title": "Ledger Complete",
+            "type": "boolean"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "revisions": {
+            "items": {
+              "pattern": "^[a-f0-9]{40}$",
+              "type": "string"
+            },
+            "maxItems": 6,
+            "title": "Revisions",
+            "type": "array"
+          },
+          "schema": {
+            "const": 1,
+            "title": "Schema",
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "matched",
+              "local_edits",
+              "unavailable"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "maxItems": 100,
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "schema",
+          "observed_at",
+          "revisions",
+          "last_verified",
+          "source",
+          "tasks",
+          "issues",
+          "ledger_complete"
+        ],
+        "title": "Project",
+        "type": "object"
+      },
       "Receipt": {
         "additionalProperties": false,
         "properties": {
@@ -797,6 +1367,133 @@
         "title": "Start",
         "type": "object"
       },
+      "Storage": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "maxItems": 7,
+            "minItems": 7,
+            "title": "Categories",
+            "type": "array"
+          },
+          "envelope_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Envelope Bytes",
+            "type": "integer"
+          },
+          "floor_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Floor Bytes",
+            "type": "integer"
+          },
+          "free_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Bytes"
+          },
+          "held_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held Bytes"
+          },
+          "measured_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured At"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "projected_free_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projected Free Bytes"
+          },
+          "reserve_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Reserve Bytes",
+            "type": "integer"
+          },
+          "scanning": {
+            "title": "Scanning",
+            "type": "boolean"
+          },
+          "schema": {
+            "const": 1,
+            "title": "Schema",
+            "type": "integer"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          },
+          "total_bytes": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Bytes"
+          },
+          "volume": {
+            "const": "project",
+            "title": "Volume",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema",
+          "volume",
+          "observed_at",
+          "free_bytes",
+          "total_bytes",
+          "held_bytes",
+          "projected_free_bytes",
+          "reserve_bytes",
+          "floor_bytes",
+          "envelope_bytes",
+          "measured_at",
+          "scanning",
+          "stale",
+          "categories"
+        ],
+        "title": "Storage",
+        "type": "object"
+      },
       "Strict": {
         "additionalProperties": false,
         "properties": {},
@@ -872,6 +1569,42 @@
           "capabilities"
         ],
         "title": "System",
+        "type": "object"
+      },
+      "Task": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^P[0-9]{1,2}-M[0-9]{2}-T[0-9]{3}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "NOT_STARTED",
+              "READY",
+              "IN_PROGRESS",
+              "PAUSED",
+              "TESTING",
+              "BLOCKED",
+              "DEFERRED",
+              "COMPLETED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 96,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status"
+        ],
+        "title": "Task",
         "type": "object"
       },
       "ValidationError": {
@@ -1036,6 +1769,60 @@
           }
         },
         "summary": "Events"
+      }
+    },
+    "/api/v1/hardware": {
+      "get": {
+        "operationId": "readings_api_v1_hardware_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 300,
+              "maximum": 300,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hardware"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Readings"
       }
     },
     "/api/v1/jobs": {
@@ -1354,6 +2141,24 @@
         "summary": "Pair"
       }
     },
+    "/api/v1/project": {
+      "get": {
+        "operationId": "project_api_v1_project_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Project"
+      }
+    },
     "/api/v1/session": {
       "get": {
         "operationId": "session_api_v1_session_get",
@@ -1520,6 +2325,24 @@
           }
         },
         "summary": "Snapshot"
+      }
+    },
+    "/api/v1/storage": {
+      "get": {
+        "operationId": "storage_api_v1_storage_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Storage"
       }
     },
     "/api/v1/system": {
