@@ -13,6 +13,10 @@ Use foreign keys enabled and checked on every connection, explicit unique keys, 
 - Jobs have attempts, ownership, resource reservations, command receipts and ordered events. Metrics have explicit units and retention. Self-play records reference both frozen policies.
 - [Relational catalog](../docs/architecture/data-model.md) defines keys, indexes, cardinality and recovery cases. Apply [Security and privacy](30-security-and-privacy.md) to all projections.
 
+## First local implementation
+
+[Schema 1](../src/synapse/storage/schema.py) uses the shared reservation book and one CPU slot. The [recovery procedure](../docs/tutorials/job-recovery.md) describes generations, process locks, durable boundaries, backup contents and a separate restore rehearsal. The research tables remain proposals.
+
 ## Commit and migration boundaries
 
 Start with a local rollback journal and bounded writer queue. Enable WAL only with a verified patched SQLite build, local filesystem, measured contention benefit and checkpoint tests. Monitor busy time and queue depth. Keep large reads paged. See [compatibility review](../docs/research/compatibility.md).

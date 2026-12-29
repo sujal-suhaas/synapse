@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- A [durable synthetic CPU job and recovery drill](docs/tutorials/job-recovery.md) with exclusive claims, pause, resume, verified output, ordered events and isolated backup checks.
+
 - [Measured CPU and GPU throughput](docs/benchmarks/phase-1.md), a ten-minute stability record and a reproducible SVG chart derived from paired sweeps.
 - A [bounded synthetic workload](docs/benchmarks/environment-protocol.md), explicit pressure checks, private telemetry and repeat comparison for Phase 1.
 - Separate PyTorch CPU and CUDA environments, exact wheel and index checks, and a verified [arithmetic and autograd comparison](docs/benchmarks/qualification.md).

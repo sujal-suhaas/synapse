@@ -54,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
         version="%(prog)s " + (distribution("synapse-offline") or "source"),
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    catalog = commands.add_parser("catalog", help="back up or verify a separate catalog restore")
+    catalog.add_argument("operation", choices=("backup", "restore-check"))
+    catalog.add_argument("backup_id", nargs="?")
     commands.add_parser("doctor", help="check the interpreter and CPU control without loading CUDA")
     commands.add_parser(
         "profile", help="check a fresh inventory JSON from stdin at the project root"
@@ -72,6 +75,10 @@ def main(argv: list[str] | None = None) -> int:
         help="required only in sustained mode (600 seconds)",
     )
     args = parser.parse_args(argv)
+    if args.command == "catalog":
+        from synapse.storage.recovery import maintenance
+
+        return maintenance(Path.cwd(), args.operation, args.backup_id)
     if args.command == "benchmark":
         from synapse.monitoring.benchmark import benchmark
 

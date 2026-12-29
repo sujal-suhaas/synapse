@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner authorized GitHub publication and Phase 1 on 2026-12-29. The foundation is public. All five environment tasks passed on the [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1). Review [the measurements](docs/benchmarks/phase-1.md) before proceeding. Phase 2, data acquisition, model training, game interaction and releases are outside this assignment.
+**Current scope** · The owner authorized GitHub publication and Phase 1 on 2026-12-29. The foundation is public. All five environment tasks passed on the [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1). Review [the measurements](docs/benchmarks/phase-1.md) before proceeding. The owner requested continuation into the Phase 2 command center. Data acquisition, training, game interaction and releases remain outside this assignment.
 
 ## Find a phase
 
@@ -528,22 +528,21 @@ Select a safe starting workload from repeatable measurements.
 
 Establish a recoverable coordinator with exclusive resource ownership.
 
-- **Status** BLOCKED
+- **Status** COMPLETED
 - **Depends on** P1-M02-T001, P1-M01-T002
-- **Scope** Both technical dependencies are complete. Await owner authorization for Phase 2.
 - **Specifications** [04](specs/04-system-architecture.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [27](specs/27-storage-management.md)
 - **Deliverables** src/synapse/storage/, src/synapse/core/jobs/, tests/storage/
 - **Effort** L · **Resources** C
 - **Steps** Create versioned metadata migrations, reservations, receipts, event sequencing and a synthetic worker. Add backup and attempt fencing.
 - **Accept** Exactly one owner can publish. A stopped worker is reconciled without losing committed events or duplicating reservations.
 - **Verify** Run concurrent claims, migration rollback, interrupted writes and backup/restore tests on Windows.
-- **Document** Record the schema revision and recovery playbook.
+- **Document** [Schema 1 and recovery playbook](docs/tutorials/job-recovery.md).
 
 #### P2-M01-T002 · Expose loopback operations
 
 Connect the coordinator to a typed, authenticated snapshot and event API.
 
-- **Status** NOT_STARTED
+- **Status** IN_PROGRESS
 - **Depends on** P2-M01-T001
 - **Specifications** [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/api/, tests/api/, docs/api/
@@ -559,7 +558,7 @@ Connect the coordinator to a typed, authenticated snapshot and event API.
 
 Deliver navigable, truthful screens while job services mature.
 
-- **Status** NOT_STARTED
+- **Status** READY
 - **Depends on** P1-M02-T001
 - **Specifications** [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [28](specs/28-testing-strategy.md), [31](specs/31-github-workflow.md)
 - **Deliverables** frontend/, .github/workflows/, tests/ui/

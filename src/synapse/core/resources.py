@@ -22,7 +22,13 @@ ROOTS = {
     "checkpoints": ("checkpoints",),
     "simulation": ("storage/simulation",),
     "dependencies": (".venv", ".venv-cpu", ".venv-cuda", ".uv-cache", ".runtime/install"),
-    "temporary": ("logs", "tmp", ".runtime/diagnostics", ".runtime/reservations"),
+    "temporary": (
+        "logs",
+        "tmp",
+        ".runtime/diagnostics",
+        ".runtime/reservations",
+        ".runtime/console",
+    ),
 }
 
 
@@ -181,7 +187,12 @@ def usage(root: Path, category: str) -> int:
                     for path in stack.pop().iterdir():
                         if category == "dependencies" and _managed_python_alias(root, path):
                             continue
-                        status = _check_path(path, device)
+                        try:
+                            status = _check_path(path, device)
+                        except FileNotFoundError:
+                            if path == root / ".runtime/reservations/holds.sqlite3-journal":
+                                continue
+                            raise
                         if stat.S_ISDIR(status.st_mode):
                             stack.append(path)
                         elif stat.S_ISREG(status.st_mode):
@@ -211,7 +222,8 @@ class Reservations:
             raise Refused("project volume unavailable") from None
 
     @contextmanager
-    def _writer(self) -> Iterator[sqlite3.Connection]:
+    def writer(self) -> Iterator[sqlite3.Connection]:
+        """One transaction for cooperating reservations and job metadata."""
         try:
             device = self.root.stat().st_dev
             for folder in (self.directory.parent, self.directory):
@@ -231,6 +243,10 @@ class Reservations:
             with closing(sqlite3.connect(db, timeout=5, isolation_level=None)) as conn:
                 if conn.execute("PRAGMA journal_mode").fetchone()[0] != "delete":
                     raise Refused("reservation journal mode must be DELETE")
+                conn.execute("PRAGMA foreign_keys=ON")
+                if conn.execute("PRAGMA foreign_keys").fetchone()[0] != 1:
+                    raise Refused("foreign keys unavailable")
+                conn.execute("PRAGMA synchronous=FULL")
                 conn.execute("BEGIN IMMEDIATE")
                 conn.execute(
                     "CREATE TABLE IF NOT EXISTS holds("
@@ -245,20 +261,27 @@ class Reservations:
     def reserve(self, request: Request, *, exclusive: bool = False) -> tuple[str, Decision]:
         # Reject statically unsafe requests even before creating a reservation book.
         assess(self.profile, request, free=self._free(), used=0, held={})
+        with self.writer() as conn:
+            return self.reserve_in(conn, request, exclusive=exclusive)
+
+    def reserve_in(
+        self, conn: sqlite3.Connection, request: Request, *, exclusive: bool = False
+    ) -> tuple[str, Decision]:
+        if not conn.in_transaction:
+            raise Refused("reservation requires a transaction")
+        held = dict(conn.execute("SELECT category, SUM(peak) FROM holds GROUP BY category"))
+        if exclusive and request.category in held:
+            raise Refused("category already reserved")
+        used = usage(self.root, request.category)
+        decision = assess(self.profile, request, free=self._free(), used=used, held=held)
         token = uuid4().hex
-        with self._writer() as conn:
-            held = dict(conn.execute("SELECT category, SUM(peak) FROM holds GROUP BY category"))
-            if exclusive and request.category in held:
-                raise Refused("category already reserved")
-            used = usage(self.root, request.category)
-            decision = assess(self.profile, request, free=self._free(), used=used, held=held)
-            conn.execute(
-                "INSERT INTO holds VALUES (?, ?, ?)", (token, request.category, decision.peak_bytes)
-            )
+        conn.execute(
+            "INSERT INTO holds VALUES (?, ?, ?)", (token, request.category, decision.peak_bytes)
+        )
         return token, decision
 
     def release(self, token: str) -> None:
         """Only the holder reconciles its own write or stopped job. Never delete artifacts."""
-        with self._writer() as conn:
+        with self.writer() as conn:
             if conn.execute("DELETE FROM holds WHERE token = ?", (token,)).rowcount != 1:
                 raise Refused("unknown reservation")

@@ -1,6 +1,6 @@
 # ADR-006 · A local SQLite catalog with one writer
 
-[Decision index](README.md) · Recorded 2026-12-29 · **Status** Proposed
+[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for local diagnostics
 
 ## Context
 
@@ -37,6 +37,10 @@ Stage under unique IDs, reconcile orphan files, test migration rollback and prev
 ## First implementation evidence
 
 2026-12-29 · P1-M01-T002 applies rollback journaling to the [local reservation book](../../src/synapse/core/resources.py). In-memory accounting would forget outstanding work after a process exit. A shared JSON file would require a separate cross-process locking protocol. The SQLite fixture serialized two competing reservations and kept the committed hold after reopen. The host interpreter links SQLite 3.49.1. Keep WAL disabled. Reconcile held tokens manually after interruption until the coordinator exists. This decision covers only local reservations. The full catalog still needs its own concurrency, migration and recovery tests.
+
+## Phase 2 evidence
+
+2026-12-29 · P2-M01-T001 extends the same book for receipts, events, preferences, job state, attempts and verified output intents. Keeping holds and ownership in one database lets a single transaction allocate both. Separate files would need an extra recovery protocol. The [recovery drill](../tutorials/job-recovery.md) covers the existing quiescent version-zero book, a failed migration, lost workers, byte verification, missing outputs and a restored catalog with a new epoch. One bounded CPU slot is implemented. No training or data catalog is available.
 
 ## Reconsideration criteria
 

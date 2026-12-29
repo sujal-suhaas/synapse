@@ -1,6 +1,6 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 0 and the authorized Phase 1 are complete.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 2 is authorized and in progress.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
@@ -21,7 +21,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S009 · Codex, sole owner · P1-M03-T001 complete. The final branch checkpoint is the commit titled **docs: publish the Phase 1 laptop measurements**, following `60dc429`. [Setup](docs/tutorials/local-setup.md), [benchmark results](docs/benchmarks/phase-1.md) and [the decision](docs/devlogs/003-batch-size.md) are ready for review. The five timing runs are complete. No active benchmark, outstanding reservation or overlapping owner. Phase 2 has not started.
+S010 · Codex, sole owner · `feat/phase-2` from `6f5bf3f`. Owner requested continuation into Phase 2. P2-M01-T001 passed. P2-M01-T002 is next in `src/synapse/api/`, `tests/api/`, `docs/api/`, CLI, lock and setup. Implement the authenticated loopback service, then check two clients and event recovery. One owner maintains all shared files.
 
 The shared Phase 0 checkpoint is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -50,13 +50,21 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | P1-M02-T002 | [Numerical check](docs/benchmarks/qualification.md) passed with exact analytical and cross-wheel agreement. The absent, CPU-only and hidden GPU cases were refused. | Tiny FP32 control on one GPU. No model claim. |
 | P1-M03-T001 | [Two sweeps per device and ten sustained GPU intervals](docs/benchmarks/phase-1.md). Both pressure simulations and trace checks passed. The final minute was 1.80% slower than the first. | Resident synthetic inputs on one laptop. No real OOM or training pipeline. |
 
+### Phase 2
+
+| Task | Evidence | Remaining limit |
+| --- | --- | --- |
+| P2-M01-T001 | [Windows process, transaction and recovery tests](docs/tutorials/job-recovery.md) passed. | One CPU slot and generated input. Restore rehearsal is isolated. |
+
 ## E. Pending work
 
-Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). No implementation beyond Phase 1 is authorized.
+Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). The owner authorized publishing tested Phase 2 work on `feat/phase-2` only. Leave `main` unchanged. Current scope is a local console with synthetic jobs. Real intake and model training remain out of scope.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P2-M01-T001 · P2-M01 | 1 · L · BLOCKED | P1-M02-T001 and P1-M01-T002 complete. Await owner authorization for Phase 2. | Exclusive publication, ordered durable events, interruption recovery and tested Windows restore. |
+| P2-M01-T002 · P2-M01 | 2 · M · IN_PROGRESS | P2-M01-T001 | Authenticated snapshot, commands and replayable event stream. |
+| P2-M02-T001 · P2-M02 | 3 · M · READY | P1-M02-T001 complete | Responsive, keyboard accessible shell and locked build. |
+| P2-M02-T002 · P2-M02 | 4 · L · NOT_STARTED | Both preceding tracks | Connect real data, disconnect, reconnect and measure. |
 
 ## F. Important architectural decisions
 
@@ -69,7 +77,7 @@ Recorded 2026-12-29. The [decision index](docs/decisions/README.md) links status
 | [ADR-003](docs/decisions/ADR-003-parquet-dataset-storage.md) · Parquet candidate | Store rows once instead of duplicating windows. Validate bounded scans across chunk edges. |
 | [ADR-004](docs/decisions/ADR-004-gru-initial-model.md) · Small GRU candidate | Compare recurrence with formula, linear and feedforward controls before a larger model. |
 | [ADR-005](docs/decisions/ADR-005-react-command-center.md) · Browser client candidate | A shared timeline connects more views than a CLI. Budget browser latency and reconnection. |
-| [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) · SQLite candidate | Local transactions keep receipts coherent without a database server. Reconcile external files separately. |
+| [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) · SQLite catalog | One rollback transaction commits the slot and reservation. Verify small staged outputs separately. |
 | [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) · Purpose and evidence separation | A combined replay table risks leakage. Restrict reader access and delay truth until forecasts are committed. |
 | [ADR-008](docs/decisions/ADR-008-original-simulation.md) · Original world | A controlled simulator enables repeatable actions beyond fixed recordings. Measure domain gaps. No commercial game control. |
 
@@ -116,7 +124,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). The Phase 1 measurements already exist. Review them without starting another workload. Keep the local profile, reservation database and trace files private.
-5. Only after Phase 2 authorization, reserve P2-M01-T001 on a new branch based on the reviewed Phase 1 work, for example `feat/P2-M01-T001-jobs`. Read [04](specs/04-system-architecture.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [27](specs/27-storage-management.md), [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) and [the reservation code](src/synapse/core/resources.py). Start in `src/synapse/storage/`, `src/synapse/core/jobs/` and `tests/storage/`. Test concurrent claims, stale owners, migration rollback, interrupted writes and backup/restore on Windows with `.\.venv\Scripts\python.exe -B -m pytest tests/storage -q` before running the full suite.
+5. Continue on `feat/phase-2` from the reviewed Phase 1 work. Read [04](specs/04-system-architecture.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [27](specs/27-storage-management.md), [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) and [the reservation code](src/synapse/core/resources.py). Start in `src/synapse/storage/`, `src/synapse/core/jobs/` and `tests/storage/`. Test concurrent claims, stale owners, migration rollback, interrupted writes and backup/restore on Windows with `.\.venv\Scripts\python.exe -B -m pytest tests/storage -q` before running the full suite.
 
 ## K. Session history
 
@@ -135,3 +143,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S009 close · 2026-12-29 · Codex · P1-M03-T001 · feat/phase-1.** `docs: publish the Phase 1 laptop measurements` records the [five timing runs and two pressure checks](docs/benchmarks/phase-1.md). The [comparison commands](docs/tutorials/local-setup.md#reproduce-the-synthetic-workload) confirmed numerical agreement and a 1.80% first-to-last decline. Regenerating the chart with `--svg` produced identical bytes. XML parsing and a rendered preview passed. Raw traces stayed local.
   - [Environment](https://github.com/sujal-suhaas/synapse/actions/runs/52500600204) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52500600190) passed at `60dc429`. A disposable Windows checkout at that revision passed the [CPU-only selection, fresh dev install and offline checks](docs/tutorials/local-setup.md) with 176,229,791 managed bytes after setup. The lock test refused a changed dependency and accepted restoration. The temporary checkout was removed after verification.
   - The setup guide and section J commands passed Ruff, strict mypy, 68 pytest cases with 15 subtests, 34 inventory assertions and 19 documentation tests. The 13 host Python tests are included in the pytest count. Rechecked `python -B -m src.synapse.core.provision dev --offline` and the equivalent CPU and CUDA commands. At 10:26:50 UTC `.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py --cuda` again matched all 15 values and refused the hidden device. The monitored workload left no holds. Next is owner review of the branch.
+- **S010 · 2026-12-29 · Codex · P2-M01-T001 · feat/phase-2.** `feat: persist and recover bounded local diagnostic jobs`. A clean `6f5bf3f` checkout had no active holds or other worktrees. Baseline 68 tests and offline lock verification passed. Added schema 1, command receipts, recovery, durable events and the spawned CPU worker. `.\.venv\Scripts\python.exe -B -m pytest tests/storage -q` passed twice with 11 cases. The full run passed 79 cases with 15 subtests and strict mypy on 25 files. Windows uses `PipeConnection` for the spawned channel. The initial generic annotation failed strict typing and was replaced with a platform-specific alias. See the [recovery drill](docs/tutorials/job-recovery.md). Next is P2-M01-T002.

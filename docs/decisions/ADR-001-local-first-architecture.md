@@ -1,6 +1,6 @@
 # ADR-001 · One local application with independent workers
 
-[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for planning
+[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for local diagnostics
 
 ## Context
 
@@ -33,6 +33,10 @@ Windows process startup, serialization, reconciliation after worker death and re
 ## Consequences
 
 Pass small job descriptors, stage artifacts under unique IDs and publish through the coordinator. Closing the browser must leave training intact. Coordinator failure may interrupt work and requires recovery from a verified boundary.
+
+## Phase 2 evidence
+
+The first [supervisor](../../src/synapse/core/jobs/supervisor.py) uses one spawned process and a bounded request and acknowledgement pipe. The owner validates every block before recording progress. The [Windows process tests](../../tests/storage/test_supervisor.py) demonstrate exclusive service ownership, interruption and explicit resume. Holding a separate worker lock is necessary because a timestamp alone cannot establish process death.
 
 ## Reconsideration criteria
 
