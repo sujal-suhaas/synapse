@@ -9,6 +9,7 @@ import sqlite3
 import struct
 import sys
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 
 from .profile import main as check_profile
 
@@ -57,7 +58,17 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser(
         "profile", help="check a fresh inventory JSON from stdin at the project root"
     )
+    qualify_cmd = commands.add_parser(
+        "qualify", help="test optional tensor arithmetic and gradients"
+    )
+    qualify_cmd.add_argument("--device", choices=("cpu", "cuda"), required=True)
     args = parser.parse_args(argv)
+    if args.command == "qualify":
+        from synapse.monitoring.qualification import qualify
+
+        status, report = qualify(args.device, Path.cwd())
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return status
     if args.command == "profile":
         return check_profile()
     result = inspect_cpu()

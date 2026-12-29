@@ -73,6 +73,22 @@ python -B -m src.synapse.core.provision dev --offline
 
 [The lock test](../../tools/check_lock.py) rebuilds a fresh base environment from the cache. It checks help, version and CPU output, changes the manifest in the disposable copy, expects rejection, then restores and rechecks. For an intentional dependency change, review the package and index, edit [pyproject.toml](../../pyproject.toml), set `$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'` in a dedicated shell, and run `.\.runtime\install\bootstrap\bin\uv.exe lock --python .\.runtime\install\python\cpython-3.12.16-windows-x86_64-none\python.exe`. Inspect every changed source and digest. Reprovision, repeat the tests and commit the manifest and lock together.
 
+## Optional tensor profiles
+
+Provision the development tools first. With approval for large downloads, provision the CPU profile. Use the CUDA profile only on a reviewed NVIDIA host with the matching driver capability, available headroom and a current local selection. These commands use separate directories and the same reviewed lock. They leave system Python and the installed CUDA toolkit alone.
+
+```powershell
+python -B -m src.synapse.core.provision cpu
+.\.venv-cpu\Scripts\synapse.exe qualify --device cpu
+python -B -m src.synapse.core.provision cuda
+.\.venv-cuda\Scripts\synapse.exe qualify --device cuda
+.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py --cuda
+```
+
+Omit the last three commands for CPU-only use and run `.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py`. A missing profile or unavailable device exits 2. A failed numerical operation exits 1. Inspect the [qualifying operations and tolerances](../benchmarks/qualification.md). The GPU check requires a fresh selection, adequate free memory, a temperature reading and no device remapping. A failed GPU check leaves the CPU command available. Repeat the provision command with `--offline` to check a cached installation without another download.
+
+The setup reserves a conservative 1.5 GB for each new dev or CPU profile and 11 GB for a new CUDA profile. A current environment can be checked without charging a second install. The 15 GB category cap still applies to their combined measured footprint. After interruption check for a stopped installer and measure usage before releasing an outstanding hold. A checkout without an ownership marker is never overwritten automatically.
+
 ### Removal
 
 Close the project processes and check for unfinished reservations. After verifying ownership, remove only the disposable environments, `.uv-cache/` and `.runtime/install/` from this checkout. Removing the cache requires downloading packages again. Keep the local selection, reservation book, reports and research files separate. No system uninstaller is needed.

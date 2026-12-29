@@ -165,9 +165,22 @@ class ResourceTests(unittest.TestCase):
         (self.root / "demos").write_bytes(b"unexpected file")
         with self.assertRaises(Refused):
             usage(self.root, "demos")
+        (self.root / "datasets").mkdir()
         with patch.object(Path, "is_junction", return_value=True):
             with self.assertRaisesRegex(Refused, "junction"):
-                usage(self.root, "demos")
+                usage(self.root, "datasets")
+
+    def test_no_follow_reparse_files(self) -> None:
+        import stat
+        from types import SimpleNamespace
+
+        from src.synapse.core.resources import _check_path
+
+        info = SimpleNamespace(
+            st_dev=1, st_mode=stat.S_IFREG, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT
+        )
+        with patch.object(Path, "lstat", return_value=info), self.assertRaises(Refused):
+            _check_path(self.root / "untrusted", 1)
 
     def test_uv_alias_must_target_exact_sibling(self) -> None:
         folder = self.root / ".runtime/install/python"

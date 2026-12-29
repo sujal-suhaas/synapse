@@ -4,15 +4,58 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+
+def review_sources(lock: dict) -> None:
+    """Block new indexes, unhashed artifacts and accidental CPU/CUDA substitution."""
+    required = {"2.16.0+cpu": "cpu", "2.16.0+cu134": "cu134"}
+    found: set[str] = set()
+    for package in lock["package"]:
+        source = package["source"]
+        name = package["name"]
+        if name == "synapse-offline" and source == {"editable": "."}:
+            continue
+        registry = "https://pypi.org/simple"
+        hosts = {"files.pythonhosted.org"}
+        if name == "torch":
+            version = package["version"]
+            channel = required.get(version)
+            if not channel:
+                raise ValueError("unexpected framework build")
+            registry = f"https://download.pytorch.org/whl/{channel}"
+            hosts = {"download.pytorch.org", "download-r2.pytorch.org"}
+        if source != {"registry": registry}:
+            raise ValueError("unreviewed package source")
+        artifacts = list(package.get("wheels", []))
+        if "sdist" in package:
+            artifacts.append(package["sdist"])
+        if not artifacts:
+            raise ValueError("missing package artifacts")
+        for artifact in artifacts:
+            url = urlsplit(artifact["url"])
+            if url.scheme != "https" or url.netloc not in hosts or url.query or url.fragment:
+                raise ValueError("unreviewed artifact host or URL")
+            if not re.fullmatch(r"sha256:[0-9a-f]{64}", artifact.get("hash", "")):
+                raise ValueError("missing artifact hash")
+            if name == "torch":
+                wheel = f"torch-{version}-cp312-cp312-win_amd64.whl"
+                if unquote(url.path) == f"/whl/{channel}/{wheel}":
+                    found.add(version)
+    if found != set(required):
+        raise ValueError("both Windows framework wheels must be locked")
 
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
+    review_sources(tomllib.loads((root / "uv.lock").read_text(encoding="utf-8")))
     managed = root / ".runtime/install"
     tool = managed / "bootstrap/bin/uv.exe"
     uv = str(tool) if tool.is_file() else "uv"

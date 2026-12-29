@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import sqlite3
+import stat
 from collections.abc import Iterator, Mapping
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -126,13 +127,23 @@ def assess(
 
 def _check_path(path: Path, device: int) -> os.stat_result:
     status = path.lstat()
-    if path.is_symlink() or path.is_junction() or status.st_dev != device:
+    # Reuse lstat for the file kind, identity, volume and Windows reparse flag.
+    # Directory junction checks remain explicit, including on alternate Python builds.
+    reparse = getattr(status, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    if (
+        status.st_dev != device
+        or stat.S_ISLNK(status.st_mode)
+        or reparse
+        or (stat.S_ISDIR(status.st_mode) and path.is_junction())
+    ):
         raise Refused("link, junction or different volume under a managed root")
     return status
 
 
 def _managed_python_alias(root: Path, path: Path) -> bool:
     """uv creates one minor-version junction. Count its real sibling exactly once."""
+    if path.name != "cpython-3.12-windows-x86_64-none":
+        return False
     directory = root / ".runtime/install/python"
     if path != directory / "cpython-3.12-windows-x86_64-none" or not path.is_junction():
         return False
@@ -159,10 +170,10 @@ def usage(root: Path, category: str) -> int:
             for part in Path(folder).parts:
                 base = base / part
                 try:
-                    _check_path(base, device)
+                    base_info = _check_path(base, device)
                 except FileNotFoundError:
                     break
-                if not base.is_dir():
+                if not stat.S_ISDIR(base_info.st_mode):
                     raise Refused("managed root is not a directory")
             else:
                 stack = [base]
@@ -171,9 +182,9 @@ def usage(root: Path, category: str) -> int:
                         if category == "dependencies" and _managed_python_alias(root, path):
                             continue
                         status = _check_path(path, device)
-                        if path.is_dir():
+                        if stat.S_ISDIR(status.st_mode):
                             stack.append(path)
-                        elif path.is_file():
+                        elif stat.S_ISREG(status.st_mode):
                             identity = (status.st_dev, status.st_ino)
                             if not status.st_ino or identity not in seen:
                                 size += status.st_size

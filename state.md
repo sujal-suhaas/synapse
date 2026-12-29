@@ -6,20 +6,21 @@
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-29 · v0.1.0 environment target, unreleased · P1-M01 completed · P1-M02 ready.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
+**2026-12-29 · v0.1.0 environment target, unreleased · P1-M02 completed · P1-M03 ready.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
 
 ## B. Environment information
 
 | Source | Current knowledge |
 | --- | --- |
 | Owner report | Windows 11, AMD Ryzen 5 7000 series, RTX 3050 Laptop with 6 GB dedicated VRAM, 24 GB RAM, roughly 300 GB free with a possible extra 60–150 GB. Steam and CS2 reported installed. |
-| Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for checks. No project virtual environment, package manifest or training lock yet. |
+| Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for the foundation checks. |
 | [P1 inventory](docs/benchmarks/host-inventory.md) | Windows 11 x64 26300.10253, Ryzen 5 7235HS (4 cores, 8 logical), 24 GiB installed RAM, RTX 3050 Laptop 6 GiB, 356.740 GB free on project volume. NVIDIA 617.42 reports CUDA 13.4, nvcc 13.4.92. Existing PyTorch metadata 2.15.0+cpu, no framework execution during inventory. |
 | Project runtime | [Locked development profile](docs/tutorials/local-setup.md) uses CPython 3.12.16 x64, SQLite 3.55.0, uv 0.14.0, Ruff 0.17.8, mypy 2.5.0 and pytest 9.2.0. Node selection remains future work. |
+| [Qualified profiles](docs/benchmarks/qualification.md) | CPU and CUDA 13.4 PyTorch 2.16.0 built separately, compute capability 8.6, 6,441,926,656 bytes visible to CUDA. Combined managed dependencies 4,116,731,095 bytes at offline recheck. |
 
 ## C. Current development status
 
-S008 · Codex, sole owner · P1-M02-T002 · `feat/phase-1` based on `a2c3632`. Implementing isolated PyTorch CPU and CUDA profiles in `pyproject.toml`, `uv.lock`, `src/synapse/core/`, `src/synapse/monitoring/` and `tests/smoke/`. Update benchmark notes, specs, plan, ledger and guidance. Next checkpoint is matched arithmetic and autograd on the selected device under the 15 GB local dependency ceiling. Preserve the existing interpreter, drivers and power settings. No model training or release work.
+S008 · Codex, sole owner · P1-M02-T002 complete · `feat/phase-1`. The owner approved isolated installations and synthetic checks including a ten-minute stability test. All three environments are present and the installer released its hold. The 15 GB dependency budget covers the three project environments, interpreter and shared cache. Next is P1-M03-T001. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -45,6 +46,7 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | P1-M01-T001 | [Inventory](docs/benchmarks/host-inventory.md) and 34 passing assertions. See S005 for the commit. | Snapshot only. No framework qualification. |
 | P1-M01-T002 | [Resource setup](docs/tutorials/local-setup.md) and [measured fit](docs/devlogs/001-inventory.md). Ten resource tests passed ten times. | One checkout, project volume only. Interrupted holds need explicit reconciliation. |
 | P1-M02-T001 | [Development environment](docs/tutorials/local-setup.md#offline-verification-and-lock-maintenance) and [CLI](src/synapse/core/cli.py). Fresh offline install and deliberate drift recovery passed. | System Python and global packages untouched. Accelerator untested at this step. |
+| P1-M02-T002 | [Numerical check](docs/benchmarks/qualification.md) passed with exact analytical and cross-wheel agreement. The absent, CPU-only and hidden GPU cases were refused. | Tiny FP32 control on one GPU. No model claim. |
 
 ## E. Pending work
 
@@ -52,8 +54,7 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). K
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M02-T002 · P1-M02 | 3 · M · IN_PROGRESS | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
-| P1-M03-T001 · P1-M03 | 4 · M · NOT_STARTED | P1-M02-T002 and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
+| P1-M03-T001 · P1-M03 | 4 · M · READY | P1-M02-T002 complete and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
 
 ## F. Important architectural decisions
 
@@ -62,7 +63,7 @@ Recorded 2026-12-29. The [decision index](docs/decisions/README.md) links status
 | Decision | Reason and consequence |
 | --- | --- |
 | [ADR-001](docs/decisions/ADR-001-local-first-architecture.md) · Local coordinator | Independent workers survive closed tabs without a cluster. Test leases and interrupted publication. |
-| [ADR-002](docs/decisions/ADR-002-pytorch-framework.md) · PyTorch candidate | Direct inspection and restart control justify a trial over a high-level trainer. Verify CPU and GPU profiles. |
+| [ADR-002](docs/decisions/ADR-002-pytorch-framework.md) · FP32 diagnostics | Explicit CPU and GPU profiles passed the 15-value operation test. Verify performance separately. |
 | [ADR-003](docs/decisions/ADR-003-parquet-dataset-storage.md) · Parquet candidate | Store rows once instead of duplicating windows. Validate bounded scans across chunk edges. |
 | [ADR-004](docs/decisions/ADR-004-gru-initial-model.md) · Small GRU candidate | Compare recurrence with formula, linear and feedforward controls before a larger model. |
 | [ADR-005](docs/decisions/ADR-005-react-command-center.md) · Browser client candidate | A shared timeline connects more views than a CLI. Budget browser latency and reconnection. |
@@ -92,6 +93,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 - uv creates a Windows junction for the managed interpreter's minor version. The first reconciliation refused the link. Skip only the verified alias to the exact pinned sibling, count its actual files once and refuse any redirected target. The initial workflow command contained an unquoted colon in a YAML scalar. A block scalar passed local parsing.
 - The [first Linux lock check](https://github.com/sujal-suhaas/synapse/actions/runs/52457383087) did not observe the expected stale-lock error from a version-only mutation. The local Windows check had passed. Change an actual base dependency, check failure and restoration separately, and retain the original lock bytes. Verify on both hosts.
 - [Retry](https://github.com/sujal-suhaas/synapse/actions/runs/52457654168) rejected the stale manifest with exit 1. An empty uv cache reproduced exits 0, 1, 0 for the valid, changed and restored manifest. A runner can have wheels without the registry metadata needed for a new resolution. Accept only explicit lock update or missing offline resolver metadata failures between two successful checks. See `fix: verify offline lock rejection with a cold index cache`.
+- An older drift test waiting on shared cache entries exited with an unrelated error during the accelerator install. Isolation of the test index avoids that contention. The revised [hosted environment check](https://github.com/sujal-suhaas/synapse/actions/runs/52458002043) passed and the fresh offline run also passed with the optional profiles in the lock.
 
 ## J. Next session instructions
 
@@ -110,7 +112,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 ```
 
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
-4. Repeat the [local fit, lock and development tests](docs/tutorials/local-setup.md). Reserve P1-M02-T002, review specs 03, 05, 26 and 28, inspect `pyproject.toml`, `uv.lock` and `src/synapse/monitoring/`. Test isolated CPU and CUDA builds with finite forward and backward controls and an unavailable-device fixture before benchmarking.
+4. Repeat the [local fit, lock, development and tensor tests](docs/tutorials/local-setup.md). Reserve P1-M03-T001. Review specs 03, 26, 27, 28 and 29, then inspect `src/synapse/monitoring/`, `scripts/bench/`, the profile and the [benchmark protocol](docs/benchmarks/README.md). Require safe telemetry, repeated sweeps and a sustained pass. Keep raw traces private.
 
 ## K. Session history
 
@@ -123,3 +125,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S006 · 2026-12-29 · Codex · P1-M01-T002 · feat/phase-1.** Based on [verified inventory](https://github.com/sujal-suhaas/synapse/actions/runs/52455711087). `feat: guard laptop storage with durable project reservations`. The [fit check](docs/tutorials/local-setup.md) measured 56,740,222,976 surplus bytes before provisioning. Ignored local aliases select the project volume and verified GPU. Section J checks passed. Next is the CPU runtime.
 - **S007 · 2026-12-29 · Codex · P1-M02-T001 · feat/phase-1.** `feat: lock the Windows runtime and add offline CPU diagnostics`. [Section J and setup commands](docs/tutorials/local-setup.md) passed with 34 inventory assertions, 19 documentation tests, 17 runtime tests, Ruff and strict mypy. A disposable version change failed lock validation and restoration passed. Managed bytes after offline dev sync were 180,484,425. The [resource branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52456369501) passed. Next is framework qualification.
 - **S008 · 2026-12-29 · Codex · P1-M02-T001 follow-up · feat/phase-1.** `test: exercise a real dependency change in the offline lock check`. A Windows retry using a direct dependency instead of only a version string passed the negative and recovery cases. Hosted recheck pending. P1-M02-T002 has begun on the same branch.
+- **S008 continued · 2026-12-29 · Codex · P1-M02-T002 · feat/phase-1.** The hosted [lock recovery](https://github.com/sujal-suhaas/synapse/actions/runs/52458002043) passed at `9ea2470`. `feat: qualify isolated PyTorch CPU and CUDA profiles`. Provisioned both optional profiles. On resumption verified the managed marker, disk usage and zero outstanding holds. Ran [setup and tensor checks](docs/tutorials/local-setup.md#optional-tensor-profiles), including `.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py --cuda`. CPU and CUDA passed, maximum difference 0. All three offline syncs, lint, strict types, 35 runtime tests and 19 documentation tests passed. Next is P1-M03-T001.

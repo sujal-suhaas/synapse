@@ -1,6 +1,6 @@
 # ADR-002 · PyTorch with an independent CPU reference
 
-[Decision index](README.md) · Recorded 2026-12-29 · **Status** Proposed
+[Decision index](README.md) · Recorded 2026-12-29 · **Status** Accepted for FP32 diagnostics
 
 ## Context
 
@@ -20,7 +20,7 @@ Keep mathematical controls independent. Trial a locked PyTorch CPU profile first
 
 ## Reasoning
 
-Published platform metadata supports this investigation. Explicit state enables controlled comparison of precision, optimizer recovery and per-layer measurements. Actual device compatibility remains unknown.
+Explicit state enables controlled comparison of precision, optimizer recovery and per-layer measurements. On 2026-12-29, the [qualified CPU and CUDA builds](../benchmarks/qualification.md) passed the same independent 15-value test on the target laptop. The two profiles use separate environments, source indexes and device checks to make a CPU fallback visible. A single accelerator build would save disk but could mask an accidental dependency on the GPU runtime. Smoke results do not establish performance or support for an arbitrary model.
 
 ## Advantages
 

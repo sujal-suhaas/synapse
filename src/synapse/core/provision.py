@@ -5,12 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 
-from .profile import local_capacity, local_selection
+from .profile import fresh_inventory, local_capacity, local_selection
 from .resources import Profile, Refused, Request, Reservations, usage
 
 PIN = "0.14.0"
@@ -18,6 +17,8 @@ RUNTIME = "cpython-3.12.16-windows-x86_64-none"
 # Environment, conservative incremental reservation and uv arguments.
 PROFILES = {
     "dev": (".venv", 1_500_000_000, ["--group", "dev"]),
+    "cpu": (".venv-cpu", 1_500_000_000, ["--extra", "cpu"]),
+    "cuda": (".venv-cuda", 11_000_000_000, ["--extra", "cuda"]),
 }
 
 
@@ -28,25 +29,7 @@ def _run(args: list[str], env: dict[str, str]) -> None:
 def _preflight(root: Path) -> Profile:
     if sys.platform != "win32" or sys.maxsize <= 2**32 or sys.version_info < (3, 12):
         raise Refused("setup needs a Windows x64 bootstrap Python 3.12 or newer")
-    device = local_selection(root).get("device")
-    if not isinstance(device, str) or not re.fullmatch("cpu|gpu-[0-9]{1,3}", device):
-        raise Refused("select a local adapter or cpu")
-    host = subprocess.run(
-        [
-            "powershell.exe",
-            "-NoProfile",
-            "-NonInteractive",
-            "-File",
-            "scripts/inspect-host.ps1",
-            "-Adapter",
-            device,
-            "-RequireComplete",
-        ],
-        capture_output=True,
-        timeout=90,
-        check=True,
-    )
-    if not local_capacity(root, json.loads(host.stdout)).fits_full_plan:
+    if not local_capacity(root, fresh_inventory(root)).fits_full_plan:
         raise Refused("review the local capacity before provisioning")
     return Profile.load(root / "configs/hardware/laptop.json")
 
@@ -66,6 +49,9 @@ def _environment(root: Path, venv: str) -> dict[str, str]:
         UV_PYTHON_DOWNLOADS="never",
         UV_NO_PROGRESS="1",
         UV_LINK_MODE="hardlink",
+        UV_CONCURRENT_DOWNLOADS="4",
+        UV_CONCURRENT_INSTALLS="2",
+        UV_HTTP_TIMEOUT="180",
         TEMP=str(install / "tmp"),
         TMP=str(install / "tmp"),
         PYTHONDONTWRITEBYTECODE="1",
@@ -111,8 +97,21 @@ def _bootstrap(env: dict[str, str], install: Path, offline: bool) -> tuple[str, 
     return str(uv), str(python)
 
 
+def _current(install: Path, env: dict[str, str], options: list[str]) -> bool:
+    """Check an owned environment locally before reserving for an entire reinstall."""
+    uv, python = _bootstrap(env, install, offline=True)
+    result = subprocess.run(
+        [uv, "sync", "--locked", "--check", "--offline", "--python", python, *options],
+        env=env,
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
 def provision(root: Path, name: str, offline: bool) -> None:
     limits = _preflight(root)
+    if name == "cuda" and local_selection(root)["device"] == "cpu":
+        raise Refused("select a verified NVIDIA device before provisioning CUDA")
     venv, estimate, options = PROFILES[name]
     env = _environment(root, venv)
     install = root / ".runtime/install"
@@ -121,6 +120,11 @@ def provision(root: Path, name: str, offline: bool) -> None:
         not marker.is_file() or marker.read_text(encoding="ascii").strip() != name
     ):
         raise Refused("unmanaged environment detected; use a separate checkout")
+    doctor = [str(root / venv / "Scripts/synapse.exe"), "doctor"]
+    if marker.is_file() and _current(install, env, options):
+        _run(doctor, env)
+        print("Locked environment already current.")
+        return
     book = Reservations(root, limits)
     token, _ = book.reserve(Request("dependencies", estimate))
     try:
@@ -130,7 +134,7 @@ def provision(root: Path, name: str, offline: bool) -> None:
         uv, python = _bootstrap(env, install, offline)
         _run([uv, "sync", "--locked", "--python", python, *options], env)
         marker.write_text(name + "\n", encoding="ascii")
-        _run([str(root / venv / "Scripts/synapse.exe"), "doctor"], env)
+        _run(doctor, env)
     finally:
         # subprocess.run has stopped its child. Retain the hold on failed accounting.
         actual = usage(root, "dependencies")

@@ -1,6 +1,6 @@
 # Local benchmark protocol
 
-The [Windows inventory](host-inventory.md) records capacity and tool availability. The numbers in [the sizing note](../research/laptop-budget.md) are formulas. Run the protocol on the actual laptop, keep raw traces private and publish only reviewed aggregates.
+The [Windows inventory](host-inventory.md) records capacity and tool availability. [Tensor qualification](qualification.md) covers isolated CPU and GPU operations. The numbers in [the sizing note](../research/laptop-budget.md) are formulas. Run the protocol on the actual laptop, keep raw traces private and publish only reviewed aggregates.
 
 ## Before timing
 

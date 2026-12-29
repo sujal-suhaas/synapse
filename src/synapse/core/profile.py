@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+import subprocess
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -95,6 +97,32 @@ def local_capacity(root: Path, inventory: object) -> Capacity:
             raise Refused("managed category exceeds its quota")
         consumed += size
     return select(profile, inventory, choice, existing=consumed)
+
+
+def fresh_inventory(root: Path) -> dict[str, object]:
+    device = local_selection(root).get("device")
+    if not isinstance(device, str) or not re.fullmatch("cpu|gpu-[0-9]{1,3}", device):
+        raise Refused("select a local adapter or cpu")
+    host = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-File",
+            "scripts/inspect-host.ps1",
+            "-Adapter",
+            device,
+            "-RequireComplete",
+        ],
+        cwd=root,
+        capture_output=True,
+        timeout=90,
+        check=True,
+    )
+    report = json.loads(host.stdout)
+    if not isinstance(report, dict):
+        raise Refused("invalid host report")
+    return report
 
 
 def main() -> int:

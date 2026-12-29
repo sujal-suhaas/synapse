@@ -43,3 +43,16 @@ The legacy [Win32_VideoController.AdapterRAM field](https://learn.microsoft.com/
 ## Validation
 
 [34 synthetic assertions](../../tests/host/test-inventory.ps1) passed in Windows PowerShell 5.1. Coverage includes missing providers, denied storage, valid zeros, two adapters, duplicate model names, truncated and conflicting memory readings, malformed values, privacy canaries and recovery. The first script draft exposed a Windows PowerShell hash-literal parsing incompatibility. Explicit subexpressions fixed it. The actual entry point also rejected `-Adapter gpu-999 -RequireComplete` with exit 2, then returned 0 for `gpu-0`. A fresh report contained no local path or machine name. No continuous measurement, game input, dataset or training took place.
+
+## Storage scan follow-up
+
+On 2026-12-29 an inventory of the growing dependency cache took 4.272 seconds inside a five-second writer wait budget. The [accounting code](../../src/synapse/core/resources.py) now reuses one file status for type, reparse flag, size, volume and identity.
+
+For a controlled comparison on this laptop with CPython 3.12.16, restrict both implementations to the same two quiescent directories, `.venv` and `.venv-cpu`. Time three scans using `perf_counter`, alternating the order. An independent walk summed one entry per device and file ID. The reference and all six runs agreed on 19,319 unique files and 725,284,677 logical bytes. No files were generated for the timing. No random seed applies.
+
+| Implementation | Runs in seconds | Median seconds |
+| --- | --- | ---: |
+| Commit `9ea2470` | 1.030, 0.823, 0.807 | 0.823 |
+| Reused file status | 0.369, 0.330, 0.324 | 0.330 |
+
+These are warm directory traversals during a separate package download. The shared cache was excluded from the paired measurements. This does not bound a larger checkout or guarantee a five-second deadline.

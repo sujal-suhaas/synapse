@@ -73,7 +73,7 @@ python -B -m src.synapse.core.provision dev
 .\.venv\Scripts\synapse.exe doctor
 ```
 
-The base CLI runs offline after setup. Use `--help` to see commands. GPU checks require their own profile.
+The base CLI runs offline after setup. Use `--help` to see commands. The [optional CPU and CUDA profiles](docs/tutorials/local-setup.md#optional-tensor-profiles) passed a [15-value arithmetic and gradient check](docs/benchmarks/qualification.md) on the target laptop. No trained weights or private data are needed.
 
 ### Preparing data and running training
 

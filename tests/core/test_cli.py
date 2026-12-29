@@ -67,3 +67,31 @@ def test_unmanaged_environment_is_preserved(tmp_path: Path) -> None:
         with pytest.raises(Refused, match="unmanaged"):
             provision.provision(tmp_path, "dev", True)
     assert original.read_text(encoding="utf8") == "untouched"
+
+
+def test_verified_repeat_does_not_charge_a_second_install(tmp_path: Path) -> None:
+    profile = Profile.load(Path("configs/hardware/laptop.json"))
+    folder = tmp_path / ".venv-cuda"
+    folder.mkdir()
+    (folder / ".synapse-profile").write_text("cuda", encoding="ascii")
+    with (
+        patch.object(provision, "_preflight", return_value=profile),
+        patch.object(provision, "local_selection", return_value={"device": "gpu-0"}),
+        patch.object(provision, "_current", return_value=True),
+        patch.object(provision, "_run") as run,
+        patch.object(provision, "Reservations") as book,
+    ):
+        provision.provision(tmp_path, "cuda", True)
+    book.assert_not_called()
+    run.assert_called_once()
+    assert run.call_args.args[0][-1] == "doctor"
+
+
+def test_gpu_install_requires_gpu_selection(tmp_path: Path) -> None:
+    profile = Profile.load(Path("configs/hardware/laptop.json"))
+    with (
+        patch.object(provision, "_preflight", return_value=profile),
+        patch.object(provision, "local_selection", return_value={"device": "cpu"}),
+        pytest.raises(Refused, match="NVIDIA"),
+    ):
+        provision.provision(tmp_path, "cuda", False)

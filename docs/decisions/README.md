@@ -5,7 +5,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | ID and decision | Status |
 | --- | --- |
 | [ADR-001 · One local application with independent workers](ADR-001-local-first-architecture.md) | Accepted for planning |
-| [ADR-002 · PyTorch with an independent CPU reference](ADR-002-pytorch-framework.md) | Proposed |
+| [ADR-002 · PyTorch with an independent CPU reference](ADR-002-pytorch-framework.md) | Accepted for FP32 diagnostics |
 | [ADR-003 · Immutable Parquet partitions and lazy windows](ADR-003-parquet-dataset-storage.md) | Proposed |
 | [ADR-004 · A small GRU after three controls](ADR-004-gru-initial-model.md) | Proposed |
 | [ADR-005 · A browser command center from the first usable jobs](ADR-005-react-command-center.md) | Proposed |
