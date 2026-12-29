@@ -4,7 +4,8 @@ Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [pl
 
 ## Reading routes
 
-- **Start the next milestone** with 03, 05, 26, 27, 28 and 30, then the [benchmark protocol](../docs/benchmarks/README.md).
+- **Operate the local console** with 20–23, 26 and 27, then the [Windows walkthrough](../docs/tutorials/command-center.md).
+- **Review the next milestone** with 06, 23, 30 and 33, then the [source review](../docs/research/demos-and-rights.md). Intake requires an owner decision and documented rights for each source.
 - **Review the first result** through 06–11, 24, 25 and 29 plus the [experiment protocol](../docs/experiments/movement-protocol.md).
 - **Trace a user action** through 20–23 and [the architecture diagrams](../docs/diagrams/README.md).
 - **Change a decision** by checking [evidence](../docs/research/README.md), [decision history](../docs/decisions/README.md), dependencies and affected tests.

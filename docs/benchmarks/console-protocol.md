@@ -2,6 +2,8 @@
 
 **P2-M02-T002 · 2026-12-30 · Set before the full trial.** Can a person still filter jobs, move focus and inspect a measured point while a local worker is running? The [interaction target](../architecture/command-center.md#acceptance-checks-for-implementation) is a p95 below 100 ms for each kind of local action at both laptop sizes. Check the service and event stream separately.
 
+The [first full result](phase-2.md) records this procedure on the Windows laptop. Keep its viewport order, job sizes and interval when comparing a later build.
+
 ## Preconditions
 
 1. Follow [local setup](../tutorials/local-setup.md) and [build the console](../tutorials/command-center.md). Record the current revision, Python and frontend lock digests and the build digests. Use the selected Windows laptop, normal power settings and an existing Python with psutil, Playwright and matching Chromium. Keep other benchmark runs and the operator service closed.

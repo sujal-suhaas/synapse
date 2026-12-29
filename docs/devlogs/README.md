@@ -8,5 +8,6 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | [001 · The laptop reported two memory sizes](001-inventory.md) | 2026-12-29 | Reconciled device capacity and tested storage reservations under contention. |
 | [002 · The difference between installed and working](002-tensor-qualification.md) | 2026-12-29 | Verified CPU and CUDA math and reproduced a cold-cache CI failure. |
 | [003 · Why time ten minutes?](003-batch-size.md) | 2026-12-29 | Selected batch 32 and examined a mid-run slowdown and recovery. |
+| [004 · Did the job start twice?](004-command-center.md) | 2026-12-30 | Lost an accepted response, checked that only one job started and measured interaction with a busy worker. |
 
 Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.

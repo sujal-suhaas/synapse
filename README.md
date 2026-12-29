@@ -73,6 +73,8 @@ Follow [the Windows walkthrough](docs/tutorials/command-center.md) to build the 
 
 Open [Hardware](docs/tutorials/command-center.md#inspect-the-same-moment-across-counters) to inspect CPU and selected GPU activity at a specific time. [Storage and Project](docs/tutorials/command-center.md#check-capacity-and-project-status) show space after reservations, planned work and the source revision. Missing counters carry an explanation. A driver warning can pause a job even after the tab closes.
 
+The [Windows console test](docs/benchmarks/phase-2.md) measured 900 keyboard actions with a worker active. The slowest 95th percentile was **38.7 ms** across two laptop sizes. A separate [recovery test](docs/devlogs/004-command-center.md) dropped the response after a start request and verified that a retry created no duplicate job. See [troubleshooting](docs/troubleshooting/README.md) if a job waits or the browser disconnects.
+
 ### Check the local hardware
 
 On a trusted Windows checkout run `powershell -NoProfile -File scripts/inspect-host.ps1`. The JSON lists device aliases, memory and storage in bytes, available tools, and unavailable readings. Keep snapshots private. The [inventory guide](docs/benchmarks/host-inventory.md) explains how to select an adapter and interpret discrepancies.
@@ -108,7 +110,7 @@ The first data milestone will inspect one permitted file, verify fields and cloc
 
 The Windows 11 target has a Ryzen 5 7235HS, an RTX 3050 Laptop GPU with 6 GiB VRAM and 24 GiB RAM. The [first snapshot](docs/benchmarks/host-inventory.md) found 356.7 GB free on the project volume. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
 
-The proposed stack uses Python, PyTorch, Polars, Parquet, SQLite, a FastAPI service and a React/TypeScript interface. demoparser2 and Awpy will be compared on permitted files. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
+The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional diagnostic profiles. Polars and Parquet are planned for data work. demoparser2 and Awpy will be compared on permitted files. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
 
 ## Development path
 

@@ -1,8 +1,10 @@
 # Contributing to SYNAPSE
 
-The current focus is local environment setup. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The repository has no software license. Do not submit third-party material or assume permission to redistribute this work.
+The [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2) contains the local operations console. The default branch contains the foundation. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The repository has no software license. Do not submit third-party material or assume permission to redistribute this work.
 
 ## Useful first reviews
+
+- Run the [console checks](docs/tutorials/command-center.md#verify-a-build) on a trusted checkout. Check keyboard access, recovery after disconnection and the explanation for each missing reading. Share only the synthetic steps and redacted outcome.
 
 - Work through [one prediction by hand](docs/tutorials/first-prediction.md). Report any mismatch in times, axes, units or the meaning of an error.
 - Trace one task in the [implementation plan](IMPLEMENTATION_PLAN.md) from prerequisite to evidence. Flag dependencies that would let a claim pass without a required test.
@@ -22,7 +24,7 @@ git diff --check
 git status --short --branch
 ```
 
-5. Inspect actual diagrams, paths and cited sources when changing them. Read [validation limits](docs/development/checks.md). Keep public tests synthetic. State exactly which hardware or restricted-data checks remain open.
+5. Inspect actual diagrams, paths and cited sources when changing them. Read [validation limits](docs/development/checks.md). For runtime changes follow [local setup](docs/tutorials/local-setup.md) and the [console checks](docs/tutorials/command-center.md#verify-a-build). Keep public tests synthetic. State exactly which hardware or restricted-data checks remain open.
 6. Review each staged file and `git diff --cached --check`. Use a conventional subject such as `docs: define the movement scoring horizon`. Update the ledger with the next action and meaningful evidence.
 
 ## Review standard

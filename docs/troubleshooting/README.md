@@ -1,6 +1,20 @@
-# Troubleshooting the foundation
+# Troubleshooting SYNAPSE
 
-These checks apply to the current documentation checkout. Application troubleshooting belongs with a verified release. There are no training, database or UI commands to run yet.
+The default branch contains the foundation. The [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2) contains the local console. Start with the [Windows walkthrough](../tutorials/command-center.md). No real demo or model is needed.
+
+## A local check stalls
+
+| Symptom | What to do |
+| --- | --- |
+| No UI appears | Check the branch, the locked development profile and the production build. Run the launcher directly in an interactive terminal. Use the exact printed loopback address. |
+| Pairing fails | Press Enter at the launcher for a fresh single-use code. Re-pair after a restart or an expired session. Keep the code out of commands, URLs, tickets and screenshots. |
+| Controls are disabled | Wait for a current snapshot. Check the launcher and the last saved block. A lost response can follow a successful write. Verify the latest job before starting another one. |
+| A job is queued or paused | Check **Hardware** and **Storage**. An occupied CPU slot, active reservation or resource hold can defer work. Follow [pressure recovery](../tutorials/job-recovery.md#when-dispatch-is-on-hold). Wait for an explicit clear before resuming. |
+| CPU temperature or device counters are absent | Inspect the reason in **Details**. CPU temperature has no verified provider. A CPU-only selection has no GPU readings. If the adapter has changed, repeat [inventory and selection](../tutorials/local-setup.md). |
+| The project list is incomplete | Compare the task headings and status lines with the reviewed plan. The tracker hides unknown fields. Missing Git metadata is distinct from an empty roadmap. |
+| A benchmark is refused | Review [the preconditions](../benchmarks/console-protocol.md#preconditions). Keep prior evidence and verify cooling, power, current memory and free space. A rehearsal or partial trace cannot support a result. |
+
+For a stopped service or damaged output, preserve the private catalog and use the [recovery and restore drill](../tutorials/job-recovery.md). Never remove a hold based only on elapsed time.
 
 ## A documentation check fails
 

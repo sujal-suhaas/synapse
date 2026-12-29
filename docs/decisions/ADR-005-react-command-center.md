@@ -42,6 +42,8 @@ The timeline uses SVG geometry for irregular sample times, a native range contro
 
 ## Reconsideration criteria
 
+The [first full run](../benchmarks/phase-2.md) met the target at both sizes. The slowest local p95 was 38.7 ms with 50 jobs visible. Driver-to-browser timing used a headless session. Keep the current SVG implementation for this history size and remeasure larger workloads independently.
+
 Revisit rendering choices if interaction latency misses the proposed budget after profiling, or if a simpler shell meets the same inspection and recovery needs.
 
 [Workspace contracts](../architecture/command-center.md) · [Design tokens](../../specs/21-frontend-design.md)

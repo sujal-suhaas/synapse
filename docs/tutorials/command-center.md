@@ -58,4 +58,6 @@ The final command is an optional local integration test using an existing Python
 
 Use the separate [responsiveness protocol](../benchmarks/console-protocol.md) for a dense timeline and a full 50-job window. It requires stable external power, cooling and available memory. An ordinary browser check produces no benchmark result.
 
+The [first measured run](../benchmarks/phase-2.md) separates local feedback, snapshot reads and committed event delivery. If the page will not connect or a job waits, see [troubleshooting](../troubleshooting/README.md#a-local-check-stalls).
+
 The [frontend workflow](../../.github/workflows/frontend.yml) runs the locked client build, lint, type and unit checks on Linux. [Environment checks](../../.github/workflows/environment.yml) cover the Python lock, frontend lock review and loopback tests. The Windows browser check remains separate.

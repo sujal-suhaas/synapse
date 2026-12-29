@@ -522,7 +522,7 @@ Select a safe starting workload from repeatable measurements.
 
 **Epic** · Close and reconnect a browser without disturbing a worker.
 
-The [operating guide](docs/tutorials/command-center.md) covers the local service, browser and generated jobs. The [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2) is separate from the public foundation. Follow the [responsiveness protocol](docs/benchmarks/console-protocol.md) for the final measurement.
+All four tasks passed on the [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2), separate from the public foundation. The [operating guide](docs/tutorials/command-center.md), [recovery case](docs/devlogs/004-command-center.md) and [Windows measurements](docs/benchmarks/phase-2.md) record the delivered scope. Follow the [responsiveness protocol](docs/benchmarks/console-protocol.md) to repeat the measurement.
 
 ### P2-M01 · Durable local service
 
@@ -574,7 +574,7 @@ Deliver navigable, truthful screens while job services mature.
 
 Let an operator diagnose the host and manage a real synthetic job through the browser.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P2-M01-T002, P2-M02-T001
 - **Specifications** [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [22](specs/22-backend-api.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md)
 - **Deliverables** frontend/src/operations/, src/synapse/monitoring/, tests/integration/

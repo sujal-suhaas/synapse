@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Phase 2 measurements](docs/benchmarks/phase-2.md) and a reproducible latency chart covering 900 keyboard actions, 300 snapshot reads and 1,487 ordered events. The slowest keyboard p95 was 38.7 ms. [Recovery journal](docs/devlogs/004-command-center.md).
+
 - A keyboard-accessible [hardware timeline](docs/tutorials/command-center.md#inspect-the-same-moment-across-counters), read-only storage estimates and project status from reviewed fields. The local scheduler [pauses at a saved block](docs/tutorials/job-recovery.md#when-dispatch-is-on-hold) under pressure.
 - A [local command center](docs/tutorials/command-center.md) with one-time pairing, job controls, confirmed progress, keyboard navigation, preference review and a locked Windows build.
 - [Local API v1](docs/api/local-v1.md) with one-use browser pairing, typed commands, durable event replay and real loopback tests.
