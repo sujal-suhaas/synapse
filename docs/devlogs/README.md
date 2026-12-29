@@ -5,5 +5,6 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | Entry | Date | What changed |
 | --- | --- | --- |
 | [000 · Before the first prediction](000-project-introduction.md) | 2026-12-29 | Defined the half-second forecast, the laptop budget and the evidence needed to judge a result. |
+| [001 · The laptop reported two memory sizes](001-inventory.md) | 2026-12-29 | Reconciled device capacity and tested storage reservations under contention. |
 
 Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "envelope_bytes": 300000000000,
+  "reserve_bytes": 75000000000,
+  "floor_bytes": 50000000000,
+  "categories": {
+    "demos": 60000000000,
+    "datasets": 70000000000,
+    "recordings": 40000000000,
+    "checkpoints": 20000000000,
+    "simulation": 10000000000,
+    "dependencies": 15000000000,
+    "temporary": 10000000000
+  },
+  "system_ram_headroom_bytes": 4000000000,
+  "process_limit_bytes": 16000000000,
+  "gpu_headroom_bytes": 1500000000,
+  "gpu_limit_bytes": 4500000000
+}

@@ -64,6 +64,8 @@ The first command checks structure, links, specification coverage, task dependen
 
 On a trusted Windows checkout run `powershell -NoProfile -File scripts/inspect-host.ps1`. The JSON lists device aliases, memory and storage in bytes, available tools, and unavailable readings. Keep snapshots private. The [inventory guide](docs/benchmarks/host-inventory.md) explains how to select an adapter and interpret discrepancies.
 
+Follow [local setup](docs/tutorials/local-setup.md) to choose the project volume and check the 300 GB plan. The [first hardware journal entry](docs/devlogs/001-inventory.md) explains why two memory readings disagreed and how concurrent storage requests are handled.
+
 ### Preparing data and running training
 
 Importer and training commands are future work. Keep demos, private recordings, consent records, credentials and weights out of this repository. A source must allow the intended operation. In particular, [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.

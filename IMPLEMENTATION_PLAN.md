@@ -462,7 +462,7 @@ Establish what the actual laptop exposes before selecting a runtime or workload.
 
 Convert inventory into conservative local reservations and a non-destructive storage layout.
 
-- **Status** READY
+- **Status** COMPLETED
 - **Depends on** P1-M01-T001
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** configs/hardware/, configs/local/ (ignored), tests/host/

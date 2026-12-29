@@ -1,0 +1,46 @@
+# Set up a local research environment
+
+Start at the repository root on Windows. Read the [safety policy](../../SECURITY.md) and [host inventory guide](../benchmarks/host-inventory.md). Use a trusted local checkout on a fixed drive. Keep the working directory out of synced folders. No game client, credentials or real data are needed.
+
+## Select this checkout and one device
+
+1. Run `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1`. Recheck the OS, volumes, active interpreter and adapters. A missing or conflicting measurement needs investigation.
+2. Create `configs/local/host.json` only if absent. Use the property names in the example and substitute a reviewed model and minimum capacity from the current report. The project root selects the storage volume. Arbitrary paths and unreviewed roots are refused. This file remains private.
+
+```json
+{
+  "schema": 1,
+  "storage": "project",
+  "device": "gpu-0",
+  "expected_model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "minimum_dedicated_bytes": 6442450944
+}
+```
+
+For an explicit CPU-only profile use `{"schema":1,"storage":"project","device":"cpu"}`. Use `-Adapter cpu` in the next command. An adapter alias is valid only for the snapshot where the model and capacity still agree.
+
+3. With CPython 3.12 x64, check the fit before preparing dependencies.
+
+```powershell
+powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -Adapter gpu-0 -RequireComplete |
+    python -B -m src.synapse.core.profile
+```
+
+This reads both the private selection and the [public limits](../../configs/hardware/laptop.json). Exit 0 indicates the full initial envelope fits. Exit 2 means a missing or stale selection, an invalid report or insufficient room for that envelope. Keep the JSON private. If the check fails, review the inventory and fit before provisioning. Never delete originals, change a driver or suppress a system warning to pass this check.
+
+## How space is protected
+
+The [storage plan](../../specs/27-storage-management.md) uses decimal bytes. It reserves 75 GB for the system and recovery. Requests projected below that level are refused by the default profile. Below 50 GB the separate protective floor applies. Inspection still works. The 225 GB category limits include 15 GB for dependencies. All managed work uses the project volume. Space on another drive cannot satisfy a reservation here.
+
+[Managed roots](../../src/synapse/core/resources.py) separate demos, datasets, recordings, checkpoints, simulation, temporary outputs and environments. They are created only when needed. The estimator counts hard-linked files once per category. It rejects links to other directories, missing counters and unsupported file types. Logical file bytes and live filesystem availability are separate constraints. Filesystem metadata, sparse files and compression can make them differ.
+
+Before writing, reserve the worst additional bytes for final output, staging and recovery together. The SQLite book in `.runtime/reservations/` serializes writers using rollback journaling and an immediate transaction. The estimate alone grants no reservation. Outstanding work remains charged after a crash. Once a job has stopped, verify its artifacts and measured usage, then release the matching token. Never remove the book to clear a hold. Quotas cover one checkout. Multiple independent checkouts require coordinated limits.
+
+## Retest
+
+```powershell
+powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1
+python -B -W error -m unittest discover -s tests/host -p "test_*.py"
+```
+
+The tests use synthetic devices, temporary directories and byte counts. No large test files are created.

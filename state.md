@@ -6,7 +6,7 @@
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-29 · v0.0.1 foundation target, unreleased · P0-M03 completed · P1-M01 in progress.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
+**2026-12-29 · v0.1.0 environment target, unreleased · P1-M01 completed · P1-M02 ready.** [GitHub](https://github.com/sujal-suhaas/synapse) is public with no license or release tag.
 
 ## B. Environment information
 
@@ -19,7 +19,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S005 · Codex, sole owner · P1-M01-T001 complete · `feat/P1-M01-T001-inventory`. The owner authorized project-local CPU and CUDA environments within 15 GB and the synthetic checks including a ten-minute stability test. Preserve the existing interpreter, drivers and power settings. P1-M01-T002 is next. No model training or release work.
+S006 · Codex, sole owner · P1-M01-T002 complete · `feat/phase-1`. The owner authorized isolated CPU and CUDA environments within 15 GB and the synthetic checks including a ten-minute stability test. Preserve the existing interpreter, drivers and power settings. P1-M02-T001 is next. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -43,6 +43,7 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | Task | Evidence | Remaining limit |
 | --- | --- | --- |
 | P1-M01-T001 | [Inventory](docs/benchmarks/host-inventory.md) and 34 passing assertions. See S005 for the commit. | Snapshot only. No framework qualification. |
+| P1-M01-T002 | [Resource setup](docs/tutorials/local-setup.md) and [measured fit](docs/devlogs/001-inventory.md). Ten resource tests passed ten times. | One checkout, project volume only. Interrupted holds need explicit reconciliation. |
 
 ## E. Pending work
 
@@ -50,7 +51,6 @@ Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). K
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M01-T002 · P1-M01 | 2 · S · READY | P1-M01-T001, measured free space and device selection | Profile protects reservations and rejects unsafe growth without changing user data. |
 | P1-M02-T001 · P1-M02 | 2 · M · READY | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
 | P1-M02-T002 · P1-M02 | 3 · M · NOT_STARTED | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
 | P1-M03-T001 · P1-M03 | 4 · M · NOT_STARTED | P1-M02-T002 and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
@@ -107,7 +107,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 ```
 
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
-4. Reserve P1-M01-T002, read the [storage contract](specs/27-storage-management.md) and inspect `configs/hardware/`, `configs/local/` and `tests/host/`. Exercise insufficient space, missing volumes and concurrent reservations before provisioning.
+4. Run `python -B -W error -m unittest discover -s tests/host -p "test_*.py"` and the [local fit check](docs/tutorials/local-setup.md). Reserve P1-M02-T001, review specs 05, 28 and 31, inspect `src/synapse/core/` and create a minimal project manifest, lock, tests and CLI. Validate clean setup, offline diagnostics, lint, types and deliberate drift.
 
 ## K. Session history
 
@@ -117,3 +117,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S004 · 2026-12-29 · Codex · GH-001 · docs/GH-001-publication.** Recorded P1 authorization in `docs: record Phase 1 authorization and publication preflight`. The two GitHub clients agreed on the account. Reviewed all 88 files at `bd9d58b`, commit metadata, reporting policy and workflow. Git integrity, 18 validator tests and local link audit passed using the commands in J. Remote creation awaits the owner's hosting settings. P1-M01-T001 can proceed locally.
 - **S005 · 2026-12-29 · Codex · GH-001 complete · docs/GH-001-publication.** In `docs: confirm public hosting and private vulnerability reporting` recorded the approved destination, scope and license decision. Verified public visibility, no license, private reporting enabled and read-only default workflow permissions. The first push contained only the root commit. `git ls-remote --symref origin HEAD refs/heads/main` matched `bd9d58b`, the GitHub commit tree matched `git rev-parse 'main^{tree}'` and the [hosted checks passed](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868). Phase 1 work proceeds on a separate branch.
 - **S005 continued · 2026-12-29 · Codex · P1-M01-T001 · feat/P1-M01-T001-inventory.** `feat: inspect Windows hardware without exposing host identifiers`. [Inventory evidence](docs/benchmarks/host-inventory.md) includes independent checks, 34 assertions, failure and recovery. Section J validation passed with 19 documentation tests. Public [hosting guidance checks](https://github.com/sujal-suhaas/synapse/actions/runs/52454964661) passed. Next is the resource profile.
+- **S006 · 2026-12-29 · Codex · P1-M01-T002 · feat/phase-1.** Based on [verified inventory](https://github.com/sujal-suhaas/synapse/actions/runs/52455711087). `feat: guard laptop storage with durable project reservations`. The [fit check](docs/tutorials/local-setup.md) measured 56,740,222,976 surplus bytes before provisioning. Ignored local aliases select the project volume and verified GPU. Section J checks passed. Next is the CPU runtime.

@@ -24,6 +24,10 @@ For each volume estimate remaining free space as current free minus outstanding 
 
 Measure unique physical bytes, logical references, compression ratio, temporary peak, elapsed processing and expansion by build after 1, 5, 25, 100, 250, 500 and 1,000+ demos. Show median and upper-tail forecasts with sample counts. At small counts use observed maximum plus explicit uncertainty. Reconfigure quotas or request more space only with measured evidence. See [sizing examples](../docs/research/laptop-budget.md).
 
+## First local profile
+
+The [laptop profile](../configs/hardware/laptop.json) puts all managed roots on the project volume. [Admission](../src/synapse/core/resources.py) checks a single request's final, staging and recovery bytes together, counts pending reservations across categories and serializes the decision using [rollback journaling](../docs/decisions/ADR-006-sqlite-metadata-storage.md). Re-evaluate current usage before releasing a hold. This protects cooperating work in one checkout. Recheck headroom during long jobs because unrelated applications can still consume space. Follow the [setup procedure](../docs/tutorials/local-setup.md).
+
 ## Lifecycle
 
 Separate original, derived, regenerable, temporary, protected and unknown files. Pin in-use and referenced artifacts. Show a dry-run inventory with dates, bytes reclaimable after shared references, affected experiments and recovery source. Require confirmation for removal, recheck digest, ownership and active use at execution. Never auto-delete originals, models or unknown files. Archive by copy, verify restore and request separate authorization to remove any source. Test duplicate references, concurrent reservations, interrupted copy, missing volume, lock errors and quota overflow.

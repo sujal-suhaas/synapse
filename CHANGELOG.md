@@ -7,6 +7,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 ### Added
 
 - A [read-only Windows host report](docs/benchmarks/host-inventory.md) with device selection, optional sensor handling and inventory tests.
+- The first [resource profile](docs/tutorials/local-setup.md) checks current capacity, quotas and outstanding work. Reservations survive interruption.
 - A preserved project brief, persistent ledger and agent workflow.
 - A specification index, implementation tasks, dependency diagrams and a proposed release sequence.
 - Feasibility research, architecture decisions, initial risk register and local resource budget.

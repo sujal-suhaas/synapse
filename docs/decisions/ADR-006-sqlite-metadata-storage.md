@@ -34,6 +34,10 @@ Serialized writes can queue. A filesystem rename and a database transaction cann
 
 Stage under unique IDs, reconcile orphan files, test migration rollback and prevent long-lived readers or direct worker writes. Verify a consistent backup with a restore drill.
 
+## First implementation evidence
+
+2026-12-29 · P1-M01-T002 applies rollback journaling to the [local reservation book](../../src/synapse/core/resources.py). In-memory accounting would forget outstanding work after a process exit. A shared JSON file would require a separate cross-process locking protocol. The SQLite fixture serialized two competing reservations and kept the committed hold after reopen. The host interpreter links SQLite 3.49.1. Keep WAL disabled. Reconcile held tokens manually after interruption until the coordinator exists. This decision covers only local reservations. The full catalog still needs its own concurrency, migration and recovery tests.
+
 ## Reconsideration criteria
 
 Test WAL on a local volume only after verifying the documented fix. Evaluate a separate database service if sustained contention or an approved multi-host design warrants it.
