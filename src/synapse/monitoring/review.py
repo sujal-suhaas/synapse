@@ -11,7 +11,16 @@ from typing import Any
 from .telemetry import Halt
 from .workload import compare
 
-KEYS = ("config_sha256", "limits_sha256", "lock_sha256", "workload_sha256", "dtype", "threads")
+KEYS = (
+    "config",
+    "config_sha256",
+    "limits_sha256",
+    "lock_sha256",
+    "workload_sha256",
+    "dtype",
+    "threads",
+    "loader_workers",
+)
 
 
 def read_report(root: Path, run_id: str) -> dict[str, Any]:
@@ -29,11 +38,24 @@ def read_report(root: Path, run_id: str) -> dict[str, Any]:
         record = None
         for line in stream:
             record = json.loads(line)
-    if not record or record.get("event") != "result" or not isinstance(record["report"], dict):
+            if not isinstance(record, dict):
+                raise Halt("invalid_trace")
+    if not record or record.get("event") != "result" or not isinstance(record.get("report"), dict):
         raise Halt("incomplete_trace")
     report: dict[str, Any] = record["report"]
-    if report["run_id"] != run_id or report["status"] != "passed":
+    if (
+        report["run_id"] != run_id
+        or report["schema"] != 1
+        or report["status"] != "passed"
+        or report["stage"] != "complete"
+        or report["mode"] not in ("sweep", "sustained")
+    ):
         raise Halt("unverified_trace")
+    # Each shape also performs one cold step and the configured number of warm-ups.
+    if report["completed_steps"] != sum(
+        1 + row["warmup"] + row["iterations"] for row in report["trials"]
+    ):
+        raise Halt("inconsistent_step_count")
     return report
 
 
@@ -47,14 +69,34 @@ def choose(rates: dict[int, tuple[float, float]]) -> int:
     )
 
 
-def validate_trial(row: dict[str, Any], *, sustained: bool) -> float:
+def validate_trial(
+    row: dict[str, Any], *, sustained: bool, config: dict[str, Any] | None = None
+) -> float:
+    warmup, count, steps, seconds = 10, 5, 30, 0.5
+    if config is not None:
+        warmup = config["warmup"]
+        count = config["blocks"]
+        steps = config["minimum_steps"]
+        seconds = config["minimum_block_seconds"]
+        if not (
+            10 <= warmup <= 50
+            and row["warmup"] == warmup
+            and 5 <= count <= 10
+            and 30 <= steps <= 500
+            and 0.5 <= seconds <= 3
+            and config["sustained_seconds"] == 600
+        ):
+            raise Halt("invalid_protocol")
     blocks = row["blocks"]
-    if len(blocks) != (10 if sustained else 5):
+    if len(blocks) != (10 if sustained else count):
         raise Halt("incomplete_blocks")
-    for block in blocks:
+    for index, block in enumerate(blocks, 1):
         if (
-            block["iterations"] < 30
-            or block["seconds"] < (60 if sustained else 0.5)
+            block["block"] != index
+            or type(block["iterations"]) is not int
+            or block["iterations"] < steps
+            or not math.isfinite(block["seconds"])
+            or block["seconds"] < (60 if sustained else seconds)
             or not math.isclose(
                 block["examples_per_second"], row["batch"] * block["iterations"] / block["seconds"]
             )
@@ -94,7 +136,9 @@ def review(root: Path, ids: list[str], sustained: str | None = None) -> dict[str
     for rows in zip(*(run["trials"] for run in runs), strict=True):
         for row in rows:
             compare(rows[0]["checksum"], row["checksum"])
-        a, b, c, d = [validate_trial(row, sustained=False) for row in rows]
+        a, b, c, d = [
+            validate_trial(row, sustained=False, config=runs[0]["config"]) for row in rows
+        ]
         batch = rows[0]["batch"]
         rates["cpu"][batch] = (a, b)
         rates["cuda"][batch] = (c, d)
@@ -121,7 +165,7 @@ def review(root: Path, ids: list[str], sustained: str | None = None) -> dict[str
             raise Halt("unexpected_stability_batch")
         reference = next(x for x in cpu[0]["trials"] if x["batch"] == row["batch"])
         compare(reference["checksum"], row["checksum"])
-        speed = validate_trial(row, sustained=True)
+        speed = validate_trial(row, sustained=True, config=long["config"])
         first = row["blocks"][0]["examples_per_second"]
         last = row["blocks"][-1]["examples_per_second"]
         change = 100 * (last / first - 1)

@@ -209,10 +209,16 @@ def test_inconsistent_time_and_count() -> None:
         "examples_per_second": 240,
         "forward": {"count": 150},
         "backward": {"count": 150},
-        "blocks": [{"seconds": 1.0, "iterations": 30, "examples_per_second": 240}] * 5,
+        "blocks": [
+            {"block": i, "seconds": 1.0, "iterations": 30, "examples_per_second": 240}
+            for i in range(1, 6)
+        ],
     }
     assert validate_trial(row, sustained=False) == 240
     with pytest.raises(Halt, match="inconsistent_totals"):
         validate_trial({**row, "iterations": 149}, sustained=False)
     with pytest.raises(Halt, match="incomplete_blocks"):
         validate_trial(row, sustained=True)
+    row["blocks"][1]["block"] = 1
+    with pytest.raises(Halt, match="invalid_block"):
+        validate_trial(row, sustained=False)

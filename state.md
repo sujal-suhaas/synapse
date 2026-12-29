@@ -20,7 +20,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S009 · Codex, sole owner · P1-M03-T001 · `feat/phase-1` based on `ee65eb9`. The owner approved isolated installations and the synthetic checks including a ten-minute stability test. Work covers `configs/hardware/`, `src/synapse/monitoring/`, CLI, `scripts/bench/`, synthetic tests, benchmark and setup notes, specs, plan, ledger, public documentation and journal. Next checkpoint is repeated CPU and GPU sweeps with safety and recovery tests before a bounded sustained run. All three environments are present and the installer released its hold. No model training or release work.
+S009 · Codex, sole owner · P1-M03-T001 · `feat/phase-1` at `13bb997`. The two CPU and two GPU sweeps selected batch 32. The single approved GPU run passed in 600.025 timed seconds with no thermal or power-brake events. The reservation book is empty. Verify report consistency and the public chart in `src/synapse/monitoring/review.py`, `scripts/bench/` and `tests/smoke/`. Finish `docs/benchmarks/`, setup, journal, public status and this handoff. Next checkpoint is a clean local and hosted test run. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -73,14 +73,14 @@ Recorded 2026-12-29. The [decision index](docs/decisions/README.md) links status
 
 ## G. Machine learning state
 
-No registered dataset version. Zero imported or processed demos in SYNAPSE. External availability unknown. No model, configuration in use, run ID, checkpoint, epoch, benchmark or evaluation metrics exist. Nothing can resume. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
+No registered dataset version. Zero imported or processed demos in SYNAPSE. External availability unknown. No model training run, checkpoint, epoch or prediction metric exists. The [hardware diagnostic](docs/benchmarks/environment-protocol.md) uses generated inputs only. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
 
 ## H. Known issues and technical debt
 
 | ID · severity · status | Reproduce or detect | Workaround and resolution |
 | --- | --- | --- |
 | K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional training is recorded. | Use synthetic fixtures. Obtain purpose-specific written clearance or a separately authorized source before real intake. |
-| K05 · high · IN_PROGRESS | Device inventory verified. No sustained benchmark yet. | Avoid performance claims. Complete P1 compatibility and pressure tests. |
+| K05 · high · verified for P1 only | Ten minutes of fixed FP32 work passed with 4,663,914,496 or more GPU bytes free. | Recheck changed workloads, real input costs, optimizer state and recovery independently. |
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
@@ -94,6 +94,8 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 - The [first Linux lock check](https://github.com/sujal-suhaas/synapse/actions/runs/52457383087) did not observe the expected stale-lock error from a version-only mutation. The local Windows check had passed. Change an actual base dependency, check failure and restoration separately, and retain the original lock bytes. Verify on both hosts.
 - [Retry](https://github.com/sujal-suhaas/synapse/actions/runs/52457654168) rejected the stale manifest with exit 1. An empty uv cache reproduced exits 0, 1, 0 for the valid, changed and restored manifest. A runner can have wheels without the registry metadata needed for a new resolution. Accept only explicit lock update or missing offline resolver metadata failures between two successful checks. See `fix: verify offline lock rejection with a cold index cache`.
 - An older drift test waiting on shared cache entries exited with an unrelated error during the accelerator install. Isolation of the test index avoids that contention. The revised [hosted environment check](https://github.com/sujal-suhaas/synapse/actions/runs/52458002043) passed and the fresh offline run also passed with the optional profiles in the lock.
+
+- In S009, `.\.venv\Scripts\python.exe -B -m pytest tests/smoke/test_comparison.py -q` first accepted three deliberately inconsistent reports. Matching timing totals alone missed changes in completion stage, total step count and loader workers. The [reader](src/synapse/monitoring/review.py) now checks those fields, sequential block numbers and the recorded timing policy. Keep these cases when adding a schema.
 
 ## J. Next session instructions
 
@@ -116,8 +118,6 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 ## K. Session history
 
-**Active verification · S009 · 2026-12-29 · Codex · P1-M03-T001 · feat/phase-1.** `feat: add bounded CPU and GPU diagnostics with pressure guards` fixes the [protocol](docs/benchmarks/environment-protocol.md) before the timed runs. Ran `synapse.exe benchmark --device cpu --mode pressure` and the equivalent CUDA command from their matching profiles. Both injected two synthetic refusals, then passed the actual batch-eight step. The [hosted qualification branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52496588279) passed. Sweeps and stability pending.
-
 - **S001 · 2026-12-28 · Codex · P0 · pre-Git.** Began in an empty directory. Created the ledger first, agent procedure, preserved brief, feasibility notes, specifications, plan and diagrams. Three contributors split command center, service contracts and validator work. Initial 12 tests passed. Public files and integration remained pending after interruption. Integrated in the foundation root commit.
 - **S002 · 2026-12-29 · Codex · P0 · pre-Git to main.** Resumed with original reviewers. Corrected timing, holdout, self-play, control and validator gaps. Added decisions, public pages, templates, workflow and journal. Reviewed 17 diagrams and 18 passing tests. All agent work ended. No commit at interruption. Integrated in the foundation root commit.
 - **S003 · 2026-12-29 · Codex · P0 · main.** Sole integration owner verified the recovered tree, completed plan status and this ledger, reviewed privacy and checked the local foundation commit described in C. Documentation audit and 18 tests passed. Hosted CI and real hardware remain unverified. Next is owner review, then P1-M01-T001.
@@ -128,3 +128,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S007 · 2026-12-29 · Codex · P1-M02-T001 · feat/phase-1.** `feat: lock the Windows runtime and add offline CPU diagnostics`. [Section J and setup commands](docs/tutorials/local-setup.md) passed with 34 inventory assertions, 19 documentation tests, 17 runtime tests, Ruff and strict mypy. A disposable version change failed lock validation and restoration passed. Managed bytes after offline dev sync were 180,484,425. The [resource branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52456369501) passed. Next is framework qualification.
 - **S008 · 2026-12-29 · Codex · P1-M02-T001 follow-up · feat/phase-1.** `test: exercise a real dependency change in the offline lock check`. A Windows retry using a direct dependency instead of only a version string passed the negative and recovery cases. Hosted recheck pending. P1-M02-T002 has begun on the same branch.
 - **S008 continued · 2026-12-29 · Codex · P1-M02-T002 · feat/phase-1.** The hosted [lock recovery](https://github.com/sujal-suhaas/synapse/actions/runs/52458002043) passed at `9ea2470`. `feat: qualify isolated PyTorch CPU and CUDA profiles`. Provisioned both optional profiles. On resumption verified the managed marker, disk usage and zero outstanding holds. Ran [setup and tensor checks](docs/tutorials/local-setup.md#optional-tensor-profiles), including `.\.venv\Scripts\python.exe -B tests/smoke/verify_profiles.py --cuda`. CPU and CUDA passed, maximum difference 0. All three offline syncs, lint, strict types, 35 runtime tests and 19 documentation tests passed. Next is P1-M03-T001.
+- **S009 · 2026-12-29 · Codex · P1-M03-T001 · feat/phase-1.** `feat: add bounded CPU and GPU diagnostics with pressure guards` fixed the [protocol](docs/benchmarks/environment-protocol.md) before the timed runs. Ran `synapse.exe benchmark --device cpu --mode pressure` and the equivalent CUDA command from their matching profiles. Both injected two synthetic refusals, then passed the actual batch-eight step. The [hosted qualification branch checks](https://github.com/sujal-suhaas/synapse/actions/runs/52496588279) passed.
+- **S009 continued · 2026-12-29 · Codex · P1-M03-T001 · feat/phase-1.** At `13bb997` the [environment](https://github.com/sujal-suhaas/synapse/actions/runs/52498051834) and [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52498051904) passed. Ran two sweeps per device and `synapse.exe benchmark --mode sustained --device cuda --batch 32`. `feat: validate and chart repeated diagnostic reports` checks the five reports and derives a static chart. Ran `.\.venv\Scripts\python.exe -B -m pytest tests/smoke/test_comparison.py tests/smoke/test_benchmark.py -q` with 32 passing tests. Both devices selected batch 32. Final reporting and checkout verification remain.
