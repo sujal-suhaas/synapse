@@ -2,7 +2,7 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**Current milestone** · The owner authorized environment setup after the foundation review. The first step is a read-only inventory. There is no trained agent or published release.
+**Current milestone** · The [read-only laptop inventory](docs/benchmarks/host-inventory.md) is available. Resource limits and an isolated runtime come next. There is no trained agent or published release.
 
 | Proposed version | Phase | What becomes possible | Evidence needed |
 | --- | --- | --- | --- |

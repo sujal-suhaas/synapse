@@ -1,6 +1,6 @@
 # Local benchmark protocol
 
-**No results have been collected.** The numbers in [the sizing note](../research/laptop-budget.md) are formulas. This protocol is for P1 and later with approval. Run on the actual laptop, keep raw traces private and publish only reviewed aggregates.
+The [Windows inventory](host-inventory.md) records capacity and tool availability. The numbers in [the sizing note](../research/laptop-budget.md) are formulas. Run the protocol on the actual laptop, keep raw traces private and publish only reviewed aggregates.
 
 ## Before timing
 

@@ -11,6 +11,8 @@ The first command checks the working files, including new documentation awaiting
 
 ## What the checker expects
 
+Since Phase 1 the public reading paths also cover `scripts/`, `src/`, `tests/` and `configs/hardware/`. Local configuration and private profiles are excluded. Code links are checked for existence and spelling. Run the corresponding tests separately.
+
 - **Published reading paths** cover root Markdown and the `docs/`, `specs/`, `.github/` and `tools/` trees. Keep relative inline links on one line, inside the repository, with case-correct paths and forward slashes. Use `%20` or angle brackets inside parentheses for spaces. A malformed link warning usually means a space or missing closing parenthesis. Link to simple headings by lowercase slug. Up to three leading spaces and optional closing hashes are supported. The checker skips symlinks, junctions, private data directories and the contents of the preserved [master brief](../../MASTER_PROMPT.md).
 - **Visible content** excludes HTML comments and fenced examples. Close both explicitly. A single-line code span can illustrate a link or task ID without creating a reference. Keep live task IDs in prose when they need a cross-reference check.
 - **Structure** includes the public policies, planning and research documents, a pull request template and [ledger](../../state.md) sections A–K. Place at least one `.yml` or `.yaml` file directly in each of `.github/ISSUE_TEMPLATE/` and `.github/workflows/`. Names and extensions are case-sensitive. The issue template directory's `config.yml` and `config.yaml` are configuration only. Markdown files must be nonempty UTF-8.

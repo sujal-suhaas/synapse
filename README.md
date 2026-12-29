@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 1 · Local environment.** The research plan and engineering specifications are complete. The next step is a read-only laptop inventory before any benchmark. The application, simulator, dataset and trained models are future work.
+> **Phase 1 · Local environment.** The [Windows inventory](docs/benchmarks/host-inventory.md) is verified. The application, simulator, dataset and trained models are future work.
 
 ## Why start with movement?
 
@@ -60,6 +60,10 @@ python -m unittest discover -s tools -p "test_*.py"
 
 The first command checks structure, links, specification coverage, task dependencies and graph agreement. The second exercises the validator with synthetic cases. See [what the checks cover](docs/development/checks.md) and [how to resolve a failure](docs/troubleshooting/README.md). For a new coding session, read [state.md](state.md) first, then [AGENTS.md](AGENTS.md).
 
+### Check the local hardware
+
+On a trusted Windows checkout run `powershell -NoProfile -File scripts/inspect-host.ps1`. The JSON lists device aliases, memory and storage in bytes, available tools, and unavailable readings. Keep snapshots private. The [inventory guide](docs/benchmarks/host-inventory.md) explains how to select an adapter and interpret discrepancies.
+
 ### Preparing data and running training
 
 Importer and training commands are future work. Keep demos, private recordings, consent records, credentials and weights out of this repository. A source must allow the intended operation. In particular, [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.
@@ -68,7 +72,7 @@ The first data milestone will inspect one permitted file, verify fields and cloc
 
 ## Target laptop and tools
 
-The owner reports a Windows 11 laptop with a Ryzen 5 7000-series processor, an RTX 3050 Laptop GPU with 6 GB VRAM, 24 GB RAM and about 300 GB free. These are design inputs. Exact hardware, driver compatibility and sustainable performance await measurement. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
+The Windows 11 target has a Ryzen 5 7235HS, an RTX 3050 Laptop GPU with 6 GiB VRAM and 24 GiB RAM. The [first snapshot](docs/benchmarks/host-inventory.md) found 356.7 GB free on the project volume. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
 
 The proposed stack uses Python, PyTorch, Polars, Parquet, SQLite, a FastAPI service and a React/TypeScript interface. demoparser2 and Awpy will be compared on permitted files. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
 

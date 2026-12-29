@@ -6,6 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- A [read-only Windows host report](docs/benchmarks/host-inventory.md) with device selection, optional sensor handling and inventory tests.
 - A preserved project brief, persistent ledger and agent workflow.
 - A specification index, implementation tasks, dependency diagrams and a proposed release sequence.
 - Feasibility research, architecture decisions, initial risk register and local resource budget.
@@ -25,6 +26,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Fixed
 
+- The host report checks 64-bit dedicated memory against vendor readings. The target adapter's legacy counter understated capacity.
+- The documentation validator now resolves code links without inspecting private configuration.
 - The design now distinguishes observation availability from future-label validity and measures a self-play challenger from its own perspective.
 
 ### Deprecated

@@ -448,7 +448,7 @@ Leave one reviewable local checkpoint with a precise P1 handoff.
 
 Establish what the actual laptop exposes before selecting a runtime or workload.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P0-M03-T002
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** scripts/inspect-host.ps1, tests/host/, docs/benchmarks/host-inventory.md
@@ -462,7 +462,7 @@ Establish what the actual laptop exposes before selecting a runtime or workload.
 
 Convert inventory into conservative local reservations and a non-destructive storage layout.
 
-- **Status** NOT_STARTED
+- **Status** READY
 - **Depends on** P1-M01-T001
 - **Specifications** [03](specs/03-hardware-constraints.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** configs/hardware/, configs/local/ (ignored), tests/host/
@@ -478,7 +478,7 @@ Convert inventory into conservative local reservations and a non-destructive sto
 
 Provide a reproducible Windows entry point before adding optional accelerator packages.
 
-- **Status** NOT_STARTED
+- **Status** READY
 - **Depends on** P1-M01-T001
 - **Specifications** [05](specs/05-technology-stack.md), [28](specs/28-testing-strategy.md), [31](specs/31-github-workflow.md)
 - **Deliverables** pyproject.toml, uv.lock, src/synapse/core/, tests/core/, .github/workflows/

@@ -178,6 +178,19 @@ class RepositoryChecks(unittest.TestCase):
         self.assertEqual(36, report.specs)
         self.assertEqual(36 + 16 + 4, report.links)
 
+    def test_code_links_exclude_local_configuration(self) -> None:
+        names = ("scripts/host/probe.ps1", "tests/host/check.ps1",
+                 "src/synapse/core/cli.py", "configs/hardware/default.json")
+        for name in names:
+            self.write(name, "fixture")
+        self.write("README.md", "\n".join(f"[code]({name})" for name in names))
+        self.write("configs/local/private.md", "[invalid](private-file.md)")
+        self.write("configs/private/private.md", "[invalid](private-file.md)")
+        self.assertEqual("", self.errors())
+        self.assertNotIn("configs/local", checks.inventory(self.root))
+        self.write("README.md", "[code](scripts/HOST/probe.ps1)")
+        self.assertIn("missing or wrongly cased", self.errors())
+
     def test_link_errors_with_location(self) -> None:
         self.write("docs/example.md", """# Guide
 [Wrong case](../Readme.md)

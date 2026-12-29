@@ -14,12 +14,12 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | --- | --- |
 | Owner report | Windows 11, AMD Ryzen 5 7000 series, RTX 3050 Laptop with 6 GB dedicated VRAM, 24 GB RAM, roughly 300 GB free with a possible extra 60–150 GB. Steam and CS2 reported installed. |
 | Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for checks. No project virtual environment, package manifest or training lock yet. |
-| Pending P1 inventory | Confirm OS build, exact CPU and adapters, actual installed and free memory, usable VRAM, disk volumes, driver capability, CUDA toolkit and framework runtime separately. PyTorch and GPU execution unverified. |
+| [P1 inventory](docs/benchmarks/host-inventory.md) | Windows 11 x64 26300.10253, Ryzen 5 7235HS (4 cores, 8 logical), 24 GiB installed RAM, RTX 3050 Laptop 6 GiB, 356.740 GB free on project volume. NVIDIA 617.42 reports CUDA 13.4, nvcc 13.4.92. Existing PyTorch metadata 2.15.0+cpu, no framework execution during inventory. |
 | Proposed only | CPython 3.12 x64, uv with locked profiles, a supported Node LTS and one frontend lock. Use the [compatibility review](docs/research/compatibility.md) and [benchmark protocol](docs/benchmarks/README.md). |
 
 ## C. Current development status
 
-S005 · Codex, sole owner · P1-M01-T001 · `feat/P1-M01-T001-inventory`. Implementing the read-only Windows inventory under `scripts/` with synthetic fixtures in `tests/host/`. Own `docs/benchmarks/host-inventory.md`, the hardware spec, public guides, changelog, plan and ledger. Next checkpoint is an allowlisted report compared with independent host and vendor readings. GH-001 completed on the publication branch. No training or release work.
+S005 · Codex, sole owner · P1-M01-T001 complete · `feat/P1-M01-T001-inventory`. The owner authorized project-local CPU and CUDA environments within 15 GB and the synthetic checks including a ten-minute stability test. Preserve the existing interpreter, drivers and power settings. P1-M01-T002 is next. No model training or release work.
 
 The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
 
@@ -38,15 +38,20 @@ All eight tasks closed together on 2026-12-29 in S003 under the root commit abov
 | P0-M03-T001 | S002, S003 | [README](README.md), public policies, [journal](docs/devlogs/README.md), [.github workflow](.github/workflows/documentation.yml), forms and Git exclusions. YAML, actionlint and ignore checks passed locally. | No hosted execution or publication. |
 | P0-M03-T002 | S002, S003 | [Checker](tools/check_docs.py), [synthetic tests](tools/test_check_docs.py), plan and ledger. Documentation audit and 18 tests passed. Verified staging, root commit and clean checkout. | Recheck external links, rendering and private resource requirements separately. |
 
+### Phase 1
+
+| Task | Evidence | Remaining limit |
+| --- | --- | --- |
+| P1-M01-T001 | [Inventory](docs/benchmarks/host-inventory.md) and 34 passing assertions. See S005 for the commit. | Snapshot only. No framework qualification. |
+
 ## E. Pending work
 
 Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). Keep its status and this queue synchronized. The new assignment starts with the local environment.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P1-M01-T001 · P1-M01 | 1 · S · IN_PROGRESS | P0-M03-T002 complete. Owner authorized P1. | Sanitized read-only inventory, real cross-check and missing-provider tests. |
-| P1-M01-T002 · P1-M01 | 2 · S · NOT_STARTED | P1-M01-T001, measured free space and device selection | Profile protects reservations and rejects unsafe growth without changing user data. |
-| P1-M02-T001 · P1-M02 | 2 · M · NOT_STARTED | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
+| P1-M01-T002 · P1-M01 | 2 · S · READY | P1-M01-T001, measured free space and device selection | Profile protects reservations and rejects unsafe growth without changing user data. |
+| P1-M02-T001 · P1-M02 | 2 · M · READY | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
 | P1-M02-T002 · P1-M02 | 3 · M · NOT_STARTED | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
 | P1-M03-T001 · P1-M03 | 4 · M · NOT_STARTED | P1-M02-T002 and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
 
@@ -74,7 +79,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 | ID · severity · status | Reproduce or detect | Workaround and resolution |
 | --- | --- | --- |
 | K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional training is recorded. | Use synthetic fixtures. Obtain purpose-specific written clearance or a separately authorized source before real intake. |
-| K05 · high · NOT_STARTED | No target device profile or sustained benchmark is present. | Avoid performance claims. Complete P1 inventory, compatibility and pressure tests. |
+| K05 · high · IN_PROGRESS | Device inventory verified. No sustained benchmark yet. | Avoid performance claims. Complete P1 compatibility and pressure tests. |
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
@@ -83,6 +88,7 @@ No registered dataset version. Zero imported or processed demos in SYNAPSE. Exte
 - The initial forecast picker lacked a past-only selection route. A spectator lookup could disclose the future. Added a separate observation index and missing-label behavior. Verify with future mutation in P7.
 - Several horizontal graphs parsed but rendered too small at a 960 px reading width. Vertical views split by destination phase fixed the issue. Keep visual review separate from syntax checks.
 - A temporary diagram dependency install resolved to a parent npm project. The install log identified all additions. They were isolated and the original three package records checked against the unchanged lockfile. Use an explicit temporary prefix for future external review tools.
+- Windows PowerShell 5.1 rejected an inline conditional inside a hash literal. Subexpressions resolved it. The validator also rejected the first four links into code because its traversal stopped at the P0 directories. Extended only public trees and added a regression test that private configuration stays outside the walk.
 
 ## J. Next session instructions
 
@@ -100,8 +106,8 @@ python -B -W error tools/check_docs.py
 python -B -W error -m unittest discover -s tools -p "test_*.py"
 ```
 
-3. The owner authorized P1 on 2026-12-29. Reserve P1-M01-T001 on `feat/P1-M01-T001-inventory`. Inspect any existing `scripts/` and `tests/host/` before creating `scripts/inspect-host.ps1`, host fixtures and a sanitized `docs/benchmarks/host-inventory.md`.
-4. Test missing sensors, two adapters, denied storage and redaction. Cross-check the actual CPU, GPU, VRAM, RAM, OS and storage. Record tool versions separately from usable runtime evidence. Do not install training dependencies as part of inventory.
+3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
+4. Reserve P1-M01-T002, read the [storage contract](specs/27-storage-management.md) and inspect `configs/hardware/`, `configs/local/` and `tests/host/`. Exercise insufficient space, missing volumes and concurrent reservations before provisioning.
 
 ## K. Session history
 
@@ -110,3 +116,4 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S003 · 2026-12-29 · Codex · P0 · main.** Sole integration owner verified the recovered tree, completed plan status and this ledger, reviewed privacy and checked the local foundation commit described in C. Documentation audit and 18 tests passed. Hosted CI and real hardware remain unverified. Next is owner review, then P1-M01-T001.
 - **S004 · 2026-12-29 · Codex · GH-001 · docs/GH-001-publication.** Recorded P1 authorization in `docs: record Phase 1 authorization and publication preflight`. The two GitHub clients agreed on the account. Reviewed all 88 files at `bd9d58b`, commit metadata, reporting policy and workflow. Git integrity, 18 validator tests and local link audit passed using the commands in J. Remote creation awaits the owner's hosting settings. P1-M01-T001 can proceed locally.
 - **S005 · 2026-12-29 · Codex · GH-001 complete · docs/GH-001-publication.** In `docs: confirm public hosting and private vulnerability reporting` recorded the approved destination, scope and license decision. Verified public visibility, no license, private reporting enabled and read-only default workflow permissions. The first push contained only the root commit. `git ls-remote --symref origin HEAD refs/heads/main` matched `bd9d58b`, the GitHub commit tree matched `git rev-parse 'main^{tree}'` and the [hosted checks passed](https://github.com/sujal-suhaas/synapse/actions/runs/52454711868). Phase 1 work proceeds on a separate branch.
+- **S005 continued · 2026-12-29 · Codex · P1-M01-T001 · feat/P1-M01-T001-inventory.** `feat: inspect Windows hardware without exposing host identifiers`. [Inventory evidence](docs/benchmarks/host-inventory.md) includes independent checks, 34 assertions, failure and recovery. Section J validation passed with 19 documentation tests. Public [hosting guidance checks](https://github.com/sujal-suhaas/synapse/actions/runs/52454964661) passed. Next is the resource profile.

@@ -14,6 +14,8 @@ P1-M01-T001 collects a read-only snapshot. Capture OS edition/build and architec
 
 Prefer Windows inventory and standard provider APIs. Cross-check adapters against vendor telemetry where available. Flag disagreements rather than silently selecting integrated graphics. Keep account names, serials, machine IDs, absolute paths and command output out of public reports. Choose a device explicitly on ambiguity.
 
+The [schema 1 inventory](../docs/benchmarks/host-inventory.md) reports aliased volumes and adapters. The 32-bit CIM video memory field is diagnostic only. Compare a 64-bit driver value with vendor telemetry when available. If reliable readings conflict or identical device names prevent association, keep capacity unknown. A selected device is still subject to independent runtime qualification.
+
 ## Operational targets, pending measurements
 
 | Resource | Initial target | Action at pressure |

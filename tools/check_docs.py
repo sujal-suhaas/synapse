@@ -13,6 +13,7 @@ from urllib.parse import unquote
 PLAN = "IMPLEMENTATION_PLAN.md"
 INDEX = "specs/README.md"
 BRIEF = "MASTER_PROMPT.md"
+PUBLIC_TREES = {"docs", ".github", "specs", "tools", "scripts", "src", "tests", "configs"}
 ISSUE_CONFIGS = {".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/config.yaml"}
 REQUIRED = {
     PLAN, INDEX, BRIEF, "AGENTS.md", "state.md", "README.md", "ROADMAP.md",
@@ -68,8 +69,10 @@ def inventory(root: Path) -> set[str]:
             if path.is_symlink() or path.is_junction():
                 continue
             name = path.relative_to(root).as_posix()
+            if folder == root / "configs" and name != "configs/hardware":
+                continue
             names.add(name)
-            if folder == root and name not in {"docs", ".github", "specs", "tools"}:
+            if folder == root and name not in PUBLIC_TREES:
                 continue
             if path.is_dir() and path.name not in {"node_modules", "__pycache__", ".git", ".venv"}:
                 pending.append(path)
