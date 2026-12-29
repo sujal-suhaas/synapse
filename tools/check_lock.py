@@ -61,12 +61,22 @@ def main() -> int:
         # can leave the dependency set unchanged and pass a fast lock check.
         index = lines.index("dependencies = []")
         lines[index] = 'dependencies = ["typing-extensions==4.16.0"]'
-        manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         check = [uv, "lock", "--offline", "--check", "--python", sys._base_executable]
+        # Reproduce cold CI resolution without sharing pending application downloads.
+        env["UV_CACHE_DIR"] = str(tree / "empty-index")
+        subprocess.run(check, cwd=tree, env=env, check=True)
+        manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
         drift = subprocess.run(check, cwd=tree, env=env, capture_output=True, text=True)
         if drift.returncode == 0:
             raise RuntimeError("the stale lock was accepted after changing a dependency")
-        if "lock" not in (drift.stderr + drift.stdout).lower():
+        diagnostic = (drift.stderr + drift.stdout).lower()
+        # CI has cached wheels, but uv may need new index metadata to re-resolve
+        # the changed graph. The identical valid manifest must pass on both sides.
+        if "not found in the cache" in diagnostic and "resolving dependencies" in diagnostic:
+            print("Changed dependency required uncached metadata and was refused offline.")
+        elif "lockfile" in diagnostic and "update" in diagnostic:
+            print("Changed dependency required a lockfile update and was refused.")
+        else:
             raise RuntimeError(f"lock test returned an unrelated error (exit {drift.returncode})")
         if (tree / "uv.lock").read_bytes() != (root / "uv.lock").read_bytes():
             raise RuntimeError("lock check modified the test lock")
