@@ -1,0 +1,104 @@
+# SYNAPSE
+
+**Can two seconds of movement tell us where a player will be half a second later?**
+
+SYNAPSE is a local research project about learning from authorized Counter-Strike 2 demonstrations and original simulations. The first experiment starts with a player moving across Mirage. Hide the next half-second. Mark where the player would end up by continuing at the same speed. Give a small neural network the same history. Then reveal the path and measure both misses.
+
+[Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
+
+> **Phase 0 · Foundation under review.** This repository contains the research plan, engineering specifications, proposed interfaces and documentation checks. There is no installed application, playable simulator, trained model, dataset or release. Hardware benchmarks and learning results have yet to be collected.
+
+## Why start with movement?
+
+A player moving steadily down a clear route may be easy to predict. A player who stops, changes direction or turns a corner is harder. An average score can hide that difference. We want to see where each method helps, what information it used, what it cost on a consumer laptop and how it failed.
+
+An accurate forecast answers a limited question about a recording. Learning to make decisions requires another experiment where actions change what happens next. That work belongs in an original simulation with its own rules and test scenarios.
+
+## The first experiment
+
+| Decision | Proposed pilot |
+| --- | --- |
+| Evidence | Five independent, authorized professional Mirage match groups. A recording used for development can only join training or be excluded. |
+| Input | 32 samples at 16 Hz in a trailing two-second window. Use audited self-motion and orientation only. |
+| Target | Horizontal displacement to the recorded position exactly 500,000 microseconds later. |
+| Partition | Three groups for training, one for validation and one sealed for testing. Group matches before creating overlapping sequences. |
+| Methods | Stay still, continue at current velocity, fit a linear model, train a feedforward network and train a small gated recurrent unit (GRU). |
+| Score | Distance between predicted and true endpoints in native world units. Report the mean, median, 90th percentile, error slices and resource costs. |
+
+A single test match is enough to check the procedure. Broader claims need independent evidence. If constant velocity wins, the report will show that. See the [pilot protocol](docs/experiments/movement-protocol.md), [feature safeguards](specs/09-feature-engineering.md) and [evaluation rules](specs/29-evaluation-metrics.md).
+
+## Proposed architecture
+
+```mermaid
+flowchart TD
+    UI[Command center] <-->|Local session| API[Loopback API]
+    API --> Jobs[Durable coordinator]
+    Jobs --> Catalog[(SQLite catalog)]
+    Jobs --> CPU[Import and simulation workers]
+    Jobs --> GPU[Training and evaluation workers]
+    CPU --> Files[(Local artifact store)]
+    Files --> GPU
+    GPU -->|Checkpoints and reports| Files
+    CPU -->|Progress| Jobs
+    GPU -->|Metrics| Jobs
+```
+
+One local application coordinates separate processes for expensive work. A job can keep running when its browser closes. Training has a verified checkpoint boundary. A new session checks the artifact, data version and next sample before continuing. A supervised recording must stop if consent or supervision is lost.
+
+The learning pipeline separates complete replay evidence, the player's permitted observations, training targets and sealed evaluation truth. The planned command center lets a learner inspect one forecast without exposing the answer beforehand. Its layer inspector will show measured shapes and distributions. Its training controls will show requested and effective settings, checkpoint state and resource warnings.
+
+Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen workspaces](docs/architecture/command-center.md), [API proposals](docs/api/contracts.md) and [the data model](docs/architecture/data-model.md). The wireframes are design studies. Screenshots will be added when working views exist.
+
+## Quick start for this checkout
+
+Read the documentation directly. To check it locally, use Git and Python 3.12 from the repository root. The checks use the Python standard library. No package installation, game client, GPU or network connection is needed to run them.
+
+```powershell
+python tools/check_docs.py
+python -m unittest discover -s tools -p "test_*.py"
+```
+
+The first command checks structure, links, specification coverage, task dependencies and graph agreement. The second exercises the validator with synthetic cases. See [what the checks cover](docs/development/checks.md) and [how to resolve a failure](docs/troubleshooting/README.md). For a new coding session, read [state.md](state.md) first, then [AGENTS.md](AGENTS.md).
+
+### Preparing data and running training
+
+Importer and training commands are future work. Keep demos, private recordings, consent records, credentials and weights out of this repository. A source must allow the intended operation. In particular, [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.
+
+The first data milestone will inspect one permitted file, verify fields and clocks and estimate storage. Only then will the project build the grouped pilot, freeze normalization on training rows, fit controls and compare the networks. Follow the [acquisition rules](specs/06-data-acquisition.md) and [training design](specs/10-neural-network-architecture.md). The [experiment index](docs/experiments/README.md) and [benchmark protocol](docs/benchmarks/README.md) distinguish future studies from results.
+
+## Target laptop and tools
+
+The owner reports a Windows 11 laptop with a Ryzen 5 7000-series processor, an RTX 3050 Laptop GPU with 6 GB VRAM, 24 GB RAM and about 300 GB free. These are design inputs. Exact hardware, driver compatibility and sustainable performance await measurement. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
+
+The proposed stack uses Python, PyTorch, Polars, Parquet, SQLite, a FastAPI service and a React/TypeScript interface. demoparser2 and Awpy will be compared on permitted files. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
+
+## Development path
+
+| Stage | What a user should be able to do |
+| --- | --- |
+| P0 | Review the plan, assumptions and tests. |
+| P1–P2 | Inspect this laptop and operate a background job. |
+| P3–P5 | Import eligible evidence, review a replay and inspect a frozen dataset. |
+| P6–P8 | Compare forecasts, explore a model and test another reliable behavior. |
+| P9–P11 | Observe an original simulation, reinforcement learning and self-play. |
+| P12–P15 | Study consenting visual inputs, team play, transfer and reproducible releases. |
+
+For milestone gates see the [roadmap](ROADMAP.md). For stable task IDs, required hardware, dependencies and acceptance tests use the [implementation plan](IMPLEMENTATION_PLAN.md).
+
+## Repository guide
+
+- [Specifications](specs/README.md) cover the 36 topics from goals to session handoff.
+- [Research](docs/research/README.md), [decisions](docs/decisions/README.md) and [risks](specs/33-risk-assessment.md) explain why a choice can change.
+- [Development journal](docs/devlogs/README.md) and [changelog](CHANGELOG.md) track what actually happened.
+- [Documentation tools](tools/check_docs.py) and [contributor checks](docs/development/checks.md) support local review.
+- [Original brief](MASTER_PROMPT.md) preserves the initial request. [Project state](state.md) describes current work and unresolved decisions.
+
+## Responsible use and contributions
+
+Work only with authorized offline evidence, controlled private research and original simulations. No live competitive automation, game control, protection bypass, memory access, injection or packet manipulation. The project includes no commercial map artwork or third-party replay data. See [security and privacy](SECURITY.md).
+
+Readers can help by reviewing timing assumptions, proposing reproducible counterexamples and improving documentation. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Never attach private data to an issue.
+
+The research notes credit the authors of [prior movement and imitation studies](docs/research/learning-from-trajectories.md) and the maintainers of [the replay tools](docs/research/demos-and-rights.md). SYNAPSE is independent of Valve, tournament organizers and data providers.
+
+**License pending.** The owner has not selected a public software license or authorized publication. No open-source license is granted by this draft. Third-party rights remain separate.

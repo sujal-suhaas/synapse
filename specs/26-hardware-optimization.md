@@ -1,0 +1,23 @@
+# 26 · Hardware optimization
+
+[Index](README.md) · P1 onward · bounded tuning · [Delivery plan](../IMPLEMENTATION_PLAN.md)
+
+## Measure before tuning
+
+Follow [the laptop benchmark protocol](../docs/benchmarks/README.md) with a fixed workload, warm-up, repeated timed intervals and an extended stability run. Separate data loading, host-to-device transfer, forward/backward, optimizer, snapshot, inference and display costs. Synchronize device work at timing boundaries. Record batch shape, dtype, power context, available background load, memory peaks and sensor availability. No overclock, power-limit change or disabled thermal protection.
+
+First compare CPU and GPU on the same tiny structured workload. Measure one worker with no extra loader processes. Vary batch size, worker count, prefetch and pinned transfer separately. Use a small contiguous projected feature set. On Windows, spawn costs and duplicated parent state matter. Bound the product of queue depth, batch bytes and workers. Disable added concurrency if latency or memory worsens.
+
+## Admission and pressure
+
+One training lease per accelerator by default. Account for the display, other consumers, runtime reserve and pending writes. Sample utilization, available/allocated/reserved memory separately, temperatures and power when supported. Missing metrics carry an unavailable reason. On sustained pressure, pause at a safe boundary before starting more work. Hardware warnings outrank speed.
+
+## Bounded CUDA out-of-memory policy
+
+Record the attempted shape, device context, peaks, step and last committed state. Stop the current update. Do not reuse partially applied gradients. Release temporary references and restart the worker from a validated checkpoint or deterministic initial state. Recheck device and disk availability before retry.
+
+If the run explicitly permits adaptive recovery, halve the microbatch to at least one, adjust accumulation to preserve effective batch where possible, reweight partial batches correctly and log old/new settings and potential numerical differences. Notify the operator. If the effective batch changes, require a reviewed fork. Cap at two smaller attempts per failing configuration lineage, then fail visibly. Never silently change architecture, precision or device.
+
+## Conditional improvements
+
+Compare mixed precision only with finite-gradient and accuracy parity tests. Use activation checkpointing only when the memory saving justifies extra compute. Evaluate cached embeddings, quantization and headless simulation on separate workloads. Preserve a simple fallback. Verify simulated memory pressure, exhausted retries, unsupported sensors, cancellation, sustained thermals and clean resumption. Report throughput with stability and variance.

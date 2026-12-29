@@ -1,0 +1,110 @@
+# SYNAPSE · Project ledger
+
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 0 is complete. Stop for owner review before P1.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+
+## A. Project identity
+
+SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
+
+**2026-12-29 · v0.0.1 foundation target, unreleased · P0-M03 completed · P1-M01 awaiting review.** No application, remote, distribution license or release tag.
+
+## B. Environment information
+
+| Source | Current knowledge |
+| --- | --- |
+| Owner report | Windows 11, AMD Ryzen 5 7000 series, RTX 3050 Laptop with 6 GB dedicated VRAM, 24 GB RAM, roughly 300 GB free with a possible extra 60–150 GB. Steam and CS2 reported installed. |
+| Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for checks. No project virtual environment, package manifest or training lock yet. |
+| Pending P1 inventory | Confirm OS build, exact CPU and adapters, actual installed and free memory, usable VRAM, disk volumes, driver capability, CUDA toolkit and framework runtime separately. PyTorch and GPU execution unverified. |
+| Proposed only | CPython 3.12 x64, uv with locked profiles, a supported Node LTS and one frontend lock. Use the [compatibility review](docs/research/compatibility.md) and [benchmark protocol](docs/benchmarks/README.md). |
+
+## C. Current development status
+
+S003 · Codex integration owner · local `main` · P0-M03-T002 complete. S001 began from an empty unversioned directory. S002 integrated the design, public documentation and checks. S003 reconciled the plan and ledger, reviewed the tree and closed the foundation. No active writers, running jobs or files reserved for edits. First pending task is P1-M01-T001. No Phase 1 work has started.
+
+The shared checkpoint for every row below is the root commit titled **docs: establish the SYNAPSE Phase 0 research foundation**. Resolve its exact ID with `git rev-list --max-parents=0 HEAD`. The brief has SHA-256 `b2d8d2bf0beb64a8ced2bcdd51a2a7a57e734685a57ccb521ddce9b9997fabb8`.
+
+## D. Completed work
+
+All eight tasks closed together on 2026-12-29 in S003 under the root commit above. Session IDs identify the contributors to each deliverable. Results apply only to Phase 0 artifacts.
+
+| Task | Sessions | Files and verification | Remaining limit |
+| --- | --- | --- | --- |
+| P0-M01-T001 | S001, S003 | [Brief](MASTER_PROMPT.md), ledger and [procedure](AGENTS.md). Attachment digest matched and A–K validated. | Verify against history when resuming. |
+| P0-M01-T002 | S001, S002 | [Research](docs/research/README.md). Reviewed primary sources, package metadata, permissions and budget arithmetic. | No binary installation or real-data validation. |
+| P0-M02-T001 | S001, S002 | [36 specifications](specs/README.md) and [25 component contracts](docs/architecture/boundaries.md) checked against scope. | Proposed behavior. |
+| P0-M02-T002 | S001, S002 | [Plan](IMPLEMENTATION_PLAN.md), [roadmap](ROADMAP.md), [diagrams](docs/diagrams/README.md). Verified 16 phases, 34 milestones, 63 tasks, 96 edges and 17 rendered diagrams across the repository. | Estimates are provisional. |
+| P0-M02-T003 | S001, S002 | [15 workspaces](docs/architecture/command-center.md), [API](docs/api/contracts.md), [catalog](docs/architecture/data-model.md). Matched route dependencies and ten job states. Parsed seven synthetic JSON examples. | No server, UI or database executed. |
+| P0-M02-T004 | S002 | [Eight decisions](docs/decisions/README.md), [risks](specs/33-risk-assessment.md), [pilot](docs/experiments/movement-protocol.md) and [report form](docs/experiments/TEMPLATE.md) reviewed. | No experiment run. |
+| P0-M03-T001 | S002, S003 | [README](README.md), public policies, [journal](docs/devlogs/README.md), [.github workflow](.github/workflows/documentation.yml), forms and Git exclusions. YAML, actionlint and ignore checks passed locally. | No hosted execution or publication. |
+| P0-M03-T002 | S002, S003 | [Checker](tools/check_docs.py), [synthetic tests](tools/test_check_docs.py), plan and ledger. Documentation audit and 18 tests passed. Verified staging, root commit and clean checkout. | Recheck external links, rendering and private resource requirements separately. |
+
+## E. Pending work
+
+Effort ranges and full dependencies are in the [plan](IMPLEMENTATION_PLAN.md). Keep its status and this queue synchronized. P1 is outside the founding assignment.
+
+| Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
+| --- | --- | --- | --- |
+| P1-M01-T001 · P1-M01 | 1 · S · BLOCKED | P0-M03-T002 done. Owner review and authorization to begin P1 needed. | Sanitized read-only inventory, real cross-check and missing-provider tests. |
+| P1-M01-T002 · P1-M01 | 2 · S · NOT_STARTED | P1-M01-T001, measured free space and device selection | Profile protects reservations and rejects unsafe growth without changing user data. |
+| P1-M02-T001 · P1-M02 | 2 · M · NOT_STARTED | P1-M01-T001 and supported interpreter | Clean locked CPU setup, diagnostic CLI, dependency drift and error checks. |
+| P1-M02-T002 · P1-M02 | 3 · M · NOT_STARTED | P1-M02-T001 and P1-M01-T002, suitable driver and wheel | Measured CPU/GPU numerical check and clear unsupported-device path. |
+| P1-M03-T001 · P1-M03 | 4 · M · NOT_STARTED | P1-M02-T002 and actual target laptop | Warm and sustained timing, peak usage, pressure recovery and safe limits. |
+
+## F. Important architectural decisions
+
+Recorded 2026-12-29. The [decision index](docs/decisions/README.md) links status, alternatives, consequences and reversal conditions.
+
+| Decision | Reason and consequence |
+| --- | --- |
+| [ADR-001](docs/decisions/ADR-001-local-first-architecture.md) · Local coordinator | Independent workers survive closed tabs without a cluster. Test leases and interrupted publication. |
+| [ADR-002](docs/decisions/ADR-002-pytorch-framework.md) · PyTorch candidate | Direct inspection and restart control justify a trial over a high-level trainer. Verify CPU and GPU profiles. |
+| [ADR-003](docs/decisions/ADR-003-parquet-dataset-storage.md) · Parquet candidate | Store rows once instead of duplicating windows. Validate bounded scans across chunk edges. |
+| [ADR-004](docs/decisions/ADR-004-gru-initial-model.md) · Small GRU candidate | Compare recurrence with formula, linear and feedforward controls before a larger model. |
+| [ADR-005](docs/decisions/ADR-005-react-command-center.md) · Browser client candidate | A shared timeline connects more views than a CLI. Budget browser latency and reconnection. |
+| [ADR-006](docs/decisions/ADR-006-sqlite-metadata-storage.md) · SQLite candidate | Local transactions keep receipts coherent without a database server. Reconcile external files separately. |
+| [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) · Purpose and evidence separation | A combined replay table risks leakage. Restrict reader access and delay truth until forecasts are committed. |
+| [ADR-008](docs/decisions/ADR-008-original-simulation.md) · Original world | A controlled simulator enables repeatable actions beyond fixed recordings. Measure domain gaps. No commercial game control. |
+
+## G. Machine learning state
+
+No registered dataset version. Zero imported or processed demos in SYNAPSE. External availability unknown. No model, configuration in use, run ID, checkpoint, epoch, benchmark or evaluation metrics exist. Nothing can resume. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
+
+## H. Known issues and technical debt
+
+| ID · severity · status | Reproduce or detect | Workaround and resolution |
+| --- | --- | --- |
+| K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional training is recorded. | Use synthetic fixtures. Obtain purpose-specific written clearance or a separately authorized source before real intake. |
+| K05 · high · NOT_STARTED | No target device profile or sustained benchmark is present. | Avoid performance claims. Complete P1 inventory, compatibility and pressure tests. |
+| K14 · medium · BLOCKED for publishing | No confirmed GitHub owner, name, visibility, license decision or public reporting route. | Remain local. Confirm publishing choices before creating a remote. No funding or LFS configuration. |
+
+## I. Failed approaches
+
+- An early timing tolerance changed the actual interval between endpoints. A straight-line forecast could incur error despite correct velocity. The primary pilot now requires exact endpoints. Revisit only through a separate measured coverage analysis.
+- The initial forecast picker lacked a past-only selection route. A spectator lookup could disclose the future. Added a separate observation index and missing-label behavior. Verify with future mutation in P7.
+- Several horizontal graphs parsed but rendered too small at a 960 px reading width. Vertical views split by destination phase fixed the issue. Keep visual review separate from syntax checks.
+- A temporary diagram dependency install resolved to a parent npm project. The install log identified all additions. They were isolated and the original three package records checked against the unchanged lockfile. Use an explicit temporary prefix for future external review tools.
+
+## J. Next session instructions
+
+1. Read [AGENTS.md](AGENTS.md), the [first milestone](IMPLEMENTATION_PLAN.md#p1--local-environment) and [specification index](specs/README.md). Inspect 03, 05, 26, 27, 28, 30 and the [benchmark protocol](docs/benchmarks/README.md).
+2. Check for active work and repeat the documentation evidence from the project root. Apply the local RTK prefix where configured.
+
+```powershell
+git status --short --branch
+git diff
+git diff --cached
+git log -10 --oneline --decorate
+git worktree list
+git rev-list --max-parents=0 HEAD
+python -B -W error tools/check_docs.py
+python -B -W error -m unittest discover -s tools -p "test_*.py"
+```
+
+3. **Wait for owner review and explicit P1 authorization.** When authorized, reserve P1-M01-T001 on `feat/P1-M01-T001-inventory`. Inspect any existing `scripts/` and `tests/host/` before creating `scripts/inspect-host.ps1`, host fixtures and a sanitized `docs/benchmarks/host-inventory.md`.
+4. Test missing sensors, two adapters, denied storage and redaction. Cross-check the actual CPU, GPU, VRAM, RAM, OS and storage. Record tool versions separately from usable runtime evidence. Do not install training dependencies as part of inventory.
+
+## K. Session history
+
+- **S001 · 2026-12-28 · Codex · P0 · pre-Git.** Began in an empty directory. Created the ledger first, agent procedure, preserved brief, feasibility notes, specifications, plan and diagrams. Three contributors split command center, service contracts and validator work. Initial 12 tests passed. Public files and integration remained pending after interruption. Integrated in the foundation root commit.
+- **S002 · 2026-12-29 · Codex · P0 · pre-Git to main.** Resumed with original reviewers. Corrected timing, holdout, self-play, control and validator gaps. Added decisions, public pages, templates, workflow and journal. Reviewed 17 diagrams and 18 passing tests. All agent work ended. No commit at interruption. Integrated in the foundation root commit.
+- **S003 · 2026-12-29 · Codex · P0 · main.** Sole integration owner verified the recovered tree, completed plan status and this ledger, reviewed privacy and checked the local foundation commit described in C. Documentation audit and 18 tests passed. Hosted CI and real hardware remain unverified. Next is owner review, then P1-M01-T001.

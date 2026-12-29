@@ -1,0 +1,30 @@
+# 13 · Curriculum learning
+
+[Index](README.md) · P10–P14 · progression policy · [Delivery plan](../IMPLEMENTATION_PLAN.md)
+
+## Evaluation protocol
+
+These are initial advancement rules for the original simulator. Freeze scenario definitions, difficulty mix, tolerances, opponent pool and episode budgets before each trial. Use distinct training, advancement and final evaluation seeds. For advancement run two disjoint panels of at least 50 episodes each, balanced across sides where relevant. Both panels must pass. Show numerators, denominators and uncertainty. More trials may be required for credible research claims.
+
+| Level | Scenario | Provisional pass rule per panel |
+| --- | --- | --- |
+| 1 | Reach a marked destination | At least 90% reached within the episode limit. |
+| 2 | Navigate around walls | At least 85% reached and median successful path at most 1.5× the shortest feasible path. |
+| 3 | Observe a stationary target | At least 85% hold within 10° for one continuous simulated second before timeout. |
+| 4 | Observe a moving target | Within 15° for at least 70% of visible steps, with at least half the designated opportunity steps visible. Count no exposure as failure. |
+| 5 | One versus one | At least 60% wins against fixed scripts, draws consume trials. |
+| 6 | Cover and restricted view | At least 65% scenario success and at least 20% less exposed time than a direct-route script on paired seeds. |
+| 7 | Multiple opponents, finite resources | At least 60% success and at most 10% ending in avoidable resource exhaustion. |
+| 8 | Objective play | At least 65% objective completions with each side at least 55%. |
+| 9 | Two versus two | At least 55% wins versus independent scripts, friendly damage at most 5% of all agent-caused damage. |
+| 10 | Five versus five | At least 55% wins against locked teams, with no role below 45% objective participation when eligible. |
+| 11 | Historical self-play | At least 55% score across three or more frozen generations and no opponent stratum below 40%. |
+| 12 | Unseen layouts | At least 60% success and at most 10 percentage points loss versus matched familiar layouts. Retire each evaluated layout panel. |
+
+For level 6 require a nonzero comparator. Define avoidable exhaustion by a scripted resource audit. Define participation using scenario-assigned objective zones and time windows. A missing denominator marks a gate unevaluable. No collision, hidden-state or event-integrity failures are acceptable at any level.
+
+## Operation and retention
+
+Save candidate, panel manifest, pass reasons and level before advancing. Automatic mode stops at unmet prerequisites. Manual mode records actor, reason and override without fabricating a pass. Re-evaluate earlier scenarios on retained controls. A success-rate drop above 10 percentage points from the previous promoted reference pauses advancement for rehearsal or rollback. Preserve previous levels for inspection.
+
+P10 can exercise levels 1–8. Levels 9–10 require [Multi-agent learning](19-multi-agent-learning.md), level 11 requires [Self-play](14-self-play.md) and the team gates, level 12 needs a new holdout. Build a simple duel league independently of the later team curriculum. Show progress, evidence and blocked dependencies in [Command center](20-command-center.md).

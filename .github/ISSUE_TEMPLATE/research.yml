@@ -1,0 +1,37 @@
+name: Propose an experiment
+description: Define a falsifiable research question with a fair comparison.
+title: "[Research] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the experiment template and cite public evidence. Keep permission records, private
+        data, file locations and personal identifiers outside the issue.
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question, hypothesis and related task
+      description: State what observation would change your conclusion.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, proposed data and permission scope
+      description: Identify the source category, independent unit, split and information available at prediction time.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Baseline, single change and measurement
+      description: Define score direction, units, uncertainty, stopping rule and negative controls.
+    validations:
+      required: true
+  - type: textarea
+    id: costs
+    attributes:
+      label: Resource assumptions, failure criteria and reproducibility
+      description: Include CPU or GPU needs, memory, storage, seed and a small synthetic check.
+    validations:
+      required: true

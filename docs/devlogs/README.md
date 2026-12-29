@@ -1,0 +1,9 @@
+# Development journal
+
+A chronological account of decisions, measurements and mistakes. Each article reflects the work that existed when it was written. The [ledger](../../state.md) is the current handoff. The [experiment index](../experiments/README.md) is where measured comparisons will appear.
+
+| Entry | Date | What changed |
+| --- | --- | --- |
+| [000 · Before the first prediction](000-project-introduction.md) | 2026-12-29 | Defined the half-second forecast, the laptop budget and the evidence needed to judge a result. |
+
+Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.

@@ -1,0 +1,18 @@
+# Architecture decisions
+
+Records capture why a choice currently fits, what it costs and which observation would change it. “Accepted for planning” records the owner’s stated boundaries and the design that enforces them. “Proposed” requires an implementation-phase test before adoption. No entry claims a deployed service.
+
+| ID and decision | Status |
+| --- | --- |
+| [ADR-001 · One local application with independent workers](ADR-001-local-first-architecture.md) | Accepted for planning |
+| [ADR-002 · PyTorch with an independent CPU reference](ADR-002-pytorch-framework.md) | Proposed |
+| [ADR-003 · Immutable Parquet partitions and lazy windows](ADR-003-parquet-dataset-storage.md) | Proposed |
+| [ADR-004 · A small GRU after three controls](ADR-004-gru-initial-model.md) | Proposed |
+| [ADR-005 · A browser command center from the first usable jobs](ADR-005-react-command-center.md) | Proposed |
+| [ADR-006 · A local SQLite catalog with one writer](ADR-006-sqlite-metadata-storage.md) | Proposed |
+| [ADR-007 · Check rights and separate four data views](ADR-007-permissions-and-observations.md) | Accepted for planning |
+| [ADR-008 · Keep interaction inside an original simulation](ADR-008-original-simulation.md) | Accepted for planning |
+
+## Revising a choice
+
+Assign a new sequential ID and date. Record context, problem, options, decision, reasoning, advantages, disadvantages, consequences and reconsideration criteria. Link test evidence or the outstanding experiment. When superseding a decision keep the original rationale, mark its status, link the successor in both directions and update the affected [specifications](../../specs/README.md), [plan](../../IMPLEMENTATION_PLAN.md) and [ledger](../../state.md).

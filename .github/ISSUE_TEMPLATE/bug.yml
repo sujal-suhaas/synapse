@@ -1,0 +1,43 @@
+name: Report a defect
+description: Reproduce a problem with a document, validation tool or implemented feature.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a harmless synthetic example. Keep sensitive reports private as described in SECURITY.md.
+        Never attach real demos, recordings, credentials, raw logs, machine paths or model files.
+  - type: input
+    id: scope
+    attributes:
+      label: Affected file or component and revision
+      description: Include the plan ID if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can a reviewer reproduce the problem?
+      description: Give the smallest safe input, exact steps and relevant tool versions.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior and supporting specification
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior and impact
+      description: Summarize sanitized evidence and any workaround.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure review
+      options:
+        - label: I removed private and restricted material from this report.
+          required: true

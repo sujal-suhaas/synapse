@@ -1,0 +1,76 @@
+# Specification index
+
+Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [plan](../IMPLEMENTATION_PLAN.md) owns delivery status. These specifications describe target behavior, proposed settings and how to verify them. They do not certify implementation.
+
+## Reading routes
+
+- **Start the next milestone** with 03, 05, 26, 27, 28 and 30, then the [benchmark protocol](../docs/benchmarks/README.md).
+- **Review the first result** through 06–11, 24, 25 and 29 plus the [experiment protocol](../docs/experiments/movement-protocol.md).
+- **Trace a user action** through 20–23 and [the architecture diagrams](../docs/diagrams/README.md).
+- **Change a decision** by checking [evidence](../docs/research/README.md), [decision history](../docs/decisions/README.md), dependencies and affected tests.
+
+
+## Foundation and operating constraints
+
+| Spec | Read for |
+| --- | --- |
+| [00 · Project overview](00-project-overview.md) | First result, audience and scope |
+| [01 · Project vision](01-project-vision.md) | Long-term questions and evidence for progress |
+| [02 · Requirements and release evidence](02-requirements.md) | Fifteen capabilities and their release evidence |
+| [03 · Hardware constraints](03-hardware-constraints.md) | Reported hardware, units, inventory and resource gates |
+| [04 · System architecture](04-system-architecture.md) | Runtime ownership, isolated workers and durability |
+| [05 · Technology stack](05-technology-stack.md) | Staged dependencies and compatibility checks |
+
+## From evidence to a model
+
+| Spec | Read for |
+| --- | --- |
+| [06 · Data acquisition](06-data-acquisition.md) | Source rights, safe import, deduplication and scale |
+| [07 · Demo parsing](07-demo-parsing.md) | Field coverage, timeline integrity and adapter selection |
+| [08 · Dataset engineering](08-dataset-engineering.md) | Group splits, sampling, windows and immutable manifests |
+| [09 · Feature engineering](09-feature-engineering.md) | Four data views, channel order and mutation tests |
+| [10 · Neural network architecture](10-neural-network-architecture.md) | Five predictors, tensor shapes and starting training profile |
+| [11 · Imitation learning](11-imitation-learning.md) | Label validity, specialist hypotheses and closed-loop limits |
+
+## Learning in an original environment
+
+| Spec | Read for |
+| --- | --- |
+| [12 · Reinforcement learning](12-reinforcement-learning.md) | PPO comparison, reward ledger and abuse checks |
+| [13 · Curriculum learning](13-curriculum-learning.md) | Twelve measured gates, progression and retention |
+| [14 · Self-play](14-self-play.md) | Population mixing, ratings and rollback |
+| [15 · Computer vision](15-computer-vision.md) | Consent, clock alignment and efficient perception |
+| [16 · Map intelligence](16-map-intelligence.md) | Projection, map layers and spatial validation |
+| [17 · Simulation engine](17-simulation-engine.md) | Original deterministic world and replay protocol |
+| [18 · Agent intelligence](18-agent-intelligence.md) | Decision rates, expiry and memory isolation |
+| [19 · Multi-agent learning](19-multi-agent-learning.md) | Cooperation, shared policies and decentralized inference |
+
+## Command center and persistence
+
+| Spec | Read for |
+| --- | --- |
+| [20 · Command center](20-command-center.md) | Fifteen workspaces and end-to-end outcomes |
+| [21 · Frontend design](21-frontend-design.md) | Design tokens, laptop layouts and accessibility |
+| [22 · Backend API](22-backend-api.md) | Versioned commands, durable jobs and event recovery |
+| [23 · Database design](23-database-design.md) | Metadata invariants, transactions and migration |
+| [24 · Experiment management](24-experiment-management.md) | Lineage, reproducibility and comparisons |
+| [25 · Model management](25-model-management.md) | Verified checkpoints, retention and restart |
+
+## Operations and quality
+
+| Spec | Read for |
+| --- | --- |
+| [26 · Hardware optimization](26-hardware-optimization.md) | Throughput, thermals, pressure and bounded retries |
+| [27 · Storage management](27-storage-management.md) | 300 GB envelope, forecasting and cleanup |
+| [28 · Testing strategy](28-testing-strategy.md) | Test layers, negative controls and completion evidence |
+| [29 · Evaluation metrics](29-evaluation-metrics.md) | Endpoint formulas, uncertainty and fair comparisons |
+| [30 · Security and privacy](30-security-and-privacy.md) | Local trust boundaries, consent and redaction |
+| [31 · GitHub workflow](31-github-workflow.md) | Local branches, public checks and publication gates |
+| [32 · Documentation strategy](32-documentation-strategy.md) | Source of truth and update ownership |
+| [33 · Risk assessment](33-risk-assessment.md) | Fifteen risks, triggers, mitigation and fallback |
+| [34 · Future expansion](34-future-expansion.md) | When to expand and when to stop |
+| [35 · Agent workflow](35-agent-workflow.md) | Session sequence, ownership and definition of done |
+
+## How to interpret the documents
+
+Owner constraints, data permissions and safety boundaries apply throughout. Numerical defaults and design candidates are testable proposals unless explicitly identified as observed measurements. Preserve the [original request](../MASTER_PROMPT.md) as historical input. Record any change, evidence and affected tasks in the ledger and decision history.

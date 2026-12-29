@@ -1,0 +1,42 @@
+name: Propose a change
+description: Suggest a documentation improvement or scoped engineering task.
+title: "[Proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe one reviewable change. Check the current phase and existing specifications first.
+        A proposal does not authorize external data collection or publication.
+  - type: input
+    id: plan
+    attributes:
+      label: Related milestone, task or specification
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who needs this change and why?
+      description: Explain the current obstacle and the useful outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed scope, alternatives and dependencies
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How should a reviewer verify the outcome?
+      description: Include an error case or a counterexample where practical.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Effects on privacy, storage, hardware and compatibility
+      description: Include any new permission or migration required. Use only sanitized details.
+    validations:
+      required: true

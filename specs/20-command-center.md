@@ -1,0 +1,35 @@
+# 20 · Command center
+
+[Index](README.md) · P2 onward · product contract · [Delivery plan](../IMPLEMENTATION_PLAN.md)
+
+## The central question on each screen
+
+The operator should be able to answer what is running, which evidence it uses and what to do next. Begin with a truthful empty Overview, hardware readings, a small job monitor, local settings and sanitized development progress in P2. Add management and inspection with each subsystem. Expose only supported operations. A missing capability gets a reason and a roadmap link where useful.
+
+| Navigation group | Workspace and route | First useful outcome |
+| --- | --- | --- |
+| Home | Overview `/` | Check freshness, latest event and next safe action. |
+| Evidence | Dataset manager `/datasets` | Approve, import, inspect, retry and freeze a version. |
+| Evidence | Professional player explorer `/players` | Compare matched samples with inference labels. |
+| Evidence | Map intelligence `/maps` | Scrub a coordinate-only replay and verify transformations. |
+| Learning | Training center `/training` | Validate, reserve, run, pause and restore. |
+| Learning | Neural network inspector `/inspector` | Trace a real layer, shape and measured distribution. |
+| Learning | Prediction explorer `/predictions` | Commit forecasts before revealing the endpoint. |
+| Learning | Experiment history `/experiments` | Compare runs with lineage and cost. |
+| Learning | Model registry `/models` | Verify compatibility, evaluate and revert promotion. |
+| Interaction | Simulation lab `/simulation` | Step through an agent view and inspect reward attribution. |
+| Interaction | Self-play arena `/arena` | Replay a paired series and interpret ratings. |
+| Operations | Hardware monitor `/hardware` | Identify the constrained resource with time-aligned samples. |
+| Operations | Storage manager `/storage` | Estimate peak storage and preview cleanup safely. |
+| Operations | Project development tracker `/project` | Follow milestones, decisions and known issues. |
+| Operations | Settings `/settings` | Review scoped roots, limits, defaults and accessibility. |
+
+## End-to-end contract
+
+An operator can progress from a permitted source through quality review, grouped splits, an experiment draft, a monitored run and a reproducible report without editing source files. Keep dataset, run, checkpoint, timestamp and split context across linked views via opaque IDs. Never serialize secrets or raw paths into URLs. Distinguish draft, requested, accepted, running, paused, completed and failed states with server acknowledgements.
+
+The signature interaction is a synchronized history, forecast and reveal timeline. Connect what the model saw to its output, then to the actual error. Educational mode explains measured data with definitions, units, limitations and a proposed check. It must remain optional and keyboard accessible.
+
+## Acceptance path
+
+Use [workspace contracts](../docs/architecture/command-center.md) and [Frontend design](21-frontend-design.md). Verify first-use, no-permission, successful, incomplete, stale, failed, reconnect and restart paths. Closing the browser leaves ordinary jobs running. Loss of capture supervision stops personal recording. No data means no graph and no invented values. Exports require a review of sensitive fields. All high-cost or irreversible choices show their scope before confirmation.
