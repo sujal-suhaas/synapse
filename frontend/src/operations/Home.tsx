@@ -58,8 +58,10 @@ const issues = {
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";
-const branch = `${repo}/blob/feat/phase-3/`;
+const branch = `${repo}/blob/feat/phase-4/`;
 const evidence = [
+  ["P4-M02-T001", "Check the coordinate grid", "docs/tutorials/calibration.md"],
+  ["P4-M01-T001", "Parser review", "docs/research/parser-audit.md"],
   ["P3-M01-T001", "Review a source", "docs/tutorials/source-review.md"],
   ["P3-M01-T002", "Local demo intake", "docs/tutorials/demo-intake.md"],
   ["P3-M02-T001", "How duplicate imports work", "docs/devlogs/005-demo-intake.md"],
@@ -70,6 +72,7 @@ const evidence = [
   ["P1-M03-T001", "Why time ten minutes?", "docs/devlogs/003-batch-size.md"],
 ] as const;
 const reviewed: Record<string, string> = {
+  ab0e29fcdf230ea38470ff6a8af551434e15a302: "P3-M02-T001 · Demo registry",
   a1e552d36883c703016ff78b5a9610a6ce8ca607: "P3-M01-T002 · Local import worker",
   "6ca5fd8ee268fa47aa9b6a54f28ae8f86621faaa": "P3-M01-T001 · Source permissions",
   "8550b563150c82b53e71fa5a13ed2c0a2d6c024b": "P2-M02-T002 · Console measurements",
@@ -98,14 +101,14 @@ function Tasks({ items }: { items: Task[] }) {
 }
 
 function Milestones({ data }: { data: Tracker }) {
-  const current = data.tasks.filter((task) => task.id.startsWith("P3-"));
+  const current = data.tasks.filter((task) => task.id.startsWith("P4-"));
   const done = current.filter((task) => task.status === "COMPLETED").length;
   const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
   const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
   return (
     <section className="panel pad milestones">
       <div className="between">
-        <h2>Phase 3 · Demo intake</h2>
+        <h2>Phase 4 · Replay review</h2>
         {current.length > 0 && (
           <small>
             {done} complete · {current.filter((task) => task.status === "DEFERRED").length}{" "}

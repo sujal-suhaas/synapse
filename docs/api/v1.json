@@ -130,6 +130,43 @@
         "title": "Batch",
         "type": "object"
       },
+      "Calibration": {
+        "properties": {
+          "kind": {
+            "const": "generated",
+            "title": "Kind",
+            "type": "string"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "schema": {
+            "const": 1,
+            "title": "Schema",
+            "type": "integer"
+          },
+          "step_us": {
+            "title": "Step Us",
+            "type": "integer"
+          },
+          "tracks": {
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "title": "Tracks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "schema",
+          "kind",
+          "profile",
+          "step_us",
+          "tracks"
+        ],
+        "title": "Calibration",
+        "type": "object"
+      },
       "CandidateView": {
         "additionalProperties": false,
         "properties": {
@@ -1302,6 +1339,46 @@
         "title": "Inbox",
         "type": "object"
       },
+      "Interval": {
+        "properties": {
+          "column": {
+            "title": "Column",
+            "type": "integer"
+          },
+          "level": {
+            "title": "Level",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "row": {
+            "title": "Row",
+            "type": "integer"
+          },
+          "us": {
+            "title": "Us",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "us",
+          "column",
+          "row",
+          "level",
+          "reason"
+        ],
+        "title": "Interval",
+        "type": "object"
+      },
       "ItemAction": {
         "enum": [
           "cancel",
@@ -1773,6 +1850,61 @@
         "title": "Permission",
         "type": "object"
       },
+      "Point": {
+        "properties": {
+          "alive": {
+            "default": true,
+            "title": "Alive",
+            "type": "boolean"
+          },
+          "life": {
+            "title": "Life",
+            "type": "integer"
+          },
+          "round_no": {
+            "default": 1,
+            "title": "Round No",
+            "type": "integer"
+          },
+          "us": {
+            "title": "Us",
+            "type": "integer"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          },
+          "yaw": {
+            "title": "Yaw",
+            "type": "number"
+          },
+          "z": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z"
+          }
+        },
+        "required": [
+          "us",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "life"
+        ],
+        "title": "Point",
+        "type": "object"
+      },
       "PreviewView": {
         "additionalProperties": false,
         "properties": {
@@ -1842,6 +1974,59 @@
           "ttl_seconds"
         ],
         "title": "PreviewView",
+        "type": "object"
+      },
+      "Profile": {
+        "properties": {
+          "build": {
+            "title": "Build",
+            "type": "integer"
+          },
+          "cell": {
+            "title": "Cell",
+            "type": "integer"
+          },
+          "map_id": {
+            "title": "Map Id",
+            "type": "string"
+          },
+          "split_z": {
+            "title": "Split Z",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "xmax": {
+            "title": "Xmax",
+            "type": "integer"
+          },
+          "xmin": {
+            "title": "Xmin",
+            "type": "integer"
+          },
+          "ymax": {
+            "title": "Ymax",
+            "type": "integer"
+          },
+          "ymin": {
+            "title": "Ymin",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "map_id",
+          "build",
+          "version",
+          "xmin",
+          "ymin",
+          "xmax",
+          "ymax",
+          "cell",
+          "split_z"
+        ],
+        "title": "Profile",
         "type": "object"
       },
       "Progress": {
@@ -2580,6 +2765,35 @@
           "status"
         ],
         "title": "Task",
+        "type": "object"
+      },
+      "Track": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/Interval"
+            },
+            "title": "Spans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "points",
+          "spans"
+        ],
+        "title": "Track",
         "type": "object"
       },
       "ValidationError": {
@@ -3636,6 +3850,24 @@
           }
         },
         "summary": "Logs"
+      }
+    },
+    "/api/v1/maps/calibration": {
+      "get": {
+        "operationId": "grid_api_v1_maps_calibration_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Calibration"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Grid"
       }
     },
     "/api/v1/pair": {

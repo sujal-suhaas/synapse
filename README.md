@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 3 · Local demo intake.** [Review a source and import a demo](docs/tutorials/demo-intake.md) or [run a motion check on generated paths](docs/tutorials/command-center.md). A private Mirage fixture produced [one verified entry across two imports](docs/devlogs/005-demo-intake.md). Gameplay parsing, simulation and model training are future work.
+> **Phase 4 · Generated tracks.** [Open Maps](docs/tutorials/calibration.md) to step through two paths and compare time spent in each cell. [Both isolated parsers](docs/research/parser-audit.md) read a generated header. Real playback awaits a recording cleared for analysis. [Local intake](docs/tutorials/demo-intake.md) remains available.
 
 ## Why start with movement?
 
@@ -54,7 +54,7 @@ Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen wo
 The default branch contains the foundation. For a checkout with the hardware tools, console and demo registry, run these commands from the directory where you want to keep the project.
 
 ```powershell
-git clone --branch feat/phase-3 --single-branch https://github.com/sujal-suhaas/synapse.git
+git clone --branch feat/phase-4 --single-branch https://github.com/sujal-suhaas/synapse.git
 Set-Location synapse
 ```
 
@@ -112,7 +112,7 @@ Intake verifies file integrity and a limited header. The next milestone requires
 
 The Windows 11 target has a Ryzen 5 7235HS, an RTX 3050 Laptop GPU with 6 GiB VRAM and 24 GiB RAM. The [first snapshot](docs/benchmarks/host-inventory.md) found 356.7 GB free on the project volume. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
 
-The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional diagnostic profiles. Polars and Parquet are planned for data work. demoparser2 and Awpy will be compared on permitted files. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
+The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional diagnostic profiles. Polars and Parquet are planned for data work. The optional demoparser2 and Awpy probes run offline after setup. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
 
 ## Development path
 

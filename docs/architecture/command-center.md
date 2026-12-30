@@ -19,7 +19,7 @@ The paths in the second column are browser routes. The final column lists the pr
 | Home | Overview `/` | P2 | `/system`, `/jobs`, `/jobs/{id}`, `/logs`, `/project` |
 | Evidence | Dataset manager `/datasets` | P3 | `/sources`, `/imports/preview`, `/imports`, `/demos`, `/datasets`, `/dataset-versions/{id}`, later `/recordings` |
 | Evidence | Professional player explorer `/players` | P4 | `/players`, `/matches` |
-| Evidence | Map intelligence `/maps` | P4 | `/maps/{id}/calibration`, `/maps/{id}/layers`, `/matches/{id}/replay` |
+| Evidence | Map intelligence `/maps` | P4 | `/maps/calibration` (generated), later `/maps/{id}/calibration`, `/maps/{id}/layers`, `/matches/{id}/replay` |
 | Learning | Training center `/training` | P7 | `/training/validate`, `/runs`, `/runs/{id}/metrics`, `/jobs/{id}/commands` |
 | Learning | Neural network inspector `/inspector` | P7 | `/models/validate`, `/model-versions/{id}/layers`, `/runs/{id}/inspection` |
 | Learning | Prediction explorer `/predictions` | P6 report, P7 interactive | `/observations`, `/observations/{anchor_id}`, `/predictions`, `/predictions/{id}/reveal` |
@@ -130,6 +130,8 @@ At P12, add an optional **Recording** view. Require scoped permission, a named t
 Select a permitted profile, map, side, scenario and cohort. Offer only eligible matches, rounds and aliases. Compare two players under the same filters. Show movement speed, yaw and pitch distributions, weapon usage, engagement rates, occupancy and scenario outcomes with denominators, excluded time and match counts. Mark inferred roles or events explicitly. When sample support differs, show both counts before interpreting a difference. Empty intersections offer editable filters. A selected row can open its permitted replay at the same round and time.
 
 ### Map intelligence
+
+[Generated calibration](../tutorials/calibration.md) is available now. The following replay features require separate validation.
 
 Open with calibrated world coordinates, a scale and a labelled **Spectator replay** mode. Support pan, zoom, fit, floor selection, timed scrubbing, previous or next sample and speed control. Toggle player and team traces, dwell time, deaths, engagements, objective locations, inferred rotations and, when released, forecast endpoints and residuals. Normalize occupancy by valid player-seconds and keep event counts separate. Break the path on gaps or life changes.
 

@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner approved [Phase 3](#p3--demo-intake), including a private check with reviewed developer fixtures and publication on `feat/phase-3` only. Preserve `main` and earlier branches. Phase 4 awaits owner review. No training, game interaction, redistribution or release is authorized.
+**Current scope** · The owner approved [Phase 4](#p4--demo-parsing-and-visualization) with generated data, two isolated local reader installs and publication on `feat/phase-4` only. Preserve `main` and earlier branches. No training, game interaction, redistribution or release is authorized.
 
 ## Find a phase
 
@@ -654,13 +654,15 @@ Make ingestion evidence visible and review one eligible file.
 
 **Epic** · Inspect a trusted trajectory before treating it as evidence.
 
+The [generated grid](docs/tutorials/calibration.md) passed calibration. The [reader trial](docs/research/parser-audit.md) covers envelope fields and negative tests. Real selection, publishing and replay review await a separately cleared recording.
+
 ### P4-M01 · Field reliability
 
 #### P4-M01-T001 · Select a parser profile
 
 Find which recorded fields and timing survive a real build.
 
-- **Status** NOT_STARTED
+- **Status** TESTING
 - **Depends on** P3-M02-T001
 - **Specifications** [07](specs/07-demo-parsing.md), [09](specs/09-feature-engineering.md), [26](specs/26-hardware-optimization.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/parsing/adapters/, tests/parsing/, docs/research/
@@ -690,7 +692,7 @@ Turn trusted parser output into stable, reviewable segments.
 
 Make positions inspectable without licensed imagery.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P2-M02-T002
 - **Specifications** [16](specs/16-map-intelligence.md), [21](specs/21-frontend-design.md), [28](specs/28-testing-strategy.md)
 - **Deliverables** src/synapse/spatial/, frontend/src/maps/, tests/spatial/

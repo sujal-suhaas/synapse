@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Maps](docs/tutorials/calibration.md) with generated playback, height filters, path breaks and dwell comparisons. Added [isolated parser checks](docs/research/parser-audit.md), clock and event comparisons and analysis permission tests.
+
 - [Datasets workspace](docs/tutorials/demo-intake.md) for private permission reviews, preview, cancellation, retry and a searchable demo registry. The job monitor counts active imports separately from diagnostics. [One private Mirage fixture](docs/devlogs/005-demo-intake.md) passed repeat import and restart checks.
 
 - [Local demo intake](docs/tutorials/demo-intake.md) for one or more inbox files, folders and bounded ZIP members. The [authenticated endpoints](docs/api/local-v1.md#review-and-import) preview space, persist per-item recovery and retain separate origins for identical bytes.

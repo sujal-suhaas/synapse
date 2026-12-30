@@ -10,5 +10,6 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | [003 · Why time ten minutes?](003-batch-size.md) | 2026-12-29 | Selected batch 32 and examined a mid-run slowdown and recovery. |
 | [004 · Did the job start twice?](004-command-center.md) | 2026-12-30 | Lost an accepted response, checked that only one job started and measured interaction with a busy worker. |
 | [005 · Two imports, one demo](005-demo-intake.md) | 2026-12-30 | Checked a private Mirage fixture twice, restarted the service and verified the original and stored copy. |
+| [006 · One missing interval](006-calibration.md) | 2026-12-30 | Verified generated tracks and compared two isolated header readers. |
 
 Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.

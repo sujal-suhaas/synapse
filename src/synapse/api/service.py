@@ -23,6 +23,7 @@ from synapse.core.resources import Refused
 from synapse.monitoring.live import Stream
 from synapse.monitoring.project import Tracker
 from synapse.monitoring.space import Inventory
+from synapse.spatial.calibration import Calibration, calibration
 from synapse.storage.catalog import Catalog
 from synapse.storage.schema import VERSION
 
@@ -125,6 +126,7 @@ def build(
                 "project": None,
                 "cleanup": "review_only",
                 "import": owner.fault,
+                "calibration": None,
                 "training": "phase_7",
                 "simulation": "phase_9",
             },
@@ -144,6 +146,10 @@ def build(
     @api.get("/storage", response_model=views.Storage)
     def storage() -> Object:
         return inventory.snapshot()
+
+    @api.get("/maps/calibration")
+    def grid() -> Calibration:
+        return calibration()
 
     @api.get("/project", response_model=views.Project)
     def project() -> Object:

@@ -3,6 +3,7 @@ import { Pairing } from "./Pairing";
 import { Shell, Unavailable } from "./Shell";
 import { useConsole } from "./connection";
 import { Datasets } from "./datasets/Datasets";
+import { Maps } from "./maps/Maps";
 import { Jobs, type Workspace } from "./operations/Jobs";
 import { Settings } from "./operations/Settings";
 import { Storage } from "./operations/Storage";
@@ -33,6 +34,8 @@ function Dashboard(workspace: Workspace) {
             return <HardwareView {...workspace} readings={readings} />;
           case "/datasets":
             return <Datasets {...workspace} />;
+          case "/maps":
+            return <Maps online={workspace.service.state === "connected"} />;
           case "/jobs":
             return <Jobs {...workspace} />;
           case "/settings":

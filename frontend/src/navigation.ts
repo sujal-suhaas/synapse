@@ -52,8 +52,6 @@ export const routes: Route[] = [
     name: "Maps",
     icon: MapIcon,
     group: "Evidence",
-    phase: 4,
-    reason: "Map views need parsed positions and a validated coordinate system.",
   },
   {
     path: "/training",

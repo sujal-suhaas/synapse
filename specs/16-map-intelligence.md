@@ -2,6 +2,8 @@
 
 [Index](README.md) · P4 · spatial audit before features · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+The [generated calibration](../docs/tutorials/calibration.md) fixes bin edges, time accounting and height conventions. Real profiles remain unverified.
+
 ## World coordinates are authoritative
 
 Maintain a versioned map profile keyed by canonical map ID and build with observed valid bounds, axis orientation, height bands and calibration evidence. Keep native coordinates in world units. Start Mirage with a coordinate-only grid. Optional licensed backgrounds require provenance and independent calibration. No game assets ship here. Use original layouts for simulations.

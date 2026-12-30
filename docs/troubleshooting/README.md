@@ -1,6 +1,6 @@
 # Troubleshooting SYNAPSE
 
-The default branch contains the foundation. The [Phase 3 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) contains the local console and demo registry. Start with the [Windows walkthrough](../tutorials/command-center.md). No real demo or model is needed for the checks.
+The default branch contains the foundation. The [Phase 4 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4) contains the local console, demo registry and [generated grid](../tutorials/calibration.md). Start with the [Windows walkthrough](../tutorials/command-center.md). No real demo or model is needed for the checks.
 
 ## A local check stalls
 

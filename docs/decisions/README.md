@@ -13,6 +13,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-007 · Check rights and separate four data views](ADR-007-permissions-and-observations.md) | Accepted for intake, later views planned |
 | [ADR-008 · Keep interaction inside an original simulation](ADR-008-original-simulation.md) | Accepted for planning |
 | [ADR-009 · Local inbox and fenced import attempts](ADR-009-local-intake.md) | Accepted for Phase 3 |
+| [ADR-010 · Generated calibration and reader probes](ADR-010-parser-probes.md) | Accepted for testing |
 
 ## Revising a choice
 

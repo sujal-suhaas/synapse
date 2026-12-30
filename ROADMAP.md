@@ -2,7 +2,7 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**Phase 3 local intake complete on [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3)** · The [Datasets workspace](docs/tutorials/demo-intake.md) checks permission, previews local DEM and ZIP inputs and records each outcome. A [private repeat import](docs/devlogs/005-demo-intake.md) retained one verified Mirage copy. RAR and network adapters remain deferred. Parser comparison awaits owner review and analysis permission. There is no trained agent or published release.
+**Phase 4 in progress on [feat/phase-4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4)** · The [grid and playback controls](docs/tutorials/calibration.md) use generated tracks. The [parser comparison](docs/research/parser-audit.md) still needs an analysis-cleared round. [Phase 3 intake](docs/devlogs/005-demo-intake.md) remains separate. Network adapters, training and release are outside this milestone.
 
 | Proposed version | Phase | What becomes possible | Evidence needed |
 | --- | --- | --- | --- |

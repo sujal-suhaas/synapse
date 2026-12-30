@@ -50,6 +50,10 @@ Send the revision as a quoted `If-Match` value such as `"r2"`. Resource commands
 
 In a snapshot, `active` counts nonterminal diagnostics. `active_imports` counts queued, copying and cancelling items. `registered_demos` counts unique content rows across all integrity and permission states. Each duplicate receipt leaves that count unchanged. Clients displaying details across separate pages must match each origin and batch to the current intake review and its expiry. Missing source information keeps the details restricted.
 
+## Generated map
+
+Authenticated `GET /api/v1/maps/calibration` returns a fixed coordinate profile and two [generated tracks](../tutorials/calibration.md). It takes no source selector, opens no recordings and schedules no job. See the [schema](v1.json) and [socket test](../../tests/spatial/test_grid.py).
+
 ## Read operating data
 
 The three operating views require pairing. Each has its own `observed_at`. They are sampled independently from the transactional job snapshot. Keep their timestamps when presenting an older value or reporting a fault.

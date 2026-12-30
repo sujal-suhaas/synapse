@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 3 local intake is complete on feat/phase-3. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 4 generated calibration is complete on feat/phase-4. Reader selection is in testing. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-30 · v0.2.0 intake target, unreleased · [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) builds on [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-30 · v0.2.0 replay target, unreleased · [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4) builds on [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -20,8 +20,13 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | [Measured workload](docs/benchmarks/phase-1.md) | Seed 17, 32 steps, 16 channels, batch 32, FP32. One GPU trial averaged 7,993.6 sequences/s over 600.025 timed seconds. Peak GPU temperature 72 °C. CPU temperature unavailable. |
 | [Console measurements](docs/benchmarks/phase-2.md) | 50 verified quick jobs, 900 keyboard changes and 300 snapshot reads. Slowest keyboard p95 of 38.7 ms on the two headless viewports. Across 737 samples, peak GPU temperature was 64 °C with no vendor warning. |
 | [Local intake](docs/devlogs/005-demo-intake.md) | The same development and browser profiles exercised a schema 3 catalog, one shared CPU worker and five layout widths. No new dependency, tensor execution or change to power controls. Real measurements stay private. |
+| [Generated reader trial](docs/research/parser-audit.md) | Separate Awpy 3.7.0 and demoparser2 0.42.2 environments. Managed dependencies 4,940,462,828 bytes after installation. No change to system Python or drivers. |
 
 ## C. Current development status
+
+S012 · Codex, sole owner and integrator · `feat/phase-4` from `ab0e29f`. Owner authorized Phase 4 and publication to this branch only. Owner selected generated data and approved local reader installs. P4-M02-T001 and P4-M01-T001 touched `src/synapse/spatial/`, `frontend/src/maps/`, `src/synapse/parsing/`, API, tests and guides. Checkpoint `feat: calibrate generated tracks and qualify isolated parser probes`. Grid complete, reader selection pending independent evidence. No other worktree, unstaged edits, active diagnostics, imports, reservations or approved analysis grants at start. Preserve earlier branches and all private evidence.
+
+### Prior handoff
 
 S011 · Codex, sole owner and integrator · `feat/phase-3` from `8550b56`. The owner authorized Phase 3, online acquisition for private intake and publication to this branch only. Preserve `main` at `e8e8713` and both prior feature branches. P3-M02-T001 closes at `feat: review and track private demo imports in the console`. Find that subject with `git log -1 --fixed-strings --grep="review and track private demo imports"`. No prior edits, interrupted jobs, reservations or other worktrees at start. No active import or outstanding hold after the private restart check. Next decision is owner review before Phase 4.
 
@@ -69,6 +74,12 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P3-M01-T002 | [Inbox, ZIP and durable imports](docs/tutorials/demo-intake.md) with [real HTTP tests](tests/integration/test_intake.py). | Header candidates only. Interrupted members restart from byte zero. |
 | P3-M02-T001 | [Browser flow](tests/ui/verify_intake.py), [private repeat and restart](docs/devlogs/005-demo-intake.md). Two receipts, one verified Mirage entry. | Intake only. No evidence of timing reliability, professional status or analysis permission. |
 
+### Phase 4
+
+| Task | Verified outcome | Boundary |
+| --- | --- | --- |
+| P4-M02-T001 | [Coordinate checks](tests/spatial/test_grid.py) and [Maps](docs/tutorials/calibration.md) with two generated paths, playback, filters and occupancy. | No real map calibration. |
+
 ## E. Pending work
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
@@ -76,7 +87,9 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
 | P3-M01-T003 · P3-M01 | Conditional · M · DEFERRED | Separate reader or provider review | RAR and direct-link adapters stay disabled. |
-| P4-M01-T001 · P4-M01 | 4 · M · NOT_STARTED | Owner approval, analysis-cleared recording and safe adapter profile | Compare the same fields and timebase in two readers and independently audit one round. |
+| P4-M01-T001 · P4-M01 | 4 · M · TESTING | Generated probes passed. No analysis-cleared round. | Compare the same fields and timebase in two readers and independently audit one round. |
+| P4-M01-T002 · P4-M01 | 4 · L · NOT_STARTED | Requires P4-M01-T001 | Repeatable replay tables, quality masks and segment boundaries. |
+| P4-M02-T002 · P4-M02 | 4 · L · NOT_STARTED | Requires P4-M01-T002 and a cleared professional round | Verify real filters, events and matched denominators. |
 
 ## F. Important architectural decisions
 
@@ -93,17 +106,18 @@ Recorded 2026-12-29 and 2026-12-30. The [decision index](docs/decisions/README.m
 | [ADR-007](docs/decisions/ADR-007-permissions-and-observations.md) · Purpose and evidence separation | Bind exact review IDs to one selection and purpose. A restored copy needs re-review. Delay truth until forecasts are committed. |
 | [ADR-008](docs/decisions/ADR-008-original-simulation.md) · Original world | A controlled simulator enables repeatable actions beyond fixed recordings. Measure domain gaps. No commercial game control. |
 | [ADR-009](docs/decisions/ADR-009-local-intake.md) · Private inbox | Bind a short-lived handle and a single-use preview. Expose a verified object through a committed source link. Recheck each batch and origin against its exact review. |
+| [ADR-010](docs/decisions/ADR-010-parser-probes.md) · Generated inputs | Keep spatial validation independent of native field and permission checks. |
 
 ## G. Machine learning state
 
-One private, header-verified candidate. Zero parsed demos, registered dataset versions or training runs. No checkpoint, epoch or prediction metric exists. The [hardware diagnostic](docs/benchmarks/environment-protocol.md) and [console workload](docs/benchmarks/phase-2.md) use generated inputs only. The synthetic motion error checks the worker and has no real-data interpretation. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
+One private, header-verified candidate. Generated coordinates have no match lineage. Zero parsed gameplay demos, registered dataset versions or training runs. No checkpoint, epoch or prediction metric exists. The [hardware diagnostic](docs/benchmarks/environment-protocol.md) and [console workload](docs/benchmarks/phase-2.md) use generated inputs only. The synthetic motion error checks the worker and has no real-data interpretation. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
 
 ## H. Known issues and technical debt
 
 | ID · severity · status | Reproduce or detect | Workaround and resolution |
 | --- | --- | --- |
-| K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional data or gameplay analysis is recorded. | Keep developer examples intake-only. Obtain applicable written clearance or an independently authorized source for the intended purpose. |
-| K05 · high · limited to measured workloads | Ten minutes of fixed FP32 work passed with 4,663,914,496 or more GPU bytes free. The CPU console trial met its feedback budget after cooling. P3 established private single-file correctness. CPU temperature remains unavailable. | Measure parser costs, scale, optimizer state and recovery independently. |
+| K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No grant for professional data or gameplay analysis is recorded. | Use generated data for now. Keep developer examples intake-only. Obtain applicable written clearance or an independently authorized source for the intended purpose. |
+| K05 · high · limited to measured workloads | Ten minutes of fixed FP32 work passed with 4,663,914,496 or more GPU bytes free. The CPU console trial met its feedback budget after cooling. P3 established private single-file correctness. CPU temperature remains unavailable. | Only generated startup and rejection costs measured. Measure real parser costs, scale, optimizer state and recovery independently. |
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
@@ -133,9 +147,12 @@ One private, header-verified candidate. Zero parsed demos, registered dataset ve
 
 - **S011 · Deep restore paths.** In an offline export the two legacy upgrade tests failed while creating a second backup inside the restore directory. With synthetic roots of 70, 100 and 110 characters the rehearsal passed. At 120 characters, the redundant SQLite journal would have reached 261 and failed to open. Longer cases also failed during folder creation. The [fix](docs/decisions/ADR-006-sqlite-metadata-storage.md#phase-3-restore-evidence) reuses the original verified backup for an isolated restore. All six root lengths through 145 passed. Live upgrades still take a snapshot. No change to Windows settings. Recheck longer project roots separately.
 
+- The live console held the owner lock. `scripts/check_parsers.py --offline` correctly refused with `owner_busy`. Ran the [isolated repeat](docs/devlogs/006-calibration.md) instead. Use the regular launcher only when idle. Both XYZ requests failed on absent class data by design. Reconsider coverage only with independent packet evidence.
+- Repository-wide Ruff reported uninitialized fence state in the documentation checker. Initialized the two locals and reran validator tests. Replaced a new adjacent-pair zip with pairwise.
+
 ## J. Next session instructions
 
-1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [next milestone](IMPLEMENTATION_PLAN.md#p4--demo-parsing-and-visualization) and [specification index](specs/README.md). Verify that `6ca5fd8`, `a1e552d` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
+1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [active milestone](IMPLEMENTATION_PLAN.md#p4--demo-parsing-and-visualization) and [specification index](specs/README.md). Verify that `ab0e29f` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
 2. Check for active work and repeat the documentation evidence from the project root. Apply the local RTK prefix where configured.
 
 ```powershell
@@ -152,11 +169,11 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build) when verifying functionality. Review both benchmark reports before starting another workload. Keep host selection, pairing material, catalog, previews and traces private.
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
-6. Await owner approval before P4-M01-T001, a new branch push or large dependencies. Read [07](specs/07-demo-parsing.md), [09](specs/09-feature-engineering.md), [26](specs/26-hardware-optimization.md) and [29](specs/29-evaluation-metrics.md). Review [adapter compatibility](docs/research/compatibility.md) and the [permission ledger](src/synapse/acquisition/rights/ledger.py). Start with synthetic contracts under `src/synapse/parsing/adapters/` and `tests/parsing/`, then run `.\.venv\Scripts\python.exe -B -m pytest -q tests/acquisition tests/parsing`. Real comparison needs a separate analysis-cleared source. Compare two readers on the same file, independently check round boundaries, roster, event order, sampled positions and time units, and report resource costs privately. Record the decision under `docs/research/`. No training, merge or release approval.
+6. Continue P4-M01-T001. Read [07](specs/07-demo-parsing.md), [audit](docs/research/parser-audit.md) and [ADR-010](docs/decisions/ADR-010-parser-probes.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/acquisition tests/parsing tests/spatial`, `python -B tests/ui/verify_maps.py` and, when idle, `.\.venv\Scripts\python.exe -B scripts/check_parsers.py --offline`. Keep generated inputs until separately authorized to use an analysis-cleared source. Then bind the exact proof in `src/synapse/parsing/access.py`, compare the same fields in both adapters against one independently annotated round, test the clock and record private resource costs. Do not publish tables before review. No training, merge or release approval.
 
 ## K. Session history
 
-[S001–S009 · Foundation, publication and environment checks](docs/development/session-history/phase-0-and-1.md) cover 2026-12-28 through 2026-12-29. [S010 · Command center](docs/development/session-history/phase-2.md) covers the Phase 2 branch through `8550b56`. The entries below continue on the Phase 3 branch.
+[S001–S009 · Foundation, publication and environment checks](docs/development/session-history/phase-0-and-1.md) cover 2026-12-28 through 2026-12-29. [S010 · Command center](docs/development/session-history/phase-2.md) covers the Phase 2 branch through `8550b56`. The entries below continue through Phases 3 and 4.
 
 - **S011 · 2026-12-30 · Codex · P3-M01-T001 · feat/phase-3.** `feat: bind source permissions to reviewed scopes and purposes`. Began at clean `8550b56` after 130 Python tests and 15 subtests, 34 host assertions, 19 validator tests and lock checks. At 20:39 UTC the project volume had 352,034,324,480 bytes available. Added catalog v2, [review policy](docs/tutorials/source-review.md) and [recovery checks](tests/acquisition/test_upgrade.py). First mypy run found two untyped SQLite results. Explicit row annotations resolved both. Ruff checked 70 files, strict mypy 43 sources, `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short` passed 139 tests and 15 subtests. No public test reads actual demos. Next is P3-M01-T002.
 - **S011 continued · 2026-12-30 · Codex · P3-M01-T002 · feat/phase-3.** At `6ca5fd8` [environment](https://github.com/sujal-suhaas/synapse/actions/runs/52611949965), [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52611949852) and [frontend](https://github.com/sujal-suhaas/synapse/actions/runs/52611949912) passed. `feat: preview and import reviewed local demo candidates` adds the local [API](docs/api/local-v1.md#review-and-import), [worker](src/synapse/acquisition/worker.py) and [storage checks](tests/acquisition/test_queue.py). Reviewed developer regression fixtures separately and verified an actual Mirage header outside the public suite. No provider downloader or training. Ruff checked 87 files, strict mypy 56 sources, `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short` passed 179 tests and 15 subtests, and 34 host assertions passed. Rebuilt the contract with `.\.venv\Scripts\python.exe -B scripts/check_protocol.py --write`. Next is P3-M02-T001.
@@ -166,3 +183,8 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
   - Ran `.\.venv\Scripts\ruff.exe check src tests scripts/bench scripts/check_protocol.py scripts/prepare_console.py tools/check_lock.py` and `format --check` on the same 88 files, `.\.venv\Scripts\mypy.exe src/synapse` on 56 sources and `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short` with 180 tests and 15 subtests passing. `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` passed 34 assertions. With the same Python profile, `-B scripts/check_protocol.py`, `-B scripts/prepare_console.py` and `-B tools/check_lock.py` passed.
   - Ran the [client checks](docs/tutorials/command-center.md#verify-a-build) with `npm.cmd --prefix frontend --cache .runtime/install/npm` for lint, typecheck, 22 tests and build. Vite retained the two Lucide directive warnings. `python -B tests/ui/verify_console.py --preview` and `python -B tests/ui/verify_intake.py --preview` passed with disposable catalogs and private synthetic views. `python -B -W error tools/check_docs.py` and `python -B -W error -m unittest discover -s tools -p "test_*.py"` passed with 19 validator tests.
   - The [private check](docs/devlogs/005-demo-intake.md) used the same built client on loopback. Verified the original and vault checksums after each confirmation, one stored object and origin, a duplicate receipt, restart, integrity checks and zero holds. Recorded actual measurements privately. Optional source adapters remain deferred. Next is owner review before P4-M01-T001.
+
+- **S012 · 2026-12-30 · Codex · P4-M02-T001 and P4-M01-T001 · feat/phase-4.** `feat: calibrate generated tracks and qualify isolated parser probes`. Started from `ab0e29f` with passing [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52712261565), [environment](https://github.com/sujal-suhaas/synapse/actions/runs/52712261519) and [frontend](https://github.com/sujal-suhaas/synapse/actions/runs/52712261534). Used generated data only. Added [Maps](frontend/src/maps/Maps.tsx), [calibration](src/synapse/spatial/calibration.py), [clock and trace checks](src/synapse/parsing/audit.py) and [reader trials](docs/research/parser-audit.md).
+  - Ran `.\.venv\Scripts\ruff.exe check .`, `.\.venv\Scripts\ruff.exe format --check src tests scripts/bench scripts/check_protocol.py scripts/check_parsers.py scripts/prepare_console.py tools/check_lock.py` (101 files), `.\.venv\Scripts\mypy.exe src/synapse` (64 sources) and `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short` (189 passed, 15 subtests). Same interpreter with `-B scripts/check_protocol.py --write` then `-B scripts/check_protocol.py` and `-B tools/check_lock.py` passed. `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` passed 34 assertions.
+  - The [frontend checks](docs/tutorials/command-center.md#verify-a-build) passed lint, typecheck, 25 tests and production build with the two existing Lucide directive warnings. `python -B tests/ui/verify_maps.py --preview` passed four widths. `python -B tests/ui/verify_console.py` and `python -B tests/ui/verify_intake.py` passed. Both documentation commands in J passed, including 19 validator tests.
+  - Installed both pinned profiles locally under a 3 GB reservation. Repeated `scripts.check_parsers.main()` with `--install --offline` in a temporary root under a 1,500,000,000-byte reservation, supplying the existing uv, interpreter and cache. Both profiles reproduced coverage. Released reservations and retained the installed environments. The [journal](docs/devlogs/006-calibration.md) records the owner lock and next evidence.

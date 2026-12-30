@@ -91,6 +91,8 @@ def split_markdown(source: str, text: str, report: Report) -> tuple[str, list[st
     lines = text.splitlines()
     diagrams = []
     fence = ""
+    mermaid = False
+    body: list[str] = []
     comment = 0
     for i, line in enumerate(lines):
         if fence:

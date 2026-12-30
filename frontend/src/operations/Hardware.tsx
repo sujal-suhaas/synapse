@@ -265,7 +265,7 @@ export function Overview({ info, service, readings }: WithReadings) {
     <>
       <PageTitle
         title="Overview"
-        description={`Phase 3 · ${info.registered_demos} registered ${info.registered_demos === 1 ? "demo" : "demos"} · Snapshot at ${when(info.system.observed_at)}`}
+        description={`Phase 4 · ${info.registered_demos} registered ${info.registered_demos === 1 ? "demo" : "demos"} · Snapshot at ${when(info.system.observed_at)}`}
       >
         <Go href="/datasets">{info.active_imports ? "Review imports" : "Import demos"}</Go>
         <Start service={service} />
