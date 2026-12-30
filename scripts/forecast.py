@@ -112,6 +112,37 @@ def identity(pilot):
     }
 
 
+def optimize(args, pilot, log):
+    from synapse.imitation.trainer import Batches, Watch, train
+    from synapse.models.movement import torch
+    from synapse.monitoring.qualification import select_device
+
+    log.record("controls")
+    if log.pointer("selection"):
+        raise ValueError("selection frozen")
+    device = select_device(torch, args.device, ROOT)
+    with Telemetry(ROOT, torch, device) as sensor:
+        watch = Watch(pilot, log, device, sensor)
+        watch.check(force=True)
+        training = Batches(pilot.load("train"), device.target, train=True)
+        watch.check(force=True)
+        (validation,) = pilot.load("validation")
+        valid = Batches([validation], device.target)
+        train(
+            log,
+            watch,
+            training,
+            validation,
+            valid,
+            args.model,
+            args.seed,
+            resume=args.resume,
+            pause_after=args.pause_after,
+            save_at=args.save_at,
+            prior=args.prior,
+        )
+
+
 def execute(args):
     book = Catalog(ROOT)
     with gate(ROOT, "worker"):
@@ -150,6 +181,8 @@ def execute(args):
                 )
                 if new:
                     controls(book, pilot, log, binding["config"])
+                elif args.command == "train":
+                    optimize(args, pilot, log)
                 else:
                     raise ValueError("unknown command")
                 log.note("finished")
@@ -164,5 +197,15 @@ def execute(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["controls"])
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("controls")
+    training = commands.add_parser("train")
+    training.add_argument("run")
+    training.add_argument("model", choices=["feedforward", "gru"])
+    training.add_argument("seed", type=int, choices=[17, 41, 73])
+    training.add_argument("--device", choices=["cpu", "cuda"], required=True)
+    training.add_argument("--resume", action="store_true")
+    training.add_argument("--pause-after", type=int)
+    training.add_argument("--save-at", type=int)
+    training.add_argument("--prior")
     execute(parser.parse_args())
