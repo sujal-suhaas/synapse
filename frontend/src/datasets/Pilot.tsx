@@ -34,7 +34,7 @@ export function Pilot({ refreshed, stale }: { refreshed: number; stale: boolean 
       });
     return () => controller.abort();
   }, [refreshed, stale]);
-  if (stale || !result || result.time !== refreshed)
+  if (stale || !result)
     return <p role="status">Checking the current pilot and source permissions…</p>;
   if (result.error)
     return (
@@ -61,7 +61,10 @@ export function Pilot({ refreshed, stale }: { refreshed: number; stale: boolean 
   ] as const;
   const pct = (100 * s.labels) / s.anchors;
   return (
-    <div className="intake-layout pilot">
+    <div
+      className="intake-layout pilot"
+      style={result.time !== refreshed ? { visibility: "hidden" } : undefined}
+    >
       <section className="panel pad">
         <div className="between">
           <h2>
@@ -140,7 +143,7 @@ export function Pilot({ refreshed, stale }: { refreshed: number; stale: boolean 
           <a href="/maps">Open Maps for training round review</a>
         </p>
       </section>
-      <Forecast refreshed={refreshed} />
+      <Forecast key={s.version} refreshed={refreshed} />
     </div>
   );
 }

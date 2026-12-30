@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 6 training and recovery are in progress on feat/phase-6. Keep the test match sealed until all trials pass. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 6 scored the private comparison on feat/phase-6. The test split is spent. Wait for Phase 7 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-30 · v0.4.0 prediction target, unreleased · [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5) follows [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-31 · v0.4.0 prediction target, unreleased · [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -27,7 +27,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
-S017 resumed · 2026-12-31 · Codex · `feat/phase-6` from clean `5a5ca8d`. All six trials finished and released the worker. The hosted environment workflow failed before dispatch because the pip option ended in a colon on a plain YAML line. Use a block scalar for that command. Next verify both hosted CPU jobs, freeze choices and review the test report.
+S017 resumed · 2026-12-31 · Codex · `feat/phase-6` from clean `5a5ca8d`. All six trials finished and released the worker. The hosted environment workflow failed before dispatch because the pip option ended in a colon on a plain YAML line. Use a block scalar for that command. Both hosted CPU jobs passed at `ad2d99e`. The comparison is finished. Preserve the test marker and private checkpoints. No approval for Phase 7.
 
 S017 · Codex, sole owner and integrator · `feat/phase-6` from clean `f81edf5`. One worktree, no active jobs, imports or holds. Owner approved private fitting, checkpoints and evaluation for the existing five groups without expiry. Publish only reviewed code, tests and documentation on this branch. P6-M01-T001 first freezes the protocol and compares three controls. Then P6-M01-T002/T003 and P6-M02-T001/T002 cover the models, recovery and conditional sealed evaluation. Scope includes `src/synapse/` evaluation, imitation, models and storage, scripts, configs, tests, UI and documentation. Preserve main, earlier branches and private history.
 
@@ -118,6 +118,9 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | --- | --- | --- |
 | P6-M01-T001 | [Controls](src/synapse/evaluation/controls.py) on identical validation keys | Separate training grant, no disclosure. |
 | P6-M01-T002 | [Feedforward network](src/synapse/models/movement.py) | Three seeds and private paired metrics. |
+| P6-M01-T003 | [GRU](src/synapse/imitation/trainer.py) | Three seeds with fresh window state. |
+| P6-M02-T001 | [Checkpoint recovery](docs/tutorials/forecasting.md) | CPU and GPU plus fresh processes. No machine reboot. |
+| P6-M02-T002 | [Frozen comparison](docs/experiments/movement-review.md) | One consumed test group. Results restricted to private review. |
 
 ## E. Pending work
 
@@ -125,9 +128,7 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P6-M01-T003 · P6-M01 | 6 · M · IN_PROGRESS | GPU runs in sequence | All three GRU seeds. |
-| P6-M02-T001 · P6-M02 | 6 · L · TESTING | Process restart verified. No OS reboot. | Verify final best states. |
-| P6-M02-T002 · P6-M02 | 6 · M · TESTING | Synthetic end-to-end passed | Wait for all trials, freeze predictions before unlocking. |
+| P7-M01-T001 | 7 ? L ? NOT_STARTED | Requires owner approval and review of the P6 operational limits. | Operate a training run from the console. |
 
 ## F. Important architectural decisions
 
@@ -224,7 +225,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build) when verifying functionality. Review both benchmark reports before starting another workload. Keep host selection, pairing material, catalog, previews and traces private.
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
-6. Review [pilot verification](docs/tutorials/private-pilot.md), [dataset](specs/08-dataset-engineering.md), [features](specs/09-feature-engineering.md) and [metrics](specs/29-evaluation-metrics.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/features tests/datasets tests/parsing`. Recheck current grants before private use. Only after approval for P6-M01-T001 and relevant rights, predeclare controls in the movement protocol and add analytic baseline and validation-key tests under `src/synapse/evaluation/` and `tests/evaluation/`. No sealed test inspection, training, merge or release.
+6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. After owner approval start P7-M01-T001 with the training command contract and permissions in specs 20?25. No new training, branch publication, merge or release authority carries forward.
 
 ## K. Session history
 
@@ -262,3 +263,6 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S017 continued · P6-M01-T001/T002/T003 and P6-M02-T001.** `feat: train bounded motion networks and resume verified optimizer steps`. Three controls on identical validation keys passed an independent score check. Stored coefficients, predictions and timings privately. `tests/ml/verify_models.py` passed in both tensor profiles with the CUDA workspace set to `:4096:8` and `--cuda` for the accelerator. Fixed a duplicate event keyword found by strict mypy. Next check process recovery during each architecture's first real trial. Owner requested a local calibrated Mirage background from a permitted online source.
 
 - **S017 continued · Phase 6 · Codex.** `feat: freeze scoring and display movement on calibrated Mirage artwork`. Added a local-only [setpos.gg drawing](docs/tutorials/forecasting.md), two endpoint examples and separate scoring stages. A generated full comparison passed including rejection before freeze and after test use. No test outcomes used for implementation. Passed `python -B tests/ui/verify_maps.py`, `python -B tests/ui/verify_pilot.py`, private playback and zoom at three widths, frontend format, typecheck, lint, test (26) and build. `python -B -m pytest -q --tb=short` passed 238 tests and 15 subtests, plus 34 host and 19 documentation assertions. Ruff, strict mypy on 88 sources and `scripts/check_protocol.py` passed. The optional Windows CPU workflow exercises generated rows only.
+
+- **S017 close ? 2026-12-31 ? Codex ? feat/phase-6.** `feat: complete private forecast review and retain the selected predictor`. All three controls and six neural trials passed paired scoring. Used `scripts/forecast.py` with the locked CPU profile for controls, score and review and the CUDA profile for train and freeze. Follow the [exact commands](docs/tutorials/forecasting.md). Both initial seeds paused after step five. Resumed the first feedforward trial again after process loss and the first GRU twice after thermal stops. The final pacing settings were applied without changing the optimizer. Exact readings remain private. No active worker reservation remained. No machine reboot. The [previous workflow correction](https://github.com/sujal-suhaas/synapse/actions/runs/52822513995) passed both CPU jobs after a YAML fix and switching interpreter installation to uv.
+  - Rebuilt and checked the client and ran `python -B tests/ui/verify_pilot.py` with the refresh regression. A separate real paired browser session verified both private examples, predictor changes through refresh, the calibrated map and playback across phone and desktop layouts. No private screenshots or data committed. The previous owner terminal was no longer listening. The temporary verification server exited cleanly. Next task requires Phase 7 approval.

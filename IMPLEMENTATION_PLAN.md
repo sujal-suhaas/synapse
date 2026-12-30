@@ -786,6 +786,8 @@ Collect five independent, explicitly cleared professional match groups.
 
 **Epic** · Compare forecasts and recover a real interrupted run.
 
+The [private comparison](docs/experiments/movement-review.md) was scored once. Recovery was verified across fresh processes on both architectures. A full Windows reboot remains untested under the feasibility clause in [25](specs/25-model-management.md).
+
 See [the fixed protocol](docs/experiments/phase-6.md), [operator guide](docs/tutorials/forecasting.md) and [recovery decision](docs/decisions/ADR-014-movement.md).
 
 ### P6-M01 · Controls and trainers
@@ -822,7 +824,7 @@ Verify that supervised optimization, storage and monitoring work before recurren
 
 Test if temporal memory adds useful signal under the same protocol.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P6-M01-T002
 - **Specifications** [09](specs/09-feature-engineering.md), [10](specs/10-neural-network-architecture.md), [11](specs/11-imitation-learning.md), [26](specs/26-hardware-optimization.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/models/, configs/models/, tests/ml/
@@ -838,7 +840,7 @@ Test if temporal memory adds useful signal under the same protocol.
 
 Allow safe interruption before relying on longer runs.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P6-M01-T002, P2-M01-T002
 - **Specifications** [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md), [26](specs/26-hardware-optimization.md)
 - **Deliverables** src/synapse/storage/checkpoints/, src/synapse/imitation/, tests/recovery/
@@ -852,7 +854,7 @@ Allow safe interruption before relying on longer runs.
 
 Answer the first question with a reproducible report and inspectable errors.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P6-M01-T003, P6-M02-T001
 - **Specifications** [10](specs/10-neural-network-architecture.md), [16](specs/16-map-intelligence.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/evaluation/, frontend/src/predictions/, docs/experiments/

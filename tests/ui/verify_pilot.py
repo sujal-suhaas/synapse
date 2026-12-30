@@ -60,6 +60,9 @@ def main() -> None:
         expect(page.get_by_text("5.00 units off")).to_be_visible()
         page.get_by_label("Example", exact=True).select_option("1")
         page.get_by_label("Predictor", exact=True).select_option("velocity")
+        with page.expect_response(forecast):
+            refresh.click()
+        expect(page.get_by_label("Predictor", exact=True)).to_have_value("velocity")
         for width in (320, 390, 1080, 1366):
             page.set_viewport_size({"width": width, "height": 800})
             assert_width(page)
