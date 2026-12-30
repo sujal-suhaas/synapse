@@ -1,6 +1,6 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 5 split assignment passed on feat/phase-5. Acquisition and reader selection remain in testing. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 5 split assignment passed on feat/phase-5. Local replay copying, acquisition and reader selection remain in testing. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
@@ -22,8 +22,11 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | [Local intake](docs/devlogs/005-demo-intake.md) | The same development and browser profiles exercised a schema 3 catalog, one shared CPU worker and five layout widths. No new dependency, tensor execution or change to power controls. Real measurements stay private. |
 | [Generated reader trial](docs/research/parser-audit.md) | Separate Awpy 3.7.0 and demoparser2 0.42.2 environments. Managed dependencies 4,940,462,828 bytes after installation. No change to system Python or drivers. |
 | [Phase 5 engineering](docs/devlogs/007-match-partitions.md) | Same CPU development profile. No new dependency, real transfer, GPU workload or published dataset. |
+| [Local package trial](docs/devlogs/008-local-replays.md) | Existing Windows x64 UnRAR 7.23, signature verified. No installation, network retrieval or live game writes. |
 
 ## C. Current development status
+
+S014 · Codex, sole owner · `feat/phase-5` from `ccedbb1`. P3-M01-T003 continues with an offline adaptation of the supplied replay copy workflow. Clean start, one worktree. Scope is a private local package CLI, isolated reader, tests and documentation. Checkpoint `feat: prepare local replay packages without replacing existing demos`. Local checks passed. Next verify a permitted real archive. No provider scraping, real archive processing or interaction with a running game.
 
 S013 · Codex, sole owner and integrator · `feat/phase-5` from `a5958ac`. Owner approved Phase 5 and publication only on this branch. Clean start, one worktree, no active jobs, imports or holds. P5-M01-T001 delivered deterministic assignment in `src/synapse/datasets/splits/`, tests and console tracker updates. Checkpoint `feat: freeze reviewed match groups and gate direct demo transfers`.
 
@@ -99,7 +102,7 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P3-M01-T003 · P3-M01 | Conditional · M · TESTING | [Isolated CLI](docs/tutorials/download-hltv.md) passed offline checks. Standard route refused. | Verify one authorized direct transfer. RAR extraction deferred. |
+| P3-M01-T003 · P3-M01 | Conditional · M · TESTING | [Isolated CLI](docs/tutorials/download-hltv.md) passed offline checks. Standard route refused. | Verify one authorized direct transfer. [Local replay staging](docs/tutorials/local-replays.md) passed disposable RAR5 checks. Real input remains unverified. |
 | P4-M01-T001 · P4-M01 | 4 · M · TESTING | Generated probes passed. No analysis-cleared round. | Compare the same fields and timebase in two readers and independently audit one round. |
 | P4-M01-T002 · P4-M01 | 4 · L · NOT_STARTED | Requires P4-M01-T001 | Repeatable replay tables, quality masks and segment boundaries. |
 | P4-M02-T002 · P4-M02 | 4 · L · NOT_STARTED | Requires P4-M01-T002 and a cleared professional round | Verify real filters, events and matched denominators. |
@@ -124,16 +127,17 @@ Recorded 2026-12-29 and 2026-12-30. The [decision index](docs/decisions/README.m
 | [ADR-009](docs/decisions/ADR-009-local-intake.md) · Private inbox | Bind a short-lived handle and a single-use preview. Expose a verified object through a committed source link. Recheck each batch and origin against its exact review. |
 | [ADR-010](docs/decisions/ADR-010-parser-probes.md) · Generated inputs | Keep spatial validation independent of native field and permission checks. |
 | [ADR-011](docs/decisions/ADR-011-match-partitions.md) · Group first | Keep recordings together and preserve prior assignments. |
+| [ADR-012](docs/decisions/ADR-012-local-replay-copy.md) · Offline replay copies | Publish verified bytes under content-derived names. |
 
 ## G. Machine learning state
 
-One private, header-verified candidate. Generated coordinates have no match lineage. No real Phase 5 examples or partitions. Zero parsed gameplay demos, registered dataset versions or training runs. No checkpoint, epoch or prediction metric exists. The [hardware diagnostic](docs/benchmarks/environment-protocol.md) and [console workload](docs/benchmarks/phase-2.md) use generated inputs only. The synthetic motion error checks the worker and has no real-data interpretation. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
+One private, header-verified candidate. Generated coordinates have no match lineage. No real Phase 5 examples or partitions. Replay staging creates no training artifacts. Zero parsed gameplay demos, registered dataset versions or training runs. No checkpoint, epoch or prediction metric exists. The [hardware diagnostic](docs/benchmarks/environment-protocol.md) and [console workload](docs/benchmarks/phase-2.md) use generated inputs only. The synthetic motion error checks the worker and has no real-data interpretation. The [movement protocol](docs/experiments/movement-protocol.md) is a proposal. Resume instructions for future runs are in [checkpoint management](specs/25-model-management.md).
 
 ## H. Known issues and technical debt
 
 | ID · severity · status | Reproduce or detect | Workaround and resolution |
 | --- | --- | --- |
-| K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No checked delivery link or analysis grant is registered. | Review provider delivery instructions. Keep developer examples intake-only. Obtain applicable written clearance or an independently authorized source for the intended purpose. |
+| K01 · high · BLOCKED for professional data | Check the [source review](docs/research/demos-and-rights.md). No checked delivery link or analysis grant is registered. | Review provider delivery instructions. Use the local reader only for trusted and cleared inputs. Keep developer examples intake-only. Obtain applicable written clearance or an independently authorized source for the intended purpose. |
 | K05 · high · limited to measured workloads | Ten minutes of fixed FP32 work passed with 4,663,914,496 or more GPU bytes free. The CPU console trial met its feedback budget after cooling. P3 established private single-file correctness. CPU temperature remains unavailable. | Only generated startup and rejection costs measured. Measure real parser costs, scale, optimizer state and recovery independently. |
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
@@ -169,6 +173,8 @@ One private, header-verified candidate. Generated coordinates have no match line
 
 - The [HLTV policy](https://www.hltv.org/robots.txt) excludes the filtered results and standard demo paths. The CLI policy check stopped before requesting a package. Continue only with a permitted route. A live transfer and real throughput remain unverified.
 
+- The supplied fixed game path was absent and there were no new local demo packages. The offline command accepts the existing replay directory explicitly. Default to the inbox. A first typing check found a generic iterator did not promise close. Explicitly close only the child generator.
+
 ## J. Next session instructions
 
 1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [active milestone](IMPLEMENTATION_PLAN.md#p5--dataset-engineering) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
@@ -188,7 +194,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build) when verifying functionality. Review both benchmark reports before starting another workload. Keep host selection, pairing material, catalog, previews and traces private.
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
-6. For P3-M01-T003 read [the CLI guide](docs/tutorials/download-hltv.md) and [source review](docs/tutorials/source-review.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/acquisition/test_download.py tests/datasets tests/parsing`. Keep original grants private. Obtain a provider-permitted file link or an approved manually supplied file, verify exact scope and retention, and review intake and analysis separately. Continue P4-M01-T001 in `src/synapse/parsing/` with the [round audit](docs/research/parser-audit.md). After normalized tables pass, build P5-M01-T002 under `src/synapse/features/` and `src/synapse/datasets/windows/` per [08](specs/08-dataset-engineering.md) and [09](specs/09-feature-engineering.md). No generated gameplay substitution, training, merge or release.
+6. For P3-M01-T003 see [local replay preparation](docs/tutorials/local-replays.md), then read [the CLI guide](docs/tutorials/download-hltv.md) and [source review](docs/tutorials/source-review.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/acquisition/test_prepare_replays.py tests/acquisition/test_download.py tests/datasets tests/parsing`. Keep original grants private. Obtain a provider-permitted file link or an approved manually supplied file, verify exact scope and retention, and review intake and analysis separately. Continue P4-M01-T001 in `src/synapse/parsing/` with the [round audit](docs/research/parser-audit.md). After normalized tables pass, build P5-M01-T002 under `src/synapse/features/` and `src/synapse/datasets/windows/` per [08](specs/08-dataset-engineering.md) and [09](specs/09-feature-engineering.md). No generated gameplay substitution, training, merge or release.
 
 ## K. Session history
 
@@ -210,3 +216,6 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 - **S013 · 2026-12-30 · Codex · P5-M01-T001 and P3-M01-T003 · feat/phase-5.** `feat: freeze reviewed match groups and gate direct demo transfers`. Started at `a5958ac` with green [documentation](https://github.com/sujal-suhaas/synapse/actions/runs/52742768425), [environment](https://github.com/sujal-suhaas/synapse/actions/runs/52742768432) and [frontend](https://github.com/sujal-suhaas/synapse/actions/runs/52742768502). Nine prior analysis, parsing and grid tests passed. The [journal](docs/devlogs/007-match-partitions.md) records the change to real acquisition. The downloader stopped at the provider policy check. No live demo request or import.
   - Ran `.\.venv\Scripts\ruff.exe check .`, `.\.venv\Scripts\ruff.exe format --check src tests scripts/download_hltv.py` (102 files), `.\.venv\Scripts\mypy.exe src/synapse` (69 sources) and `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short` (220 tests and 15 subtests). With the same Python profile `-B -m pytest -q --tb=short tests/acquisition/test_download.py tests/datasets` passed 31 tests. The [frontend checks](docs/tutorials/command-center.md#verify-a-build) passed lint, typecheck, 25 tests and production build with existing Lucide directive warnings. Both documentation commands in J passed with 19 validator tests.
+
+- **S014 · 2026-12-30 · Codex · P3-M01-T003 · feat/phase-5.** `feat: prepare local replay packages without replacing existing demos` from `ccedbb1`. Adapted batch staging to local packages in `scripts/prepare_replays.py` and `src/synapse/acquisition/adapters/replays.py`. The [trial](docs/devlogs/008-local-replays.md) used a disposable catalog and the local reader. No provider automation, live package or production game writes.
+  - Ran `.\.venv\Scripts\python.exe -B -m pytest -q --tb=short tests/acquisition/test_prepare_replays.py` (8 passed) and the same command without the test path (228 tests and 15 subtests passed). `.\.venv\Scripts\ruff.exe check .`, `.\.venv\Scripts\ruff.exe format --check src tests scripts/prepare_replays.py` (104 files), `.\.venv\Scripts\mypy.exe src/synapse` (70 files), `.\.venv\Scripts\python.exe -B scripts/prepare_replays.py --help` and both documentation commands in J passed, including 19 validator tests.

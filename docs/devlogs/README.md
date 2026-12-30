@@ -12,5 +12,6 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | [005 · Two imports, one demo](005-demo-intake.md) | 2026-12-30 | Checked a private Mirage fixture twice, restarted the service and verified the original and stored copy. |
 | [006 · One missing interval](006-calibration.md) | 2026-12-30 | Verified generated tracks and compared two isolated header readers. |
 | [007 · Count matches before windows](007-match-partitions.md) | 2026-12-30 | Tested split assignment and single-file transfer boundaries. |
+| [008 · Replaying an import twice](008-local-replays.md) | 2026-12-30 | Checked two RAR5 members, a retry and an encrypted archive. |
 
 Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.

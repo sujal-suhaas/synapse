@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 5 · Dataset engineering.** [Match partitions](specs/08-dataset-engineering.md) keep alternate recordings together before windowing. The [optional downloader](docs/tutorials/download-hltv.md) needs a permitted direct package link. No professional pilot has been frozen. [Generated Maps](docs/tutorials/calibration.md) and [local intake](docs/tutorials/demo-intake.md) remain available.
+> **Phase 5 · Dataset engineering.** [Match partitions](specs/08-dataset-engineering.md) keep alternate recordings together before windowing. The [optional downloader](docs/tutorials/download-hltv.md) needs a permitted direct package link. [Prepare local DEM, ZIP or RAR5 packages](docs/tutorials/local-replays.md) for the inbox or an existing replay folder. No professional pilot has been frozen. [Generated Maps](docs/tutorials/calibration.md) and [local intake](docs/tutorials/demo-intake.md) remain available.
 
 ## Why start with movement?
 

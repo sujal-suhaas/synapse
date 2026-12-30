@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Offline replay preparation](docs/tutorials/local-replays.md) for local DEM, classic ZIP and a restricted Windows RAR5 profile. Existing copies survive retries.
+
 - Deterministic [match partitions](specs/08-dataset-engineering.md) with holdout retirement and an optional [single-package downloader](docs/tutorials/download-hltv.md). No automatic results collection or archive extraction.
 
 - [Maps](docs/tutorials/calibration.md) with generated playback, height filters, path breaks and dwell comparisons. Added [isolated parser checks](docs/research/parser-audit.md), clock and event comparisons and analysis permission tests.

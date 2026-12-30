@@ -21,7 +21,7 @@ $evidence = Read-Host "Reference for the written download permission"
 ```
 
 4. The script prints the package location, SHA-256 and byte count. Each successful transfer creates a fresh folder under `demos/packages` with a private receipt. Compare the digest with the provider's value if available. Magic bytes and a read-back checksum alone cannot certify the contents.
-5. Review before copying a permitted DEM or ZIP to `demos/inbox` for [local intake](demo-intake.md). RAR packages remain unopened. Intake, gameplay analysis, training and disclosure are separate decisions.
+5. Review before copying a permitted DEM or ZIP to `demos/inbox` for [local intake](demo-intake.md). The downloader leaves RAR unopened. A [separate local command](local-replays.md) supports a restricted RAR5 profile. Intake, gameplay analysis, training and disclosure are separate decisions.
 
 ## Limits and recovery
 

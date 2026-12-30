@@ -15,6 +15,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-009 · Local inbox and fenced import attempts](ADR-009-local-intake.md) | Accepted for Phase 3 |
 | [ADR-010 · Generated calibration and reader probes](ADR-010-parser-probes.md) | Accepted for testing |
 | [ADR-011 · Reviewed match partitions](ADR-011-match-partitions.md) | Accepted for engineering |
+| [ADR-012 · Stage replay bytes before copying](ADR-012-local-replay-copy.md) | Accepted for local testing |
 
 ## Revising a choice
 

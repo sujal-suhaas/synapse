@@ -2,7 +2,7 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**Phase 5 started on [feat/phase-5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5)** · [Match assignment](specs/08-dataset-engineering.md) passed engineering tests. The [download tool](docs/tutorials/download-hltv.md) is in testing. Real features require the outstanding [Phase 4 audit](docs/research/parser-audit.md). No training or release.
+**Phase 5 started on [feat/phase-5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5)** · [Match assignment](specs/08-dataset-engineering.md) passed engineering tests. The [download tool](docs/tutorials/download-hltv.md) and [local replay preparation](docs/tutorials/local-replays.md) are in testing. Real features require the outstanding [Phase 4 audit](docs/research/parser-audit.md). No training or release.
 
 | Proposed version | Phase | What becomes possible | Evidence needed |
 | --- | --- | --- | --- |

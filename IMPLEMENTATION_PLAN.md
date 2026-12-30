@@ -588,7 +588,7 @@ Let an operator diagnose the host and manage a real synthetic job through the br
 
 **Epic** · Admit only authorized, deduplicated source material.
 
-Three required tasks passed on [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3). The [operating guide](docs/tutorials/demo-intake.md) covers the local workflow. The [private check](docs/devlogs/005-demo-intake.md) confirmed reuse and recovery on one Mirage fixture. [Direct downloads](docs/tutorials/download-hltv.md) are in isolated testing. RAR extraction remains deferred. This source has intake permission only.
+Three required tasks passed on [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3). The [operating guide](docs/tutorials/demo-intake.md) covers the local workflow. The [private check](docs/devlogs/005-demo-intake.md) confirmed reuse and recovery on one Mirage fixture. [Direct downloads](docs/tutorials/download-hltv.md) are in isolated testing. A separate [local replay command](docs/tutorials/local-replays.md) tested bounded RAR5 processing. The browser adapter remains disabled. This source has intake permission only.
 
 ### P3-M01 · Permission and import
 

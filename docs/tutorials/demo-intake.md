@@ -27,7 +27,7 @@ The [pilot profile](../../src/synapse/acquisition/limits.py) uses binary units. 
 | --- | --- |
 | Source 2 `.dem` | At most 1 GiB. Check magic, uncompressed file header, bounded protobuf fields, CS2 identifier and the addressed file-info envelope. An absent or unsafe map stays unknown. No chat, identities, packets, game paths or rendered assets enter the catalog. |
 | Classic `.zip` | Up to 2 GiB per container, 512 KiB for its central directory, 128 members per selection, 1 GiB per member and 4 GiB total expanded content. Stored and raw DEFLATE data only. Enforce a 100× ratio ceiling, actual lengths and CRC. A malformed directory rejects that archive. Unsafe members are excluded independently where the directory remains reliable. |
-| Other containers and remote URLs | No general downloader, RAR, ZIP64, nested archive, multipart or encrypted input support. Review a local uncompressed file separately. The app never starts a shell or retrieves a provider URL. |
+| Other containers and remote URLs | No general downloader, RAR, ZIP64, nested archive, multipart or encrypted input support. [Prepare a supported local replay package](local-replays.md) separately before review. The app never starts a shell or retrieves a provider URL. |
 
 Unsafe names include traversal, device paths, alternate streams, links, case collisions and file/directory conflicts. A rejected preview row shows a reason. If other candidates are confirmed, the queue preserves that rejection as a quarantine receipt. No bytes from that row are extracted into a named file.
 
