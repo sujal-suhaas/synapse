@@ -1,0 +1,12 @@
+{
+  "profile": "motion-v1",
+  "seeds": [17, 41, 73],
+  "epochs": 8,
+  "batch": 512,
+  "patience": 5,
+  "dropout": 0.1,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "clip": 1.0,
+  "rcond": 1e-10
+}
