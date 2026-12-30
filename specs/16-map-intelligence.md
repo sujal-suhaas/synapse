@@ -10,6 +10,10 @@ Maintain a versioned map profile keyed by canonical map ID and build with observ
 
 For a north-up view after verifying orientation, choose positive uniform scale `s`, margins `a,b` and bounds. Project `u=a+s(x−xmin)` and `v=b+s(ymax−y)`. Invert by `x=xmin+(u−a)/s`, `y=ymax−(v−b)/s`. Apply zoom and pan separately. Fit from known landmarks when rotation or a different origin is needed. Test a held-out landmark. If vertical floors overlap, filter by Z band and show unknown height separately.
 
+## Mirage overlay
+
+The [optional licensed background](../docs/tutorials/forecasting.md#optional-licensed-drawing) uses a 1024-pixel square, top-left world point (−3230, 1713) and five units per pixel. Apply the world transform before camera zoom. Restrict to the audited builds on recorded playback. Any missing or unrecognized drawing leaves the coordinate grid intact. Playback displays recorded samples at 16 Hz. Endpoint review uses independent markers at 500 ms.
+
 ## Visualization and aggregation
 
 Use world-space bins with explicit origin, dimensions, map version, team/side, phase and time range. Plot dwell seconds from valid adjacent timestamps only. Normalize occupancy by valid player-seconds and report excluded gaps. Death, damage or objective counts are different measures. For rates show the opportunity denominator. Leave empty bins unmeasured. Compare players only under matched filters.

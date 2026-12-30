@@ -1,6 +1,6 @@
 # Operate the local command center
 
-The console runs a CPU motion check on generated paths and [imports approved local demos](demo-intake.md). Both share one worker. A diagnostic needs neither a GPU nor a recording. Private pilot review requires a selected dataset. Training and game control are unavailable. Keep the terminal open while using the console.
+The console runs a CPU motion check on generated paths and [imports approved local demos](demo-intake.md). Both share one worker. A diagnostic needs neither a GPU nor a recording. Private pilot review requires a selected dataset. [Forecast training](forecasting.md) runs separately at the terminal. Game control is unavailable. Keep the terminal open while using the console.
 
 ## Build on Windows
 
@@ -46,7 +46,7 @@ The top bar counts open diagnostic jobs and active import items. Open **Job moni
 
 - **Storage** shows current free space, outstanding holds and the amount left after protecting 75 GB for recovery. Choose **Exact bytes** for precise counts. At narrow widths, tab to the labelled category table and use the arrow keys to scroll across it. Managed category totals count logical bytes. Other files and applications also use the volume.
 - **Next motion check** estimates the effect of a 2 MiB temporary hold. Wait for the first inventory to finish. A stale scan, inaccessible category or missing reservation count can prevent an estimate. For demo space estimates, open the import preview in **Datasets**. The worker rechecks admission. No automatic cleanup runs.
-- **Maps** offers [generated playback and occupancy](calibration.md) without an import. Choose **Review training round** for a selected private preview.
+- **Maps** offers [generated playback and occupancy](calibration.md) without an import. Choose **Review training round** for a selected private preview. The [Mirage drawing](forecasting.md#optional-licensed-drawing) is optional. Open **Datasets → Pilot → Review results** for scored examples.
 - **Project** displays the four Phase 5 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build

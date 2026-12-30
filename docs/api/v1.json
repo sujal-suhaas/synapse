@@ -436,6 +436,74 @@
         "title": "Command",
         "type": "object"
       },
+      "Comparison": {
+        "additionalProperties": false,
+        "properties": {
+          "anchors": {
+            "exclusiveMinimum": 0.0,
+            "title": "Anchors",
+            "type": "integer"
+          },
+          "control": {
+            "enum": [
+              "stationary",
+              "velocity",
+              "linear"
+            ],
+            "title": "Control",
+            "type": "string"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "eligible": {
+            "exclusiveMinimum": 0.0,
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "examples": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/Example"
+              },
+              {
+                "$ref": "#/components/schemas/Example"
+              }
+            ],
+            "title": "Examples",
+            "type": "array"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "title": "Metrics",
+            "type": "object"
+          },
+          "network": {
+            "enum": [
+              "feedforward",
+              "gru"
+            ],
+            "title": "Network",
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "network",
+          "delta",
+          "eligible",
+          "anchors",
+          "metrics",
+          "examples"
+        ],
+        "title": "Comparison",
+        "type": "object"
+      },
       "Confirm": {
         "additionalProperties": false,
         "properties": {
@@ -739,6 +807,31 @@
           "has_more"
         ],
         "title": "Events",
+        "type": "object"
+      },
+      "Example": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "$ref": "#/components/schemas/synapse__api__forecast__Point"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/synapse__api__forecast__Point"
+          },
+          "predicted": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/synapse__api__forecast__Point"
+            },
+            "title": "Predicted",
+            "type": "object"
+          }
+        },
+        "required": [
+          "origin",
+          "actual",
+          "predicted"
+        ],
+        "title": "Example",
         "type": "object"
       },
       "Frame": {
@@ -1626,6 +1719,40 @@
         "title": "Logs",
         "type": "object"
       },
+      "Metric": {
+        "additionalProperties": false,
+        "properties": {
+          "mae": {
+            "title": "Mae",
+            "type": "number"
+          },
+          "mean": {
+            "title": "Mean",
+            "type": "number"
+          },
+          "median": {
+            "title": "Median",
+            "type": "number"
+          },
+          "p90": {
+            "title": "P90",
+            "type": "number"
+          },
+          "rmse": {
+            "title": "Rmse",
+            "type": "number"
+          }
+        },
+        "required": [
+          "mean",
+          "median",
+          "p90",
+          "mae",
+          "rmse"
+        ],
+        "title": "Metric",
+        "type": "object"
+      },
       "Origin": {
         "additionalProperties": false,
         "properties": {
@@ -1848,61 +1975,6 @@
           "expires"
         ],
         "title": "Permission",
-        "type": "object"
-      },
-      "Point": {
-        "properties": {
-          "alive": {
-            "default": true,
-            "title": "Alive",
-            "type": "boolean"
-          },
-          "life": {
-            "title": "Life",
-            "type": "integer"
-          },
-          "round_no": {
-            "default": 1,
-            "title": "Round No",
-            "type": "integer"
-          },
-          "us": {
-            "title": "Us",
-            "type": "integer"
-          },
-          "x": {
-            "title": "X",
-            "type": "number"
-          },
-          "y": {
-            "title": "Y",
-            "type": "number"
-          },
-          "yaw": {
-            "title": "Yaw",
-            "type": "number"
-          },
-          "z": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Z"
-          }
-        },
-        "required": [
-          "us",
-          "x",
-          "y",
-          "z",
-          "yaw",
-          "life"
-        ],
-        "title": "Point",
         "type": "object"
       },
       "PreviewView": {
@@ -2878,7 +2950,7 @@
           },
           "points": {
             "items": {
-              "$ref": "#/components/schemas/Point"
+              "$ref": "#/components/schemas/synapse__spatial__grid__Point"
             },
             "title": "Points",
             "type": "array"
@@ -2946,6 +3018,19 @@
           "simulated"
         ],
         "type": "string"
+      },
+      "synapse__api__forecast__Point": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
       },
       "synapse__api__operations__Category": {
         "additionalProperties": false,
@@ -3017,6 +3102,61 @@
           "issue"
         ],
         "title": "Category",
+        "type": "object"
+      },
+      "synapse__spatial__grid__Point": {
+        "properties": {
+          "alive": {
+            "default": true,
+            "title": "Alive",
+            "type": "boolean"
+          },
+          "life": {
+            "title": "Life",
+            "type": "integer"
+          },
+          "round_no": {
+            "default": 1,
+            "title": "Round No",
+            "type": "integer"
+          },
+          "us": {
+            "title": "Us",
+            "type": "integer"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          },
+          "yaw": {
+            "title": "Yaw",
+            "type": "number"
+          },
+          "z": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z"
+          }
+        },
+        "required": [
+          "us",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "life"
+        ],
+        "title": "Point",
         "type": "object"
       }
     },
@@ -4036,6 +4176,32 @@
           }
         },
         "summary": "Pilot"
+      }
+    },
+    "/api/v1/pilot/forecast": {
+      "get": {
+        "operationId": "forecast_api_v1_pilot_forecast_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Comparison"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Forecast Api V1 Pilot Forecast Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Forecast"
       }
     },
     "/api/v1/pilot/replay": {

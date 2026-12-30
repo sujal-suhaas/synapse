@@ -34,6 +34,38 @@ def main() -> None:
             page.set_viewport_size({"width": w, "height": h})
             assert_width(page)
             assert page.locator(".pilot").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        forecast = url + "/forecast"
+        names = [
+            "stationary",
+            "velocity",
+            "linear",
+            *(f"{m}-{s}" for m in ("feedforward", "gru") for s in (17, 41, 73)),
+        ]
+        example = {
+            "origin": [1, 2],
+            "actual": [3, 4],
+            "predicted": {name: [6, 8] for name in names},
+        }
+        result = {
+            "control": "linear",
+            "network": "gru",
+            "delta": -1,
+            "eligible": 100,
+            "anchors": 101,
+            "metrics": {name: dict(mean=5, median=5, p90=5, mae=3.5, rmse=3.54) for name in names},
+            "examples": [example, example],
+        }
+        page.route(forecast, lambda route: route.fulfill(json=result))
+        page.get_by_role("button", name="Review results").click()
+        expect(page.get_by_text("5.00 units off")).to_be_visible()
+        page.get_by_label("Example", exact=True).select_option("1")
+        page.get_by_label("Predictor", exact=True).select_option("velocity")
+        for width in (320, 390, 1080, 1366):
+            page.set_viewport_size({"width": width, "height": 800})
+            assert_width(page)
+            assert page.locator(".forecast").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        page.set_viewport_size({"width": 320, "height": 568})
+        page.unroute(forecast)
         page.unroute(url)
         refresh.click()
         expect(empty).to_be_visible()

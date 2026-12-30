@@ -79,3 +79,5 @@ The browser tracks the socket cursor separately from snapshot reads. A newer HTT
 ## Private pilot review
 
 Authenticated `GET /api/v1/pilot` returns the selected version and aggregate split, round, interval, segment, observation, anchor and label counts. `GET /api/v1/pilot/replay` returns a training-only preview with two anonymous tracks, a common time step and death offsets in microseconds. Both return JSON `null` when selection, permission or receipt checks fail. The endpoints never trigger a build. See [local verification](../tutorials/private-pilot.md).
+
+Authenticated `GET /api/v1/pilot/forecast` returns a locally pinned result summary with two endpoint examples. It requires current analysis and training grants. Missing, changed or withdrawn bindings return `null`. The endpoint cannot start a run, open test labels or read model tensors.

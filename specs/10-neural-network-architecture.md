@@ -18,7 +18,11 @@ Start with coordinate-mean squared displacement loss. Log endpoint error separat
 
 For the GRU profile the parameter count is `256(F+1) + 512 + 257×128 + 3×128×(128+128+2) + 129×2` with two GRU bias vectors. Compare it to actual model metadata. No bidirectional state or later-frame features. Defer LSTM or a small causal Transformer until a memory or long-history hypothesis is stated and measured.
 
-## Starting trial, subject to measurements
+## Implemented trial
+
+The [Phase 6 protocol](../docs/experiments/phase-6.md) fixes the first bounded trial at batch 512 and eight epochs, retaining patience five. The [networks](../src/synapse/models/movement.py) use fresh hidden state per window. The [engine](../src/synapse/imitation/engine.py) uses deterministic FP32 optimization.
+
+## Starting proposal, subject to measurements
 
 AdamW, learning rate 0.0003, weight decay 0.0001, batch 32, dropout 0.1, gradient norm clip 1.0, 50 epoch cap, patience 5 full validation epochs. Use FP32 first, then AMP only after a stability comparison. Select by lowest validation mean endpoint error, earliest epoch wins ties. Record seed, shuffle order, optimizer, precision and actual batch sizes.
 

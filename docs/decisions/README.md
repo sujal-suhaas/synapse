@@ -17,6 +17,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-011 · Reviewed match partitions](ADR-011-match-partitions.md) | Accepted for engineering |
 | [ADR-012 · Stage replay bytes before copying](ADR-012-local-replay-copy.md) | Accepted for local testing |
 | [ADR-013 · Freeze private Mirage rows](ADR-013-private-pilot.md) | Accepted for the pilot |
+| [ADR-014 · Movement comparison](ADR-014-movement.md) | Accepted for Phase 6 |
 
 ## Revising a choice
 

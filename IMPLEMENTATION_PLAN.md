@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The [Phase 5](#p5--dataset-engineering) private pilot passed verification. Publish only code and documentation on `feat/phase-5`. Preserve `main` and earlier branches. Phase 6, training, game interaction, disclosure of private data and release require separate approval.
+**Current scope** · The owner authorized [Phase 6](#p6--first-neural-network) including private training, checkpoints and evaluation of the reviewed five groups. Publish code and documentation on `feat/phase-6` only. Preserve main and earlier branches. No game interaction, private data disclosure, release or Phase 7.
 
 ## Find a phase
 
@@ -786,13 +786,15 @@ Collect five independent, explicitly cleared professional match groups.
 
 **Epic** · Compare forecasts and recover a real interrupted run.
 
+See [the fixed protocol](docs/experiments/phase-6.md), [operator guide](docs/tutorials/forecasting.md) and [recovery decision](docs/decisions/ADR-014-movement.md).
+
 ### P6-M01 · Controls and trainers
 
 #### P6-M01-T001 · Establish movement controls
 
 Provide a simple reference that a neural model must earn its way past.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P5-M02-T001
 - **Specifications** [10](specs/10-neural-network-architecture.md), [24](specs/24-experiment-management.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/evaluation/, tests/evaluation/, docs/experiments/
@@ -806,7 +808,7 @@ Provide a simple reference that a neural model must earn its way past.
 
 Verify that supervised optimization, storage and monitoring work before recurrence.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P6-M01-T001, P1-M03-T001
 - **Specifications** [10](specs/10-neural-network-architecture.md), [24](specs/24-experiment-management.md), [26](specs/26-hardware-optimization.md), [28](specs/28-testing-strategy.md)
 - **Deliverables** src/synapse/models/, src/synapse/imitation/, configs/training/, tests/ml/, .github/workflows/
@@ -820,7 +822,7 @@ Verify that supervised optimization, storage and monitoring work before recurren
 
 Test if temporal memory adds useful signal under the same protocol.
 
-- **Status** NOT_STARTED
+- **Status** IN_PROGRESS
 - **Depends on** P6-M01-T002
 - **Specifications** [09](specs/09-feature-engineering.md), [10](specs/10-neural-network-architecture.md), [11](specs/11-imitation-learning.md), [26](specs/26-hardware-optimization.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/models/, configs/models/, tests/ml/
@@ -836,7 +838,7 @@ Test if temporal memory adds useful signal under the same protocol.
 
 Allow safe interruption before relying on longer runs.
 
-- **Status** NOT_STARTED
+- **Status** TESTING
 - **Depends on** P6-M01-T002, P2-M01-T002
 - **Specifications** [22](specs/22-backend-api.md), [23](specs/23-database-design.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md), [26](specs/26-hardware-optimization.md)
 - **Deliverables** src/synapse/storage/checkpoints/, src/synapse/imitation/, tests/recovery/
@@ -850,7 +852,7 @@ Allow safe interruption before relying on longer runs.
 
 Answer the first question with a reproducible report and inspectable errors.
 
-- **Status** NOT_STARTED
+- **Status** TESTING
 - **Depends on** P6-M01-T003, P6-M02-T001
 - **Specifications** [10](specs/10-neural-network-architecture.md), [16](specs/16-map-intelligence.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/evaluation/, frontend/src/predictions/, docs/experiments/

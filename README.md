@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 5 · Dataset engineering.** The [private Mirage pilot](docs/experiments/mirage-pilot.md) passed repeat builds and leakage checks. [Review the split and a training round locally](docs/tutorials/private-pilot.md). The public code includes [generated Maps](docs/tutorials/calibration.md), [local intake](docs/tutorials/demo-intake.md) and [replay preparation](docs/tutorials/local-replays.md). No recordings, dataset or trained model are included.
+> **Phase 6 · Movement forecasting.** The [private Mirage pilot](docs/experiments/mirage-pilot.md) supports three mathematical controls, a feedforward network and a GRU. [Run the comparison and inspect forecasts](docs/tutorials/forecasting.md) or play recorded tracks over an optional calibrated minimap. No recordings, private measurements, minimap files or weights ship in the repository.
 
 ## Why start with movement?
 
@@ -16,7 +16,7 @@ An accurate forecast answers a limited question about a recording. Learning to m
 
 ## The first experiment
 
-| Decision | Proposed pilot |
+| Decision | Movement pilot |
 | --- | --- |
 | Evidence | Five independent, authorized professional Mirage match groups. A recording used for development can only join training or be excluded. |
 | Input | 32 samples at 16 Hz in a trailing two-second window. Use audited self-motion and orientation only. |
@@ -104,9 +104,9 @@ Over [ten minutes](docs/benchmarks/phase-1.md#ten-minutes-at-batch-32), the GPU 
 
 ## Preparing data and running training
 
-The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. The private pilot has separate permission for dataset preparation.
+The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. The owner confirmed separate private preparation, training and evaluation permissions for this cohort.
 
-Intake verifies file integrity and a limited header. The next milestone requires separate permission to compare two parsers on the same recording and audit one round. Only after checking fields and clocks can the project build the grouped pilot, freeze normalization on training rows, fit controls and compare networks. See the [acquisition rules](specs/06-data-acquisition.md), [training design](specs/10-neural-network-architecture.md) and [experiment index](docs/experiments/README.md).
+See [local replay preparation](docs/tutorials/local-replays.md), [private dataset verification](docs/tutorials/private-pilot.md) and [the frozen movement protocol](docs/experiments/phase-6.md) for the steps between intake and scoring.
 
 ## Target laptop and tools
 

@@ -17,9 +17,11 @@ def test_pilot_is_private_and_optional(tmp_path: Path):
     with service(tmp_path) as client:
         client.call("/pilot", expected=401)
         client.call("/pilot/replay", expected=401)
+        client.call("/pilot/forecast", expected=401)
         client.pair()
         assert client.call("/pilot") is None
         assert client.call("/pilot/replay") is None
+        assert client.call("/pilot/forecast") is None
 
 
 def test_verify_refuses_corrupt_shard(tmp_path: Path):

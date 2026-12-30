@@ -112,8 +112,30 @@ def identity(pilot):
     }
 
 
+def paced_watch(pilot, log, device, sensor):
+    from time import sleep
+
+    from synapse.imitation.trainer import Watch
+
+    class Paced(Watch):
+        def check(self, *, force: bool = False) -> None:
+            super().check(force=force)
+            if self.device.index is None:
+                return
+            temperature = self.samples[-1].temperature_c
+            self.next = min(self.next, self.start + self.samples[-1].elapsed_s + 0.35)
+            if temperature >= 72:
+                self.log.note("cooldown", start_c=temperature)
+                while self.samples[-1].temperature_c > 67:
+                    sleep(1)
+                    super().check(force=True)
+            sleep(0.018 + max(0, temperature - 67) * 0.008)
+
+    return Paced(pilot, log, device, sensor)
+
+
 def optimize(args, pilot, log):
-    from synapse.imitation.trainer import Batches, Watch, train
+    from synapse.imitation.trainer import Batches, train
     from synapse.models.movement import torch
     from synapse.monitoring.qualification import select_device
 
@@ -122,7 +144,7 @@ def optimize(args, pilot, log):
         raise ValueError("selection frozen")
     device = select_device(torch, args.device, ROOT)
     with Telemetry(ROOT, torch, device) as sensor:
-        watch = Watch(pilot, log, device, sensor)
+        watch = paced_watch(pilot, log, device, sensor)
         watch.check(force=True)
         training = Batches(pilot.load("train"), device.target, train=True)
         watch.check(force=True)
@@ -141,6 +163,43 @@ def optimize(args, pilot, log):
             save_at=args.save_at,
             prior=args.prior,
         )
+
+
+def review(pilot, log):
+    import hashlib
+
+    from synapse.storage.files import write_new
+
+    report = log.record("report")
+    view = {
+        k: report[k] for k in ("control", "network", "anchors", "eligible", "examples", "delta")
+    }
+    view["metrics"] = {
+        k: {q: row[q] for q in ("mean", "median", "p90", "mae", "rmse")}
+        for k, row in report["metrics"].items()
+    }
+    doc = encode(
+        {
+            "selection": pilot.selection,
+            "training": pilot.binding()["training"],
+            "view": view,
+            "source": log.pointer("report"),
+        }
+    )
+    digest = hashlib.sha256(doc).hexdigest()
+    path = directory(ROOT, "checkpoints", "reviews") / (digest + ".json")
+    pilot.check()
+    if not path.exists():
+        write_new(path, doc)
+    if checksum(path) != digest:
+        raise ValueError("damaged report")
+    target = directory(ROOT, "configs", "private", create=False) / "forecast.txt"
+    pilot.check()
+    if not target.exists():
+        write_new(target, digest.encode("ascii"))
+    if target.read_text("ascii") != digest:
+        raise ValueError("different selection")
+    log.note("selected", report=log.pointer("report"))
 
 
 def execute(args):
@@ -181,6 +240,23 @@ def execute(args):
                 )
                 if new:
                     controls(book, pilot, log, binding["config"])
+                elif args.command in ("freeze", "score"):
+                    from synapse.evaluation.sealed import evaluate, freeze
+                    from synapse.models.movement import torch
+                    from synapse.monitoring.qualification import select_device
+
+                    device = select_device(
+                        torch, "cuda" if args.command == "freeze" else "cpu", ROOT
+                    )
+                    with Telemetry(ROOT, torch, device) as sensor:
+                        watch = paced_watch(pilot, log, device, sensor)
+                        watch.check(force=True)
+                        if args.command == "freeze":
+                            freeze(log, watch)
+                        else:
+                            evaluate(log, watch)
+                elif args.command == "review":
+                    review(pilot, log)
                 elif args.command == "train":
                     optimize(args, pilot, log)
                 else:
@@ -208,4 +284,6 @@ if __name__ == "__main__":
     training.add_argument("--pause-after", type=int)
     training.add_argument("--save-at", type=int)
     training.add_argument("--prior")
+    for stage in ("freeze", "score", "review"):
+        commands.add_parser(stage).add_argument("run")
     execute(parser.parse_args())

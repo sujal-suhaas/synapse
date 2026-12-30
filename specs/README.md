@@ -4,6 +4,8 @@ Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [pl
 
 For Phase 5 read [group assignment](08-dataset-engineering.md), [features](09-feature-engineering.md), the [reader decision](../docs/decisions/ADR-013-private-pilot.md) and [private verification](../docs/tutorials/private-pilot.md).
 
+Phase 6 uses the [predeclared experiment](../docs/experiments/phase-6.md) and [operator procedure](../docs/tutorials/forecasting.md).
+
 ## Reading routes
 
 - **Operate the local console** with 20–23, 26 and 27, then the [Windows walkthrough](../docs/tutorials/command-center.md).

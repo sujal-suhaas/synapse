@@ -10,6 +10,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Movement forecasting](docs/tutorials/forecasting.md) with three controls, two networks, explicit checkpoint recovery and private endpoint review. Optional local Mirage artwork supports recorded playback.
 - [Private Mirage pilot](docs/tutorials/private-pilot.md) with reader checks, immutable Parquet groups, causal motion windows, separate endpoint labels and permission-aware review in Datasets and Maps.
 - [Offline replay preparation](docs/tutorials/local-replays.md) for local DEM, classic ZIP and a restricted Windows RAR5 profile. Existing copies survive retries.
 

@@ -28,6 +28,7 @@ import {
   type Floor,
   type XY,
 } from "./geometry";
+import { radar, Radar, Credit } from "./Radar";
 import "./maps.css";
 
 export function Maps({ online }: { online: boolean }) {
@@ -116,18 +117,22 @@ const rates = [0.25, 0.5, 1, 2];
 function Workbench({ data }: { data: Fixture }) {
   const { profile: g, tracks, step_us: step } = data;
   const real = data.kind === "training";
+  const available =
+    real && !!radar && g.map_id === "de_mirage" && [10680, 10752].includes(g.build);
+  const [art, showArt] = useState(true);
+  const mapped = available && art;
   const display = (us: number) => (real ? `${(us / 1e6).toFixed(4)} s` : seconds(us));
   const unit = real ? 3 : 1;
   const width = g.xmax - g.xmin,
     height = g.ymax - g.ymin;
   const last = (tracks[0]?.points.length ?? 1) - 1;
-  const [frame, setFrame] = useState(last);
+  const [frame, setFrame] = useState(real ? 0 : last);
   const [playing, play] = useState(false);
   const anchor = useRef(0);
   const [rate, speed] = useState(1);
   const [level, floor] = useState<Floor>("all");
   const [paths, trace] = useState(true);
-  const [heat, density] = useState(true);
+  const [heat, density] = useState(!real);
   const [focus, select] = useState("Both");
   const [cam, move] = useState(initial);
   const drag = useRef<{ point: XY; origin: typeof initial } | null>(null);
@@ -204,6 +209,16 @@ function Workbench({ data }: { data: Fixture }) {
             </select>
           </div>
           <div className="actions">
+            {available && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={art}
+                  onChange={(e) => showArt(e.target.checked)}
+                />{" "}
+                Map
+              </label>
+            )}
             <label>
               <input type="checkbox" checked={paths} onChange={(e) => trace(e.target.checked)} />
               Paths
@@ -214,10 +229,14 @@ function Workbench({ data }: { data: Fixture }) {
             </label>
           </div>
         </header>
-        <div className="atlas-field">
+        <div className={mapped ? "atlas-field mapped" : "atlas-field"}>
           <svg
             className="world"
-            viewBox={`${-90 * unit} ${-62 * unit} ${width + 180 * unit} ${height + 150 * unit}`}
+            viewBox={
+              mapped
+                ? "0 0 5000 4000"
+                : `${-90 * unit} ${-62 * unit} ${width + 180 * unit} ${height + 150 * unit}`
+            }
             role="img"
             aria-label={
               real
@@ -270,13 +289,17 @@ function Workbench({ data }: { data: Fixture }) {
                 />
               </pattern>
               <clipPath id="cal-clip">
-                <rect width={width} height={height} />
+                <rect width={width} height={mapped ? 4000 : height} />
               </clipPath>
             </defs>
             <g clipPath="url(#cal-clip)">
               <rect width={width} height={height} fill="#10191f" />
               <g transform={`translate(${cam.x} ${cam.y}) scale(${cam.k})`}>
-                <rect width={width} height={height} fill="url(#cal-minor)" />
+                {mapped ? (
+                  <Radar grid={g} />
+                ) : (
+                  <rect width={width} height={height} fill="url(#cal-minor)" />
+                )}
                 {heat &&
                   [...tiles.values()].map((t) => (
                     <rect
@@ -296,7 +319,7 @@ function Workbench({ data }: { data: Fixture }) {
                   ))}
                 <path
                   d={`M0 ${g.ymax}H${width}M${-g.xmin} 0V${height}`}
-                  stroke="#52656e"
+                  stroke={mapped ? "none" : "#52656e"}
                   strokeDasharray="6 5"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -323,7 +346,7 @@ function Workbench({ data }: { data: Fixture }) {
                   <g
                     className="track-marker"
                     key={name}
-                    transform={`translate(${q.x} ${q.y}) scale(${unit})`}
+                    transform={`translate(${q.x} ${q.y}) scale(${mapped ? 4 : unit})`}
                   >
                     <circle r="33" fill={color} opacity=".14" />
                     <path d={`M0 0L${v.x * 47} ${v.y * 47}`} strokeWidth="7" stroke={color} />
@@ -341,26 +364,37 @@ function Workbench({ data }: { data: Fixture }) {
                 );
               })}
             </g>
-            <rect width={width} height={height} fill="none" stroke="#52656e" strokeWidth="2" />
-            <g fill="#b3c6cf" fontSize={26 * unit} fontFamily="monospace">
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <text key={i} x={(i * width) / 8} y={height + 42 * unit} textAnchor="middle">
-                  {Math.round(invert({ x: (i * width) / 8, y: 0 }, g, cam).x)}
-                </text>
-              ))}
-              {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                <text key={i} x={-14 * unit} y={(i * height) / 6 + 8 * unit} textAnchor="end">
-                  {Math.round(invert({ x: 0, y: (i * height) / 6 }, g, cam).y)}
-                </text>
-              ))}
-              <text x="0" y={-20 * unit}>
-                +Y ↑
-              </text>
-              <text x={width} y={-20 * unit} textAnchor="end">
-                +X →
-              </text>
-            </g>
+            {!mapped && (
+              <>
+                <rect
+                  width={width}
+                  height={height}
+                  fill="none"
+                  stroke="#52656e"
+                  strokeWidth="2"
+                />
+                <g fill="#b3c6cf" fontSize={26 * unit} fontFamily="monospace">
+                  {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                    <text key={i} x={(i * width) / 8} y={height + 42 * unit} textAnchor="middle">
+                      {Math.round(invert({ x: (i * width) / 8, y: 0 }, g, cam).x)}
+                    </text>
+                  ))}
+                  {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                    <text key={i} x={-14 * unit} y={(i * height) / 6 + 8 * unit} textAnchor="end">
+                      {Math.round(invert({ x: 0, y: (i * height) / 6 }, g, cam).y)}
+                    </text>
+                  ))}
+                  <text x="0" y={-20 * unit}>
+                    +Y ↑
+                  </text>
+                  <text x={width} y={-20 * unit} textAnchor="end">
+                    +X →
+                  </text>
+                </g>
+              </>
+            )}
           </svg>
+          {mapped && <Credit />}
         </div>
         <div className="atlas-zoom between">
           <div className="actions">
@@ -590,7 +624,7 @@ function Workbench({ data }: { data: Fixture }) {
             Drag a zoomed grid or focus Pan and use the arrow keys. Select Pan to center. The
             timeline steps by {step / 1000} ms.{" "}
             {real
-              ? "Positions and yaw are recorded. Dwell is derived. No radar artwork or visibility model is used."
+              ? "Positions and yaw are recorded. Dwell is derived. The map is a reference drawing. Visibility is unknown."
               : "No recording or map image is loaded."}
           </p>
         </details>

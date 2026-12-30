@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). The private Phase 5 pilot passed on feat/phase-5. Wait for Phase 6 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 6 training and recovery are in progress on feat/phase-6. Keep the test match sealed until all trials pass. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-30 · v0.3.0 dataset target, unreleased · [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5) follows [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-30 · v0.4.0 prediction target, unreleased · [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5) follows [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -110,13 +110,22 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P5-M01-T003 | [Group publication and recovery](tests/datasets/test_pilot.py) | Local Windows profile. |
 | P5-M02-T001 | [Pilot](docs/experiments/mirage-pilot.md) verified twice | Private 3/1/1, no model evaluation. |
 
+### Phase 6
+
+| Task | Verified outcome | Boundary |
+| --- | --- | --- |
+| P6-M01-T001 | [Controls](src/synapse/evaluation/controls.py) on identical validation keys | Separate training grant, no disclosure. |
+| P6-M01-T002 | [Feedforward network](src/synapse/models/movement.py) | Three seeds and private paired metrics. |
+
 ## E. Pending work
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P6-M01-T001 · P6-M01 | 6 · M · NOT_STARTED | P5 verified. Await owner approval and applicable rights. | Compare stationary, velocity and linear controls on matching validation keys. Preserve sealed test. |
+| P6-M01-T003 · P6-M01 | 6 · M · IN_PROGRESS | GPU runs in sequence | All three GRU seeds. |
+| P6-M02-T001 · P6-M02 | 6 · L · TESTING | Process restart verified. No OS reboot. | Verify final best states. |
+| P6-M02-T002 · P6-M02 | 6 · M · TESTING | Synthetic end-to-end passed | Wait for all trials, freeze predictions before unlocking. |
 
 ## F. Important architectural decisions
 
@@ -138,15 +147,17 @@ Recorded 2026-12-29 and 2026-12-30. The [decision index](docs/decisions/README.m
 | [ADR-012](docs/decisions/ADR-012-local-replay-copy.md) · Offline replay copies | Publish verified bytes under content-derived names. |
 | [ADR-013](docs/decisions/ADR-013-private-pilot.md) · Private pilot | Pin separate replay, observations, anchors, labels and a training preview. |
 
+See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and one-time scoring.
+
 ## G. Machine learning state
 
-One private [pilot](docs/experiments/mirage-pilot.md) is selected. Training-only feature statistics are frozen. No prediction experiment, checkpoint, epoch or measured forecast error exists. The [movement protocol](docs/experiments/movement-protocol.md) remains proposed. Earlier hardware and console diagnostics used generated inputs.
+One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
 
 | ID · severity · status | Reproduce or detect | Workaround and resolution |
 | --- | --- | --- |
-| K01 · high · scope limited | Owner confirmed private preparation without expiry for this cohort. Developer fixtures remain intake-only. | Recheck exact grants. No authority for model training, disclosure or automated provider access. |
+| K01 · high · scope limited | Owner confirmed private training, checkpoints and evaluation without expiry for this cohort. Developer fixtures remain intake-only. | Recheck exact grants. No authority for disclosure or automated provider access. |
 | K05 · high · limited to measured workloads | Ten minutes of fixed FP32 work passed with 4,663,914,496 or more GPU bytes free. The CPU console trial met its feedback budget after cooling. P3 established private single-file correctness. CPU temperature remains unavailable. | Private reader costs measured for this pilot only. Check scaled workloads, optimizer state and recovery separately. |
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
@@ -188,9 +199,11 @@ One private [pilot](docs/experiments/mirage-pilot.md) is selected. Training-only
 
 - S016 · Updating client files while the old server remained open produced a connected view with missing pilot routes. Retry alone could not reload Python. TestClient needed an uninstalled optional transport, so a paired in-process ASGI check verified the current routes without a second worker or dependency changes.
 
+- S017 · A stopped terminal stranded a checkpoint reservation. Verified no remaining trainer, acquired the worker lock, reconciled only the matched hold and resumed. A GRU vendor thermal warning stopped work at an update boundary. One-second sampling and occasional breaks still allowed a validation spike. Added minimum batch delays, more frequent readings and conservative cooldowns. Keep existing thermal controls and do not retry under warning.
+
 ## J. Next session instructions
 
-1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [active milestone](IMPLEMENTATION_PLAN.md#p5--dataset-engineering) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
+1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [active milestone](IMPLEMENTATION_PLAN.md#p6--first-neural-network) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
 2. Check for active work and repeat the documentation evidence from the project root. Apply the local RTK prefix where configured.
 
 ```powershell
@@ -243,3 +256,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S017 · 2026-12-30 · Codex · feat/phase-6 · P6-M01-T001.** `feat: preregister Mirage controls and pin private experiment inputs`. Verified source membership and recorded the separate owner attestation in the private ledger. The [protocol](docs/experiments/phase-6.md) fixes comparisons before validation. Passed 14 prerequisite tests, `python -B -m pytest -q tests/evaluation tests/recovery` (three cases across the suites), and `.venv-cpu/Scripts/python.exe -I -B tests/ml/verify_controls.py` (two checks including deficient rank and sealed projection). Next run the three real controls. No test labels opened.
 
 - **S017 continued · P6-M01-T001/T002/T003 and P6-M02-T001.** `feat: train bounded motion networks and resume verified optimizer steps`. Three controls on identical validation keys passed an independent score check. Stored coefficients, predictions and timings privately. `tests/ml/verify_models.py` passed in both tensor profiles with the CUDA workspace set to `:4096:8` and `--cuda` for the accelerator. Fixed a duplicate event keyword found by strict mypy. Next check process recovery during each architecture's first real trial. Owner requested a local calibrated Mirage background from a permitted online source.
+
+- **S017 continued · Phase 6 · Codex.** `feat: freeze scoring and display movement on calibrated Mirage artwork`. Added a local-only [setpos.gg drawing](docs/tutorials/forecasting.md), two endpoint examples and separate scoring stages. A generated full comparison passed including rejection before freeze and after test use. No test outcomes used for implementation. Passed `python -B tests/ui/verify_maps.py`, `python -B tests/ui/verify_pilot.py`, private playback and zoom at three widths, frontend format, typecheck, lint, test (26) and build. `python -B -m pytest -q --tb=short` passed 238 tests and 15 subtests, plus 34 host and 19 documentation assertions. Ruff, strict mypy on 88 sources and `scripts/check_protocol.py` passed. The optional Windows CPU workflow exercises generated rows only.

@@ -1,10 +1,10 @@
 # Experiment index
 
-The [private Mirage pilot](mirage-pilot.md) passed dataset verification. No prediction experiment has run.
+The [private Mirage pilot](mirage-pilot.md) passed dataset verification. See the [dated comparison protocol](phase-6.md) and [operator guide](../tutorials/forecasting.md).
 
 | Protocol | Question | Status | Result |
 | --- | --- | --- | --- |
-| [Movement pilot](movement-protocol.md) | Does history improve the 0.5-second endpoint estimate on one held-out Mirage match? | Proposed for P6 after rights, hardware and integrity checks | None |
+| [Movement pilot](movement-protocol.md) | Does history improve the 0.5-second endpoint estimate on one held-out Mirage match? | Private Phase 6 | Detailed evidence stays local |
 
 ## Recording an experiment
 

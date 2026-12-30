@@ -16,3 +16,5 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | [009 · Mirage pilot](../experiments/mirage-pilot.md) | 2026-12-30 | Verified the readers, rebuilt the dataset and reviewed a training round. |
 
 Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.
+
+[010 · First movement experiment](../experiments/phase-6.md) · 2026-12-30 · The operator guide covers checkpoint recovery and optional local playback.

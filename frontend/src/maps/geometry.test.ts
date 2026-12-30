@@ -69,3 +69,18 @@ it("breaks at a new life and conserves player time", () => {
   expect(summarize(track, "all", 0, grid).dwell).toBe(0);
   expect(visible({ ...a, z: null }, grid, "upper")).toBe(false);
 });
+
+it("aligns the Mirage origin and a second site under pan and zoom", async () => {
+  const { radarBox } = await import("./Radar");
+  const g = { ...grid, xmin: -3000, xmax: 2000, ymin: -2400, ymax: 1200 };
+  const box = radarBox(g);
+  for (const [x, y, u, v] of [
+    [0, 0, 646, 342.6],
+    [-2050, 258, 236, 291],
+  ] as const) {
+    const c = { x: -30, y: -70, k: 2 };
+    const p = project({ x, y }, g, c);
+    expect((p.x - c.x) / c.k).toBeCloseTo(box.x + u * 5);
+    expect((p.y - c.y) / c.k).toBeCloseTo(box.y + v * 5);
+  }
+});

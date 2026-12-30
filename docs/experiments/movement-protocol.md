@@ -1,6 +1,6 @@
 # First movement pilot · proposed protocol
 
-**No experiment ID or results yet.** Finalize a dated copy before training. The intended question is whether a 32-sample history reduces average 0.5-second horizontal endpoint error for a professional player in a held-out Mirage match compared with the strongest simple control.
+**Original proposal.** The [dated Phase 6 protocol](phase-6.md) fixes the trial choices. The intended question is whether a 32-sample history reduces average 0.5-second horizontal endpoint error for a professional player in a held-out Mirage match compared with the strongest simple control.
 
 ## Cohort and blind boundary
 

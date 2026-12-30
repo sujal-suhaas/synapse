@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Split, ShieldCheck } from "lucide-react";
 import { ask, pilotError } from "../connection";
+import { Forecast } from "../predictions/Forecast";
 import "./pilot.css";
 
 type Summary = {
@@ -134,11 +135,12 @@ export function Pilot({ refreshed, stale }: { refreshed: number; stale: boolean 
           Histories without targets remain available for observation. Ambiguous intervals are
           excluded.
         </p>
-        <small>This build contains no trained model.</small>
+
         <p>
           <a href="/maps">Open Maps for training round review</a>
         </p>
       </section>
+      <Forecast refreshed={refreshed} />
     </div>
   );
 }

@@ -2,6 +2,8 @@
 
 [Index](README.md) · P6–P7 · lifecycle and recovery · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+The [Phase 6 journal](../src/synapse/storage/checkpoints/__init__.py) retains every snapshot. [Operator instructions](../docs/tutorials/forecasting.md) cover pause, resume, rollback and limits. Promotion, pruning and a run control interface remain future work.
+
 ## Immutable artifacts
 
 Separate a model family, version, training checkpoint, deployable inference export and promotion pointer. A version specifies architecture, parameter count, schema, input order, normalizer, output meaning, training manifest, metrics, environment compatibility, source run, byte size, digest and creation time. Resolve champion, best-validation and latest independently. A test score never selects the best epoch.

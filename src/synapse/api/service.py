@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
 from synapse.acquisition.intake import Intake
+from synapse.api.forecast import Comparison, comparison
 from synapse.core.cli import distribution
 from synapse.core.jobs.domain import Fault, Object, stamp
 from synapse.core.jobs.supervisor import Supervisor
@@ -155,6 +156,10 @@ def build(
     @api.get("/pilot")
     def pilot() -> Summary | None:
         return summary(book)
+
+    @api.get("/pilot/forecast")
+    def forecast() -> Comparison | None:
+        return comparison(book)
 
     @api.get("/pilot/replay")
     def pilot_replay() -> Replay | None:

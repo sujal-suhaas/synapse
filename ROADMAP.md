@@ -2,7 +2,7 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**Phase 5 verified on [feat/phase-5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5)** · The [Mirage pilot](docs/experiments/mirage-pilot.md) passed the reader audit, assignment, build and [private review](docs/tutorials/private-pilot.md). Phase 6 requires separate approval. No training or release.
+**Phase 6 on [feat/phase-6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6)** · [Forecasting and recovery](docs/tutorials/forecasting.md) use the private [Mirage pilot](docs/experiments/mirage-pilot.md). Follow the [plan](IMPLEMENTATION_PLAN.md#p6--first-neural-network) for verified status. No release.
 
 | Proposed version | Phase | What becomes possible | Evidence needed |
 | --- | --- | --- | --- |

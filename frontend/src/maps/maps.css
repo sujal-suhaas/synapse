@@ -183,3 +183,34 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.atlas .mapped {
+  position: relative;
+  background: #10191f;
+}
+.atlas .radar-credit {
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  font-size: 11px;
+}
+.radar-credit a {
+  color: var(--accent);
+}
+.atlas .mapped .route-line {
+  filter: drop-shadow(0 1px 2px #101417);
+}
+.atlas .mapped .track-marker text {
+  font-size: 28px;
+}
+@media (max-width: 580px) {
+  .atlas .mapped .track-marker {
+    scale: 1;
+  }
+  .atlas .mapped .track-marker circle:nth-of-type(2) {
+    r: 30px;
+  }
+  .atlas .mapped .track-marker text {
+    font-size: 34px;
+  }
+}
