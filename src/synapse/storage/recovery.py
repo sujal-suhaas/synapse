@@ -13,7 +13,7 @@ from .book import CATALOG_LIMIT, MIB, snapshot
 from .catalog import Catalog
 from .files import directory, gate, inspect_file, output_path, write_new
 from .intake import INTAKE_TABLES
-from .schema import VERSION, verify
+from .schema import VERSION, migrate, verify
 from .sources import SOURCE_TABLES
 
 TABLES = ("jobs", "attempts", "intents", "receipts", "events", "holds", "slot")
@@ -93,7 +93,11 @@ def restore_check(book: Catalog, backup_id: str) -> str:
             with destination.read() as restored:
                 if inventory(restored) != {k: v for k, v in manifest.items() if k != "catalog"}:
                     raise Fault("backup_mismatch")
-            destination.initialize()
+            # The verified source is already the pre-upgrade snapshot. A second
+            # backup nested in this fresh clone can exceed Windows path limits.
+            with destination.write() as db:
+                migrate(db)
+                destination.preferences(db)
             for item in manifest["items"]:
                 target = output_path(dest, item["id"])
                 write_new(target, _read(origin / target.name, 4096, item["digest"]))

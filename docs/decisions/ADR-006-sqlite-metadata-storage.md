@@ -42,6 +42,10 @@ Stage under unique IDs, reconcile orphan files, test migration rollback and prev
 
 2026-12-29 · P2-M01-T001 extends the same book for receipts, events, preferences, job state, attempts and verified output intents. Keeping holds and ownership in one database lets a single transaction allocate both. Separate files would need an extra recovery protocol. The [recovery drill](../tutorials/job-recovery.md) covers the existing quiescent version-zero book, a failed migration, lost workers, byte verification, missing outputs and a restored catalog with a new epoch. One bounded CPU slot is implemented. No training or data catalog is available.
 
+## Phase 3 restore evidence
+
+2026-12-30 · Schema 3 adds source reviews, import ownership and separate content associations. A live upgrade still snapshots the idle predecessor. For an isolated legacy restore, reuse the verified source backup and migrate only the new copy in a rollback transaction. Creating another snapshot inside that copy duplicated the same recovery point and failed on a nested Windows journal path. The [upgrade tests](../../tests/acquisition/test_upgrade.py) check both predecessor versions, an injected migration failure, preservation of the source and a successful retry. Keep the live backup requirement and the final verification marker.
+
 ## Reconsideration criteria
 
 Test WAL on a local volume only after verifying the documented fix. Evaluate a separate database service if sustained contention or an approved multi-host design warrants it.

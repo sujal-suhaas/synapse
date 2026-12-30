@@ -1,6 +1,6 @@
 # Recover a local diagnostic
 
-The Phase 2 coordinator handles one CPU worker per checkout. Synthetic motion checks use generated input only. No user files are needed. Keep the whole `.runtime` directory private.
+The local coordinator shares one CPU slot between diagnostics and [demo intake](demo-intake.md). Synthetic motion checks use generated input only. No user files are needed. Keep the whole `.runtime` directory private.
 
 ## Work and ownership
 
@@ -39,6 +39,8 @@ if ($LASTEXITCODE -ne 0 -or $copy.status -ne 'verified') { throw 'Backup refused
 ```
 
 The first command saves a consistent database snapshot, counts, digests and all verified job outputs under `.runtime/console/backups/`. The second checks them in a new directory under `.runtime/console/restores/`. An independent epoch and new control revisions invalidate stale clients. Keep the returned IDs private. The live checkout stays untouched by the rehearsal. A backup on the same volume cannot cover loss of that drive.
+
+For a legacy restore, the verified input already supplies the pre-upgrade backup. The coordinator migrates only the fresh copy inside a transaction. This avoids nesting another backup beneath the restore on Windows. A failed migration leaves the original backup and live catalog intact. Only a completed rehearsal writes `verified.json`. Live upgrades still create a snapshot first.
 
 If the check refuses a copy, preserve the incomplete directory. Confirm that jobs and other reservations are quiescent, the selected checkout is correct, all referenced outputs exist and free space exceeds the protected reserve. Never replace a working catalog in place. Promotion of a restored copy and deletion of old backups require separate review.
 
