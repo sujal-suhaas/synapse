@@ -138,5 +138,5 @@ class Project(Versioned):
     last_verified: RevisionID
     source: Literal["matched", "local_edits", "unavailable"]
     tasks: list[Task] = Field(max_length=100)
-    issues: list[Literal["K01", "K05", "K14"]] = Field(max_length=3)
+    issues: list[Literal["K01", "K05", "K07", "K14"]] = Field(max_length=4)
     ledger_complete: bool

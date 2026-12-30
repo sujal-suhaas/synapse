@@ -29,6 +29,8 @@ Phase 7 used the existing locked Windows development and CPU profiles, Chromium 
 
 ## C. Current development status
 
+S018 tracker follow-up · Codex, sole owner on `feat/phase-7` · P7-M01-T002. The final ledger introduced K07 after the earlier suite. Reproduced the incomplete tracker flag on `71ec678`. Update the approved IDs, API, dashboard and generated schema together. Recheck with the final ledger in place.
+
 S018 follow-up · Codex on `feat/phase-7` · P7-M01-T001 · `2857867` passed local Windows checks. Linux type checks rejected the platform-specific launch flag. Scope is the API launcher and ledger. Both target checks and the command tests now pass locally. See K.
 
 S018 closed · Four [Phase 7 tasks](IMPLEMENTATION_PLAN.md#p7--training-command-center) verified locally. Checkpoint `feat: operate private CPU training and reveal versioned forecasts`. Training and selection are local only. See K for evidence and J for the authorization boundary.
@@ -295,3 +297,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
   - From the root with the development environment, `ruff check .`, `ruff format --check src tests`, `mypy src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 248 tests and 15 subtests. Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Vite warned about chunk size and icon client directives. `python -B tests/ui/verify_console.py` and `python -B tests/ui/verify_training.py` passed on the built client. Documentation commands in J and `git diff --cached --check` form the final publication checks.
 
 - **S018 follow-up · P7-M01-T001 · Codex · feat/phase-7.** `fix: resolve the hidden worker flag on supported platforms`. GitHub's Ubuntu job rejected the Windows-only subprocess constant in `2857867` even behind a conditional expression. The worker now requests a hidden window where supported. Ran `mypy --platform linux src/synapse` and `mypy --platform win32 src/synapse`, Ruff lint and format checks on the launch module, and `python -B -m pytest -q tests/training tests/api --tb=short` with 18 passing tests. The original hosted Windows job passed. No worker, binding or data changes.
+
+- **S018 tracker follow-up · P7-M01-T002 · Codex · feat/phase-7.** `fix: include the training limit in the project tracker`. The checked-in label agreement test detected that the dashboard could no longer account for every ledger issue. Added K07 to the explicit API and client lists with a fixed public description. Arbitrary ledger text remains private. Regenerate with `python -B scripts/check_protocol.py --write`. Repeat the full checks in the S018 record after this ledger change.

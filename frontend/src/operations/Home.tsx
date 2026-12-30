@@ -55,6 +55,7 @@ const phases = [
 const issues = {
   K01: "Professional training data needs written clearance. Importing a demo never authorizes training.",
   K05: "The laptop qualification covers the measured Phase 1 workload. Each new workload needs a separate resource check.",
+  K07: "The console retains up to 64 runs. Archives keep their files. Duplicate a run if its code binding has changed.",
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";

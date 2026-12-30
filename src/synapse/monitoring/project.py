@@ -19,7 +19,7 @@ from .roadmap import TASKS
 
 PLAN = "IMPLEMENTATION_PLAN.md"
 LEDGER = "state.md"
-ISSUES = ("K01", "K05", "K14")
+ISSUES = ("K01", "K05", "K07", "K14")
 KNOWN_REVISION = "a5958ac90ddb5411d6edad11ed331109396377ac"
 STATUSES = {
     "NOT_STARTED",

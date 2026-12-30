@@ -91,7 +91,7 @@ export type Tracker = {
   last_verified: string;
   source: "matched" | "local_edits" | "unavailable";
   tasks: Task[];
-  issues: ("K01" | "K05" | "K14")[];
+  issues: ("K01" | "K05" | "K07" | "K14")[];
   ledger_complete: boolean;
 };
 export type Feed<T> = { data: T | null; fault: string; refresh: () => void };

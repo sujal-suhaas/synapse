@@ -2190,11 +2190,12 @@
               "enum": [
                 "K01",
                 "K05",
+                "K07",
                 "K14"
               ],
               "type": "string"
             },
-            "maxItems": 3,
+            "maxItems": 4,
             "title": "Issues",
             "type": "array"
           },
