@@ -2,6 +2,8 @@
 
 Open the [local command center](command-center.md) and choose **Interaction → Simulation**. The two courses are original. The lab runs locally and needs no game, recording, network service, tensor runtime or trained policy.
 
+Use **Relay playback** for scripted episodes. **Policy study** opens [separate CPU training results](../experiments/relay-policy.md) for the shorter approach drill.
+
 ## First run
 
 1. Start with **Switchyard**, **Reactive escort**, seed 17 and a 288-step limit. The console prepares this example on entry. Press **Play**. The cyan runner must stay on the green relay for twelve decisions, or 0.75 seconds. The orange sentry can interrupt the attempt. Solid hatched blocks are cover.

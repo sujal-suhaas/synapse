@@ -8,6 +8,7 @@ from fastapi import APIRouter
 from pydantic import Field
 
 from synapse.api.models import Strict
+from synapse.api.policy import Study, study
 from synapse.core.jobs.domain import Fault, Object
 from synapse.simulation.trace import Mismatch, episode
 from synapse.simulation.world.geometry import Box, Point
@@ -95,6 +96,10 @@ class ReplayMismatch(Strict):
 def router(root: Path) -> APIRouter:
     api = APIRouter()
     slot = BoundedSemaphore(1)
+
+    @api.get("/simulation/study")
+    def policy_study() -> Study | None:
+        return study(root)
 
     @api.post("/simulation/episodes", response_model=RelayEpisode | ReplayMismatch)
     def preview(body: Request) -> Object:

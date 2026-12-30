@@ -2,6 +2,10 @@
 
 [Index](README.md) · P2 onward · product contract · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Policy review
+
+Use **Simulation → Policy study** for the [latest local experiment](../docs/experiments/relay-policy.md). The page separates training rewards and update diagnostics from held-out captures and paired curriculum trials. It has no promotion or training controls.
+
 ## Implemented simulation lab
 
 [Simulation](../docs/tutorials/simulation.md) supports course and seed selection, a cap, four controller presets, mirrored trials, local trace files and replay verification. The operator can inspect an observation overlay, a distinct spectator view, the event clock and terminal reward. A headless result offers reconstruction from its recorded actions.

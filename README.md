@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 10 · [CPU policy study](docs/experiments/relay-policy.md).** Open **Interaction → Simulation → Policy study**. Cloning and warm starts each captured 20 of 32 goals per seed. Short PPO from scratch captured none. No curriculum level passed.
+
 > **Phase 9 · [Original simulation](docs/tutorials/simulation.md).** Open **Interaction → Simulation** to follow a runner through Switchyard or Foundry. Compare a reactive controller with a courier, inspect limited sight, and save and verify a recording. No demo, game installation or trained model is needed.
 
 > **Phase 8 · [Speed and movement](docs/experiments/behavior.md).** Compare independent and shared prediction heads with a speed specialist. Open **Experiments → Speed study** in a paired local console to inspect the private validation results. The [generated tests](tests/ml/verify_behavior.py) require no recordings.

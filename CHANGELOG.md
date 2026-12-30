@@ -4,6 +4,11 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Reinforcement learning
+
+- Added event-level reward accounting, CPU PPO with update-boundary restore, simulator cloning and a [paired comparison](docs/experiments/relay-policy.md).
+- Added eight curriculum gates, retention checks and local **Simulation → Policy study** review. The evaluated candidate remains below level 1.
+
 ### Original simulation
 
 - Added two original relay courses, swept movement, partial observations, timed capture, a scripted sentry and four runner controllers.

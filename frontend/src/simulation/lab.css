@@ -253,3 +253,115 @@
     display: block;
   }
 }
+
+.study-tabs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.relay .study-tabs button[aria-pressed="true"],
+.relay .policy-arm[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.policy-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.policy-grid > * {
+  min-width: 0;
+}
+.policy-grid p,
+.policy-gates p,
+.policy-grid dt {
+  color: var(--sub);
+  font-size: 14px;
+}
+.policy-grid p,
+.policy-gates p {
+  margin: 8px 0 16px;
+}
+.policy-grid .policy-arm {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(125px, 1.5fr) minmax(12px, 1fr) 47px;
+  gap: 8px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: var(--rule);
+  padding: 8px;
+  font-size: 14px;
+  white-space: normal;
+}
+.policy-arm strong {
+  text-align: right;
+}
+.policy-bar {
+  display: block;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 6px;
+}
+.policy-bar span {
+  display: block;
+  background: var(--accent);
+  height: 100%;
+}
+.policy-grid dl > div,
+.policy-gates summary {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  border-top: var(--rule);
+  padding: 9px 0;
+  flex-wrap: wrap;
+}
+.policy-grid dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.policy-gates summary {
+  width: 100%;
+  cursor: pointer;
+  padding: 14px 0;
+}
+.policy-gates summary strong {
+  flex: 1 1 180px;
+}
+.policy-gates summary span:last-child {
+  min-width: 70px;
+  text-align: right;
+  color: var(--sub);
+}
+.policy-gates summary::before {
+  content: "+";
+  color: var(--accent);
+}
+.policy-gates details[open] summary::before {
+  transform: none;
+  content: "−";
+}
+@media (max-width: 950px) {
+  .policy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .policy-gates summary {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+  }
+  .policy-gates summary span:first-of-type {
+    grid-column: 2;
+  }
+  .policy-gates summary strong {
+    grid-column: 2 / 4;
+  }
+}

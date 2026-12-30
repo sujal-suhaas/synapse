@@ -22,6 +22,73 @@
         "title": "Accepted",
         "type": "object"
       },
+      "Arm": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "deaths": {
+            "title": "Deaths",
+            "type": "integer"
+          },
+          "examples": {
+            "title": "Examples",
+            "type": "integer"
+          },
+          "profile": {
+            "enum": [
+              "full",
+              "outcome",
+              "no_damage"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "seed": {
+            "enum": [
+              17,
+              29,
+              43
+            ],
+            "title": "Seed",
+            "type": "integer"
+          },
+          "steps": {
+            "title": "Steps",
+            "type": "integer"
+          },
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/Update"
+            },
+            "title": "Updates",
+            "type": "array"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "arm",
+          "profile",
+          "seed",
+          "examples",
+          "steps",
+          "wins",
+          "deaths",
+          "updates"
+        ],
+        "title": "Arm",
+        "type": "object"
+      },
       "Artifact": {
         "additionalProperties": false,
         "properties": {
@@ -1464,6 +1531,76 @@
           "missing"
         ],
         "title": "Frame",
+        "type": "object"
+      },
+      "Gate": {
+        "additionalProperties": false,
+        "properties": {
+          "bounds": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Bounds",
+            "type": "array"
+          },
+          "ratios": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Ratios",
+            "type": "array"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "title": "Reasons",
+            "type": "array"
+          },
+          "sides": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "title": "Sides",
+            "type": "array"
+          },
+          "wins": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Wins",
+            "type": "array"
+          }
+        },
+        "required": [
+          "wins",
+          "reasons",
+          "sides",
+          "bounds",
+          "ratios"
+        ],
+        "title": "Gate",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -3510,6 +3647,36 @@
         "title": "Strict",
         "type": "object"
       },
+      "Study": {
+        "additionalProperties": false,
+        "properties": {
+          "arms": {
+            "items": {
+              "$ref": "#/components/schemas/Arm"
+            },
+            "title": "Arms",
+            "type": "array"
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/Gate"
+            },
+            "title": "Gates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "complete",
+          "arms",
+          "gates"
+        ],
+        "title": "Study",
+        "type": "object"
+      },
       "Summary": {
         "properties": {
           "anchors": {
@@ -3791,6 +3958,77 @@
           "parameters"
         ],
         "title": "Trial",
+        "type": "object"
+      },
+      "Update": {
+        "additionalProperties": false,
+        "properties": {
+          "captures": {
+            "title": "Captures",
+            "type": "integer"
+          },
+          "duration": {
+            "title": "Duration",
+            "type": "number"
+          },
+          "entropy": {
+            "title": "Entropy",
+            "type": "number"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "grad": {
+            "title": "Grad",
+            "type": "number"
+          },
+          "kl": {
+            "title": "Kl",
+            "type": "number"
+          },
+          "policy_loss": {
+            "title": "Policy Loss",
+            "type": "number"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "reward": {
+            "title": "Reward",
+            "type": "number"
+          },
+          "value_loss": {
+            "title": "Value Loss",
+            "type": "number"
+          },
+          "variance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variance"
+          }
+        },
+        "required": [
+          "episodes",
+          "captures",
+          "reward",
+          "duration",
+          "rate",
+          "policy_loss",
+          "value_loss",
+          "entropy",
+          "kl",
+          "grad",
+          "variance"
+        ],
+        "title": "Update",
         "type": "object"
       },
       "ValidationError": {
@@ -5855,6 +6093,32 @@
           }
         },
         "summary": "Preview"
+      }
+    },
+    "/api/v1/simulation/study": {
+      "get": {
+        "operationId": "policy_study_api_v1_simulation_study_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Study"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Policy Study Api V1 Simulation Study Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Policy Study"
       }
     },
     "/api/v1/snapshot": {

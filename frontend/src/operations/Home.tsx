@@ -59,8 +59,10 @@ const issues = {
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";
-const branch = `${repo}/blob/feat/phase-9/`;
+const branch = `${repo}/blob/feat/phase-10/`;
 const evidence = [
+  ["P10-M02-T001", "CPU policy comparison", "docs/experiments/relay-policy.md"],
+  ["P10-M02-T002", "Advancement gates", "specs/13-curriculum-learning.md"],
   ["P9-M01-T001", "Relay world", "specs/17-simulation-engine.md"],
   ["P9-M02-T001", "Playback and measurements", "docs/tutorials/simulation.md"],
   ["P8-M01-T001", "Speed label checks", "docs/research/speed-labels.md"],
@@ -111,14 +113,14 @@ function Tasks({ items }: { items: Task[] }) {
 }
 
 function Milestones({ data }: { data: Tracker }) {
-  const current = data.tasks.filter((task) => task.id.startsWith("P9-"));
+  const current = data.tasks.filter((task) => task.id.startsWith("P10-"));
   const done = current.filter((task) => task.status === "COMPLETED").length;
   const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
   const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
   return (
     <section className="panel pad milestones">
       <div className="between">
-        <h2>Phase 9 · Original simulation</h2>
+        <h2>Phase 10 · Reinforcement learning</h2>
         {current.length > 0 && (
           <small>
             {done} complete · {current.filter((task) => task.status === "DEFERRED").length}{" "}

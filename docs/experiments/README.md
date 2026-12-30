@@ -1,5 +1,7 @@
 # Experiment index
 
+[Original relay comparison](relay-policy.md) · CPU PPO, cloning, warm starts and evidence for eight curriculum gates.
+
 The [private Mirage pilot](mirage-pilot.md) passed dataset verification. See the [dated comparison protocol](phase-6.md) and [operator guide](../tutorials/forecasting.md).
 
 | Protocol | Question | Status | Result |

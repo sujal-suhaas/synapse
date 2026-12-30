@@ -1036,13 +1036,15 @@ Measure interaction speed and make episode mistakes observable.
 
 **Epic** · Separate reward optimization from task improvement.
 
+See the [registered comparison and gate results](docs/experiments/relay-policy.md). Completion records the evaluation. Level 1 remains unpassed.
+
 ### P10-M01 · Reward audit and PPO
 
 #### P10-M01-T001 · Audit a configurable reward engine
 
 Ensure rewards describe the intended task and expose incentives to exploit it.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P9-M01-T002
 - **Specifications** [12](specs/12-reinforcement-learning.md), [13](specs/13-curriculum-learning.md), [17](specs/17-simulation-engine.md)
 - **Deliverables** src/synapse/reinforcement/rewards/, configs/reinforcement/, tests/rewards/
@@ -1056,7 +1058,7 @@ Ensure rewards describe the intended task and expose incentives to exploit it.
 
 Train and recover a small simulated agent with an independent score.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P10-M01-T001, P9-M02-T001, P6-M02-T001
 - **Specifications** [12](specs/12-reinforcement-learning.md), [17](specs/17-simulation-engine.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md), [26](specs/26-hardware-optimization.md)
 - **Deliverables** src/synapse/reinforcement/ppo/, frontend/src/simulation/, tests/rl/
@@ -1072,7 +1074,7 @@ Train and recover a small simulated agent with an independent score.
 
 Test whether demonstrations improve interaction efficiency.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P10-M01-T002, P6-M02-T002
 - **Specifications** [11](specs/11-imitation-learning.md), [12](specs/12-reinforcement-learning.md), [18](specs/18-agent-intelligence.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/reinforcement/transfer/, docs/experiments/, tests/rl/
@@ -1086,7 +1088,7 @@ Test whether demonstrations improve interaction efficiency.
 
 Make progression measurable and preserve earlier skills.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P10-M01-T002
 - **Specifications** [12](specs/12-reinforcement-learning.md), [13](specs/13-curriculum-learning.md), [20](specs/20-command-center.md)
 - **Deliverables** src/synapse/reinforcement/curriculum/, frontend/src/simulation/, tests/rl/

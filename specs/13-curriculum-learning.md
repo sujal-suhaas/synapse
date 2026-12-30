@@ -23,6 +23,12 @@ These are initial advancement rules for the original simulator. Freeze scenario 
 
 For level 6 require a nonzero comparator. Define avoidable exhaustion by a scripted resource audit. Define participation using scenario-assigned objective zones and time windows. A missing denominator marks a gate unevaluable. No collision, hidden-state or event-integrity failures are acceptable at any level.
 
+## Phase 10 implementation
+
+The [approach panels](../docs/experiments/relay-policy.md#curriculum-evidence) use a fixed C17 candidate and 64 decisions at 16 Hz. Levels 1 and 2 disable sentry interaction and require first entry. Level 2 uses the tangent segments and corner arcs around a single symmetric rectangular wall, including runner radius and ending at the goal boundary. Levels 3 and 4 use a passive marker, stationary then sinusoidal, with 16 consecutive aligned steps or at least 32 visible opportunities and 70% alignment. Require 35 qualifying trials per moving panel. Level 5 requires eliminating the opponent while alive. Level 6 pairs sentry-visible steps with a straight-line script. Level 7 presents two sentries in sequence with a shared ammunition budget. Its scripted audit flags empty ammunition on a failed trial when the initial stock covers both health pools. This is a capacity proxy and cannot prove a counterfactual win. Level 8 requires a timed capture on both orientations in aggregate.
+
+The [progression evaluator](../scripts/bench/progression.py) saves ordered panels and checks exact replay on restart. Earlier panels must still pass when rechecked and cannot regress by more than ten wins per hundred. Manual override and reset are local library operations with actor and reason recorded in session history. They cannot produce a passing receipt. The console is read-only.
+
 ## Operation and retention
 
 Save candidate, panel manifest, pass reasons and level before advancing. Automatic mode stops at unmet prerequisites. Manual mode records actor, reason and override without fabricating a pass. Re-evaluate earlier scenarios on retained controls. A success-rate drop above 10 percentage points from the previous promoted reference pauses advancement for rehearsal or rollback. Preserve previous levels for inspection.

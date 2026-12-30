@@ -2,6 +2,8 @@
 
 [Index](README.md) · P10 · original simulator only · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+The [Phase 10 comparison](../docs/experiments/relay-policy.md) uses a shared 30-feature observation and a new stateless policy on generated approaches. [ADR-018](../docs/decisions/ADR-018-approach.md) covers compatibility, recovery and exclusions. Use the four-update trial for feasibility only.
+
 ## Preconditions and arms
 
 Require seeded replay parity, a tested environment contract, separate training and evaluation scenarios and an audited reward trace. Begin with a small feedforward PPO policy. Compare A, PPO from scratch, B, behavioural cloning alone, and C, cloning followed by PPO. Use common environment versions, held-out episode seeds, opponent strata, observation transforms and evaluation intervals. Match interaction budgets for A and C and disclose C's demonstration and pretraining cost. Report B's distinct data budget.

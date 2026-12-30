@@ -11,6 +11,7 @@ from playwright.sync_api import expect
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--study", action="store_true")
     args = parser.parse_args()
     with server() as local, browser_session(local) as ctx:
         page = ctx.new_page()
@@ -26,6 +27,26 @@ def main():
         assert all(f["sentry"] is None for f in limited["frames"])
         slider = page.get_by_role("slider", name="Frame")
         expect(slider).to_have_value("0")
+        click("Policy study")
+        if args.study:
+            click("Refresh")
+            expect(page.locator(".policy-arm")).to_have_count(11)
+            page.locator(".policy-arm").nth(2).click()
+            click("1")
+            if args.preview:
+                page.evaluate("window.scrollTo(0,0)")
+                screenshot(page, "policy-overview")
+            expect(page.get_by_text("Mean reward")).to_be_visible()
+            page.locator(".policy-gates summary").nth(5).click()
+            expect(page.get_by_text("Exposure", exact=False).last).to_be_visible()
+            for width in (1366, 1024, 768, 390, 320):
+                page.set_viewport_size({"width": width, "height": 860})
+                assert_width(page)
+                if args.preview and width in (1366, 390):
+                    screenshot(page, f"policy-{width}")
+            page.set_viewport_size({"width": 1366, "height": 860})
+            print("Checked all policy arms, training updates and curriculum at five widths")
+        click("Relay playback")
         click("Next step")
         expect(slider).to_have_value("1")
         click("Previous step")

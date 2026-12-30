@@ -4,7 +4,7 @@ The console runs a CPU motion check on generated paths and [imports approved loc
 
 ## Build on Windows
 
-Use a trusted checkout of [feat/phase-9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
+Use a trusted checkout of [feat/phase-10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
 
 ```powershell
 python -B -m src.synapse.core.provision dev
@@ -49,7 +49,8 @@ The top bar counts open diagnostic jobs and active import items. Open **Job moni
 - **Maps** offers [generated playback and occupancy](calibration.md) without an import. Choose **Review training round** for a selected private preview. The [Mirage drawing](forecasting.md#optional-licensed-drawing) is optional. Open **Datasets → Pilot → Review results** for scored examples.
 - **Experiments → Speed study** opens the [private comparison](../experiments/behavior.md#private-review). Verify the view with `python -B tests/ui/verify_behavior.py` using generated evidence.
 - **Simulation** opens the [original relay lab](simulation.md). Choose a course and controller, inspect visibility and verify a saved trace.
-- **Project** displays the three Phase 9 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
+- **Simulation → Policy study** reads the [latest local comparison](../experiments/relay-policy.md) and its progression evidence. Refresh after a run completes.
+- **Project** displays the four Phase 10 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build
 

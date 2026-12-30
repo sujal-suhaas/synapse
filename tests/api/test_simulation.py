@@ -59,3 +59,30 @@ def test_changed_trace_rejected_before_display(browser):
     changed = record["actions"][:]
     changed[1] = [0, 0, 0, 0]
     assert submit(actions=changed)["mismatch"] == 2
+
+
+def test_study_missing(browser):
+    assert browser.call("/simulation/study") is None
+
+
+def test_study_partial_and_corrupt(browser, tmp_path):
+    import json
+
+    folder = tmp_path / "storage" / "simulation" / "policy" / ("1" * 32)
+    folder.mkdir(parents=True)
+    (folder / "manifest.json").write_text(json.dumps(dict(arms=[["B", 17, "full"]])))
+    entry = dict(
+        key="B-17-full",
+        interactions=0,
+        examples=14,
+        updates=[],
+        score=dict(wins=[1] * 32, deaths=0),
+        private="excluded",
+    )
+    file = folder / "result-0.json"
+    file.write_text(json.dumps(entry))
+    result = browser.call("/simulation/study")
+    assert not result["complete"] and result["arms"][0]["wins"] == 32
+    assert "excluded" not in str(result)
+    file.write_text("{}")
+    browser.call("/simulation/study", expected=409)
