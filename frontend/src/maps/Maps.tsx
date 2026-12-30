@@ -31,32 +31,72 @@ import {
 import "./maps.css";
 
 export function Maps({ online }: { online: boolean }) {
+  const [training, choose] = useState(false);
+  if (!online) return <p role="status">Waiting for a current connection.</p>;
+  return (
+    <>
+      <PageTitle
+        title="Maps"
+        description={
+          training
+            ? "Mirage · Training match · First live round"
+            : "Coordinate calibration · Generated tracks only"
+        }
+      >
+        <button type="button" className="light" onClick={() => choose(!training)}>
+          {training ? "Show calibration" : "Review training round"}
+        </button>
+      </PageTitle>
+      <MapSource key={String(training)} training={training} />
+    </>
+  );
+}
+
+function MapSource({ training }: { training: boolean }) {
   const [fixture, set] = useState<Fixture | null>(null);
   const [attempt, retry] = useState(0);
   const [fault, report] = useState("");
   useEffect(() => {
-    if (!online) return;
+    let timer: number | undefined;
     let live = true;
     if (attempt > 0) report("");
-    ask<Fixture>("/maps/calibration")
-      .then((data) => {
-        if (data.kind !== "generated" || data.schema !== 1 || data.tracks.length !== 2)
-          throw Error();
-        if (live) set(data);
+    const load = () =>
+      ask<Fixture | null>(training ? "/pilot/replay" : "/maps/calibration", {
+        signal: AbortSignal.timeout(7000),
       })
-      .catch((error) => {
-        if (live) report(message(error));
-      });
+        .then((data) => {
+          if (!live) return;
+          if (!data) {
+            set(null);
+            report(
+              "No training preview is available. Check the pilot selection and source review.",
+            );
+            return;
+          }
+          if (
+            data.kind !== (training ? "training" : "generated") ||
+            data.schema !== 1 ||
+            data.tracks.length !== 2
+          )
+            throw Error();
+          set(data);
+          if (training) timer = window.setTimeout(load, 12000);
+        })
+        .catch((error) => {
+          if (live) {
+            set(null);
+            report(message(error));
+          }
+        });
+    void load();
     return () => {
+      window.clearTimeout(timer);
       live = false;
     };
-  }, [online, attempt]);
+  }, [training, attempt]);
   return (
     <>
-      <PageTitle title="Maps" description="Coordinate calibration · Generated tracks only" />
-      {!online ? (
-        <p role="status">Waiting for a current connection.</p>
-      ) : fault ? (
+      {fault ? (
         <p role="alert" className="notice">
           {fault}
           <button type="button" onClick={() => retry((n) => n + 1)}>
@@ -75,6 +115,9 @@ const colors = ["#62d8f4", "#f6b873"];
 const rates = [0.25, 0.5, 1, 2];
 function Workbench({ data }: { data: Fixture }) {
   const { profile: g, tracks, step_us: step } = data;
+  const real = data.kind === "training";
+  const display = (us: number) => (real ? `${(us / 1e6).toFixed(4)} s` : seconds(us));
+  const unit = real ? 3 : 1;
   const width = g.xmax - g.xmin,
     height = g.ymax - g.ymin;
   const last = (tracks[0]?.points.length ?? 1) - 1;
@@ -174,9 +217,13 @@ function Workbench({ data }: { data: Fixture }) {
         <div className="atlas-field">
           <svg
             className="world"
-            viewBox={`-90 -62 ${width + 180} ${height + 150}`}
+            viewBox={`${-90 * unit} ${-62 * unit} ${width + 180 * unit} ${height + 150 * unit}`}
             role="img"
-            aria-label="Generated world grid, positive X right and positive Y up"
+            aria-label={
+              real
+                ? "Recorded Mirage world grid, positive X right and positive Y up"
+                : "Generated world grid, positive X right and positive Y up"
+            }
             onPointerDown={(e) => {
               const point = local(e);
               if (!point || e.button !== 0) return;
@@ -273,7 +320,11 @@ function Workbench({ data }: { data: Fixture }) {
                 const q = project(p, g, cam),
                   v = arrow(p.yaw);
                 return (
-                  <g className="track-marker" key={name} transform={`translate(${q.x} ${q.y})`}>
+                  <g
+                    className="track-marker"
+                    key={name}
+                    transform={`translate(${q.x} ${q.y}) scale(${unit})`}
+                  >
                     <circle r="33" fill={color} opacity=".14" />
                     <path d={`M0 0L${v.x * 47} ${v.y * 47}`} strokeWidth="7" stroke={color} />
                     <circle r="21" fill={color} stroke="#101417" strokeWidth="4" />
@@ -291,21 +342,21 @@ function Workbench({ data }: { data: Fixture }) {
               })}
             </g>
             <rect width={width} height={height} fill="none" stroke="#52656e" strokeWidth="2" />
-            <g fill="#b3c6cf" fontSize="26" fontFamily="monospace">
+            <g fill="#b3c6cf" fontSize={26 * unit} fontFamily="monospace">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <text key={i} x={(i * width) / 8} y={height + 42} textAnchor="middle">
+                <text key={i} x={(i * width) / 8} y={height + 42 * unit} textAnchor="middle">
                   {Math.round(invert({ x: (i * width) / 8, y: 0 }, g, cam).x)}
                 </text>
               ))}
               {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                <text key={i} x="-14" y={(i * height) / 6 + 8} textAnchor="end">
+                <text key={i} x={-14 * unit} y={(i * height) / 6 + 8 * unit} textAnchor="end">
                   {Math.round(invert({ x: 0, y: (i * height) / 6 }, g, cam).y)}
                 </text>
               ))}
-              <text x="0" y="-20">
+              <text x="0" y={-20 * unit}>
                 +Y ↑
               </text>
-              <text x={width} y="-20" textAnchor="end">
+              <text x={width} y={-20 * unit} textAnchor="end">
                 +X →
               </text>
             </g>
@@ -368,11 +419,11 @@ function Workbench({ data }: { data: Fixture }) {
         <div className="transport">
           <input
             type="range"
-            aria-label="Calibration timeline"
+            aria-label={real ? "Replay timeline" : "Calibration timeline"}
             min={0}
             max={last}
             value={frame}
-            aria-valuetext={seconds(frame * step)}
+            aria-valuetext={display(frame * step)}
             onChange={(e) => seek(e.target.valueAsNumber)}
           />
           <div className="between">
@@ -422,7 +473,7 @@ function Workbench({ data }: { data: Fixture }) {
               </button>
             </div>
             <code>
-              {seconds(frame * step)} / {seconds(last * step)}
+              {display(frame * step)} / {display(last * step)}
             </code>
             <select
               aria-label="Playback speed"
@@ -447,7 +498,7 @@ function Workbench({ data }: { data: Fixture }) {
           Sample {frame + 1} of {last + 1}
         </h2>
         <p>
-          Generated · {1e6 / step} Hz · Grid v{g.version}
+          {real ? "Recorded" : "Generated"} · {1e6 / step} Hz · Grid v{g.version}
         </p>
         {rows.map(
           ({ name, p, color, stats }) =>
@@ -484,6 +535,27 @@ function Workbench({ data }: { data: Fixture }) {
               </section>
             ),
         )}
+        {real && data.deaths_us && (
+          <section>
+            <h3>
+              Round deaths · {data.deaths_us.filter((t) => t <= frame * step).length} of{" "}
+              {data.deaths_us.length}
+            </h3>
+            <div className="actions" style={{ flexWrap: "wrap", gap: "6px" }}>
+              {data.deaths_us.map((t, i) => (
+                <button
+                  key={`${t}-${data.deaths_us?.slice(0, i).filter((x) => x === t).length}`}
+                  type="button"
+                  aria-label={`Death ${i + 1} at ${display(t)}`}
+                  onClick={() => seek(Math.min(last, Math.ceil(t / step)))}
+                >
+                  {display(t)}
+                </button>
+              ))}
+            </div>
+            <p>All players. Jump to the first displayed sample at or after a death.</p>
+          </section>
+        )}
         <section className="dwell-summary">
           <h3>Occupancy</h3>
           <p>
@@ -509,12 +581,17 @@ function Workbench({ data }: { data: Fixture }) {
           <summary>How to read the grid</summary>
           <p>
             Each valid interval adds time to its starting cell up to the cursor. Both tracks share
-            the same time and height filters. Unknown height has its own band. Track B changes
-            life at 8.7 s. Paths break there.
+            the same time and height filters. Unknown height has its own band.{" "}
+            {real
+              ? "A and B are two players with uninterrupted histories through this round. This selection favors survivors. Height bands use a numeric threshold. Actual floor boundaries are unknown."
+              : "Track B changes life at 8.7 s. Paths break there."}
           </p>
           <p>
             Drag a zoomed grid or focus Pan and use the arrow keys. Select Pan to center. The
-            timeline steps by {step / 1000} ms. No recording or map image is loaded.
+            timeline steps by {step / 1000} ms.{" "}
+            {real
+              ? "Positions and yaw are recorded. Dwell is derived. No radar artwork or visibility model is used."
+              : "No recording or map image is loaded."}
           </p>
         </details>
       </aside>

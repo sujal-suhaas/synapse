@@ -1,6 +1,6 @@
 # Phase 4 reader audit
 
-**2026-12-30 · P4-M01-T001 · TESTING** · Production reader undecided. No recording was opened for this trial. The [grid](../tutorials/calibration.md) has its own generated positions.
+**2026-12-30 · P4-M01-T001 · Initial generated trial** · No recording was opened for this trial. The subsequent [private comparison](../experiments/mirage-pilot.md) supports [ADR-013](../decisions/ADR-013-private-pilot.md).
 
 ## Reproduce on Windows x64
 

@@ -20,6 +20,7 @@ from synapse.core.cli import distribution
 from synapse.core.jobs.domain import Fault, Object, stamp
 from synapse.core.jobs.supervisor import Supervisor
 from synapse.core.resources import Refused
+from synapse.datasets.review import Replay, Summary, replay, summary
 from synapse.monitoring.live import Stream
 from synapse.monitoring.project import Tracker
 from synapse.monitoring.space import Inventory
@@ -150,6 +151,14 @@ def build(
     @api.get("/maps/calibration")
     def grid() -> Calibration:
         return calibration()
+
+    @api.get("/pilot")
+    def pilot() -> Summary | None:
+        return summary(book)
+
+    @api.get("/pilot/replay")
+    def pilot_replay() -> Replay | None:
+        return replay(book)
 
     @api.get("/project", response_model=views.Project)
     def project() -> Object:

@@ -2,7 +2,7 @@
 
 [Index](README.md) · P4 · spatial audit before features · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
-The [generated calibration](../docs/tutorials/calibration.md) fixes bin edges, time accounting and height conventions. Real profiles remain unverified.
+The [generated calibration](../docs/tutorials/calibration.md) fixes bin edges, time accounting and height conventions. The [training preview](../docs/tutorials/private-pilot.md) uses world coordinates, 100-unit cells and a numeric Z cutoff of −128. It establishes no architectural floor boundaries.
 
 ## World coordinates are authoritative
 

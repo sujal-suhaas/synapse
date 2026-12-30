@@ -6,6 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Private Mirage pilot](docs/tutorials/private-pilot.md) with reader checks, immutable Parquet groups, causal motion windows, separate endpoint labels and permission-aware review in Datasets and Maps.
 - [Offline replay preparation](docs/tutorials/local-replays.md) for local DEM, classic ZIP and a restricted Windows RAR5 profile. Existing copies survive retries.
 
 - Deterministic [match partitions](specs/08-dataset-engineering.md) with holdout retirement and an optional [single-package downloader](docs/tutorials/download-hltv.md). No automatic results collection or archive extraction.

@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 5 · Dataset engineering.** [Match partitions](specs/08-dataset-engineering.md) keep alternate recordings together before windowing. The [optional downloader](docs/tutorials/download-hltv.md) needs a permitted direct package link. [Prepare local DEM, ZIP or RAR5 packages](docs/tutorials/local-replays.md) for the inbox or an existing replay folder. No professional pilot has been frozen. [Generated Maps](docs/tutorials/calibration.md) and [local intake](docs/tutorials/demo-intake.md) remain available.
+> **Phase 5 · Dataset engineering.** The [private Mirage pilot](docs/experiments/mirage-pilot.md) passed repeat builds and leakage checks. [Review the split and a training round locally](docs/tutorials/private-pilot.md). The public code includes [generated Maps](docs/tutorials/calibration.md), [local intake](docs/tutorials/demo-intake.md) and [replay preparation](docs/tutorials/local-replays.md). No recordings, dataset or trained model are included.
 
 ## Why start with movement?
 
@@ -104,7 +104,7 @@ Over [ten minutes](docs/benchmarks/phase-1.md#ten-minutes-at-batch-32), the GPU 
 
 ## Preparing data and running training
 
-The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. The current catalog contains no verified professional cohort.
+The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. The private pilot has separate permission for dataset preparation.
 
 Intake verifies file integrity and a limited header. The next milestone requires separate permission to compare two parsers on the same recording and audit one round. Only after checking fields and clocks can the project build the grouped pilot, freeze normalization on training rows, fit controls and compare networks. See the [acquisition rules](specs/06-data-acquisition.md), [training design](specs/10-neural-network-architecture.md) and [experiment index](docs/experiments/README.md).
 
@@ -112,7 +112,7 @@ Intake verifies file integrity and a limited header. The next milestone requires
 
 The Windows 11 target has a Ryzen 5 7235HS, an RTX 3050 Laptop GPU with 6 GiB VRAM and 24 GiB RAM. The [first snapshot](docs/benchmarks/host-inventory.md) found 356.7 GB free on the project volume. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
 
-The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional diagnostic profiles. Polars and Parquet are planned for data work. The optional demoparser2 and Awpy probes run offline after setup. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
+The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional diagnostic profiles. The pilot uses Polars and Parquet. The optional demoparser2 and Awpy probes run offline after setup. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
 
 ## Development path
 

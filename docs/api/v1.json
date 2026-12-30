@@ -2232,6 +2232,51 @@
         "title": "Register",
         "type": "object"
       },
+      "Replay": {
+        "properties": {
+          "deaths_us": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Deaths Us",
+            "type": "array"
+          },
+          "kind": {
+            "const": "training",
+            "title": "Kind",
+            "type": "string"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "schema": {
+            "const": 1,
+            "title": "Schema",
+            "type": "integer"
+          },
+          "step_us": {
+            "title": "Step Us",
+            "type": "integer"
+          },
+          "tracks": {
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "title": "Tracks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "schema",
+          "kind",
+          "profile",
+          "tracks",
+          "step_us",
+          "deaths_us"
+        ],
+        "title": "Replay",
+        "type": "object"
+      },
       "Retention": {
         "enum": [
           "until_review",
@@ -2658,6 +2703,64 @@
         "additionalProperties": false,
         "properties": {},
         "title": "Strict",
+        "type": "object"
+      },
+      "Summary": {
+        "properties": {
+          "anchors": {
+            "title": "Anchors",
+            "type": "integer"
+          },
+          "excluded_intervals": {
+            "title": "Excluded Intervals",
+            "type": "integer"
+          },
+          "labels": {
+            "title": "Labels",
+            "type": "integer"
+          },
+          "observations": {
+            "title": "Observations",
+            "type": "integer"
+          },
+          "rounds": {
+            "title": "Rounds",
+            "type": "integer"
+          },
+          "segments": {
+            "title": "Segments",
+            "type": "integer"
+          },
+          "test": {
+            "title": "Test",
+            "type": "integer"
+          },
+          "train": {
+            "title": "Train",
+            "type": "integer"
+          },
+          "validation": {
+            "title": "Validation",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "train",
+          "validation",
+          "test",
+          "observations",
+          "anchors",
+          "labels",
+          "excluded_intervals",
+          "segments",
+          "rounds"
+        ],
+        "title": "Summary",
         "type": "object"
       },
       "System": {
@@ -3907,6 +4010,58 @@
         },
         "security": [],
         "summary": "Pair"
+      }
+    },
+    "/api/v1/pilot": {
+      "get": {
+        "operationId": "pilot_api_v1_pilot_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Summary"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Pilot Api V1 Pilot Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Pilot"
+      }
+    },
+    "/api/v1/pilot/replay": {
+      "get": {
+        "operationId": "pilot_replay_api_v1_pilot_replay_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Replay"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Pilot Replay Api V1 Pilot Replay Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Pilot Replay"
       }
     },
     "/api/v1/project": {

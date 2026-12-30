@@ -1,0 +1,97 @@
+.pilot .between {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pilot .panel {
+  min-width: 0;
+}
+.pilot code,
+.pilot strong,
+.pilot dd {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.pilot code,
+.pilot dt {
+  color: var(--sub);
+  font-size: 13px;
+}
+.pilot-split,
+.pilot-counts,
+.pilot-split > div > div {
+  display: flex;
+  gap: 8px;
+}
+.pilot-split {
+  margin: 26px 0 14px;
+  font-size: 13px;
+}
+.pilot-split > div {
+  min-width: 72px;
+  color: var(--accent);
+}
+.pilot-split > div:nth-child(2) {
+  color: #9db9ff;
+}
+.pilot-split > div:last-child {
+  color: #ebbd74;
+}
+.pilot-split strong,
+.pilot-counts strong,
+.pilot dd {
+  display: block;
+  font-size: clamp(18px, 1.5vw, 24px);
+  margin: 6px 0 12px;
+}
+.pilot-split i {
+  background: currentColor;
+  height: 10px;
+  border-radius: 2px;
+  flex: 1;
+}
+.pilot-counts {
+  margin: 22px 0;
+  padding: 18px 0 6px;
+  border-block: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.pilot-counts > div {
+  flex: 1 1 140px;
+}
+.pilot-bar {
+  height: 10px;
+  border-radius: 3px;
+  background: #ebbd74;
+  overflow: hidden;
+  margin: 20px 0 10px;
+}
+.pilot-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.pilot dl {
+  border-block: 1px solid var(--line);
+  padding: 18px 0 6px;
+  margin: 20px 0;
+}
+.pilot p {
+  line-height: 1.6;
+}
+@media (max-width: 850px) {
+  .intake-bar > small {
+    display: none;
+  }
+  .intake-bar nav {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .intake-bar nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pilot-counts > div {
+    flex-basis: 105px;
+  }
+}

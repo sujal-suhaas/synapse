@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Database, Files, FileSearch, ListChecks, Plus, RefreshCw, X } from "lucide-react";
+import { Database, Files, FileSearch, ListChecks, Plus, RefreshCw, Split, X } from "lucide-react";
+import { Pilot } from "./Pilot";
 import { PageTitle } from "../components";
 import { ask } from "../connection";
 import { when } from "../model";
@@ -17,7 +18,9 @@ type Result = { data: Preview; revision: number; expires: number };
 export function Datasets(workspace: Workspace) {
   const { service, info } = workspace;
   const { rows, now, updated, stale, fault, refresh, hasMore, loadMore } = useLibrary(workspace);
-  const [section, go] = useState<Section>(info.active_imports ? "Intake queue" : "Sources");
+  const [section, go] = useState<Section | "Pilot">(
+    info.active_imports ? "Intake queue" : "Sources",
+  );
   const [mode, show] = useState<"choose" | "review" | null>(null);
   const [selected, select] = useState<string | null>(null);
   const [active, focusBatch] = useState<string | null>(null);
@@ -35,7 +38,7 @@ export function Datasets(workspace: Workspace) {
       selected &&
       !rows.sources.some((s) => s.id === selected)) ||
       (section === "Registry" && demo && !rows.demos.some((d) => d.id === demo)));
-  const navigate = (tab: Section) => {
+  const navigate = (tab: Section | "Pilot") => {
     go(tab);
     show("review");
     setPreview(null);
@@ -114,7 +117,7 @@ export function Datasets(workspace: Workspace) {
           <RefreshCw />
           Refresh
         </button>
-        {!(section === "Sources" && choosing) && (
+        {section !== "Pilot" && !(section === "Sources" && choosing) && (
           <button className="primary" type="button" onClick={openPicker} disabled={busy}>
             <Plus />
             Add source
@@ -141,10 +144,19 @@ export function Datasets(workspace: Workspace) {
               )}
             </button>
           ))}
+          <button
+            type="button"
+            aria-pressed={section === "Pilot"}
+            onClick={() => navigate("Pilot")}
+            disabled={!!pending}
+          >
+            <Split aria-hidden />
+            Pilot
+          </button>
         </nav>
         {updated > 0 && !stale && <small>Checked {when(new Date(updated).toISOString())}</small>}
       </div>
-      {Object.values(hasMore).some(Boolean) && rows && (
+      {section !== "Pilot" && Object.values(hasMore).some(Boolean) && rows && (
         <div className="notice">
           Showing a limited history. Load more to search older records.
           <button type="button" onClick={loadMore}>
@@ -191,6 +203,8 @@ export function Datasets(workspace: Workspace) {
             Show available records
           </button>
         </p>
+      ) : section === "Pilot" ? (
+        <Pilot refreshed={updated} stale={stale || service.state !== "connected"} />
       ) : section === "Sources" ? (
         preview ? (
           source && allowed(source, now) && source.revision === preview.revision ? (

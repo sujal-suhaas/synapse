@@ -31,7 +31,8 @@ export type Span = {
 export type Track = { name: string; points: Point[]; spans: Span[] };
 export type Fixture = {
   schema: 1;
-  kind: "generated";
+  kind: "generated" | "training";
+  deaths_us?: number[];
   profile: Profile;
   tracks: Track[];
   step_us: number;

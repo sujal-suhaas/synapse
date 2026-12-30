@@ -1,6 +1,6 @@
 # Operate the local command center
 
-The console runs a CPU motion check on generated paths and [imports approved local demos](demo-intake.md). Both share one worker. A diagnostic needs neither a GPU nor a recording. Gameplay analysis, training and game control are unavailable. Keep the terminal open while using the console.
+The console runs a CPU motion check on generated paths and [imports approved local demos](demo-intake.md). Both share one worker. A diagnostic needs neither a GPU nor a recording. Private pilot review requires a selected dataset. Training and game control are unavailable. Keep the terminal open while using the console.
 
 ## Build on Windows
 
@@ -31,7 +31,7 @@ The shell leaves controls disabled while disconnected. It fetches an authoritati
 
 ## Inspect demo intake
 
-Choose **Datasets**. **Sources** lists registered selections and current permissions. **Intake queue** tracks individual files. **Registry** groups verified copies by content. [Follow the intake walkthrough](demo-intake.md) before registering a file. The console has no built-in downloader.
+Choose **Datasets**. **Sources** lists registered selections and current permissions. **Intake queue** tracks individual files. **Registry** groups verified copies by content. [Follow the intake walkthrough](demo-intake.md) before registering a file. **Pilot** shows the [verified selection](private-pilot.md). The console has no built-in downloader.
 
 The top bar counts open diagnostic jobs and active import items. Open **Job monitor** for a breakdown. The number of registered demos on **Overview** includes restricted entries. It describes neither independent matches nor available training samples.
 
@@ -46,7 +46,7 @@ The top bar counts open diagnostic jobs and active import items. Open **Job moni
 
 - **Storage** shows current free space, outstanding holds and the amount left after protecting 75 GB for recovery. Choose **Exact bytes** for precise counts. At narrow widths, tab to the labelled category table and use the arrow keys to scroll across it. Managed category totals count logical bytes. Other files and applications also use the volume.
 - **Next motion check** estimates the effect of a 2 MiB temporary hold. Wait for the first inventory to finish. A stale scan, inaccessible category or missing reservation count can prevent an estimate. For demo space estimates, open the import preview in **Datasets**. The worker rechecks admission. No automatic cleanup runs.
-- **Maps** offers [generated playback and occupancy](calibration.md) without an import.
+- **Maps** offers [generated playback and occupancy](calibration.md) without an import. Choose **Review training round** for a selected private preview.
 - **Project** displays the four Phase 5 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build
@@ -61,9 +61,10 @@ npm.cmd --prefix frontend --cache .runtime/install/npm run build
 python -B tests/ui/verify_console.py
 python -B tests/ui/verify_intake.py
 python -B tests/ui/verify_maps.py
+python -B tests/ui/verify_pilot.py
 ```
 
-The final three commands use an existing Python Playwright and matching Chromium installation. Each starts a real service on an ephemeral loopback port with a disposable catalog and a private browser context. The [console test](../../tests/ui/verify_console.py) covers navigation, narrow layouts, sensor selection, storage, project status, settings conflicts, reconnection and the diagnostic lifecycle. The [intake test](../../tests/ui/verify_intake.py) covers an empty inbox and generated files, permission review, a lost receipt, queue cancellation and retry, duplicates, stale data and withdrawal from another tab. The [map check](../../tests/ui/verify_maps.py) exercises filters, playback and navigation. None reads your working catalog or inbox. Use `--preview` only for private layout checks in `.runtime/qa`. Keep those files out of reports and Git.
+The final four commands use an existing Python Playwright and matching Chromium installation. Each starts a real service on an ephemeral loopback port with a disposable catalog and a private browser context. The [console test](../../tests/ui/verify_console.py) covers navigation, narrow layouts, sensor selection, storage, project status, settings conflicts, reconnection and the diagnostic lifecycle. The [intake test](../../tests/ui/verify_intake.py) covers an empty inbox and generated files, permission review, a lost receipt, queue cancellation and retry, duplicates, stale data and withdrawal from another tab. The [map check](../../tests/ui/verify_maps.py) exercises filters, playback and navigation. The [pilot check](../../tests/ui/verify_pilot.py) covers selection and replay using generated responses. None reads your working catalog or inbox. Use `--preview` only for private layout checks in `.runtime/qa`. Keep those files out of reports and Git.
 
 Use the separate [responsiveness protocol](../benchmarks/console-protocol.md) for a dense timeline and a full 50-job window. It requires stable external power, cooling and available memory. An ordinary browser check produces no benchmark result.
 

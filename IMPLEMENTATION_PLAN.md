@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner approved [Phase 5](#p5--dataset-engineering), private acquisition of real demos within provider permissions and publication on `feat/phase-5` only. Preserve `main` and earlier branches. No training, game interaction, redistribution or release is authorized.
+**Current scope** · The [Phase 5](#p5--dataset-engineering) private pilot passed verification. Publish only code and documentation on `feat/phase-5`. Preserve `main` and earlier branches. Phase 6, training, game interaction, disclosure of private data and release require separate approval.
 
 ## Find a phase
 
@@ -622,9 +622,9 @@ Build resumable, bounded ingestion for single, batch, folder and ZIP sources.
 
 #### P3-M01-T003 · Assess optional source adapters
 
-Add RAR or a permitted direct link only when justified independently.
+The [local RAR5 profile](docs/tutorials/local-replays.md) passed private intake. [Direct transfer](docs/tutorials/download-hltv.md) has offline tests only. Live provider delivery remains unverified and outside this pilot.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P3-M01-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [30](specs/30-security-and-privacy.md), [33](specs/33-risk-assessment.md)
 - **Deliverables** src/synapse/acquisition/adapters/, tests/acquisition/, docs/research/
@@ -654,7 +654,7 @@ Make ingestion evidence visible and review one eligible file.
 
 **Epic** · Inspect a trusted trajectory before treating it as evidence.
 
-The [generated grid](docs/tutorials/calibration.md) passed calibration. The [reader trial](docs/research/parser-audit.md) covers envelope fields and negative tests. Real selection, publishing and replay review await a separately cleared recording.
+The [generated grid](docs/tutorials/calibration.md) passed calibration. A [private comparison](docs/experiments/mirage-pilot.md) verified two builds and one training preview within [ADR-013](docs/decisions/ADR-013-private-pilot.md).
 
 ### P4-M01 · Field reliability
 
@@ -662,7 +662,7 @@ The [generated grid](docs/tutorials/calibration.md) passed calibration. The [rea
 
 Find which recorded fields and timing survive a real build.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P3-M02-T001
 - **Specifications** [07](specs/07-demo-parsing.md), [09](specs/09-feature-engineering.md), [26](specs/26-hardware-optimization.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/parsing/adapters/, tests/parsing/, docs/research/
@@ -676,7 +676,7 @@ Find which recorded fields and timing survive a real build.
 
 Turn trusted parser output into stable, reviewable segments.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P4-M01-T001
 - **Specifications** [07](specs/07-demo-parsing.md), [08](specs/08-dataset-engineering.md), [23](specs/23-database-design.md), [28](specs/28-testing-strategy.md)
 - **Deliverables** src/synapse/parsing/, src/synapse/preprocessing/, tests/parsing/
@@ -706,7 +706,7 @@ Make positions inspectable without licensed imagery.
 
 Connect real trajectories to a scrubber, heatmap and matched player comparison.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P4-M01-T002, P4-M02-T001
 - **Specifications** [07](specs/07-demo-parsing.md), [16](specs/16-map-intelligence.md), [20](specs/20-command-center.md), [21](specs/21-frontend-design.md)
 - **Deliverables** frontend/src/maps/, frontend/src/players/, src/synapse/api/, tests/ui/
@@ -720,7 +720,7 @@ Connect real trajectories to a scrubber, heatmap and matched player comparison.
 
 **Epic** · Turn match histories into bounded, auditable examples.
 
-[Split assignment](specs/08-dataset-engineering.md) passed engineering checks. Actual examples and the pilot need permitted recordings and verified Phase 4 tables. No cohort has been frozen.
+The [private pilot](docs/experiments/mirage-pilot.md) passed the 3/1/1 split, causal window, recovery and repeat-build checks. Follow the [review guide](docs/tutorials/private-pilot.md) on the authorized host.
 
 ### P5-M01 · Grouped causal examples
 
@@ -742,7 +742,7 @@ Prevent alternate recordings and related windows crossing evaluation boundaries.
 
 Create the versioned observation builder and isolated half-second labels.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P5-M01-T001, P4-M01-T002
 - **Specifications** [07](specs/07-demo-parsing.md), [08](specs/08-dataset-engineering.md), [09](specs/09-feature-engineering.md), [10](specs/10-neural-network-architecture.md)
 - **Deliverables** src/synapse/features/, src/synapse/datasets/windows/, tests/features/
@@ -756,7 +756,7 @@ Create the versioned observation builder and isolated half-second labels.
 
 Keep dataset size independent of working memory and preserve anchor identity.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P5-M01-T002
 - **Specifications** [08](specs/08-dataset-engineering.md), [23](specs/23-database-design.md), [26](specs/26-hardware-optimization.md), [27](specs/27-storage-management.md)
 - **Deliverables** src/synapse/datasets/, configs/datasets/, tests/datasets/
@@ -772,7 +772,7 @@ Keep dataset size independent of working memory and preserve anchor identity.
 
 Collect five independent, explicitly cleared professional match groups.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P5-M01-T003, P4-M02-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [08](specs/08-dataset-engineering.md), [09](specs/09-feature-engineering.md), [20](specs/20-command-center.md), [27](specs/27-storage-management.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/datasets/, frontend/src/datasets/, docs/experiments/

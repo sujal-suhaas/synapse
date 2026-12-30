@@ -1,6 +1,6 @@
 # Experiment index
 
-No experiments have run. A protocol is a plan, not a result.
+The [private Mirage pilot](mirage-pilot.md) passed dataset verification. No prediction experiment has run.
 
 | Protocol | Question | Status | Result |
 | --- | --- | --- | --- |

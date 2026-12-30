@@ -13,9 +13,9 @@
 
 Every feature has a versioned definition, input lineage, units, availability timestamp, transform, validity rule and inference equivalent. Include schema tests that fail on unknown columns. Keep IDs, split, outcomes, dropped-window reasons and future-valid flags outside the tensor.
 
-## Proposed self-motion v1
+## Pilot self-motion v1
 
-Use world axes and seconds, with +Z vertical after calibration. Keep raw values for debugging. The candidate 16-channel order below is a hypothesis for structured forecasting. Absolute world pose and velocity are self-state proxies, potentially more precise than human perception. Report this limitation and run a relative-position ablation. No claim of pixel-only observability.
+Use world axes and seconds, with +Z vertical after calibration. Keep raw values for debugging. The [encoder](../src/synapse/features/motion.py) differences adjacent native ticks. Moving means speed above 0.000001 world units/s. Duck amount at least 0.5 means crouched. Grounded inverts the airborne flag. Standardize the first six channels using population statistics over unique training observations and unit scale for constants. Absolute world pose and velocity are self-state proxies, potentially more precise than human perception. Report this limitation and run a relative-position ablation. No claim of pixel-only observability.
 
 | Offset | Value | Rule |
 | --- | --- | --- |
