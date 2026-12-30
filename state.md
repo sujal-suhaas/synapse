@@ -1,6 +1,6 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 9 implements the original simulation lab on feat/phase-9. The Phase 6 test split is spent. Wait for Phase 10 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 9 implements the original simulation lab on feat/phase-9. The Phase 6 test split is spent. Phase 10 authorized on feat/phase-10. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
@@ -32,6 +32,8 @@ Phase 8 used the same Windows CPU, development, browser and locked Parquet reade
 Phase 9 used the Windows development and CPU profiles on external power. Installed Gymnasium 1.4.0, cloudpickle 3.1.2 and Farama Notifications 0.0.4 into a separate ignored checker directory after a 50 MB dependency reservation. The core environment uses only the standard library. No GPU work or new recordings from outside the project.
 
 ## C. Current development status
+
+S021 · 2026-12-31 · Codex, sole owner and integrator of `feat/phase-10` from `df21325`. Clean single worktree, 19 simulator and API prerequisites passed. Owner requested Phase 10 and publication on this branch only. P10-M01-T001 starts with configs, reward ledger and abuse tests. Checkpoint before any policy run. P10-M01-T002 and P10-M02-T001/T002 cover bounded simulator-only CPU experiments, recovery, comparison, curriculum, console, tests and docs. No subagents, private demo reuse, game, merge or release.
 
 S020 · Codex, `feat/phase-9` · All [Phase 9 tasks](IMPLEMENTATION_PLAN.md#p9--original-simulation) implemented. Physics checkpoint `fb13bf9` and console checkpoint `feat: inspect relay episodes and verify saved traces in the console`. Eight headless workers sustained the [measured workload](docs/benchmarks/relay.md). No outstanding hold. The next milestone requires Phase 10 authorization.
 
@@ -357,3 +359,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S020 · P9-M02-T001 · Codex.** `feat: inspect relay episodes and verify saved traces in the console`. Paired endpoint, generated API schema, simulation playback, masked and spectator views, recording import and export, headless summary, project tracker, tests and [journal](docs/devlogs/013-relay.md). Scope limited to the new branch, no subagents. Verified [the lab](docs/tutorials/simulation.md) and command center on the production build. No cross-platform determinism claim.
 
 - **S020 verification.** In the development environment, `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 273 tests and 15 subtests. Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing icon directive and chunk size warnings remain. `python -B tests/ui/verify_simulation.py` and `python -B tests/ui/verify_console.py` passed on Chromium. `python -B -W error tools/check_docs.py` and `python -B -W error -m unittest discover -s tools -p "test_*.py"` passed with 126 documents and 19 tests. Publication is limited to `feat/phase-9`.
+
+- **S021 · 2026-12-31 · Codex · feat/phase-10 · P10-M01-T001/T002 and P10-M02-T001.** `feat: audit relay rewards and freeze the CPU policy comparison`. [Protocol](docs/experiments/relay-policy.md) frozen for CPU-only simulator episodes. `python -B -m pytest -q tests/rewards tests/rl` passed seven cases. `.\.venv-cpu\Scripts\python.exe -I -B tests/rl/verify_ppo.py` verified exact continuation and refused corrupt and incompatible snapshots. The simulator and API prerequisites passed 19 tests. Next run the bounded comparison, then verify progression and console evidence.

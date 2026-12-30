@@ -1,0 +1,4 @@
+{
+  "victory": 10000, "defeat": -10000, "objective": 3000, "elimination": 1000,
+  "assist": 500, "death": -1000, "dealt": 5, "received": -5, "friendly": -20
+}
