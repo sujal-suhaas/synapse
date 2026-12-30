@@ -143,6 +143,14 @@ class Views(Book):
                 j.updated DESC,j.id DESC LIMIT 50"""
             ).fetchall()
             counts = dict(db.execute("SELECT state,count(*) FROM jobs GROUP BY state"))
+            # Older recovery copies predate the intake tables.
+            active_imports = registered_demos = 0
+            if db.execute("PRAGMA user_version").fetchone()[0] >= 3:
+                active_imports, registered_demos = db.execute(
+                    """SELECT (SELECT count(*) FROM import_items
+                              WHERE state IN ('queued','copying','cancelling')),
+                              (SELECT count(*) FROM demos)"""
+                ).fetchone()
             events = db.execute("SELECT * FROM events ORDER BY seq DESC LIMIT 12")
             return {
                 "schema": 1,
@@ -151,6 +159,8 @@ class Views(Book):
                 "counts": counts,
                 "total": sum(counts.values()),
                 "active": sum(n for k, n in counts.items() if k not in TERMINAL),
+                "active_imports": active_imports,
+                "registered_demos": registered_demos,
                 "logs": [entry(r, epoch) for r in events],
                 "settings": self.preferences(db),
             }

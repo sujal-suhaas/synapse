@@ -108,6 +108,11 @@
             "title": "Items",
             "type": "array"
           },
+          "review": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Review",
+            "type": "string"
+          },
           "source": {
             "pattern": "^[0-9a-f]{32}$",
             "title": "Source",
@@ -117,6 +122,7 @@
         "required": [
           "id",
           "source",
+          "review",
           "created",
           "allowed",
           "items"
@@ -2189,6 +2195,10 @@
             "title": "Active",
             "type": "integer"
           },
+          "active_imports": {
+            "title": "Active Imports",
+            "type": "integer"
+          },
           "counts": {
             "additionalProperties": {
               "type": "integer"
@@ -2215,6 +2225,10 @@
             "title": "Logs",
             "type": "array"
           },
+          "registered_demos": {
+            "title": "Registered Demos",
+            "type": "integer"
+          },
           "schema": {
             "const": 1,
             "title": "Schema",
@@ -2236,6 +2250,8 @@
           "jobs",
           "total",
           "active",
+          "active_imports",
+          "registered_demos",
           "counts",
           "settings",
           "event_cursor",

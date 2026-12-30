@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- [Datasets workspace](docs/tutorials/demo-intake.md) for private permission reviews, preview, cancellation, retry and a searchable demo registry. The job monitor counts active imports separately from diagnostics. [One private Mirage fixture](docs/devlogs/005-demo-intake.md) passed repeat import and restart checks.
+
 - [Local demo intake](docs/tutorials/demo-intake.md) for one or more inbox files, folders and bounded ZIP members. The [authenticated endpoints](docs/api/local-v1.md#review-and-import) preview space, persist per-item recovery and retain separate origins for identical bytes.
 
 - [Intake permission reviews](docs/tutorials/source-review.md) with a separate record per origin and purpose, expiry, withdrawal and safe restoration of older catalog backups.
@@ -44,6 +46,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Fixed
 
+- [Restore checks](docs/tutorials/job-recovery.md) migrate a verified legacy copy without creating a redundant nested Windows backup. The live catalog and original backup survive a failed rehearsal.
+
 - The comparison rejects inconsistent completion stages, worker settings, total steps and block order before summarizing private results.
 - The lock regression test now changes a direct dependency so the clean environment and the manifest require different packages.
 - The host report checks 64-bit dedicated memory against vendor readings. The target adapter's legacy counter understated capacity.
@@ -59,5 +63,7 @@ Nothing in this foundation.
 Nothing in this foundation.
 
 ### Known limitations
+
+Demo intake verifies the file envelope and checksum. The developer test input has no grant for analysis, training or disclosure. Optional RAR and direct-link adapters are deferred.
 
 The hardware results cover a synthetic FP32 workload on one laptop. CPU temperature was unavailable. There is no licensed professional cohort, trained model, runtime release or distribution license.

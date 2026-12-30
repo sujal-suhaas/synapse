@@ -38,6 +38,8 @@ Preview reads selected files. Another read verifies the copied object. Restartin
 
 Use separate backups for the private vault and evidence. The service keeps network, RAR and other archive adapters disabled. [Local intake](../tutorials/demo-intake.md) gives the bounds. [Inspection tests](../../tests/acquisition/test_inspection.py), [recovery cases](../../tests/acquisition/test_queue.py) and [loopback tests](../../tests/integration/test_intake.py) cover this decision.
 
+The [browser checks](../../tests/ui/verify_intake.py) exercise a lost acknowledgment, item retry and withdrawal. A batch and each registry origin refer to the exact review used at confirmation. The client hides private fields when pages disagree about a review or a refresh fails. The [private acceptance check](../devlogs/005-demo-intake.md) verified reuse, original preservation and restart on one recording.
+
 ## Reconsideration criteria
 
 Revisit the inbox when an independently scoped native picker can preserve exact identity across restarts. Consider another reader only with reviewed terms, isolation, equivalent resource bounds and a corpus that justifies its maintenance. Require stronger OS confinement before loading untrusted native parser extensions.

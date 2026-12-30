@@ -6,9 +6,11 @@ type Session = { csrf: string; expires_at: string };
 export type LinkState = "checking" | "unpaired" | "connecting" | "connected" | "retrying";
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, detail: string) {
+  code: string;
+  constructor(status: number, detail: string, code = "") {
     super(detail);
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -21,7 +23,11 @@ export async function ask<T>(path: string, options: RequestInit = {}): Promise<T
   });
   if (!response.ok) {
     const data = await response.json().catch(() => null);
-    throw new ApiError(response.status, data?.detail ?? "The local service is unavailable.");
+    throw new ApiError(
+      response.status,
+      data?.detail ?? "The local service is unavailable.",
+      data?.code,
+    );
   }
   return response.json();
 }
@@ -205,12 +211,13 @@ export function useConsole() {
     }
   }
 
-  async function mutate(
+  async function mutate<T = Receipt>(
     path: string,
     body: unknown,
     revision?: number,
     key?: string,
-  ): Promise<Receipt> {
+    timeout = 6500,
+  ): Promise<T> {
     if (!session || state !== "connected" || waiting.current)
       throw new ApiError(409, "Wait for a current snapshot.");
     waiting.current = true;
@@ -222,13 +229,14 @@ export function useConsole() {
     };
     if (revision !== undefined) headers["If-Match"] = `"r${revision}"`;
     const run = () =>
-      ask<Receipt>(path, {
+      ask<T>(path, {
+        signal: AbortSignal.timeout(timeout),
         method: path === "/settings" ? "PATCH" : "POST",
         headers,
         body: JSON.stringify(body),
       });
     try {
-      let receipt: Receipt;
+      let receipt: T;
       try {
         receipt = await run();
       } catch (err) {

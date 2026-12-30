@@ -68,6 +68,24 @@ def main() -> None:
         port = sock.getsockname()[1]
         sessions = Sessions(port)
         book = Catalog(Path(folder), limits)
+        if "--intake" in sys.argv:
+            sys.path.insert(0, str(root))
+            from tests.intake_samples import bundle, demo
+
+            inbox = directory(book.root, "demos", "inbox") / "Session A"
+            inbox.mkdir()
+            (inbox / "match.dem").write_bytes(demo())
+            (inbox / "review.zip").write_bytes(
+                bundle(
+                    {
+                        "same.dem": demo(),
+                        "independent.dem": demo(b"de_anubis"),
+                        "../escape.dem": demo(),
+                        "nested.zip": b"nested",
+                    }
+                )
+            )
+            (inbox.parent / "unsupported.rar").write_bytes(b"unsupported")
         service = server_for(build(book, sessions, workspace=root), port)
         thread = Thread(target=service.run, kwargs={"sockets": [sock]})
         thread.start()

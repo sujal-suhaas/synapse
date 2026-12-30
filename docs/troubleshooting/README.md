@@ -1,6 +1,6 @@
 # Troubleshooting SYNAPSE
 
-The default branch contains the foundation. The [Phase 2 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2) contains the local console. Start with the [Windows walkthrough](../tutorials/command-center.md). No real demo or model is needed.
+The default branch contains the foundation. The [Phase 3 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) contains the local console and demo registry. Start with the [Windows walkthrough](../tutorials/command-center.md). No real demo or model is needed for the checks.
 
 ## A local check stalls
 
@@ -10,6 +10,9 @@ The default branch contains the foundation. The [Phase 2 branch](https://github.
 | Pairing fails | Press Enter at the launcher for a fresh single-use code. Re-pair after a restart or an expired session. Keep the code out of commands, URLs, tickets and screenshots. |
 | Controls are disabled | Wait for a current snapshot. Check the launcher and the last saved block. A lost response can follow a successful write. Verify the latest job before starting another one. |
 | A job is queued or paused | Check **Hardware** and **Storage**. An occupied CPU slot, active reservation or resource hold can defer work. Follow [pressure recovery](../tutorials/job-recovery.md#when-dispatch-is-on-hold). Wait for an explicit clear before resuming. |
+| A file does not appear | Check that the approved copy is under `demos/inbox`, refresh the inbox and review the [supported formats and limits](../tutorials/demo-intake.md#supported-inputs-and-limits). Links and junctions are excluded. |
+| Preview is unavailable | Review the current intake decision and its expiry in **Sources**. Check the shared CPU slot. A changed selection requires a new review. |
+| An import is interrupted, damaged or restricted | Preserve the original and private catalog. Check the specific reason and [recovery procedure](../tutorials/demo-intake.md#interruptions-and-recovery). A duplicate receipt can point to an existing registry entry. |
 | CPU temperature or device counters are absent | Inspect the reason in **Details**. CPU temperature has no verified provider. A CPU-only selection has no GPU readings. If the adapter has changed, repeat [inventory and selection](../tutorials/local-setup.md). |
 | The project list is incomplete | Compare the task headings and status lines with the reviewed plan. The tracker hides unknown fields. Missing Git metadata is distinct from an empty roadmap. |
 | A benchmark is refused | Review [the preconditions](../benchmarks/console-protocol.md#preconditions). Keep prior evidence and verify cooling, power, current memory and free space. A rehearsal or partial trace cannot support a result. |

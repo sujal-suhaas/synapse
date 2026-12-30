@@ -18,7 +18,7 @@ All operations use `/api/v1`. The generated contract is authoritative for fields
 | --- | --- |
 | `POST /pair` | Exchange the trusted launcher's one-time code for a session cookie, CSRF value and expiry. |
 | `GET /session`, `POST /sign-out` | Recover the current CSRF value or revoke the session with an empty JSON object and its CSRF header. |
-| `GET /snapshot`, `GET /system` | Read the latest 50 priority jobs, state totals, settings, recent events and a consistent cursor. System readiness is sampled separately. |
+| `GET /snapshot`, `GET /system` | Read the latest 50 priority diagnostic jobs, totals, settings, recent events and a consistent cursor. The snapshot also counts active import items and unique registered demos. System readiness is sampled separately. |
 | `POST /diagnostics` | Supply one preset, `quick`, `standard` or `extended`. Returns HTTP 202 with a receipt. Only the synthetic CPU diagnostic is available. |
 | `GET /jobs`, `GET /jobs/{id}` | Page through job state, progress, queue position and current controls. A single job includes its control ETag. Filter the list by `state`. |
 | `POST /jobs/{id}/commands` | Accept a single supported `action` from pause, resume, stop and retry. The returned revision acknowledges the request. Wait for confirmation before assuming the transition is finished. |
@@ -42,11 +42,13 @@ Follow the [source checklist](../tutorials/source-review.md) and [local intake g
 | `POST /imports/preview` | Supply the source and its revision. A new preview reads and hashes only that selection. Repeat the key within its lifetime to recover the result. No bytes are staged. |
 | `POST /imports/preview/cancel` | Submit the same source and preview key from that session to request cancellation. No persistent job is created. |
 | `POST /imports` | Confirm a single-use preview with the same source and revision. Optional `ordinals` select one or more valid entries. Omission selects every valid entry. HTTP 202 acknowledges a batch, with individual results available from the batch endpoint. |
-| `GET /imports`, `GET /imports/{id}` | Active batches first, then history. Member state, attempted bytes, generation, latest update, reason and current actions. Use the member revision for commands. |
+| `GET /imports`, `GET /imports/{id}` | Active batches first, then history. Each batch references its exact source and intake review. Member state, attempted bytes, generation, latest update, reason and current actions. Use the member revision for commands. |
 | `POST /imports/items/{id}/commands` | Cancel or independently retry that member. Wait for a confirmed terminal state. A retry preserves the item and creates a new attempt. |
 | `GET /demos`, `GET /demos/{id}` | One row per digest with independent source links. Order by `recent`, `oldest` or `largest`. Details include explicit metadata gaps, pending group review and parse and training status. |
 
 Send the revision as a quoted `If-Match` value such as `"r2"`. Resource commands use durable receipts. Preview keys are temporary and scoped to the session. Lists use `limit` from 1 to 100 and `offset` from zero. Invalidation events begin with `source.` or `intake.`. Refresh the affected list on an event, a reconnect or a permission cutoff. The general job list continues to describe diagnostics. Intake state and commands live under `/imports`.
+
+In a snapshot, `active` counts nonterminal diagnostics. `active_imports` counts queued, copying and cancelling items. `registered_demos` counts unique content rows across all integrity and permission states. Each duplicate receipt leaves that count unchanged. Clients displaying details across separate pages must match each origin and batch to the current intake review and its expiry. Missing source information keeps the details restricted.
 
 ## Read operating data
 

@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { Pairing } from "./Pairing";
 import { Shell, Unavailable } from "./Shell";
 import { useConsole } from "./connection";
+import { Datasets } from "./datasets/Datasets";
 import { Jobs, type Workspace } from "./operations/Jobs";
 import { Settings } from "./operations/Settings";
 import { Storage } from "./operations/Storage";
@@ -12,6 +13,7 @@ import "./base.css";
 import "./operations/operations.css";
 import "./operations/monitor.css";
 import "./operations/inventory.css";
+import "./datasets/datasets.css";
 
 function App() {
   const service = useConsole();
@@ -29,6 +31,8 @@ function Dashboard(workspace: Workspace) {
             return <Overview {...workspace} readings={readings} />;
           case "/hardware":
             return <HardwareView {...workspace} readings={readings} />;
+          case "/datasets":
+            return <Datasets {...workspace} />;
           case "/jobs":
             return <Jobs {...workspace} />;
           case "/settings":

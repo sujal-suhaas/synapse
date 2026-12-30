@@ -68,6 +68,8 @@ export type Snapshot = {
   logs: LogEntry[];
   counts: Partial<Record<JobState, number>>;
   active: number;
+  active_imports: number;
+  registered_demos: number;
   total: number;
   settings: Settings;
   system: {

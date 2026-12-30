@@ -47,8 +47,10 @@ def run(book: Catalog, job: scheduler.Attempt) -> None:
 
 def test_interrupt_retry_stale_worker_and_snapshot(book: Catalog) -> None:
     _, batch = submit(book)
+    assert book.snapshot()["active_imports"] == 1
     claim = scheduler.claim(book)
     assert claim
+    assert book.snapshot()["active_imports"] == 1
     partial = location(book.root, claim.attempt, create=True)
     partial.write_bytes(b"partial")
     scheduler.progress(book, claim, 7)
@@ -57,6 +59,8 @@ def test_interrupt_retry_stale_worker_and_snapshot(book: Catalog) -> None:
     with pytest.raises(Fault, match="idle"):
         backup(book)
     scheduler.recover(book)
+    assert book.snapshot()["active_imports"] == 0
+    assert book.snapshot()["registered_demos"] == 0
     with book.write() as db:
         row = registry.detail(db, "imports", batch)["items"][0]
         assert row["state"] == "interrupted" and row["progress"] == 7

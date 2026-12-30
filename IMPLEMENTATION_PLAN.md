@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner approved [Phase 3](#p3--demo-intake), including finding cleared demo files online and pushing `feat/phase-3` separately. Preserve `main` and earlier branches. Each source needs an independent rights review. No training, game interaction, redistribution or release is authorized.
+**Current scope** · The owner approved [Phase 3](#p3--demo-intake), including a private check with reviewed developer fixtures and publication on `feat/phase-3` only. Preserve `main` and earlier branches. Phase 4 awaits owner review. No training, game interaction, redistribution or release is authorized.
 
 ## Find a phase
 
@@ -588,6 +588,8 @@ Let an operator diagnose the host and manage a real synthetic job through the br
 
 **Epic** · Admit only authorized, deduplicated source material.
 
+Three required tasks passed on [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3). The [operating guide](docs/tutorials/demo-intake.md) covers the local workflow. The [private check](docs/devlogs/005-demo-intake.md) confirmed reuse and recovery on one Mirage fixture. The optional adapters remain deferred. This source has intake permission only.
+
 ### P3-M01 · Permission and import
 
 #### P3-M01-T001 · Enforce source permissions
@@ -638,7 +640,7 @@ Add RAR or a permitted direct link only when justified independently.
 
 Make ingestion evidence visible and review one eligible file.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P3-M01-T002, P2-M02-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [20](specs/20-command-center.md), [22](specs/22-backend-api.md), [23](specs/23-database-design.md)
 - **Deliverables** frontend/src/datasets/, src/synapse/storage/, tests/integration/

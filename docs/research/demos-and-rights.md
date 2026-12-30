@@ -11,7 +11,19 @@
 | [PureSkill competitive dataset documentation](https://docs.pureskill.gg/datascience/old/cs2/csds/) | This historical reference describes a data sharing agreement, noncommercial restrictions, attribution and share-alike terms. | Research lead only. Current access, data granularity, professional status and derivative permissions remain unverified. No assumption that it can replace a full authorized professional demo. |
 | [Steam Subscriber Agreement §4](https://store.steampowered.com/subscriber_agreement/) | The automation restrictions apply to interaction with Steam content and services. | Keep the work file-based and the simulator original. Do not treat an offline game session as authorization for automation. |
 
-Professional Mirage files remain a research objective. No project source has been cleared in this review. Obtain purpose-specific written terms from the relevant rights holders, such as an authorized tournament provider, before use. Keep proof privately and a minimal scope record in the catalog. Check retention, modeled derivatives, publication and revocation separately. Recheck terms on each new grant. When uncertain, block the specific use pending review.
+Professional Mirage files remain a research objective. No professional collection was cleared in this review. Obtain purpose-specific written terms from the relevant rights holders, such as an authorized tournament provider, before use. Keep proof privately and a minimal scope record in the catalog. Check retention, modeled derivatives, publication and revocation separately. Recheck terms on each new grant. When uncertain, block the specific use pending review.
+
+## Developer fixtures for intake
+
+**Reviewed 2026-12-30.** The owner requested online examples for a private file-handling check. We looked for files packaged expressly as developer tests, reviewed their associated notices and preserved the notices locally. These references document the engineering use. They establish no professional status, player consent or right to train or distribute a collection.
+
+| Public evidence | Scope reviewed |
+| --- | --- |
+| [Spectra integration tests](https://github.com/ChristianWSmith/spectra/blob/9e86dba982bb792fa85915649fcc2e5b1596be08/src/internal/integration/replayanalysis_golden_test.go) and [package notice](https://github.com/ChristianWSmith/spectra/blob/9e86dba982bb792fa85915649fcc2e5b1596be08/LICENSE) | The test suite names a Mirage fixture. One private copy supplied the [repeat intake check](../devlogs/005-demo-intake.md). |
+| [demoinfocs regression instructions](https://github.com/markus-wa/demoinfocs-golang#regression-tests) and [test archive notice](https://gitlab.com/markus-wa/cs-demos-2/-/blob/master/LICENSE.md) | The separate regression collection has its own notice. Retained examples stayed outside the catalog. |
+| [DemoFile integration test](https://github.com/saul/demofile-net/blob/11452744f0aa870e355796f218a13a321648e8c0/src/DemoFile.Test/Integration/EntityDeletionIntegrationTest.cs) and [package notice](https://github.com/saul/demofile-net/blob/11452744f0aa870e355796f218a13a321648e8c0/LICENSE) | A small regression example remained outside the catalog. |
+
+Only private storage, integrity checks, limited header inspection and duplicate detection were in scope. The [source policy](../tutorials/source-review.md) limits the developer fixture provider to intake. Future use calls for a fresh review of the actual material and its terms. Acquisition was separate from the application. No provider credentials, file locations, download code or recordings are included here.
 
 ## What a file can establish
 

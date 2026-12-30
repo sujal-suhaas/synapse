@@ -53,13 +53,16 @@ const phases = [
   "Long-term research",
 ];
 const issues = {
-  K01: "No permission for professional training data is recorded. Stay with generated paths until a source is approved.",
+  K01: "Professional training data needs written clearance. Importing a demo never authorizes training.",
   K05: "The laptop qualification covers the measured Phase 1 workload. Each new workload needs a separate resource check.",
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";
-const branch = `${repo}/blob/feat/phase-2/`;
+const branch = `${repo}/blob/feat/phase-3/`;
 const evidence = [
+  ["P3-M01-T001", "Review a source", "docs/tutorials/source-review.md"],
+  ["P3-M01-T002", "Local demo intake", "docs/tutorials/demo-intake.md"],
+  ["P3-M02-T001", "How duplicate imports work", "docs/devlogs/005-demo-intake.md"],
   ["P2-M01-T001", "SQLite and durable jobs", "docs/decisions/ADR-006-sqlite-metadata-storage.md"],
   ["P2-M01-T002", "Local API and session recovery", "docs/api/local-v1.md"],
   ["P2-M02-T001", "Browser interface decision", "docs/decisions/ADR-005-react-command-center.md"],
@@ -67,6 +70,9 @@ const evidence = [
   ["P1-M03-T001", "Why time ten minutes?", "docs/devlogs/003-batch-size.md"],
 ] as const;
 const reviewed: Record<string, string> = {
+  a1e552d36883c703016ff78b5a9610a6ce8ca607: "P3-M01-T002 · Local import worker",
+  "6ca5fd8ee268fa47aa9b6a54f28ae8f86621faaa": "P3-M01-T001 · Source permissions",
+  "8550b563150c82b53e71fa5a13ed2c0a2d6c024b": "P2-M02-T002 · Console measurements",
   "9708b8bdaf671112052cc8ac08eb5d4a0a7133dd": "P2-M02-T001 · Browser shell",
   "43a882a6d1e58fc0caefcaa8c7dd8dc73a9d1b79": "P2-M01-T002 · Local sessions",
   "1d9d92eca6ab86550a3868b2195d436429d7fe78": "P2-M01-T001 · Recoverable jobs",
@@ -92,17 +98,18 @@ function Tasks({ items }: { items: Task[] }) {
 }
 
 function Milestones({ data }: { data: Tracker }) {
-  const current = data.tasks.filter((task) => task.id.startsWith("P2-"));
+  const current = data.tasks.filter((task) => task.id.startsWith("P3-"));
   const done = current.filter((task) => task.status === "COMPLETED").length;
   const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
   const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
   return (
     <section className="panel pad milestones">
       <div className="between">
-        <h2>Phase 2 · Command center</h2>
+        <h2>Phase 3 · Demo intake</h2>
         {current.length > 0 && (
           <small>
-            {done} of {current.length} complete
+            {done} complete · {current.filter((task) => task.status === "DEFERRED").length}{" "}
+            deferred
           </small>
         )}
       </div>

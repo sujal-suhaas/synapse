@@ -4,6 +4,7 @@ import {
   ChevronRight,
   CircleAlert,
   CircleCheck,
+  Files,
   ListChecks,
   LogOut,
   Menu,
@@ -34,7 +35,7 @@ export function Sidebar({
         <Brand />
       </a>
       <nav aria-label="Workspaces">
-        {["Workspace", "Monitor", "Preferences"].map((group) => {
+        {["Workspace", "Evidence", "Monitor", "Preferences"].map((group) => {
           const links = routes.filter(
             (r) =>
               !r.phase &&
@@ -54,6 +55,11 @@ export function Sidebar({
                   {path === "/jobs" && info.active > 0 && (
                     <span className="count" aria-hidden>
                       {info.active}
+                    </span>
+                  )}
+                  {path === "/datasets" && info.active_imports > 0 && (
+                    <span className="count" aria-hidden>
+                      {info.active_imports}
                     </span>
                   )}
                 </a>
@@ -205,7 +211,7 @@ export function Shell({
               onClick={() => setPanel("jobs")}
             >
               <ListChecks />
-              {info.active} active
+              {info.active + info.active_imports} active
             </button>
             <button
               type="button"
@@ -246,10 +252,19 @@ export function Shell({
       )}
       {panel === "jobs" && (
         <Dialog title="Job monitor" close={() => setPanel(null)} drawer>
-          {active.length === 0 ? (
+          {info.active_imports > 0 && (
+            <div className="job-brief">
+              <strong>
+                {info.active_imports} active {info.active_imports === 1 ? "import" : "imports"}
+              </strong>
+              <p>Follow progress or cancel individual files in the intake queue.</p>
+              {route.path !== "/datasets" && <Go href="/datasets">Open datasets</Go>}
+            </div>
+          )}
+          {!info.active && !info.active_imports ? (
             <Empty
               title="No active jobs"
-              body="Start a motion check from Jobs to see its progress here."
+              body="Start a motion check or confirm an import to see its progress here."
             />
           ) : (
             active.map((j) => (
@@ -277,6 +292,15 @@ export function Shell({
       {panel === "help" && (
         <Dialog title="Workspace guide" close={() => setPanel(null)} drawer>
           <div className="help">
+            <h3>
+              <Files />
+              Import a demo
+            </h3>
+            <p>
+              Place approved DEM or ZIP files in demos/inbox. In Datasets, register a source,
+              review the permission record and preview the files. The intake queue shows each
+              result. The registry groups matching copies by checksum.
+            </p>
             <h3>
               <CircleCheck />
               Test the local worker

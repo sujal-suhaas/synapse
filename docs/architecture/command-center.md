@@ -1,6 +1,6 @@
 # Command center design
 
-**Design and delivery · P0-M02-T003 through P2-M02-T002.** The [operating guide](../tutorials/command-center.md) covers Overview, Jobs, Hardware, Storage, Project and Settings. [Local API v1](../api/local-v1.md) lists the implemented operations. The remaining workspaces and research wireframes describe later phases.
+**Design and delivery · P0-M02-T003 through P3-M02-T001.** The [operating guide](../tutorials/command-center.md) covers Overview, Jobs, Datasets, Hardware, Storage, Project and Settings. [Local API v1](../api/local-v1.md) lists the implemented operations. The remaining workspaces and research wireframes describe later phases.
 
 A learner should be able to point at a failed forecast, see exactly what the model received and compare it with a simple rule. An operator should be able to close the browser during training, return later and verify which update was saved. Those two workflows determine the screen hierarchy.
 
@@ -115,7 +115,7 @@ Use a compact text summary for project version, phase, system health, active mod
 
 ### Dataset manager
 
-**Sources → Intake queue → Quality → Versions** is the main path.
+**Sources → Intake queue → Registry** is the [implemented path](../tutorials/demo-intake.md). Preview and confirmed work share the CPU slot with diagnostics. The job monitor separates active items from registered content. Private details require current responses and the exact approval behind each batch or origin. Quality analysis and dataset versions belong to later phases.
 
 1. Choose professional, personal or simulated material. Inspect the source's allowed operations, expiry and evidence reference. A missing grant leads to **Review permission**. A filename or reachable URL cannot establish eligibility.
 2. Select files, drop a batch or use an approved folder handle. Offer the keyboard file chooser beside the drop target. Preview supported candidates, rejected members, existing copies, worst-case extra bytes and free space after reservations. No transfer starts until the reviewed preview is confirmed.

@@ -14,7 +14,7 @@
 
 | Field | Meaning and validation |
 | --- | --- |
-| Source ID, category, provider | Random internal ID. Professional covers tournament and HLTV with written consent. Personal covers operator recordings and nonprofessional developer fixtures. Simulated covers original generated data. |
+| Source ID, category, provider | Random internal ID. Professional covers tournament and HLTV with written consent. Personal covers operator recordings and private developer fixtures. The latter label describes the engineering use and makes no claim about the participants. Simulated covers original generated data. |
 | Scope and file count | Internal SHA-256 binding to the selected inputs and a positive count. A selection fingerprint identifies the scope before reading content. Content SHA-256 is a separate verification step. |
 | Retention | Until review, or until expiry with a mandatory UTC cutoff. An expiry blocks use and prompts retention review. Nothing is deleted automatically. |
 | Review ID, revision, purpose | Immutable random ID, increasing source revision and exactly one of intake, analysis, training or disclosure. Only the newest decision for each purpose is current. |

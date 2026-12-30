@@ -150,6 +150,7 @@ class ImportItem(Strict):
 class Batch(Strict):
     id: Id
     source: Id
+    review: Id
     created: str
     allowed: bool
     items: list[ImportItem]

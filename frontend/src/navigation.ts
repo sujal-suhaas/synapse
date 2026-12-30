@@ -38,9 +38,6 @@ export const routes: Route[] = [
     name: "Datasets",
     icon: Database,
     group: "Evidence",
-    phase: 3,
-    reason:
-      "Import needs a reviewed source and an integrity record. No replay data has been imported.",
   },
   {
     path: "/players",

@@ -48,6 +48,7 @@ def _items(db: sqlite3.Connection, batch: str) -> Object:
     return {
         "id": batch,
         "source": job["source"],
+        "review": job["review"],
         "created": job["created"],
         "allowed": allowed,
         "items": items,

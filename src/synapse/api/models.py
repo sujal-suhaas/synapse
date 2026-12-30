@@ -155,6 +155,8 @@ class Snapshot(Versioned):
     jobs: list[Job]
     total: int
     active: int
+    active_imports: int
+    registered_demos: int
     counts: dict[str, int]
     settings: Settings
     event_cursor: Cursor

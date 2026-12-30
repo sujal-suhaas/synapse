@@ -37,11 +37,13 @@ class LocalService:
 
 
 @contextmanager
-def server(*, timed: bool = False) -> Iterator[LocalService]:
+def server(*, timed: bool = False, intake: bool = False) -> Iterator[LocalService]:
     profile = ".venv/Scripts/python.exe" if sys.platform == "win32" else ".venv/bin/python"
     args = [str(ROOT / profile), "-B", str(Path(__file__).with_name("serve_console.py"))]
     if timed:
         args.append("--timed")
+    if intake:
+        args.append("--intake")
     with subprocess.Popen(
         args,
         stdin=subprocess.PIPE,
@@ -97,9 +99,10 @@ def browser_session(service: LocalService) -> Iterator[BrowserContext]:
 
 
 def navigate(page: Page, label: str) -> None:
-    if not page.get_by_role("navigation").is_visible():
+    menu = page.get_by_role("navigation", name="Workspaces")
+    if not menu.is_visible():
         page.get_by_role("button", name="Open navigation").click()
-    page.get_by_role("navigation").get_by_role("link", name=label, exact=True).click()
+    menu.get_by_role("link", name=label, exact=True).click()
     expect(page.get_by_role("heading", level=1, name=label, exact=True)).to_be_visible()
 
 

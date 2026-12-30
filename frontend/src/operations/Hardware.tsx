@@ -45,6 +45,7 @@ export function Alerts({ info, readings }: Pick<WithReadings, "info" | "readings
       <Go href="/hardware">Hardware</Go>
       {low && <Go href="/storage">Storage</Go>}
       {info.active > 0 && <Go href="/jobs">Review jobs</Go>}
+      {info.active_imports > 0 && <Go href="/datasets">Review imports</Go>}
     </div>
   ) : null;
 }
@@ -264,8 +265,9 @@ export function Overview({ info, service, readings }: WithReadings) {
     <>
       <PageTitle
         title="Overview"
-        description={`Phase 2 · Local diagnostics · Snapshot at ${when(info.system.observed_at)}`}
+        description={`Phase 3 · ${info.registered_demos} registered ${info.registered_demos === 1 ? "demo" : "demos"} · Snapshot at ${when(info.system.observed_at)}`}
       >
+        <Go href="/datasets">{info.active_imports ? "Review imports" : "Import demos"}</Go>
         <Start service={service} />
       </PageTitle>
       <Resources feed={readings} info={info} />

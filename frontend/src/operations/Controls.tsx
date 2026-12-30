@@ -99,7 +99,7 @@ export function Start({ service }: { service: ConsoleState }) {
             {(blocks[choice] * 128).toLocaleString("en-US")} generated paths. Startup and time in
             the queue are extra.
           </p>
-          {service.snapshot?.active ? (
+          {service.snapshot?.active || service.snapshot?.active_imports ? (
             <p className="hint queue-note">
               If the worker is busy, this job will wait in the queue.
             </p>

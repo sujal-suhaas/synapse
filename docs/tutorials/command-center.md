@@ -1,10 +1,10 @@
 # Operate the local command center
 
-The console runs a small CPU motion check on generated paths. It needs neither a GPU nor a recording. It cannot import replay files, train a network or control a game. Keep the terminal open while using it.
+The console runs a CPU motion check on generated paths and [imports approved local demos](demo-intake.md). Both share one worker. A diagnostic needs neither a GPU nor a recording. Gameplay analysis, training and game control are unavailable. Keep the terminal open while using the console.
 
 ## Build on Windows
 
-Use a trusted checkout of [feat/phase-2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
+Use a trusted checkout of [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
 
 ```powershell
 python -B -m src.synapse.core.provision dev
@@ -29,6 +29,12 @@ Build only in this project's disposable `frontend/dist` directory. Keep personal
 
 The shell leaves controls disabled while disconnected. It fetches an authoritative snapshot before restoring actions. If the launcher was restarted, pair again. Never share codes, cookies, terminal output or private workspace paths. This is a trusted, single-owner machine interface. Do not expose it through a proxy or tunnel.
 
+## Inspect demo intake
+
+Choose **Datasets**. **Sources** lists registered selections and current permissions. **Intake queue** tracks individual files. **Registry** groups verified copies by content. [Follow the intake walkthrough](demo-intake.md) before registering a file. The console has no built-in downloader.
+
+The top bar counts open diagnostic jobs and active import items. Open **Job monitor** for a breakdown. The number of registered demos on **Overview** includes restricted entries. It describes neither independent matches nor available training samples.
+
 ## Inspect the same moment across counters
 
 1. Open **Hardware**. Wait for two readings. Choose **1 min**, **3 min** or **5 min**. The solid line with a round marker shows CPU use. The dashed line with a square marker shows GPU use when the selected adapter is available. Both include work outside SYNAPSE. The timeline contains at most 300 readings from this service session.
@@ -39,22 +45,23 @@ The shell leaves controls disabled while disconnected. It fetches an authoritati
 ## Check capacity and project status
 
 - **Storage** shows current free space, outstanding holds and the amount left after protecting 75 GB for recovery. Choose **Exact bytes** for precise counts. At narrow widths, tab to the labelled category table and use the arrow keys to scroll across it. Managed category totals count logical bytes. Other files and applications also use the volume.
-- **Next motion check** estimates the effect of a 2 MiB temporary hold. Wait for the first inventory to finish. A stale scan, inaccessible category or missing reservation count can prevent an estimate. The worker rechecks admission. Cleanup, automatic deletion and forecasts for replay files are unavailable.
-- **Project** displays the four Phase 2 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
+- **Next motion check** estimates the effect of a 2 MiB temporary hold. Wait for the first inventory to finish. A stale scan, inaccessible category or missing reservation count can prevent an estimate. For demo space estimates, open the import preview in **Datasets**. The worker rechecks admission. No automatic cleanup runs.
+- **Project** displays the four Phase 3 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build
 
 ```powershell
 .\.venv\Scripts\python.exe -B scripts/prepare_console.py
-.\.venv\Scripts\python.exe -B -m pytest -q tests/ui tests/api tests/integration tests/storage
+.\.venv\Scripts\python.exe -B -m pytest -q tests/ui tests/api tests/integration tests/storage tests/acquisition
 npm.cmd --prefix frontend --cache .runtime/install/npm run lint
 npm.cmd --prefix frontend --cache .runtime/install/npm run typecheck
 npm.cmd --prefix frontend --cache .runtime/install/npm test
 npm.cmd --prefix frontend --cache .runtime/install/npm run build
 python -B tests/ui/verify_console.py
+python -B tests/ui/verify_intake.py
 ```
 
-The final command is an optional local integration test using an existing Python Playwright and matching Chromium installation. The [driver](../../tests/ui/verify_console.py) starts a real service on an ephemeral loopback port, a disposable catalog and a private browser context. It checks keyboard navigation, narrow layouts, sensor selection, the inventory, plan, two-tab conflicts, a lost response, reconnection, queueing, pause, resume, stop, retry, tab closure and completion. It never resets the working catalog. The test launches no game or training workload. Use `--preview` only for private layout checks in `.runtime/qa`. Keep those files out of reports and Git.
+The final two commands use an existing Python Playwright and matching Chromium installation. Each starts a real service on an ephemeral loopback port with a disposable catalog and a private browser context. The [console test](../../tests/ui/verify_console.py) covers navigation, narrow layouts, sensor selection, storage, project status, settings conflicts, reconnection and the diagnostic lifecycle. The [intake test](../../tests/ui/verify_intake.py) covers an empty inbox and generated files, permission review, a lost receipt, queue cancellation and retry, duplicates, stale data and withdrawal from another tab. Neither reads your working catalog or inbox. Use `--preview` only for private layout checks in `.runtime/qa`. Keep those files out of reports and Git.
 
 Use the separate [responsiveness protocol](../benchmarks/console-protocol.md) for a dense timeline and a full 50-job window. It requires stable external power, cooling and available memory. An ordinary browser check produces no benchmark result.
 

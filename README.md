@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 2 · Local command center.** [Run a motion check in the browser](docs/tutorials/command-center.md), follow saved progress and inspect the result. The diagnostic uses generated paths. Replay intake, simulation and model training are future work.
+> **Phase 3 · Local demo intake.** [Review a source and import a demo](docs/tutorials/demo-intake.md) or [run a motion check on generated paths](docs/tutorials/command-center.md). A private Mirage fixture produced [one verified entry across two imports](docs/devlogs/005-demo-intake.md). Gameplay parsing, simulation and model training are future work.
 
 ## Why start with movement?
 
@@ -47,14 +47,14 @@ In the proposed design, one local application will coordinate separate processes
 
 The learning pipeline separates complete replay evidence, the player's permitted observations, training targets and sealed evaluation truth. The planned command center lets a learner inspect one forecast without exposing the answer beforehand. Its layer inspector will show measured shapes and distributions. Its training controls will show requested and effective settings, checkpoint state and resource warnings.
 
-Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen workspaces](docs/architecture/command-center.md), [API proposals](docs/api/contracts.md) and [the data model](docs/architecture/data-model.md). The wireframes are design studies. Screenshots will be added when working views exist.
+Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen workspaces](docs/architecture/command-center.md), [implemented operations](docs/api/local-v1.md) and [the data model](docs/architecture/data-model.md). The wireframes are design studies. Private workspace views stay local.
 
 ## Quick start for this checkout
 
-The default branch contains the foundation. For a new checkout with the Phase 1 tools and Phase 2 console, run these commands from the directory where you want to keep the project.
+The default branch contains the foundation. For a checkout with the hardware tools, console and demo registry, run these commands from the directory where you want to keep the project.
 
 ```powershell
-git clone --branch feat/phase-2 --single-branch https://github.com/sujal-suhaas/synapse.git
+git clone --branch feat/phase-3 --single-branch https://github.com/sujal-suhaas/synapse.git
 Set-Location synapse
 ```
 
@@ -70,6 +70,8 @@ The first command checks structure, links, specification coverage, task dependen
 ### Use the browser console
 
 Follow [the Windows walkthrough](docs/tutorials/command-center.md) to build the local client and pair with the terminal. Start a quick CPU check, pause at a saved boundary, then close and reopen the tab. [The worker](docs/tutorials/job-recovery.md) owns the job independently of the browser. No tensor installation or game client is required.
+
+For [local demo intake](docs/tutorials/demo-intake.md), put approved DEM or ZIP copies under `demos/inbox`. In **Datasets**, register a source and review the private permission record. Preview entries and space, confirm a selection and follow it in **Intake queue**. **Registry** shows the verified size, checksum, header fields, missing metadata and provenance. A fresh checkout starts empty.
 
 Open [Hardware](docs/tutorials/command-center.md#inspect-the-same-moment-across-counters) to inspect CPU and selected GPU activity at a specific time. [Storage and Project](docs/tutorials/command-center.md#check-capacity-and-project-status) show space after reservations, planned work and the source revision. Missing counters carry an explanation. A driver warning can pause a job even after the tab closes.
 
@@ -102,9 +104,9 @@ Over [ten minutes](docs/benchmarks/phase-1.md#ten-minutes-at-batch-32), the GPU 
 
 ## Preparing data and running training
 
-Importer and training commands are future work. Keep demos, private recordings, consent records, credentials and weights out of this repository. A source must allow the intended operation. In particular, [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.
+The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.
 
-The first data milestone will inspect one permitted file, verify fields and clocks and estimate storage. Only then will the project build the grouped pilot, freeze normalization on training rows, fit controls and compare the networks. Follow the [acquisition rules](specs/06-data-acquisition.md) and [training design](specs/10-neural-network-architecture.md). The [experiment index](docs/experiments/README.md) and [benchmark protocol](docs/benchmarks/README.md) distinguish future studies from results.
+Intake verifies file integrity and a limited header. The next milestone requires separate permission to compare two parsers on the same recording and audit one round. Only after checking fields and clocks can the project build the grouped pilot, freeze normalization on training rows, fit controls and compare networks. See the [acquisition rules](specs/06-data-acquisition.md), [training design](specs/10-neural-network-architecture.md) and [experiment index](docs/experiments/README.md).
 
 ## Target laptop and tools
 
@@ -118,7 +120,8 @@ The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTor
 | --- | --- |
 | P0 | Review the plan, assumptions and tests. |
 | P1–P2 | Inspect this laptop and operate a background job. |
-| P3–P5 | Import eligible evidence, review a replay and inspect a frozen dataset. |
+| P3 | Review sources, import eligible files and inspect duplicate results. |
+| P4–P5 | Review a parsed replay and inspect a frozen dataset. |
 | P6–P8 | Compare forecasts, explore a model and test another reliable behavior. |
 | P9–P11 | Observe an original simulation, reinforcement learning and self-play. |
 | P12–P15 | Study consenting visual inputs, team play, transfer and reproducible releases. |

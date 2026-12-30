@@ -109,6 +109,9 @@ def test_http_approval_duplicate_revocation_and_restart(
         second = _register(client)
         _approve(client, second)
         _import(client, second, True)
+        snapshot = client.call("/snapshot")
+        assert snapshot["registered_demos"] == 1
+        assert snapshot["active_imports"] == snapshot["active"] == 0
         page = client.call("/demos?order=largest")
         assert page["total"] == 1 and client.call("/demos?offset=1")["items"] == []
         row = page["items"][0]
@@ -116,6 +119,9 @@ def test_http_approval_duplicate_revocation_and_restart(
         assert not row["training_eligible"] and row["map_name"] == "de_mirage"
         assert row["build"] is None and "build" in row["gaps"]
         assert len(row["origins"]) == 2
+        assert batch["review"] == next(
+            link["review"] for link in row["origins"] if link["source"] == first
+        )
         assert sum(1 for _ in (tmp_path / "demos/vault").glob("*.dem")) == 1
         for i, source in enumerate((first, second)):
             client.call(
