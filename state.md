@@ -29,6 +29,10 @@ Phase 7 used the existing locked Windows development and CPU profiles, Chromium 
 
 ## C. Current development status
 
+S019 · P8-M01-T001 passed the [native audit](docs/research/speed-labels.md). Four development groups checked, no expansion. Five generated tests in `tests/ml/verify_behavior.py` passed. Checkpoint `feat: audit speed labels and freeze the matched behavior study` freezes the [experiment](docs/experiments/behavior.md) for P8-M01-T002 and P8-M02-T001. Next run the locked CPU comparison, verify costs and paired outcomes, then expose the local review.
+
+S019 · 2026-12-31 · Codex, sole owner and integrator on `feat/phase-8` from `8ab3461`. Owner approved Phase 8 and publishing this branch only. Clean single worktree, no active training or holds, 11 prerequisite tests passed. P8-M01-T001 first audits a motion outcome, permissions, splits and capacity in datasets, configs, scripts and research. If accepted, P8-M01-T002 compares independent and shared heads and P8-M02-T001 tests one challenger in models, imitation, tests and experiment docs. Update plan, ledger, specs, dashboard and guides together. No new acquisition or use of spent test labels.
+
 S018 tracker follow-up · Codex, sole owner on `feat/phase-7` · P7-M01-T002. The final ledger introduced K07 after the earlier suite. Reproduced the incomplete tracker flag on `71ec678`. Update the approved IDs, API, dashboard and generated schema together. Recheck with the final ledger in place.
 
 S018 follow-up · Codex on `feat/phase-7` · P7-M01-T001 · `2857867` passed local Windows checks. Linux type checks rejected the platform-specific launch flag. Scope is the API launcher and ledger. Both target checks and the command tests now pass locally. See K.

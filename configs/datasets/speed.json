@@ -1,0 +1,11 @@
+{
+  "version": "native-speed-v1",
+  "builds": [10680,10752],
+  "sides": [2,3],
+  "min_labels_per_side": 512,
+  "min_coverage": 0.8,
+  "absolute_tolerance": 0.000001,
+  "regime_boundary": 10.0,
+  "minimum_regime_labels": 32,
+  "expansion_margin": 1.5
+}

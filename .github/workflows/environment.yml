@@ -66,3 +66,4 @@ jobs:
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_controls.py
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_models.py --ci
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_scoring.py
+      - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_behavior.py

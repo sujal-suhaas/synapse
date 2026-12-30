@@ -1,0 +1,20 @@
+{
+  "profile": "half-second-speed-v1",
+  "seeds": [17,41,73],
+  "windows": 2048,
+  "epochs": 5,
+  "batch": 128,
+  "hidden": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "clip": 1.0,
+  "speed_unit": 200.0,
+  "movement_unit": 100.0,
+  "beta": 0.25,
+  "readout_repeats": 100,
+  "min_speed_gain": 0.02,
+  "max_movement_cost": 0.01,
+  "max_p95_ms": 5.0,
+  "max_rss": 6000000000,
+  "timeout_seconds": 900
+}

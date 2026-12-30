@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** ? The owner authorized [Phase 7](#p7--training-command-center) and publishing the implementation to `feat/phase-7` only. Keep main and prior branches unchanged. Training and validation remain private. The Phase 6 test split stays closed. No release or Phase 8.
+**Current scope** · The owner authorized [Phase 8](#p8--advanced-imitation) and publication on `feat/phase-8` only. Keep main and prior branches unchanged. Use the [exploratory protocol](docs/experiments/behavior.md) and existing private training clearance. The spent test split stays closed. No expansion, release or Phase 9.
 
 ## Find a phase
 
@@ -940,7 +940,7 @@ Connect education, forecast comparison and model versioning in one workflow.
 
 Determine which additional behaviors are reliably observed.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P6-M02-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [07](specs/07-demo-parsing.md), [11](specs/11-imitation-learning.md), [27](specs/27-storage-management.md)
 - **Deliverables** src/synapse/datasets/, configs/datasets/, docs/research/
@@ -954,7 +954,7 @@ Determine which additional behaviors are reliably observed.
 
 Measure additional supervision without changing the reference cohort.
 
-- **Status** NOT_STARTED
+- **Status** TESTING
 - **Depends on** P8-M01-T001
 - **Specifications** [09](specs/09-feature-engineering.md), [10](specs/10-neural-network-architecture.md), [11](specs/11-imitation-learning.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/imitation/, src/synapse/models/, tests/ml/
