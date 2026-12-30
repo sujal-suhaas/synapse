@@ -954,7 +954,7 @@ Determine which additional behaviors are reliably observed.
 
 Measure additional supervision without changing the reference cohort.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P8-M01-T001
 - **Specifications** [09](specs/09-feature-engineering.md), [10](specs/10-neural-network-architecture.md), [11](specs/11-imitation-learning.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/imitation/, src/synapse/models/, tests/ml/
@@ -970,7 +970,7 @@ Measure additional supervision without changing the reference cohort.
 
 Investigate a measured P6 or P8 failure with one competing design.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P8-M01-T002
 - **Specifications** [10](specs/10-neural-network-architecture.md), [11](specs/11-imitation-learning.md), [18](specs/18-agent-intelligence.md), [24](specs/24-experiment-management.md), [34](specs/34-future-expansion.md)
 - **Deliverables** configs/models/, src/synapse/imitation/, docs/experiments/

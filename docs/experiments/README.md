@@ -5,6 +5,7 @@ The [private Mirage pilot](mirage-pilot.md) passed dataset verification. See the
 | Protocol | Question | Status | Result |
 | --- | --- | --- | --- |
 | [Movement pilot](movement-protocol.md) | Does history improve the 0.5-second endpoint estimate on one held-out Mirage match? | Scored once | [Private review procedure and limits](movement-review.md) |
+| [Speed and movement](behavior.md) | Can observed speed guide a specialist without degrading movement? | Exploratory comparison complete | [Private review](behavior.md#private-review) |
 
 ## Recording an experiment
 

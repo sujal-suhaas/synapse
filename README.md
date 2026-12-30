@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 8 · [Speed and movement](docs/experiments/behavior.md).** Compare independent and shared prediction heads with a speed specialist. Open **Experiments → Speed study** in a paired local console to inspect the private validation results. The [generated tests](tests/ml/verify_behavior.py) require no recordings.
+
 > **Phase 7 · [Training command center](docs/tutorials/training.md).** Train a small CPU model, inspect measured layers, compare versions and reveal a validation endpoint. Generated motion works without recordings. The private pilot requires current training clearance.
 
 > **Phase 6 · Movement forecasting.** The [private Mirage pilot](docs/experiments/mirage-pilot.md) supports three mathematical controls, a feedforward network and a GRU. [Run the comparison and inspect forecasts](docs/tutorials/forecasting.md) or play recorded tracks over an optional calibrated minimap. No recordings, private measurements, minimap files or weights ship in the repository.

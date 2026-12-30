@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [What is available in an authorized demo?](demos-and-rights.md) | File structure and candidate parsers are documented. Professional data rights and per-build fields remain open. | Require clearance and one real field audit before scaling. |
 | [Can a small model learn useful movement?](learning-from-trajectories.md) | Prior CS:GO research supplies precedent for movement modeling and imitation in different settings. | Compare formulas, a linear fit, a feedforward network and a GRU on the same keys. |
+| [Which speed is observable?](speed-labels.md) | Check the native difference and continuous support per side. | Mask missing labels and exclude inferred roles. |
 | [What can an original simulator test?](simulation-and-transfer.md) | PPO, curricula, partial observations, self-play and team methods have published examples. Their benefit here is experimental. | Build deterministic scenarios and independent tests before large populations. |
 | [Can a small visual encoder help?](vision.md) | Compact networks exist. Viewpoint fidelity, alignment and consent limit applicability. | Start with one permitted capture, then compare a frozen encoder with the structured control. |
 | [Do the tools plausibly work together?](compatibility.md) | Windows wheels and overlapping declared constraints exist for a candidate stack. | Recheck versions at adoption. Resolve and exercise each lock in its own phase. |

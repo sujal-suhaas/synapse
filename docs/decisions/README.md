@@ -19,6 +19,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-013 · Freeze private Mirage rows](ADR-013-private-pilot.md) | Accepted for the pilot |
 | [ADR-014 · Movement comparison](ADR-014-movement.md) | Accepted for Phase 6 |
 | [ADR-015 · Interactive learning](ADR-015-training.md) | Accepted for Phase 7 |
+| [ADR-016 · Speed and movement](ADR-016-behavior.md) | Accepted for Phase 8 |
 
 ## Revising a choice
 

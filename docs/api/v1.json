@@ -130,6 +130,147 @@
         "title": "Batch",
         "type": "object"
       },
+      "BehaviorFold": {
+        "properties": {
+          "controls": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/BehaviorScore"
+            },
+            "propertyNames": {
+              "enum": [
+                "median",
+                "persistence"
+              ]
+            },
+            "title": "Controls",
+            "type": "object"
+          },
+          "held": {
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "title": "Held",
+            "type": "integer"
+          },
+          "movement_delta": {
+            "title": "Movement Delta",
+            "type": "number"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "maxItems": 9,
+            "minItems": 9,
+            "title": "Scores",
+            "type": "array"
+          },
+          "sharing_movement_delta": {
+            "title": "Sharing Movement Delta",
+            "type": "number"
+          },
+          "sharing_speed_delta": {
+            "title": "Sharing Speed Delta",
+            "type": "number"
+          },
+          "speed_delta": {
+            "title": "Speed Delta",
+            "type": "number"
+          }
+        },
+        "required": [
+          "held",
+          "controls",
+          "scores",
+          "passed",
+          "speed_delta",
+          "movement_delta",
+          "sharing_speed_delta",
+          "sharing_movement_delta"
+        ],
+        "title": "BehaviorFold",
+        "type": "object"
+      },
+      "BehaviorScore": {
+        "additionalProperties": false,
+        "properties": {
+          "distance": {
+            "minimum": 0.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "movement_n": {
+            "exclusiveMinimum": 0.0,
+            "title": "Movement N",
+            "type": "integer"
+          },
+          "moving": {
+            "$ref": "#/components/schemas/ErrorSlice"
+          },
+          "slow": {
+            "$ref": "#/components/schemas/ErrorSlice"
+          },
+          "speed": {
+            "$ref": "#/components/schemas/ErrorSlice"
+          },
+          "windows": {
+            "exclusiveMinimum": 0.0,
+            "title": "Windows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "windows",
+          "movement_n",
+          "distance",
+          "speed",
+          "slow",
+          "moving"
+        ],
+        "title": "BehaviorScore",
+        "type": "object"
+      },
+      "BehaviorStudy": {
+        "properties": {
+          "bounded": {
+            "title": "Bounded",
+            "type": "boolean"
+          },
+          "folds": {
+            "items": {
+              "$ref": "#/components/schemas/BehaviorFold"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Folds",
+            "type": "array"
+          },
+          "retain": {
+            "title": "Retain",
+            "type": "boolean"
+          },
+          "version": {
+            "pattern": "^[0-9a-f]{12}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "folds",
+          "retain",
+          "bounded"
+        ],
+        "title": "BehaviorStudy",
+        "type": "object"
+      },
       "Calibration": {
         "properties": {
           "kind": {
@@ -732,6 +873,46 @@
           "channels"
         ],
         "title": "Draft",
+        "type": "object"
+      },
+      "ErrorSlice": {
+        "additionalProperties": false,
+        "properties": {
+          "bias": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bias"
+          },
+          "mae": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mae"
+          },
+          "n": {
+            "minimum": 0.0,
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n",
+          "mae",
+          "bias"
+        ],
+        "title": "ErrorSlice",
         "type": "object"
       },
       "Event": {
@@ -3015,6 +3196,95 @@
         "title": "Track",
         "type": "object"
       },
+      "Trial": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "enum": [
+              "separate",
+              "shared",
+              "specialist"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "distance": {
+            "minimum": 0.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "movement_n": {
+            "exclusiveMinimum": 0.0,
+            "title": "Movement N",
+            "type": "integer"
+          },
+          "moving": {
+            "$ref": "#/components/schemas/ErrorSlice"
+          },
+          "p95_ms": {
+            "exclusiveMinimum": 0.0,
+            "title": "P95 Ms",
+            "type": "number"
+          },
+          "parameters": {
+            "exclusiveMinimum": 0.0,
+            "title": "Parameters",
+            "type": "integer"
+          },
+          "rss": {
+            "exclusiveMinimum": 0.0,
+            "title": "Rss",
+            "type": "integer"
+          },
+          "seconds": {
+            "exclusiveMinimum": 0.0,
+            "title": "Seconds",
+            "type": "number"
+          },
+          "seed": {
+            "enum": [
+              17,
+              41,
+              73
+            ],
+            "title": "Seed",
+            "type": "integer"
+          },
+          "slow": {
+            "$ref": "#/components/schemas/ErrorSlice"
+          },
+          "speed": {
+            "$ref": "#/components/schemas/ErrorSlice"
+          },
+          "steps": {
+            "exclusiveMinimum": 0.0,
+            "title": "Steps",
+            "type": "integer"
+          },
+          "windows": {
+            "exclusiveMinimum": 0.0,
+            "title": "Windows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "windows",
+          "movement_n",
+          "distance",
+          "speed",
+          "slow",
+          "moving",
+          "arm",
+          "seed",
+          "steps",
+          "seconds",
+          "p95_ms",
+          "rss",
+          "parameters"
+        ],
+        "title": "Trial",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -4434,6 +4704,32 @@
           }
         },
         "summary": "Pilot"
+      }
+    },
+    "/api/v1/pilot/behavior": {
+      "get": {
+        "operationId": "behavior_study_api_v1_pilot_behavior_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BehaviorStudy"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Behavior Study Api V1 Pilot Behavior Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Behavior Study"
       }
     },
     "/api/v1/pilot/forecast": {

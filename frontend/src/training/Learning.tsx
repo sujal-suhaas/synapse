@@ -7,6 +7,7 @@ import { Explorer } from "../predictions/Explorer";
 import { Registry } from "../models/Registry";
 import { Compare, Curve } from "../experiments/Compare";
 import "./learning.css";
+import { SpeedStudy } from "../experiments/SpeedStudy";
 
 export type Draft = {
   name: string;
@@ -93,6 +94,7 @@ const active = ["Preparing", "Running", "Saving", "Pausing", "Stopping", "Evalua
 export function Learning({ service, page }: Props) {
   const [items, set] = useState<Run[]>([]);
   const [id, pick] = useState("");
+  const [speed, toggleSpeed] = useState(false);
   const [_sync, again] = useState(0);
   const [ready, mark] = useState(false);
   const [fault, report] = useState("");
@@ -214,7 +216,7 @@ export function Learning({ service, page }: Props) {
   return (
     <div className="learning">
       <PageTitle title={page} description={descriptions[page]}>
-        {choices.length > 0 && (
+        {!speed && choices.length > 0 && (
           <select
             aria-label="Selected run"
             value={run?.id}
@@ -241,6 +243,16 @@ export function Learning({ service, page }: Props) {
             .join(", ")}
           . Select that run to view progress.
         </p>
+      )}
+      {page === "Experiments" && (
+        <div className="actions study-switch">
+          <button type="button" aria-pressed={!speed} onClick={() => toggleSpeed(false)}>
+            Run history
+          </button>
+          <button type="button" aria-pressed={speed} onClick={() => toggleSpeed(true)}>
+            Speed study
+          </button>
+        </div>
       )}
       {problem && (
         <p className="notice" role="alert">
@@ -497,6 +509,8 @@ export function Learning({ service, page }: Props) {
             </div>
           )}
         </div>
+      ) : speed ? (
+        <SpeedStudy />
       ) : !run ? (
         <div className="panel pad">
           <h2>No eligible run</h2>

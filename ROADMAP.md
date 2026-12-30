@@ -2,6 +2,8 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
+**Phase 8 on [feat/phase-8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8)** · [Speed supervision and specialist comparison](docs/experiments/behavior.md) complete on development groups. No fresh test claim or release.
+
 **Phase 7 on [feat/phase-7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7)** · [Operate the CPU trainer and review forecasts](docs/tutorials/training.md). The [four tasks](IMPLEMENTATION_PLAN.md#p7--training-command-center) cover run controls, experiment history, layers and blind validation review.
 
 **Phase 6 on [feat/phase-6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6)** · [Forecasting and recovery](docs/tutorials/forecasting.md) use the private [Mirage pilot](docs/experiments/mirage-pilot.md). Follow the [plan](IMPLEMENTATION_PLAN.md#p6--first-neural-network) for verified status. No release.

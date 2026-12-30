@@ -17,6 +17,7 @@ from starlette.responses import JSONResponse
 
 from synapse.acquisition.intake import Intake
 from synapse.api import training
+from synapse.api.behavior import BehaviorStudy, behavior
 from synapse.api.forecast import Comparison, comparison
 from synapse.core.cli import distribution
 from synapse.core.jobs.domain import Fault, Object, stamp
@@ -157,6 +158,10 @@ def build(
     @api.get("/pilot")
     def pilot() -> Summary | None:
         return summary(book)
+
+    @api.get("/pilot/behavior")
+    def behavior_study() -> BehaviorStudy | None:
+        return behavior(book)
 
     @api.get("/pilot/forecast")
     def forecast() -> Comparison | None:

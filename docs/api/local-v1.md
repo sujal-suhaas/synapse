@@ -98,3 +98,7 @@ Use the paired session and CSRF header as above. Paths are relative to `/api/v1`
 | `POST /predictions/{pid}/reveal` | Supply an empty object. Require a committed forecast and current permission. Return the forecast ID and actual XY or null. |
 
 Refresh state after a conflict. Never guess a revision or treat an accepted pause as a durable checkpoint. See [controls and recovery](../tutorials/training.md).
+
+## Behavior summary
+
+Paired `GET /api/v1/pilot/behavior` projects the latest completed local speed comparison. It verifies the report digest, current pilot and permission binding, manifest and audit checksums, group order, seed and arm coverage and matched support. On unavailable evidence the view returns null. It exposes group-level metrics and gate outcomes only. The API does not load weights, read raw trajectories, grant access or launch fitting. The [operator view](../experiments/behavior.md#private-review) refreshes while open.

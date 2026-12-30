@@ -4,6 +4,10 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Behavior study
+
+- Verify native speed labels and compare independent, shared and speed-conditioned estimates on matching development groups. Inspect [paired results](docs/experiments/behavior.md#private-review) in the local Experiments view.
+
 ### Learning
 
 - [Operate local CPU training](docs/tutorials/training.md) with reviewed settings, durable commands, checkpoint recovery and validation.

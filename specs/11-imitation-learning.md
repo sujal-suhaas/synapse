@@ -2,6 +2,10 @@
 
 [Index](README.md) · P6–P8 · learning from demonstrations · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Implemented Phase 8 scope
+
+[ADR-016](../docs/decisions/ADR-016-behavior.md) selects verified native speed at the 0.5-second horizon. Check the two supported builds and both team sides, reject mismatches, and exclude unverified tactical roles. Use [masked supervision and paired holdouts](../docs/experiments/behavior.md) with a fixed CPU budget and a single speed-routing change. Keep all pilot results exploratory and private.
+
 ## Label quality before new heads
 
 The initial task is supervised forecasting. Demonstration-to-action learning requires credible action labels and a matching action space. Many controls can produce the same observed path. Keep motion outcomes, inferred decisions and voluntary input evidence separate. Log source, confidence, ambiguity and missing count per target.

@@ -1,0 +1,108 @@
+.learning .study-switch {
+  margin-bottom: 16px;
+}
+.learning .study-switch button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #19333e;
+}
+.speed-review code {
+  font-size: 12px;
+  color: var(--sub);
+}
+.speed-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 24px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.learning .speed-inputs label {
+  margin: 0;
+  flex: 1 0 165px;
+}
+.learning .speed-inputs label:nth-child(2) {
+  flex-basis: 80px;
+  flex-grow: 0;
+}
+.speed-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(235px, 1fr);
+  gap: 32px;
+}
+.speed-line {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr) 76px;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+}
+.speed-line b {
+  font: 14px var(--mono);
+  text-align: right;
+}
+.speed-line div {
+  background: var(--faint);
+}
+.speed-line i {
+  display: block;
+  height: 9px;
+  background: var(--edge);
+}
+.speed-line:nth-last-of-type(3) i {
+  background: var(--purple);
+}
+.speed-line:nth-last-of-type(2) i {
+  background: var(--accent);
+}
+.speed-line:last-of-type i {
+  background: var(--warn);
+}
+.speed-verdict {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.speed-verdict dl div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.speed-verdict dd {
+  font-weight: 600;
+}
+@media (max-width: 990px) {
+  .speed-view {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .speed-verdict {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 16px 0 0;
+  }
+}
+@media (max-width: 520px) {
+  .speed-line {
+    grid-template-columns: 85px minmax(0, 1fr) 65px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .speed-line b {
+    font-size: 12px;
+  }
+  .speed-inputs {
+    gap: 10px;
+  }
+  .speed-review table {
+    table-layout: fixed;
+  }
+}
+
+.learning .speed-review :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

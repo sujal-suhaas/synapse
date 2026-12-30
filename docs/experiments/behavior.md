@@ -26,3 +26,9 @@ From a reviewed checkout with the selected private pilot, current rights, the lo
 ```
 
 Each attempt creates an immutable private directory under `checkpoints/behavior-v1` with its configuration, input and code bindings, audit, initial weights for comparison, per-fold summaries and checkpoints. Only a completed comparison publishes a digest-named local summary. Keep partial attempts for inspection and rerun from a fresh attempt after fixing the cause. Use `.\.venv-cpu\Scripts\python.exe -I -B tests/ml/verify_behavior.py` for generated checks without a recording.
+
+## Private review
+
+The protocol was frozen in `ac22e73` before fitting. All 36 fits completed. From the paired [local console](../tutorials/command-center.md), choose **Experiments → Speed study**. Switch between the validation match and three training holdouts. Change the seed to inspect a single fit. Select all speeds, either starting-speed range or movement. The chart compares errors on identical windows. The signed table averages all seeds in that group. A negative difference favors the first named design. Open CPU cost and speed bias for training time, parameters, latency, memory and signed error.
+
+The overall decision requires validation and at least two successful training holdouts plus the cost bound. It stays fixed when you filter the chart. Retire means to keep the shared reference for this comparison. Retain means only that more study is justified. No result changes the active Phase 7 version. Exact support, exclusion breakdowns, errors, decisions and timings remain private. Read the [journal](../devlogs/012-behavior.md) for the verification boundary.
