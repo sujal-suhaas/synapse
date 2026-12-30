@@ -19,3 +19,18 @@ def test_reset_and_bootstrap():
     ):
         with pytest.raises(ValueError):
             advantages(rows)
+
+
+def test_all_bounded_scenarios():
+    from synapse.reinforcement.transfer import course
+
+    for first in (85000, 145000, 215000, 400000, 500000):
+        for seed in range(first, first + 4096):
+            course(seed)
+    from synapse.reinforcement.curriculum import seeds
+    from synapse.reinforcement.curriculum.trials import setup
+
+    for level in range(1, 9):
+        for panel in (0, 1):
+            for seed in seeds(level, panel):
+                setup(level, seed)

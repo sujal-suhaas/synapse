@@ -38,7 +38,7 @@ def course(seed: int, limit: int = 64, *, challenge: bool = False) -> Scenario:
     y = rng.uniform(6, 10)
     goal = point(rng.uniform(9, 11), y + rng.uniform(-1.6, 1.6))
     active = bool((seed // 2) % 2)
-    sentry = point(12.9, y + 1.2) if active else point(25, 2)
+    sentry = point(13.1, y + 1.2) if active else point(25, 2)
     return Scenario(
         "approach",
         seed,

@@ -236,6 +236,8 @@ The speed label can only be verified where a native predecessor and continuous e
 
 ## I. Failed approaches
 
+- S021 · `scripts/bench/policy.py` at `74e9c9f` stopped in C17 after two completed controls. Extreme goal offsets could violate the 1.95 m spawn exclusion at x=12.9. Move the active guard to 13.1 for every arm and verify the entire bounded seed space. Keep the first attempt separate. The two initial control scores were visible, so treat the corrected comparison as exploratory.
+
 - The hosted Windows setup action had no Python 3.12.16 distribution. Bootstrap the pinned uv wheel under runner Python 3.12 and provision the exact project interpreter with uv as on the laptop.
 
 - An early timing tolerance changed the actual interval between endpoints. A straight-line forecast could incur error despite correct velocity. The primary pilot now requires exact endpoints. Revisit only through a separate measured coverage analysis.
