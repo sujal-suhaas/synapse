@@ -6,6 +6,8 @@ The default branch contains the foundation. The [Phase 5 branch](https://github.
 
 | Symptom | What to do |
 | --- | --- |
+| Simulation cannot load | Rebuild the client. When the worker is idle, quit the older launcher, [restart the console](../tutorials/command-center.md) from Phase 9 and pair again. |
+| A relay trace stops on a mismatch | Check the first reported frame, simulator version and [original course configuration](../tutorials/simulation.md). Keep the recording intact. |
 | No UI appears | Check the branch, the locked development profile and the production build. Run the launcher directly in an interactive terminal. Use the exact printed loopback address. |
 | Pairing fails | Press Enter at the launcher for a fresh single-use code. Re-pair after a restart or an expired session. Keep the code out of commands, URLs, tickets and screenshots. |
 | Controls are disabled | Wait for a current snapshot. Check the launcher and the last saved block. A lost response can follow a successful write. Verify the latest job before starting another one. |

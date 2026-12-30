@@ -271,6 +271,25 @@
         "title": "BehaviorStudy",
         "type": "object"
       },
+      "Box": {
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
       "Calibration": {
         "properties": {
           "kind": {
@@ -629,6 +648,89 @@
         "title": "Confirm",
         "type": "object"
       },
+      "Controls": {
+        "items": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "type": "integer"
+        },
+        "maxItems": 4,
+        "minItems": 4,
+        "type": "array"
+      },
+      "Course": {
+        "additionalProperties": false,
+        "properties": {
+          "dt": {
+            "title": "Dt",
+            "type": "number"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/synapse__simulation__world__geometry__Point"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal_radius": {
+            "title": "Goal Radius",
+            "type": "number"
+          },
+          "half_fov": {
+            "title": "Half Fov",
+            "type": "number"
+          },
+          "height": {
+            "title": "Height",
+            "type": "number"
+          },
+          "hold": {
+            "title": "Hold",
+            "type": "integer"
+          },
+          "radius": {
+            "title": "Radius",
+            "type": "number"
+          },
+          "sight": {
+            "title": "Sight",
+            "type": "number"
+          },
+          "timeout": {
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "walls": {
+            "items": {
+              "$ref": "#/components/schemas/Box"
+            },
+            "title": "Walls",
+            "type": "array"
+          },
+          "width": {
+            "title": "Width",
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "walls",
+          "goal",
+          "dt",
+          "radius",
+          "sight",
+          "half_fov",
+          "hold",
+          "goal_radius",
+          "timeout"
+        ],
+        "title": "Course",
+        "type": "object"
+      },
       "Decision": {
         "enum": [
           "allow",
@@ -765,6 +867,10 @@
         ],
         "title": "Demo",
         "type": "object"
+      },
+      "Digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
       },
       "Draft": {
         "additionalProperties": false,
@@ -1956,6 +2062,43 @@
         "title": "Logs",
         "type": "object"
       },
+      "Marker": {
+        "additionalProperties": false,
+        "properties": {
+          "ammo": {
+            "title": "Ammo",
+            "type": "integer"
+          },
+          "cooldown": {
+            "title": "Cooldown",
+            "type": "integer"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "number"
+          },
+          "hp": {
+            "title": "Hp",
+            "type": "integer"
+          },
+          "pos": {
+            "$ref": "#/components/schemas/synapse__simulation__world__geometry__Point"
+          },
+          "velocity": {
+            "$ref": "#/components/schemas/synapse__simulation__world__geometry__Point"
+          }
+        },
+        "required": [
+          "pos",
+          "velocity",
+          "heading",
+          "hp",
+          "ammo",
+          "cooldown"
+        ],
+        "title": "Marker",
+        "type": "object"
+      },
       "Metric": {
         "additionalProperties": false,
         "properties": {
@@ -2504,6 +2647,85 @@
         "title": "Receipt",
         "type": "object"
       },
+      "Recording": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Controls"
+            },
+            "maxItems": 288,
+            "minItems": 1,
+            "title": "Actions",
+            "type": "array"
+          },
+          "binding": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "cap": {
+            "default": 288,
+            "maximum": 288.0,
+            "minimum": 1.0,
+            "title": "Cap",
+            "type": "integer"
+          },
+          "hashes": {
+            "items": {
+              "$ref": "#/components/schemas/Digest"
+            },
+            "maxItems": 289,
+            "minItems": 2,
+            "title": "Hashes",
+            "type": "array"
+          },
+          "layout": {
+            "default": "switchyard",
+            "enum": [
+              "switchyard",
+              "foundry"
+            ],
+            "title": "Layout",
+            "type": "string"
+          },
+          "mirrored": {
+            "default": false,
+            "title": "Mirrored",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "escort",
+            "enum": [
+              "escort",
+              "courier",
+              "direct",
+              "hold"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "seed": {
+            "default": 17,
+            "maximum": 999999.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "version": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "binding",
+          "actions",
+          "hashes"
+        ],
+        "title": "Recording",
+        "type": "object"
+      },
       "Register": {
         "additionalProperties": false,
         "properties": {
@@ -2540,6 +2762,196 @@
           "retention"
         ],
         "title": "Register",
+        "type": "object"
+      },
+      "RelayEpisode": {
+        "additionalProperties": false,
+        "properties": {
+          "course": {
+            "$ref": "#/components/schemas/Course"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/RelayFrame"
+            },
+            "maxItems": 289,
+            "title": "Frames",
+            "type": "array"
+          },
+          "outcome": {
+            "enum": [
+              "defeat",
+              "captured",
+              "timeout",
+              "truncated"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "reward": {
+            "title": "Reward",
+            "type": "integer"
+          },
+          "steps": {
+            "maximum": 288.0,
+            "minimum": 1.0,
+            "title": "Steps",
+            "type": "integer"
+          },
+          "trace": {
+            "$ref": "#/components/schemas/Recording"
+          },
+          "view": {
+            "enum": [
+              "headless",
+              "runner",
+              "spectator"
+            ],
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "outcome",
+          "steps",
+          "reward",
+          "frames",
+          "view",
+          "trace"
+        ],
+        "title": "RelayEpisode",
+        "type": "object"
+      },
+      "RelayEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "reward": {
+            "title": "Reward",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reward"
+        ],
+        "title": "RelayEvent",
+        "type": "object"
+      },
+      "RelayFrame": {
+        "additionalProperties": false,
+        "properties": {
+          "ammo": {
+            "title": "Ammo",
+            "type": "integer"
+          },
+          "contact": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Contact",
+            "type": "array"
+          },
+          "cooldown": {
+            "title": "Cooldown",
+            "type": "integer"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/RelayEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "goal": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Goal",
+            "type": "array"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "number"
+          },
+          "hp": {
+            "title": "Hp",
+            "type": "integer"
+          },
+          "pos": {
+            "$ref": "#/components/schemas/synapse__simulation__world__geometry__Point"
+          },
+          "progress": {
+            "title": "Progress",
+            "type": "integer"
+          },
+          "rays": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 13,
+            "minItems": 13,
+            "title": "Rays",
+            "type": "array"
+          },
+          "sentry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Marker"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "velocity": {
+            "$ref": "#/components/schemas/synapse__simulation__world__geometry__Point"
+          }
+        },
+        "required": [
+          "pos",
+          "velocity",
+          "heading",
+          "hp",
+          "ammo",
+          "cooldown",
+          "progress",
+          "rays",
+          "goal",
+          "contact",
+          "events",
+          "sentry"
+        ],
+        "title": "RelayFrame",
         "type": "object"
       },
       "Replay": {
@@ -2585,6 +2997,56 @@
           "deaths_us"
         ],
         "title": "Replay",
+        "type": "object"
+      },
+      "ReplayMismatch": {
+        "additionalProperties": false,
+        "properties": {
+          "mismatch": {
+            "title": "Mismatch",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mismatch",
+          "version"
+        ],
+        "title": "ReplayMismatch",
+        "type": "object"
+      },
+      "Request": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Recording"
+              },
+              {
+                "$ref": "#/components/schemas/Setup"
+              }
+            ],
+            "title": "Source"
+          },
+          "view": {
+            "default": "runner",
+            "enum": [
+              "headless",
+              "spectator",
+              "runner"
+            ],
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "Request",
         "type": "object"
       },
       "Retention": {
@@ -2732,6 +3194,52 @@
           "educational"
         ],
         "title": "Settings",
+        "type": "object"
+      },
+      "Setup": {
+        "additionalProperties": false,
+        "properties": {
+          "cap": {
+            "default": 288,
+            "maximum": 288.0,
+            "minimum": 1.0,
+            "title": "Cap",
+            "type": "integer"
+          },
+          "layout": {
+            "default": "switchyard",
+            "enum": [
+              "switchyard",
+              "foundry"
+            ],
+            "title": "Layout",
+            "type": "string"
+          },
+          "mirrored": {
+            "default": false,
+            "title": "Mirrored",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "escort",
+            "enum": [
+              "escort",
+              "courier",
+              "direct",
+              "hold"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "seed": {
+            "default": 17,
+            "maximum": 999999.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "title": "Setup",
         "type": "object"
       },
       "Snapshot": {
@@ -3580,6 +4088,19 @@
         ],
         "title": "Start",
         "type": "object"
+      },
+      "synapse__simulation__world__geometry__Point": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
       },
       "synapse__spatial__grid__Point": {
         "properties": {
@@ -5270,6 +5791,70 @@
           }
         },
         "summary": "Logout"
+      }
+    },
+    "/api/v1/simulation/episodes": {
+      "post": {
+        "operationId": "preview_api_v1_simulation_episodes_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RelayEpisode"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ReplayMismatch"
+                    }
+                  ],
+                  "title": "Response Preview Api V1 Simulation Episodes Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview"
       }
     },
     "/api/v1/snapshot": {

@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 9 · [Original simulation](docs/tutorials/simulation.md).** Open **Interaction → Simulation** to follow a runner through Switchyard or Foundry. Compare a reactive controller with a courier, inspect limited sight, and save and verify a recording. No demo, game installation or trained model is needed.
+
 > **Phase 8 · [Speed and movement](docs/experiments/behavior.md).** Compare independent and shared prediction heads with a speed specialist. Open **Experiments → Speed study** in a paired local console to inspect the private validation results. The [generated tests](tests/ml/verify_behavior.py) require no recordings.
 
 > **Phase 7 · [Training command center](docs/tutorials/training.md).** Train a small CPU model, inspect measured layers, compare versions and reveal a validation endpoint. Generated motion works without recordings. The private pilot requires current training clearance.
@@ -16,7 +18,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 A player moving steadily down a clear route may be easy to predict. A player who stops, changes direction or turns a corner is harder. An average score can hide that difference. We want to see where each method helps, what information it used, what it cost on a consumer laptop and how it failed.
 
-An accurate forecast answers a limited question about a recording. Learning to make decisions requires another experiment where actions change what happens next. That work belongs in an original simulation with its own rules and test scenarios.
+An accurate forecast answers a limited question about a recording. Learning to make decisions requires another experiment where actions change what happens next. The relay lab supplies an original world with fixed steps and scripted decisions. A learned controller remains future work.
 
 ## The first experiment
 
@@ -116,7 +118,7 @@ See [local replay preparation](docs/tutorials/local-replays.md), [private datase
 
 The Windows 11 target has a Ryzen 5 7235HS, an RTX 3050 Laptop GPU with 6 GiB VRAM and 24 GiB RAM. The [first snapshot](docs/benchmarks/host-inventory.md) found 356.7 GB free on the project volume. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
 
-The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional profiles for diagnostics and training. The pilot uses Polars and Parquet. The optional demoparser2 and Awpy probes run offline after setup. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
+The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional profiles for diagnostics and training. The pilot uses Polars and Parquet. The optional demoparser2 and Awpy probes run offline after setup. The simulator offers an optional Gymnasium adapter. Later phases may add PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
 
 ## Development path
 

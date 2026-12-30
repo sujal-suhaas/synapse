@@ -88,8 +88,6 @@ export const routes: Route[] = [
     name: "Simulation",
     icon: Boxes,
     group: "Interaction",
-    phase: 9,
-    reason: "Simulation requires an original environment with repeatable steps.",
   },
   {
     path: "/arena",

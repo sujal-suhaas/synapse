@@ -17,5 +17,6 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | [010 ? First forecast](../experiments/movement-review.md) | 2026-12-31 | Verified restart, locked the comparison and reviewed endpoint errors privately. |
 | [011 · What does a pause receipt mean?](011-training.md) | 2026-12-31 | Resumed a CPU worker and tested what the browser receives before reveal. |
 | [012 · What is a missing speed?](012-behavior.md) | 2026-12-31 | Checked missing endpoints and the private specialist review. |
+| [013 · Where did the runner lose sight?](013-relay.md) | 2026-12-31 | Tested sight, replay divergence and worker throughput in two original worlds. |
 
 Add an entry only when the corresponding milestone has evidence. Include the question, approach, choices, observed result, hardware context, limitations, lessons and next decision. Link a measured chart or cleared screenshot when available. Keep raw files and personal details private.

@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 8 finished the exploratory speed study on feat/phase-8. The Phase 6 test split is spent. Wait for Phase 9 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 9 implements the original simulation lab on feat/phase-9. The Phase 6 test split is spent. Wait for Phase 10 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-31 · v0.6.0 imitation target, unreleased · [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-31 · v0.7.0 simulation target, unreleased · [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -29,7 +29,11 @@ Phase 7 used the existing locked Windows development and CPU profiles, Chromium 
 
 Phase 8 used the same Windows CPU, development, browser and locked Parquet reader profiles. Two CPU threads and FP32. No new dependencies, external acquisition or GPU workload.
 
+Phase 9 used the Windows development and CPU profiles on external power. Installed Gymnasium 1.4.0, cloudpickle 3.1.2 and Farama Notifications 0.0.4 into a separate ignored checker directory after a 50 MB dependency reservation. The core environment uses only the standard library. No GPU work or new recordings from outside the project.
+
 ## C. Current development status
+
+S020 · Codex, `feat/phase-9` · All [Phase 9 tasks](IMPLEMENTATION_PLAN.md#p9--original-simulation) implemented. Physics checkpoint `fb13bf9` and console checkpoint `feat: inspect relay episodes and verify saved traces in the console`. Eight headless workers sustained the [measured workload](docs/benchmarks/relay.md). No outstanding hold. The next milestone requires Phase 10 authorization.
 
 S020 · P9-M01-T001/T002 · `feat: build deterministic relay courses and checked partial observations`. Both courses passed Gymnasium's checker with the optional local wheels and 15 simulation tests passed. The short 1/2/4/8 worker sweep selected eight on this host. P9-M02-T001 continues with a fresh sweep, 600-second selected-count stability check, paired API and frontend verification. Keep raw traces and preview images local.
 
@@ -161,13 +165,21 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P8-M01-T002 | Separate and shared movement and speed estimators | Masked supervision on fixed development windows. |
 | P8-M02-T001 | [Matched specialist study](docs/experiments/behavior.md) with multiple seeds and private review | No promotion or test access. |
 
+### Phase 9
+
+| Task | Evidence | Limits |
+| --- | --- | --- |
+| P9-M01-T001 | [Disc sweep and replay tests](tests/simulation/test_relay.py) | Original 2D courses, same-platform deterministic replay. |
+| P9-M01-T002 | [Environment adapter](src/synapse/simulation/env/gym_adapter.py) and Gymnasium check on both courses | One mobile runner, one fixed sentry. |
+| P9-M02-T001 | [Operator lab](docs/tutorials/simulation.md) and [worker measurements](docs/benchmarks/relay.md) | CPU headless decisions, no learned model inference. |
+
 ## E. Pending work
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P9-M01-T001 | 9 · L · NOT_STARTED | Owner approval and P1-M02-T001. | Build original deterministic mechanics with trace replay. |
+| P10-M01-T001 | 10 · M · NOT_STARTED | Owner approval and P9-M01-T002. | Audit reward components and terminal attribution. |
 
 ## F. Important architectural decisions
 
@@ -195,7 +207,11 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 [ADR-016](docs/decisions/ADR-016-behavior.md) separates measurable speed from inferred actions. The exploratory decision never changes the active model pointer.
 
+[ADR-017](docs/decisions/ADR-017-relay.md) uses one physics stream and explicit observation masks. Replay files contain actions, bindings and digests. Only explicit spectator responses include the full sentry state.
+
 ## G. Machine learning state
+
+Phase 9 uses scripted navigation with route cards. No fitting, inference from private weights, source acquisition or test scoring. The existing networks predict motion in a different coordinate system and have no simulator action interface.
 
 P8 completed 36 bounded CPU fits. The original validation match remained separate. Three supplementary folds each held out a training match and used only the other two. No new test evidence. Read the [comparison guide](docs/experiments/behavior.md#private-review) for the private decision.
 
@@ -204,6 +220,8 @@ Interactive feedforward and GRU runs used the reviewed train and validation grou
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
+
+Relay replay requires matching simulator versions, courses and numerical platform. The sampled sight fan is an approximation. Worker rates exclude rendering, model inference and training. The single-episode lab stays bounded regardless of benchmark throughput.
 
 The speed label can only be verified where a native predecessor and continuous endpoint exist. Coverage depends on survival and segment breaks. Related folds share training data. No fresh independent test cohort has been authorized.
 
@@ -260,9 +278,11 @@ The speed label can only be verified where a native predecessor and continuous e
 
 - S019 · The first generated review test used a label query that included option text. Switched to the accessible combobox name. The 320-pixel layout then exposed table overflow from inherited no-wrap styling. Scoped wrapping to this table and checked five widths. The docs checker excludes non-hardware config directories, so the protocol names those files inline.
 
+- S020 · `git status -uall` initially omitted the simulation environment source. `git check-ignore -v` showed the generic Python env exclusion. Added an exception for this package only and repeated format and type checks. The first checker pass also exposed an optional dependency typing error, resolved at the adapter boundary.
+
 ## J. Next session instructions
 
-1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [completed milestone](IMPLEMENTATION_PLAN.md#p8--advanced-imitation) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
+1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [completed milestone](IMPLEMENTATION_PLAN.md#p9--original-simulation) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
 2. Check for active work and repeat the documentation evidence from the project root. Apply the local RTK prefix where configured.
 
 ```powershell
@@ -280,7 +300,8 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build) when verifying functionality. Review both benchmark reports before starting another workload. Keep host selection, pairing material, catalog, previews and traces private.
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
 6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. Check [local training](docs/tutorials/training.md) via `python -B tests/ui/verify_training.py` in a disposable console. Verify the [speed comparison](docs/experiments/behavior.md) using generated `tests/ml/verify_behavior.py` and `tests/ui/verify_behavior.py`. Keep private weights and the spent test marker intact.
-7. After owner approval start [P9-M01-T001](IMPLEMENTATION_PLAN.md#p9--original-simulation) with specs 17, 28 and 30. Work in `src/synapse/simulation/world/`, `configs/simulation/` and `tests/simulation/`. Verify fixed-step replay, collisions, invalid spawns and reset with generated traces. No new training, branch publication, merge or release authority carries forward.
+7. Follow [the simulation walkthrough](docs/tutorials/simulation.md) to verify the lab, headless equality and replay. Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/simulation tests/api/test_simulation.py` and `python -B tests/ui/verify_simulation.py`.
+8. After owner approval start [P10-M01-T001](IMPLEMENTATION_PLAN.md#p10--reinforcement-learning) with specs 12, 13 and 17. Work in `src/synapse/reinforcement/rewards/`, `configs/reinforcement/` and `tests/rewards/`. Test hand-computed sums, one-time terminal events, inactivity, farming and objective abandonment before any policy experiment. No new training, branch publication, merge or release authority carries forward.
 
 ## K. Session history
 
@@ -331,3 +352,8 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 - **S019 · 2026-12-31 · Codex · feat/phase-8 · P8-M01-T001/T002 and P8-M02-T001.** `ac22e73` froze configs, code, scripts and [protocol](docs/experiments/behavior.md). Verified independent groups, clearance, native speed agreement, missingness and projected capacity. Ran `.\.venv-cpu\Scripts\python.exe -I -B tests/ml/verify_behavior.py` (five generated checks) then `.\.venv-cpu\Scripts\python.exe -I -B scripts/behavior.py compare` from the clean commit. Verified all 36 final checkpoint hashes plus initial states and recalculated the threshold decisions. No holds remained. CPU FP32, seeds 17, 41 and 73, batch 128, five epochs. Timings, support, decision, identities and weights stay private. No subagents, new recording, test scoring, merge or release.
 - **S019 review · Codex · feat/phase-8.** `feat: review paired speed and movement errors in Experiments`. Added the paired aggregate projection, Experiments view, tracker, [generated checks](tests/api/test_behavior.py), [journal](docs/devlogs/012-behavior.md), protocol and handoff. `python -B tests/ui/verify_behavior.py` passed on Chromium using synthetic summaries. Using the development environment, `ruff check .`, `ruff format --check src tests`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 254 tests and 15 subtests. Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing size and icon directive warnings remain. `python -B tests/ui/verify_console.py` passed. Both documentation checks in J passed (122 documents, 19 tests). The owner authorized publication on `feat/phase-8` only. Next step requires Phase 9 approval.
+
+- **S020 · 2026-12-31 · Codex · feat/phase-9 · P9-M01-T001/T002.** `fb13bf9` implemented the original layouts, collision sweep, masked observations, scripts, adapter and replay. `.\.venv-cpu\Scripts\python.exe -I -B tests/simulation/check_gym.py` passed for Switchyard and Foundry. `.\.venv\Scripts\python.exe -I -B scripts/bench/relay.py` selected eight workers. The same command with `--sustain` repeated the sweep and completed 600.756 seconds at 16,199.8 decisions/s with matching lane checks. Sixteen workers excluded on an eight-thread CPU. No GPU run, thermal override or new training.
+- **S020 · P9-M02-T001 · Codex.** `feat: inspect relay episodes and verify saved traces in the console`. Paired endpoint, generated API schema, simulation playback, masked and spectator views, recording import and export, headless summary, project tracker, tests and [journal](docs/devlogs/013-relay.md). Scope limited to the new branch, no subagents. Verified [the lab](docs/tutorials/simulation.md) and command center on the production build. No cross-platform determinism claim.
+
+- **S020 verification.** In the development environment, `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 273 tests and 15 subtests. Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing icon directive and chunk size warnings remain. `python -B tests/ui/verify_simulation.py` and `python -B tests/ui/verify_console.py` passed on Chromium. `python -B -W error tools/check_docs.py` and `python -B -W error -m unittest discover -s tools -p "test_*.py"` passed with 126 documents and 19 tests. Publication is limited to `feat/phase-9`.

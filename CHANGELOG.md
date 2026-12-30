@@ -4,6 +4,11 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Original simulation
+
+- Added two original relay courses, swept movement, partial observations, timed capture, a scripted sentry and four runner controllers.
+- Added [playback and trace verification](docs/tutorials/simulation.md), headless runs and a [worker benchmark](docs/benchmarks/relay.md).
+
 ### Behavior study
 
 - Verify native speed labels and compare independent, shared and speed-conditioned estimates on matching development groups. Inspect [paired results](docs/experiments/behavior.md#private-review) in the local Experiments view.

@@ -4,6 +4,7 @@ import { Shell, Unavailable } from "./Shell";
 import { useConsole } from "./connection";
 import { Datasets } from "./datasets/Datasets";
 import { Learning } from "./training/Learning";
+import { Lab } from "./simulation/Lab";
 import { Maps } from "./maps/Maps";
 import { Jobs, type Workspace } from "./operations/Jobs";
 import { Settings } from "./operations/Settings";
@@ -41,6 +42,8 @@ function Dashboard(workspace: Workspace) {
           case "/experiments":
           case "/inspector":
             return <Learning service={workspace.service} page={route.name} key={route.path} />;
+          case "/simulation":
+            return <Lab service={workspace.service} />;
           case "/maps":
             return <Maps online={workspace.service.state === "connected"} />;
           case "/jobs":

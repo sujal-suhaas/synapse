@@ -138,3 +138,32 @@ def test_random_motion_invariants():
                 break
         assert end or cap
         assert episode(cfg, "escort")["outcome"] == "captured"
+
+
+def test_objective_order_and_interruption():
+    cfg = course()
+    env = Relay(cfg)
+    inside = env.state.runner._replace(pos=cfg.goal)
+    guard = env.state.guard._replace(ammo=0)
+    env.state = replace(env.state, runner=inside, guard=guard)
+    for _ in range(cfg.hold - 1):
+        _, reward, done, truncated, _ = env.step(WAIT)
+        assert not reward and not done and not truncated
+    env.state = replace(env.state, runner=inside._replace(pos=cfg.start))
+    _, _, _, _, events = env.step(WAIT)
+    assert not env.state.progress and events[0].kind == "relay lost"
+    env.state = replace(env.state, runner=inside, progress=cfg.hold - 1, step=cfg.timeout - 1)
+    _, reward, done, truncated, events = env.step(WAIT)
+    assert reward == 1 and done and not truncated and events[-1].kind == "captured"
+
+
+def test_simultaneous_last_pulses():
+    env = Relay(course())
+    a = env.state.runner._replace(pos=(15.8, 8.0), heading=0.0, hp=1, ammo=1)
+    g = env.state.guard._replace(pos=(18.0, 8.0), heading=math.pi, hp=1, ammo=1)
+    env.state = replace(env.state, runner=a, guard=g)
+    _, reward, done, truncated, events = env.step((0, 0, 0, 1))
+    assert done and not truncated and reward == -1
+    assert env.state.runner.hp == env.state.guard.hp == 0
+    assert env.state.runner.ammo == env.state.guard.ammo == 0
+    assert [e.kind for e in events] == ["pulse", "sentry hit", "damage", "defeat"]

@@ -16,7 +16,7 @@ from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
 from synapse.acquisition.intake import Intake
-from synapse.api import training
+from synapse.api import simulation, training
 from synapse.api.behavior import BehaviorStudy, behavior
 from synapse.api.forecast import Comparison, comparison
 from synapse.core.cli import distribution
@@ -132,7 +132,7 @@ def build(
                 "import": owner.fault,
                 "calibration": None,
                 "training": owner.fault,
-                "simulation": "phase_9",
+                "simulation": owner.fault,
             },
         }
 
@@ -256,6 +256,7 @@ def build(
 
     api.include_router(intake.router(Intake(owner)))
     api.include_router(training.router(book, root))
+    api.include_router(simulation.router(root))
     app.include_router(api)
     mount_client(app, root)
     return app

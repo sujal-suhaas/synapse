@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner authorized [Phase 8](#p8--advanced-imitation) and publication on `feat/phase-8` only. Keep main and prior branches unchanged. Use the [exploratory protocol](docs/experiments/behavior.md) and existing private training clearance. The spent test split stays closed. No expansion, release or Phase 9.
+**Current scope** · The owner authorized [Phase 9](#p9--original-simulation) and publication to `feat/phase-9` alone. Keep main and earlier branches unchanged. Use only original simulated episodes. No training, real game interaction, release or Phase 10.
 
 ## Find a phase
 
@@ -984,13 +984,15 @@ Investigate a measured P6 or P8 failure with one competing design.
 
 **Epic** · Create a controlled environment where a policy can make mistakes.
 
+See [relay operation](docs/tutorials/simulation.md), [the physics decision](docs/decisions/ADR-017-relay.md) and [measured throughput](docs/benchmarks/relay.md).
+
 ### P9-M01 · Deterministic mechanics
 
 #### P9-M01-T001 · Build a deterministic original world
 
 Make navigation learnable and testable without model or game dependencies.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P1-M02-T001
 - **Specifications** [17](specs/17-simulation-engine.md), [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/simulation/world/, configs/simulation/, tests/simulation/
@@ -1004,7 +1006,7 @@ Make navigation learnable and testable without model or game dependencies.
 
 Provide a verified single-agent interface with scripted opponents.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P9-M01-T001
 - **Specifications** [12](specs/12-reinforcement-learning.md), [17](specs/17-simulation-engine.md), [18](specs/18-agent-intelligence.md)
 - **Deliverables** src/synapse/simulation/env/, tests/simulation/
@@ -1020,7 +1022,7 @@ Provide a verified single-agent interface with scripted opponents.
 
 Measure interaction speed and make episode mistakes observable.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P9-M01-T002, P2-M02-T002, P1-M03-T001
 - **Specifications** [17](specs/17-simulation-engine.md), [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [26](specs/26-hardware-optimization.md)
 - **Deliverables** frontend/src/simulation/, src/synapse/api/, scripts/bench/

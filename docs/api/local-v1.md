@@ -102,3 +102,15 @@ Refresh state after a conflict. Never guess a revision or treat an accepted paus
 ## Behavior summary
 
 Paired `GET /api/v1/pilot/behavior` projects the latest completed local speed comparison. It verifies the report digest, current pilot and permission binding, manifest and audit checksums, group order, seed and arm coverage and matched support. On unavailable evidence the view returns null. It exposes group-level metrics and gate outcomes only. The API does not load weights, read raw trajectories, grant access or launch fitting. The [operator view](../experiments/behavior.md#private-review) refreshes while open.
+
+## Simulation episodes
+
+Paired `POST /api/v1/simulation/episodes` accepts a source and a view. The source is either a setup or an earlier trace. The setup contains layout (switchyard or foundry), mode (escort, courier, direct or hold), seed (0–999999), mirrored (boolean) and cap (1–288). Runner is the default view. Spectator is explicit. Headless omits display frames. There is one bounded preview slot, with HTTP 429 while occupied. A retry recomputes the same episode without writing files.
+
+```json
+{"source":{"layout":"switchyard","mode":"escort","seed":17,"mirrored":false,"cap":288},"view":"runner"}
+```
+
+A successful result contains course geometry, view, steps, outcome, reward, frames and trace. Frame zero is reset. Each subsequent frame follows one action. Runner frames expose local masked slots. Only spectator responses contain the sentry state and absolute goal. The browser's replay data and event history are operator information. Policy inputs are restricted to the [30-value environment vector](../../specs/17-simulation-engine.md).
+
+Send the result's trace as the next source to reconstruct the stream. It includes the setup, version, binding, ordered actions and a digest for every frame. The first divergence returns a mismatch frame and expected version without frames. Malformed actions and out-of-range settings return HTTP 422. The common 256 KiB request limit applies. See [the operator guide](../tutorials/simulation.md).

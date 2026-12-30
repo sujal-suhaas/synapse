@@ -2,6 +2,10 @@
 
 [Index](README.md) · P2 onward · product contract · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Implemented simulation lab
+
+[Simulation](../docs/tutorials/simulation.md) supports course and seed selection, a cap, four controller presets, mirrored trials, local trace files and replay verification. The operator can inspect an observation overlay, a distinct spectator view, the event clock and terminal reward. A headless result offers reconstruction from its recorded actions.
+
 ## Implemented learning profile
 
 The [Phase 7 console](../docs/tutorials/training.md) offers two fixed-shape CPU architectures and keeps model history separate from diagnostic jobs. [ADR-015](../docs/decisions/ADR-015-training.md) bounds configuration, sampling and disclosure. The [local protocol](../docs/api/local-v1.md#interactive-learning) keeps validation labels out of preview and commit responses. The broader screen goals below include later work.

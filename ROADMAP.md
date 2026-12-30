@@ -2,6 +2,8 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
+**Phase 9 on [feat/phase-9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9)** · [Original relay courses and playback](docs/tutorials/simulation.md) exercise scripted navigation. See [headless measurements](docs/benchmarks/relay.md). No reinforcement training or release.
+
 **Phase 8 on [feat/phase-8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8)** · [Speed supervision and specialist comparison](docs/experiments/behavior.md) complete on development groups. No fresh test claim or release.
 
 **Phase 7 on [feat/phase-7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7)** · [Operate the CPU trainer and review forecasts](docs/tutorials/training.md). The [four tasks](IMPLEMENTATION_PLAN.md#p7--training-command-center) cover run controls, experiment history, layers and blind validation review.

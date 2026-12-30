@@ -22,6 +22,8 @@ The [Windows inventory](host-inventory.md) records capacity and tool availabilit
 
 ## Measurement procedure
 
+The [relay sweep and stability test](relay.md) cover two original courses and scripted controllers.
+
 The [frozen Phase 1 procedure](environment-protocol.md) specifies workload, seeds, stop conditions, comparison rules and duration before measurement. Keep all traces in ignored local storage.
 
 The [first laptop measurements](phase-1.md) include two timed sweeps per device at batches 1, 8, 16 and 32. The [reproduction instructions](../tutorials/local-setup.md#reproduce-the-synthetic-workload) describe profile selection, private traces and paired comparisons.

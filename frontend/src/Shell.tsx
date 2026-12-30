@@ -35,38 +35,44 @@ export function Sidebar({
         <Brand />
       </a>
       <nav aria-label="Workspaces">
-        {["Workspace", "Evidence", "Learning", "Monitor", "Preferences"].map((group) => {
-          const links = routes.filter(
-            (r) =>
-              !r.phase &&
-              r.group === group &&
-              (group !== "Monitor" ||
-                r.path === "/project" ||
-                r.path.slice(1) in info.system.capabilities),
-          );
-          if (!links.length) return null;
-          return (
-            <div className="nav-group" key={group}>
-              <p>{group}</p>
-              {links.map(({ path, name, icon: Icon }) => (
-                <a href={path} aria-current={route.path === path ? "page" : undefined} key={path}>
-                  <Icon aria-hidden />
-                  {name}
-                  {path === "/jobs" && info.active > 0 && (
-                    <span className="count" aria-hidden>
-                      {info.active}
-                    </span>
-                  )}
-                  {path === "/datasets" && info.active_imports > 0 && (
-                    <span className="count" aria-hidden>
-                      {info.active_imports}
-                    </span>
-                  )}
-                </a>
-              ))}
-            </div>
-          );
-        })}
+        {["Workspace", "Evidence", "Learning", "Interaction", "Monitor", "Preferences"].map(
+          (group) => {
+            const links = routes.filter(
+              (r) =>
+                !r.phase &&
+                r.group === group &&
+                (group !== "Monitor" ||
+                  r.path === "/project" ||
+                  r.path.slice(1) in info.system.capabilities),
+            );
+            if (!links.length) return null;
+            return (
+              <div className="nav-group" key={group}>
+                <p>{group}</p>
+                {links.map(({ path, name, icon: Icon }) => (
+                  <a
+                    href={path}
+                    aria-current={route.path === path ? "page" : undefined}
+                    key={path}
+                  >
+                    <Icon aria-hidden />
+                    {name}
+                    {path === "/jobs" && info.active > 0 && (
+                      <span className="count" aria-hidden>
+                        {info.active}
+                      </span>
+                    )}
+                    {path === "/datasets" && info.active_imports > 0 && (
+                      <span className="count" aria-hidden>
+                        {info.active_imports}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            );
+          },
+        )}
       </nav>
       <div className="rail-end">
         <button type="button" onClick={openHelp}>
