@@ -27,6 +27,8 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 
 ## C. Current development status
 
+S017 resumed · 2026-12-31 · Codex · `feat/phase-6` from clean `5a5ca8d`. All six trials finished and released the worker. The hosted environment workflow failed before dispatch because the pip option ended in a colon on a plain YAML line. Use a block scalar for that command. Next verify both hosted CPU jobs, freeze choices and review the test report.
+
 S017 · Codex, sole owner and integrator · `feat/phase-6` from clean `f81edf5`. One worktree, no active jobs, imports or holds. Owner approved private fitting, checkpoints and evaluation for the existing five groups without expiry. Publish only reviewed code, tests and documentation on this branch. P6-M01-T001 first freezes the protocol and compares three controls. Then P6-M01-T002/T003 and P6-M02-T001/T002 cover the models, recovery and conditional sealed evaluation. Scope includes `src/synapse/` evaluation, imitation, models and storage, scripts, configs, tests, UI and documentation. Preserve main, earlier branches and private history.
 
 S016 · Codex, sole owner · `feat/phase-5` from clean `b3d3fef`. P5-M02-T001 follow-up for the pilot and Maps missing-route report. Confirmed a launcher older than the new API. Updated client, browser check and [recovery instructions](docs/troubleshooting/README.md). Checkpoint `fix: explain missing pilot routes after a console update`. The operator must restart the interactive launcher and pair again.
