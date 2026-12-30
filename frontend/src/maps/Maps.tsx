@@ -13,7 +13,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { PageTitle } from "../components";
-import { ask, message } from "../connection";
+import { ask, message, pilotError } from "../connection";
 import {
   arrow,
   bound,
@@ -85,7 +85,7 @@ function MapSource({ training }: { training: boolean }) {
         .catch((error) => {
           if (live) {
             set(null);
-            report(message(error));
+            report(training ? pilotError(error) : message(error));
           }
         });
     void load();

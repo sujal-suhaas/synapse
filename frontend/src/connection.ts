@@ -32,6 +32,17 @@ export async function ask<T>(path: string, options: RequestInit = {}): Promise<T
   return response.json();
 }
 
+export function pilotError(error: unknown) {
+  if (
+    error instanceof ApiError &&
+    error.status === 404 &&
+    error.code === "unsupported_operation"
+  ) {
+    return "This server lacks pilot review. When jobs are idle, type q and press Enter in the SYNAPSE terminal. Restart the console and pair again.";
+  }
+  return message(error);
+}
+
 export function message(error: unknown) {
   return error instanceof ApiError
     ? error.message

@@ -38,7 +38,26 @@ def main() -> None:
         refresh.click()
         expect(empty).to_be_visible()
         expect(page.locator(".pilot")).to_have_count(0)
-        print("Pilot availability, split, coverage, five widths and removal passed.")
+
+        # Rebuilt assets can be served by an older process until the launcher restarts.
+        def missing(route):
+            route.fulfill(status=404, json={"code": "unsupported_operation", "detail": "Old API"})
+
+        page.route(url, missing)
+        refresh.click()
+        guidance = page.get_by_text("This server lacks pilot review.", exact=False)
+        expect(guidance).to_be_visible()
+        assert_width(page)
+        page.route(url + "/replay", missing)
+        navigate(page, "Maps")
+        page.get_by_role("button", name="Review training round").click()
+        expect(guidance).to_be_visible()
+        assert_width(page)
+        page.unroute(url + "/replay")
+        page.get_by_role("button", name="Retry", exact=True).click()
+        expect(page.get_by_text("No training preview is available.", exact=False)).to_be_visible()
+        expect(guidance).to_have_count(0)
+        print("Pilot layout, coverage, removal, older server guidance and retry passed.")
 
 
 if __name__ == "__main__":

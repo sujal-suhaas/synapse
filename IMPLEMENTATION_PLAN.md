@@ -720,7 +720,7 @@ Connect real trajectories to a scrubber, heatmap and matched player comparison.
 
 **Epic** · Turn match histories into bounded, auditable examples.
 
-The [private pilot](docs/experiments/mirage-pilot.md) passed the 3/1/1 split, causal window, recovery and repeat-build checks. Follow the [review guide](docs/tutorials/private-pilot.md) on the authorized host.
+The [private pilot](docs/experiments/mirage-pilot.md) passed the 3/1/1 split, causal window, recovery and repeat-build checks. Follow the [review guide](docs/tutorials/private-pilot.md) on the authorized host. Verify [launcher recovery](docs/troubleshooting/README.md) separately from missing data.
 
 ### P5-M01 · Grouped causal examples
 

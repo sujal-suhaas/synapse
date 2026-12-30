@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Split, ShieldCheck } from "lucide-react";
-import { ask } from "../connection";
+import { ask, pilotError } from "../connection";
 import "./pilot.css";
 
 type Summary = {
@@ -19,25 +19,26 @@ type Summary = {
 const show = (n: number) => n.toLocaleString("en-US");
 
 export function Pilot({ refreshed, stale }: { refreshed: number; stale: boolean }) {
-  const [result, set] = useState<{ time: number; data: Summary | null; failed: boolean }>();
+  const [result, set] = useState<{ time: number; data: Summary | null; error?: string }>();
   useEffect(() => {
     if (stale || !refreshed) return;
     const controller = new AbortController();
     ask<Summary | null>("/pilot", { signal: controller.signal })
       .then((data) => {
-        if (!controller.signal.aborted) set({ time: refreshed, data, failed: false });
+        if (!controller.signal.aborted) set({ time: refreshed, data });
       })
-      .catch(() => {
-        if (!controller.signal.aborted) set({ time: refreshed, data: null, failed: true });
+      .catch((error) => {
+        if (!controller.signal.aborted)
+          set({ time: refreshed, data: null, error: pilotError(error) });
       });
     return () => controller.abort();
   }, [refreshed, stale]);
   if (stale || !result || result.time !== refreshed)
     return <p role="status">Checking the current pilot and source permissions…</p>;
-  if (result.failed)
+  if (result.error)
     return (
       <p className="notice" role="alert">
-        Pilot unavailable. Refresh to check the local service.
+        {result.error}
       </p>
     );
   const s = result.data;

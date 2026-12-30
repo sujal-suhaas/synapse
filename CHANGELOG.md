@@ -4,6 +4,10 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Fixed
+
+- Pilot and Maps explain [how to restart an outdated console](docs/troubleshooting/README.md) when the service lacks pilot routes.
+
 ### Added
 
 - [Private Mirage pilot](docs/tutorials/private-pilot.md) with reader checks, immutable Parquet groups, causal motion windows, separate endpoint labels and permission-aware review in Datasets and Maps.

@@ -19,6 +19,12 @@ The default branch contains the foundation. The [Phase 5 branch](https://github.
 
 For a stopped service or damaged output, preserve the private catalog and use the [recovery and restore drill](../tutorials/job-recovery.md). Never remove a hold based only on elapsed time.
 
+## Pilot or Maps says the operation is unavailable
+
+A running console can serve a new browser build while its Python process still has the old routes. A connected indicator confirms the session only. If pilot review reports a missing operation, wait for jobs and imports to finish. In the launcher terminal type `q` and press Enter. From the project root run `.\.venv\Scripts\synapse.exe console`. Reload the page and pair with the new code.
+
+If the page instead says no pilot or no preview is available, [verify the selection and permissions](../tutorials/private-pilot.md). Rebuilding the dataset is unnecessary for a missing route.
+
 ## A documentation check fails
 
 | Symptom | Check | Safe correction |
