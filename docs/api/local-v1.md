@@ -81,3 +81,20 @@ The browser tracks the socket cursor separately from snapshot reads. A newer HTT
 Authenticated `GET /api/v1/pilot` returns the selected version and aggregate split, round, interval, segment, observation, anchor and label counts. `GET /api/v1/pilot/replay` returns a training-only preview with two anonymous tracks, a common time step and death offsets in microseconds. Both return JSON `null` when selection, permission or receipt checks fail. The endpoints never trigger a build. See [local verification](../tutorials/private-pilot.md).
 
 Authenticated `GET /api/v1/pilot/forecast` returns a locally pinned result summary with two endpoint examples. It requires current analysis and training grants. Missing, changed or withdrawn bindings return `null`. The endpoint cannot start a run, open test labels or read model tensors.
+
+## Interactive learning
+
+Use the paired session and CSRF header as above. Paths are relative to `/api/v1`. Training is polled separately from the diagnostic event feed. Use a fresh UUID idempotency key per logical start, command and forecast. Reuse it for retries with the same body and revision.
+
+| Operation | Semantics |
+| --- | --- |
+| `POST /training/validate` | Validate a strict draft, permission, runtime path, power, RAM and disk. Return a review token, shape, allowances and code and dataset references. |
+| `POST /runs` | Supply draft and token. Recheck before admission. Return 202 with ID, state and revision. |
+| `GET /runs` | Up to 64 visible records with effective settings, progress, curves, checkpoint references and layer summaries. No example payloads. |
+| `POST /runs/{rid}/commands` | Require If-Match revision and action. Promotion and rollback also check the previously selected run. Acknowledgement can precede the worker save. |
+| `GET /runs/{rid}/verify` | Rehash saved files and read up to 32 recent events. |
+| `GET /observations/{rid}/{index}` | Return version, run, index 0–23, channels and 32 raw history frames. No label or future availability flag. |
+| `POST /predictions` | Commit one or two best versions and stationary and velocity endpoints on the same context. Return the ID, requested selection, versions and tips. |
+| `POST /predictions/{pid}/reveal` | Supply an empty object. Require a committed forecast and current permission. Return the forecast ID and actual XY or null. |
+
+Refresh state after a conflict. Never guess a revision or treat an accepted pause as a durable checkpoint. See [controls and recovery](../tutorials/training.md).

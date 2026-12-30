@@ -68,6 +68,8 @@ def main() -> None:
         port = sock.getsockname()[1]
         sessions = Sessions(port)
         book = Catalog(Path(folder), limits)
+        config = directory(book.root, "configs", "hardware") / "laptop.json"
+        config.write_bytes((root / "configs/hardware/laptop.json").read_bytes())
         if "--intake" in sys.argv:
             sys.path.insert(0, str(root))
             from tests.intake_samples import bundle, demo

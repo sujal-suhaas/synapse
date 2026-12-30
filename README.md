@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 7 · [Training command center](docs/tutorials/training.md).** Train a small CPU model, inspect measured layers, compare versions and reveal a validation endpoint. Generated motion works without recordings. The private pilot requires current training clearance.
+
 > **Phase 6 · Movement forecasting.** The [private Mirage pilot](docs/experiments/mirage-pilot.md) supports three mathematical controls, a feedforward network and a GRU. [Run the comparison and inspect forecasts](docs/tutorials/forecasting.md) or play recorded tracks over an optional calibrated minimap. No recordings, private measurements, minimap files or weights ship in the repository.
 
 ## Why start with movement?
@@ -112,7 +114,7 @@ See [local replay preparation](docs/tutorials/local-replays.md), [private datase
 
 The Windows 11 target has a Ryzen 5 7235HS, an RTX 3050 Laptop GPU with 6 GiB VRAM and 24 GiB RAM. The [first snapshot](docs/benchmarks/host-inventory.md) found 356.7 GB free on the project volume. The initial storage plan allocates 225 GB for growth and keeps 75 GB free. See [capacity calculations](docs/research/laptop-budget.md).
 
-The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional diagnostic profiles. The pilot uses Polars and Parquet. The optional demoparser2 and Awpy probes run offline after setup. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
+The console uses Python, SQLite, FastAPI and a React/TypeScript interface. PyTorch runs in separate optional profiles for diagnostics and training. The pilot uses Polars and Parquet. The optional demoparser2 and Awpy probes run offline after setup. Later phases may add Gymnasium, PPO and a lightweight vision encoder. The aim is local training with no required paid API or cloud compute. [Compatibility notes](docs/research/compatibility.md) explain what package metadata can and cannot establish.
 
 ## Development path
 

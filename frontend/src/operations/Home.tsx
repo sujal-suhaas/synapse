@@ -58,8 +58,10 @@ const issues = {
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";
-const branch = `${repo}/blob/feat/phase-5/`;
+const branch = `${repo}/blob/feat/phase-7/`;
 const evidence = [
+  ["P7-M01-T001", "Train and inspect a forecast", "docs/tutorials/training.md"],
+  ["P6-M02-T002", "Movement review", "docs/experiments/movement-review.md"],
   ["P5-M01-T001", "Match partitions", "specs/08-dataset-engineering.md"],
   ["P3-M01-T003", "Approved package downloads", "docs/tutorials/download-hltv.md"],
   ["P4-M02-T001", "Check the coordinate grid", "docs/tutorials/calibration.md"],
@@ -104,14 +106,14 @@ function Tasks({ items }: { items: Task[] }) {
 }
 
 function Milestones({ data }: { data: Tracker }) {
-  const current = data.tasks.filter((task) => task.id.startsWith("P5-"));
+  const current = data.tasks.filter((task) => task.id.startsWith("P7-"));
   const done = current.filter((task) => task.status === "COMPLETED").length;
   const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
   const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
   return (
     <section className="panel pad milestones">
       <div className="between">
-        <h2>Phase 5 · Dataset engineering</h2>
+        <h2>Phase 7 · Training command center</h2>
         {current.length > 0 && (
           <small>
             {done} complete · {current.filter((task) => task.status === "DEFERRED").length}{" "}

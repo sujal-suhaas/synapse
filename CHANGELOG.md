@@ -4,6 +4,11 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Learning
+
+- [Operate local CPU training](docs/tutorials/training.md) with reviewed settings, durable commands, checkpoint recovery and validation.
+- Compare runs, inspect actual layers, verify and roll back local versions, and reveal errors only after committing forecasts. The frozen comparison stays separate.
+
 ### Fixed
 
 - Pilot and Maps explain [how to restart an outdated console](docs/troubleshooting/README.md) when the service lacks pilot routes.

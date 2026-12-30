@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 6 scored the private comparison on feat/phase-6. The test split is spent. Wait for Phase 7 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 7 delivered the local training command center on feat/phase-7. The Phase 6 test split is spent. Wait for Phase 8 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-31 · v0.4.0 prediction target, unreleased · [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-31 · v0.5.0 learning target, unreleased · [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -25,7 +25,13 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | [Local package trial](docs/devlogs/008-local-replays.md) | Existing Windows x64 UnRAR 7.23, signature verified. No installation, network retrieval or live game writes. |
 | [Private pilot](docs/experiments/mirage-pilot.md) | Same Windows development and parser profiles, CPU only. Seed 17. Measurements and resource samples stay private. |
 
+Phase 7 used the existing locked Windows development and CPU profiles, Chromium and the local Node toolchain. No installation, driver or power setting changes.
+
 ## C. Current development status
+
+S018 closed · Four [Phase 7 tasks](IMPLEMENTATION_PLAN.md#p7--training-command-center) verified locally. Checkpoint `feat: operate private CPU training and reveal versioned forecasts`. Training and selection are local only. See K for evidence and J for the authorization boundary.
+
+S018 · 2026-12-31 · Codex, sole owner and integrator · `feat/phase-7` from clean `8fc3e8c`. One worktree, no holds or active imports or jobs, six prerequisite cases passed. Owner approved Phase 7 and pushing this branch only. P7-M01-T001 starts with an isolated CPU trainer and durable commands, then P7-M01-T002 and P7-M02-T001/T002 cover version management, network metadata and blind review. Scope includes API, training, client, tests, docs and tracker. Keep Phase 6 weights immutable and its spent test split out of every new experiment.
 
 S017 resumed · 2026-12-31 · Codex · `feat/phase-6` from clean `5a5ca8d`. All six trials finished and released the worker. The hosted environment workflow failed before dispatch because the pip option ended in a colon on a plain YAML line. Use a block scalar for that command. Both hosted CPU jobs passed at `ad2d99e`. The comparison is finished. Preserve the test marker and private checkpoints. No approval for Phase 7.
 
@@ -122,13 +128,22 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P6-M02-T001 | [Checkpoint recovery](docs/tutorials/forecasting.md) | CPU and GPU plus fresh processes. No machine reboot. |
 | P6-M02-T002 | [Frozen comparison](docs/experiments/movement-review.md) | One consumed test group. Results restricted to private review. |
 
+### Phase 7
+
+| Task | Verified outcome | Boundary |
+| --- | --- | --- |
+| P7-M01-T001 | [CPU controls](docs/tutorials/training.md) with fresh-process resume, validation and stop | Windows, external power, two architectures. |
+| P7-M01-T002 | [Version checks](tests/training/test_console.py) and run comparisons | Reversible pointer, generated summary export only. |
+| P7-M02-T001 | Hook counts and shapes, keyboard inspection and optional samples | No persistent hooks or per-layer gradients. |
+| P7-M02-T002 | [Blind validation review](frontend/src/predictions/Explorer.tsx) and score after reveal | Same histories only, no new test evaluation. |
+
 ## E. Pending work
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P7-M01-T001 | 7 ? L ? NOT_STARTED | Requires owner approval and review of the P6 operational limits. | Operate a training run from the console. |
+| P8-M01-T001 | 8 · M · NOT_STARTED | Owner authorization, group rights, cost and label review. | Audit agreement, exclusions and expansion capacity. |
 
 ## F. Important architectural decisions
 
@@ -152,7 +167,11 @@ Recorded 2026-12-29 and 2026-12-30. The [decision index](docs/decisions/README.m
 
 See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and one-time scoring.
 
+[ADR-015](docs/decisions/ADR-015-training.md) separates interactive validation, the immutable phase comparison and the diagnostic job queue.
+
 ## G. Machine learning state
+
+Interactive feedforward and GRU runs used the reviewed train and validation groups, seed 17 and batch 32. Both final builds completed two epochs and verified their checkpoints. All 24 review cases matched histories, controls and label availability across versions. No test loader was called. An earlier three-epoch development run remains readable with its original binding. Keep those bytes intact.
 
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
@@ -160,6 +179,7 @@ One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [register
 
 | ID · severity · status | Reproduce or detect | Workaround and resolution |
 | --- | --- | --- |
+| K07 · bounded · local training | The first development run predates the final code binding. Replay is available but new validation requires matching code. The run list is capped at 64. | Use the current pair or duplicate the draft. Preserve prior artifacts. Archive never reclaims storage. |
 | K01 · high · scope limited | Owner confirmed private training, checkpoints and evaluation without expiry for this cohort. Developer fixtures remain intake-only. | Recheck exact grants. No authority for disclosure or automated provider access. |
 | K05 · high · limited to measured workloads | Ten minutes of fixed FP32 work passed with 4,663,914,496 or more GPU bytes free. The CPU console trial met its feedback budget after cooling. P3 established private single-file correctness. CPU temperature remains unavailable. | Private reader costs measured for this pilot only. Check scaled workloads, optimizer state and recovery separately. |
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
@@ -206,9 +226,11 @@ One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [register
 
 - S017 · A stopped terminal stranded a checkpoint reservation. Verified no remaining trainer, acquired the worker lock, reconciled only the matched hold and resumed. A GRU vendor thermal warning stopped work at an update boundary. One-second sampling and occasional breaks still allowed a validation spike. Added minimum batch delays, more frequent readings and conservative cooldowns. Keep existing thermal controls and do not retry under warning.
 
+- S018 · Opening Training directly worked, but navigating to Inspector timed out. The sidebar had an explicit group allowlist. Added Learning and verified all five routes with [browser coverage](tests/ui/verify_training.py). The generated pause recovery test simulates loss of the worker. No forced power cut or system reboot was performed.
+
 ## J. Next session instructions
 
-1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [active milestone](IMPLEMENTATION_PLAN.md#p6--first-neural-network) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
+1. Read [AGENTS.md](AGENTS.md), the [Phase 3 handoff](IMPLEMENTATION_PLAN.md#p3--demo-intake), the [completed milestone](IMPLEMENTATION_PLAN.md#p7--training-command-center) and [specification index](specs/README.md). Verify that `a5958ac` and the commit in C are present. Preserve private files, the current worktree and the public default branch.
 2. Check for active work and repeat the documentation evidence from the project root. Apply the local RTK prefix where configured.
 
 ```powershell
@@ -225,7 +247,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 3. Run `powershell -NoProfile -NonInteractive -File tests/host/test-inventory.ps1` and `powershell -NoProfile -NonInteractive -File scripts/inspect-host.ps1 -RequireComplete` locally. Recheck aliases, capacity and free bytes.
 4. Follow the [local fit, lock and development tests](docs/tutorials/local-setup.md). Run `.\.venv\Scripts\python.exe -B -m pytest -q` and the [client and browser checks](docs/tutorials/command-center.md#verify-a-build) when verifying functionality. Review both benchmark reports before starting another workload. Keep host selection, pairing material, catalog, previews and traces private.
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
-6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. After owner approval start P7-M01-T001 with the training command contract and permissions in specs 20?25. No new training, branch publication, merge or release authority carries forward.
+6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. Check [local training](docs/tutorials/training.md) via `python -B tests/ui/verify_training.py` in a disposable console. After owner approval start [P8-M01-T001](IMPLEMENTATION_PLAN.md#p8--advanced-imitation) with specs 06, 07, 11 and 27. Audit existing evidence in `src/synapse/datasets/` and record label agreement and capacity in `docs/research/` before any expansion. No new training, branch publication, merge or release authority carries forward.
 
 ## K. Session history
 
@@ -266,3 +288,6 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 - **S017 close ? 2026-12-31 ? Codex ? feat/phase-6.** `feat: complete private forecast review and retain the selected predictor`. All three controls and six neural trials passed paired scoring. Used `scripts/forecast.py` with the locked CPU profile for controls, score and review and the CUDA profile for train and freeze. Follow the [exact commands](docs/tutorials/forecasting.md). Both initial seeds paused after step five. Resumed the first feedforward trial again after process loss and the first GRU twice after thermal stops. The final pacing settings were applied without changing the optimizer. Exact readings remain private. No active worker reservation remained. No machine reboot. The [previous workflow correction](https://github.com/sujal-suhaas/synapse/actions/runs/52822513995) passed both CPU jobs after a YAML fix and switching interpreter installation to uv.
   - Rebuilt and checked the client and ran `python -B tests/ui/verify_pilot.py` with the refresh regression. A separate real paired browser session verified both private examples, predictor changes through refresh, the calibrated map and playback across phone and desktop layouts. No private screenshots or data committed. The previous owner terminal was no longer listening. The temporary verification server exited cleanly. Next task requires Phase 7 approval.
+
+- **S018 · 2026-12-31 · Codex · feat/phase-7 · P7-M01-T001/T002 and P7-M02-T001/T002.** `feat: operate private CPU training and reveal versioned forecasts`. Added the isolated worker, private run store, API, five Learning pages, [tests](tests/training/test_console.py), [journal](docs/devlogs/011-training.md), protocol, tracker and guide. No subagents. Owner authorized this branch only. Verified the private CPU runs by checking training receipts, matching case histories, layer counts, sampled and unsampled operation, checkpoint hashes and zero remaining holds. No private results published.
+  - From the root with the development environment, `ruff check .`, `ruff format --check src tests`, `mypy src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 248 tests and 15 subtests. Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Vite warned about chunk size and icon client directives. `python -B tests/ui/verify_console.py` and `python -B tests/ui/verify_training.py` passed on the built client. Documentation commands in J and `git diff --cached --check` form the final publication checks.

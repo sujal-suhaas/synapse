@@ -267,93 +267,6 @@
         ],
         "type": "string"
       },
-      "Change": {
-        "additionalProperties": false,
-        "properties": {
-          "compact": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Compact"
-          },
-          "default_preset": {
-            "anyOf": [
-              {
-                "enum": [
-                  "quick",
-                  "standard",
-                  "extended"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Default Preset"
-          },
-          "educational": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Educational"
-          },
-          "free_space_alert_gb": {
-            "anyOf": [
-              {
-                "maximum": 500.0,
-                "minimum": 75.0,
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Free Space Alert Gb"
-          },
-          "sample_seconds": {
-            "anyOf": [
-              {
-                "enum": [
-                  1,
-                  2,
-                  5
-                ],
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sample Seconds"
-          },
-          "temperature_alert_c": {
-            "anyOf": [
-              {
-                "maximum": 80.0,
-                "minimum": 60.0,
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Temperature Alert C"
-          }
-        },
-        "title": "Change",
-        "type": "object"
-      },
       "Check": {
         "additionalProperties": false,
         "properties": {
@@ -434,6 +347,40 @@
           "action"
         ],
         "title": "Command",
+        "type": "object"
+      },
+      "Commit": {
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "exclusiveMaximum": 24.0,
+            "minimum": 0.0,
+            "title": "Index",
+            "type": "integer"
+          },
+          "other": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other"
+          },
+          "run": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Run",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run",
+          "index"
+        ],
+        "title": "Commit",
         "type": "object"
       },
       "Comparison": {
@@ -676,6 +623,115 @@
           "match_review"
         ],
         "title": "Demo",
+        "type": "object"
+      },
+      "Draft": {
+        "additionalProperties": false,
+        "properties": {
+          "batch": {
+            "enum": [
+              16,
+              32,
+              64
+            ],
+            "title": "Batch",
+            "type": "integer"
+          },
+          "channels": {
+            "const": 16,
+            "title": "Channels",
+            "type": "integer"
+          },
+          "dropout": {
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Dropout",
+            "type": "number"
+          },
+          "epochs": {
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Epochs",
+            "type": "integer"
+          },
+          "learning_rate": {
+            "maximum": 0.01,
+            "minimum": 1e-05,
+            "title": "Learning Rate",
+            "type": "number"
+          },
+          "model": {
+            "enum": [
+              "feedforward",
+              "gru"
+            ],
+            "title": "Model",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 48,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          },
+          "sample": {
+            "title": "Sample",
+            "type": "boolean"
+          },
+          "seed": {
+            "maximum": 99999.0,
+            "minimum": 1.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "slots": {
+            "const": 32,
+            "title": "Slots",
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "generated",
+              "mirage"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "weight_decay": {
+            "maximum": 0.01,
+            "minimum": 0.0,
+            "title": "Weight Decay",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "model",
+          "epochs",
+          "seed",
+          "batch",
+          "learning_rate",
+          "weight_decay",
+          "dropout",
+          "sample",
+          "slots",
+          "channels"
+        ],
+        "title": "Draft",
         "type": "object"
       },
       "Event": {
@@ -2356,6 +2412,12 @@
         ],
         "type": "string"
       },
+      "Reveal": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Reveal",
+        "type": "object"
+      },
       "ReviewChange": {
         "additionalProperties": false,
         "properties": {
@@ -2612,25 +2674,6 @@
           "reviews"
         ],
         "title": "Source",
-        "type": "object"
-      },
-      "Start": {
-        "additionalProperties": false,
-        "properties": {
-          "preset": {
-            "enum": [
-              "quick",
-              "standard",
-              "extended"
-            ],
-            "title": "Preset",
-            "type": "string"
-          }
-        },
-        "required": [
-          "preset"
-        ],
-        "title": "Start",
         "type": "object"
       },
       "Status": {
@@ -3032,6 +3075,112 @@
         ],
         "type": "array"
       },
+      "synapse__api__models__Change": {
+        "additionalProperties": false,
+        "properties": {
+          "compact": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compact"
+          },
+          "default_preset": {
+            "anyOf": [
+              {
+                "enum": [
+                  "quick",
+                  "standard",
+                  "extended"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Preset"
+          },
+          "educational": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Educational"
+          },
+          "free_space_alert_gb": {
+            "anyOf": [
+              {
+                "maximum": 500.0,
+                "minimum": 75.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Space Alert Gb"
+          },
+          "sample_seconds": {
+            "anyOf": [
+              {
+                "enum": [
+                  1,
+                  2,
+                  5
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Seconds"
+          },
+          "temperature_alert_c": {
+            "anyOf": [
+              {
+                "maximum": 80.0,
+                "minimum": 60.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Alert C"
+          }
+        },
+        "title": "Change",
+        "type": "object"
+      },
+      "synapse__api__models__Start": {
+        "additionalProperties": false,
+        "properties": {
+          "preset": {
+            "enum": [
+              "quick",
+              "standard",
+              "extended"
+            ],
+            "title": "Preset",
+            "type": "string"
+          }
+        },
+        "required": [
+          "preset"
+        ],
+        "title": "Start",
+        "type": "object"
+      },
       "synapse__api__operations__Category": {
         "additionalProperties": false,
         "properties": {
@@ -3102,6 +3251,63 @@
           "issue"
         ],
         "title": "Category",
+        "type": "object"
+      },
+      "synapse__api__training__Change": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "pause",
+              "resume",
+              "stop",
+              "save",
+              "evaluate",
+              "archive",
+              "restore",
+              "promote",
+              "rollback",
+              "export"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
+      "synapse__api__training__Start": {
+        "additionalProperties": false,
+        "properties": {
+          "draft": {
+            "$ref": "#/components/schemas/Draft"
+          },
+          "token": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft",
+          "token"
+        ],
+        "title": "Start",
         "type": "object"
       },
       "synapse__spatial__grid__Point": {
@@ -3309,7 +3515,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Start"
+                "$ref": "#/components/schemas/synapse__api__models__Start"
               }
             }
           },
@@ -4113,6 +4319,57 @@
         "summary": "Grid"
       }
     },
+    "/api/v1/observations/{rid}/{index}": {
+      "get": {
+        "operationId": "context_api_v1_observations__rid___index__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Rid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "index",
+            "required": true,
+            "schema": {
+              "title": "Index",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Context Api V1 Observations  Rid   Index  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Context"
+      }
+    },
     "/api/v1/pair": {
       "post": {
         "operationId": "pair_api_v1_pair_post",
@@ -4230,6 +4487,132 @@
         "summary": "Pilot Replay"
       }
     },
+    "/api/v1/predictions": {
+      "post": {
+        "operationId": "commit_api_v1_predictions_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Commit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Commit Api V1 Predictions Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commit"
+      }
+    },
+    "/api/v1/predictions/{pid}/reveal": {
+      "post": {
+        "operationId": "reveal_api_v1_predictions__pid__reveal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pid",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Pid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reveal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Reveal Api V1 Predictions  Pid  Reveal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reveal"
+      }
+    },
     "/api/v1/project": {
       "get": {
         "operationId": "project_api_v1_project_get",
@@ -4246,6 +4629,200 @@
           }
         },
         "summary": "Project"
+      }
+    },
+    "/api/v1/runs": {
+      "get": {
+        "operationId": "listing_api_v1_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Listing Api V1 Runs Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Listing"
+      },
+      "post": {
+        "operationId": "start_api_v1_runs_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/synapse__api__training__Start"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Start Api V1 Runs Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start"
+      }
+    },
+    "/api/v1/runs/{rid}/commands": {
+      "post": {
+        "operationId": "command_api_v1_runs__rid__commands_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Rid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/synapse__api__training__Change"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Command Api V1 Runs  Rid  Commands Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Command"
+      }
+    },
+    "/api/v1/runs/{rid}/verify": {
+      "get": {
+        "operationId": "verify_api_v1_runs__rid__verify_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Verify Api V1 Runs  Rid  Verify Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Verify"
       }
     },
     "/api/v1/session": {
@@ -4315,7 +4892,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Change"
+                "$ref": "#/components/schemas/synapse__api__models__Change"
               }
             }
           },
@@ -4672,6 +5249,64 @@
           }
         },
         "summary": "System"
+      }
+    },
+    "/api/v1/training/validate": {
+      "post": {
+        "operationId": "validate_api_v1_training_validate_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Synapse-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Draft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Validate Api V1 Training Validate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Validate"
       }
     }
   },

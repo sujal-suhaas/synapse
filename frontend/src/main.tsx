@@ -3,6 +3,7 @@ import { Pairing } from "./Pairing";
 import { Shell, Unavailable } from "./Shell";
 import { useConsole } from "./connection";
 import { Datasets } from "./datasets/Datasets";
+import { Learning } from "./training/Learning";
 import { Maps } from "./maps/Maps";
 import { Jobs, type Workspace } from "./operations/Jobs";
 import { Settings } from "./operations/Settings";
@@ -34,6 +35,12 @@ function Dashboard(workspace: Workspace) {
             return <HardwareView {...workspace} readings={readings} />;
           case "/datasets":
             return <Datasets {...workspace} />;
+          case "/training":
+          case "/predictions":
+          case "/models":
+          case "/experiments":
+          case "/inspector":
+            return <Learning service={workspace.service} page={route.name} key={route.path} />;
           case "/maps":
             return <Maps online={workspace.service.state === "connected"} />;
           case "/jobs":

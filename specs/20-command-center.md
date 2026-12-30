@@ -2,6 +2,10 @@
 
 [Index](README.md) · P2 onward · product contract · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Implemented learning profile
+
+The [Phase 7 console](../docs/tutorials/training.md) offers two fixed-shape CPU architectures and keeps model history separate from diagnostic jobs. [ADR-015](../docs/decisions/ADR-015-training.md) bounds configuration, sampling and disclosure. The [local protocol](../docs/api/local-v1.md#interactive-learning) keeps validation labels out of preview and commit responses. The broader screen goals below include later work.
+
 ## The central question on each screen
 
 The operator should be able to answer what is running, which evidence it uses and what to do next. Begin with a truthful empty Overview, hardware readings, a small job monitor, local settings and sanitized development progress in P2. Add management and inspection with each subsystem. Expose only supported operations. A missing capability gets a reason and a roadmap link where useful.

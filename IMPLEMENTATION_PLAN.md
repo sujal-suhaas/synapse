@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner authorized [Phase 6](#p6--first-neural-network) including private training, checkpoints and evaluation of the reviewed five groups. Publish code and documentation on `feat/phase-6` only. Preserve main and earlier branches. No game interaction, private data disclosure, release or Phase 7.
+**Current scope** ? The owner authorized [Phase 7](#p7--training-command-center) and publishing the implementation to `feat/phase-7` only. Keep main and prior branches unchanged. Training and validation remain private. The Phase 6 test split stays closed. No release or Phase 8.
 
 ## Find a phase
 
@@ -868,13 +868,15 @@ Answer the first question with a reproducible report and inspectable errors.
 
 **Epic** · Operate training and explain a single error from the interface.
 
+See the [operator procedure](docs/tutorials/training.md), [decision](docs/decisions/ADR-015-training.md) and [verification](docs/devlogs/011-training.md) for the bounded CPU profile.
+
 ### P7-M01 · Run controls and lineage
 
 #### P7-M01-T001 · Operate a training run
 
 Make configuration, resource checks and recovery available without editing Python.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P6-M02-T001, P2-M02-T002
 - **Specifications** [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [22](specs/22-backend-api.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md)
 - **Deliverables** frontend/src/training/, src/synapse/api/, tests/ui/
@@ -888,7 +890,7 @@ Make configuration, resource checks and recovery available without editing Pytho
 
 Tie run history to verified models and rollback.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P7-M01-T001, P6-M02-T002
 - **Specifications** [20](specs/20-command-center.md), [23](specs/23-database-design.md), [24](specs/24-experiment-management.md), [25](specs/25-model-management.md)
 - **Deliverables** frontend/src/models/, frontend/src/experiments/, src/synapse/api/
@@ -904,7 +906,7 @@ Tie run history to verified models and rollback.
 
 Teach shapes, layers and gradients without inventing neuron behavior.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P6-M01-T003, P2-M02-T002
 - **Specifications** [10](specs/10-neural-network-architecture.md), [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [26](specs/26-hardware-optimization.md)
 - **Deliverables** frontend/src/inspector/, src/synapse/monitoring/, tests/ui/
@@ -918,7 +920,7 @@ Teach shapes, layers and gradients without inventing neuron behavior.
 
 Connect education, forecast comparison and model versioning in one workflow.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P7-M01-T002, P7-M02-T001
 - **Specifications** [16](specs/16-map-intelligence.md), [20](specs/20-command-center.md), [21](specs/21-frontend-design.md), [22](specs/22-backend-api.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** frontend/src/predictions/, src/synapse/evaluation/, tests/ui/

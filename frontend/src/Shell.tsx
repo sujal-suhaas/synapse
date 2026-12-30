@@ -35,7 +35,7 @@ export function Sidebar({
         <Brand />
       </a>
       <nav aria-label="Workspaces">
-        {["Workspace", "Evidence", "Monitor", "Preferences"].map((group) => {
+        {["Workspace", "Evidence", "Learning", "Monitor", "Preferences"].map((group) => {
           const links = routes.filter(
             (r) =>
               !r.phase &&
@@ -211,7 +211,7 @@ export function Shell({
               onClick={() => setPanel("jobs")}
             >
               <ListChecks />
-              {info.active + info.active_imports} active
+              {info.active + info.active_imports} jobs
             </button>
             <button
               type="button"
@@ -287,6 +287,7 @@ export function Shell({
             ))
           )}
           <Go href="/jobs">Manage jobs</Go>
+          <Go href="/training">View training separately</Go>
         </Dialog>
       )}
       {panel === "help" && (

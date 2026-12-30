@@ -18,6 +18,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-012 · Stage replay bytes before copying](ADR-012-local-replay-copy.md) | Accepted for local testing |
 | [ADR-013 · Freeze private Mirage rows](ADR-013-private-pilot.md) | Accepted for the pilot |
 | [ADR-014 · Movement comparison](ADR-014-movement.md) | Accepted for Phase 6 |
+| [ADR-015 · Interactive learning](ADR-015-training.md) | Accepted for Phase 7 |
 
 ## Revising a choice
 
