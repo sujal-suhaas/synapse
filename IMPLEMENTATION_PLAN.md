@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner approved [Phase 4](#p4--demo-parsing-and-visualization) with generated data, two isolated local reader installs and publication on `feat/phase-4` only. Preserve `main` and earlier branches. No training, game interaction, redistribution or release is authorized.
+**Current scope** · The owner approved [Phase 5](#p5--dataset-engineering), private acquisition of real demos within provider permissions and publication on `feat/phase-5` only. Preserve `main` and earlier branches. No training, game interaction, redistribution or release is authorized.
 
 ## Find a phase
 
@@ -588,7 +588,7 @@ Let an operator diagnose the host and manage a real synthetic job through the br
 
 **Epic** · Admit only authorized, deduplicated source material.
 
-Three required tasks passed on [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3). The [operating guide](docs/tutorials/demo-intake.md) covers the local workflow. The [private check](docs/devlogs/005-demo-intake.md) confirmed reuse and recovery on one Mirage fixture. The optional adapters remain deferred. This source has intake permission only.
+Three required tasks passed on [feat/phase-3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3). The [operating guide](docs/tutorials/demo-intake.md) covers the local workflow. The [private check](docs/devlogs/005-demo-intake.md) confirmed reuse and recovery on one Mirage fixture. [Direct downloads](docs/tutorials/download-hltv.md) are in isolated testing. RAR extraction remains deferred. This source has intake permission only.
 
 ### P3-M01 · Permission and import
 
@@ -624,7 +624,7 @@ Build resumable, bounded ingestion for single, batch, folder and ZIP sources.
 
 Add RAR or a permitted direct link only when justified independently.
 
-- **Status** DEFERRED
+- **Status** TESTING
 - **Depends on** P3-M01-T002
 - **Specifications** [06](specs/06-data-acquisition.md), [30](specs/30-security-and-privacy.md), [33](specs/33-risk-assessment.md)
 - **Deliverables** src/synapse/acquisition/adapters/, tests/acquisition/, docs/research/
@@ -720,13 +720,15 @@ Connect real trajectories to a scrubber, heatmap and matched player comparison.
 
 **Epic** · Turn match histories into bounded, auditable examples.
 
+[Split assignment](specs/08-dataset-engineering.md) passed engineering checks. Actual examples and the pilot need permitted recordings and verified Phase 4 tables. No cohort has been frozen.
+
 ### P5-M01 · Grouped causal examples
 
 #### P5-M01-T001 · Freeze match partitions
 
 Prevent alternate recordings and related windows crossing evaluation boundaries.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P3-M01-T001, P2-M01-T001
 - **Specifications** [06](specs/06-data-acquisition.md), [08](specs/08-dataset-engineering.md), [23](specs/23-database-design.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/datasets/splits/, tests/datasets/

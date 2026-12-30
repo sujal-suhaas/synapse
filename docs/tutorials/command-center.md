@@ -4,7 +4,7 @@ The console runs a CPU motion check on generated paths and [imports approved loc
 
 ## Build on Windows
 
-Use a trusted checkout of [feat/phase-4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
+Use a trusted checkout of [feat/phase-5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
 
 ```powershell
 python -B -m src.synapse.core.provision dev
@@ -47,7 +47,7 @@ The top bar counts open diagnostic jobs and active import items. Open **Job moni
 - **Storage** shows current free space, outstanding holds and the amount left after protecting 75 GB for recovery. Choose **Exact bytes** for precise counts. At narrow widths, tab to the labelled category table and use the arrow keys to scroll across it. Managed category totals count logical bytes. Other files and applications also use the volume.
 - **Next motion check** estimates the effect of a 2 MiB temporary hold. Wait for the first inventory to finish. A stale scan, inaccessible category or missing reservation count can prevent an estimate. For demo space estimates, open the import preview in **Datasets**. The worker rechecks admission. No automatic cleanup runs.
 - **Maps** offers [generated playback and occupancy](calibration.md) without an import.
-- **Project** displays the four Phase 4 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
+- **Project** displays the four Phase 5 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build
 

@@ -23,7 +23,7 @@ Professional Mirage files remain a research objective. No professional collectio
 | [demoinfocs regression instructions](https://github.com/markus-wa/demoinfocs-golang#regression-tests) and [test archive notice](https://gitlab.com/markus-wa/cs-demos-2/-/blob/master/LICENSE.md) | The separate regression collection has its own notice. Retained examples stayed outside the catalog. |
 | [DemoFile integration test](https://github.com/saul/demofile-net/blob/11452744f0aa870e355796f218a13a321648e8c0/src/DemoFile.Test/Integration/EntityDeletionIntegrationTest.cs) and [package notice](https://github.com/saul/demofile-net/blob/11452744f0aa870e355796f218a13a321648e8c0/LICENSE) | A small regression example remained outside the catalog. |
 
-Only private storage, integrity checks, limited header inspection and duplicate detection were in scope. The [source policy](../tutorials/source-review.md) limits the developer fixture provider to intake. Future use calls for a fresh review of the actual material and its terms. Acquisition was separate from the application. No provider credentials, file locations, download code or recordings are included here.
+Only private storage, integrity checks, limited header inspection and duplicate detection were in scope. The [source policy](../tutorials/source-review.md) limits the developer fixture provider to intake. Future use calls for a fresh review of the actual material and its terms. Acquisition was separate from the application. No provider credentials, private file locations or recordings are included here. The later [download CLI](../tutorials/download-hltv.md) was tested on in-memory HTTP replies. The live robots policy barred the regular HLTV demo endpoint.
 
 ## What a file can establish
 

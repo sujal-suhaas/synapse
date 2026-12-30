@@ -9,6 +9,14 @@
 3. Assign **before** generating sequences. For later expansion preserve previous evaluation groups, version changes and retire repeatedly inspected test sets. A match holdout alone cannot establish generalization to unseen players. Use a separate cohort for that claim.
 4. Fit continuous feature normalization and any data-dependent threshold on training rows only. Save counts, means, scales, constant-column handling, units and training IDs. Score other splits with the frozen transform. Test labels stay outside the training loader.
 
+## Reviewed groups v1
+
+[ADR-011](../docs/decisions/ADR-011-match-partitions.md) defines the [planner](../src/synapse/datasets/splits/manifest.py). Supply a reviewed SHA-256, pseudonymous match key, leakage group key and inspection status per recording. Exact content duplicates collapse, retaining the stricter inspection status. Conflicting match or group claims and outstanding reviews stop the freeze. The caller must establish permissions and identity first.
+
+The five-group rule takes precedence. For larger groups floor each quota, then assign leftover seats by decreasing fractional remainder with ties in train, validation, test order. Ten groups give 7/2/1. Keep inspected groups in training. Rank remaining keys by SHA-256 of the ASCII string `reviewed-groups-v1/<decimal seed>/<group>`, breaking ties by group key, and fill the three quotas in order.
+
+Persist `Plan.encode()` bytes and `Plan.checksum` separately in the private version record. Rebuild with `verify` from the reviewed inventory, seed and verified parent. A revision keeps the seed, assignments and prior files, including retired holdouts. Mark a holdout used for tuning as retired. Its history remains in the manifest and it cannot reenter training or evaluation. Block if existing assignments leave no feasible allocation. The [tests](../tests/datasets/test_splits.py) cover refusal and reconstruction. No real manifest has been published.
+
 ## Time and validity
 
 Default to an integer 62,500 µs grid. For anchor `t` take slots `t−31Δ … t` in the trailing interval `(t−2 s,t]`. The 32 timestamps span 1.9375 s from first to last. Target is `t+8Δ`. Require a single match, round, player, life and valid live segment through the label. Track reconnects, side changes, pauses, unavailable intervals and deaths as boundaries.

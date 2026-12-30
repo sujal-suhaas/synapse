@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Added
 
+- Deterministic [match partitions](specs/08-dataset-engineering.md) with holdout retirement and an optional [single-package downloader](docs/tutorials/download-hltv.md). No automatic results collection or archive extraction.
+
 - [Maps](docs/tutorials/calibration.md) with generated playback, height filters, path breaks and dwell comparisons. Added [isolated parser checks](docs/research/parser-audit.md), clock and event comparisons and analysis permission tests.
 
 - [Datasets workspace](docs/tutorials/demo-intake.md) for private permission reviews, preview, cancellation, retry and a searchable demo registry. The job monitor counts active imports separately from diagnostics. [One private Mirage fixture](docs/devlogs/005-demo-intake.md) passed repeat import and restart checks.

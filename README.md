@@ -6,7 +6,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 4 · Generated tracks.** [Open Maps](docs/tutorials/calibration.md) to step through two paths and compare time spent in each cell. [Both isolated parsers](docs/research/parser-audit.md) read a generated header. Real playback awaits a recording cleared for analysis. [Local intake](docs/tutorials/demo-intake.md) remains available.
+> **Phase 5 · Dataset engineering.** [Match partitions](specs/08-dataset-engineering.md) keep alternate recordings together before windowing. The [optional downloader](docs/tutorials/download-hltv.md) needs a permitted direct package link. No professional pilot has been frozen. [Generated Maps](docs/tutorials/calibration.md) and [local intake](docs/tutorials/demo-intake.md) remain available.
 
 ## Why start with movement?
 
@@ -54,7 +54,7 @@ Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen wo
 The default branch contains the foundation. For a checkout with the hardware tools, console and demo registry, run these commands from the directory where you want to keep the project.
 
 ```powershell
-git clone --branch feat/phase-4 --single-branch https://github.com/sujal-suhaas/synapse.git
+git clone --branch feat/phase-5 --single-branch https://github.com/sujal-suhaas/synapse.git
 Set-Location synapse
 ```
 
@@ -104,7 +104,7 @@ Over [ten minutes](docs/benchmarks/phase-1.md#ten-minutes-at-batch-32), the GPU 
 
 ## Preparing data and running training
 
-The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. No professional collection has been approved here.
+The [source checklist](docs/tutorials/source-review.md) separates intake, analysis, training and disclosure. Keep demos, private recordings, consent records, credentials and weights out of Git. [HLTV’s terms, §§3.3–3.7](https://www.hltv.org/terms) restrict automated access and reserve data-mining rights. Do not use material from that source for this project without applicable written permission. The current catalog contains no verified professional cohort.
 
 Intake verifies file integrity and a limited header. The next milestone requires separate permission to compare two parsers on the same recording and audit one round. Only after checking fields and clocks can the project build the grouped pilot, freeze normalization on training rows, fit controls and compare networks. See the [acquisition rules](specs/06-data-acquisition.md), [training design](specs/10-neural-network-architecture.md) and [experiment index](docs/experiments/README.md).
 

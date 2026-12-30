@@ -2,7 +2,7 @@
 
 Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [plan](../IMPLEMENTATION_PLAN.md) owns delivery status. These specifications describe target behavior, proposed settings and how to verify them. They do not certify implementation.
 
-Phase 4 evidence includes the [reader trial](../docs/research/parser-audit.md) and [calibration procedure](../docs/tutorials/calibration.md).
+Phase 5 starts with [group assignment](08-dataset-engineering.md) and [single-file transfer checks](../docs/tutorials/download-hltv.md). Phase 4 evidence includes the [reader trial](../docs/research/parser-audit.md) and [calibration procedure](../docs/tutorials/calibration.md).
 
 ## Reading routes
 

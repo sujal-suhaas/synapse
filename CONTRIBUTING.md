@@ -1,6 +1,6 @@
 # Contributing to SYNAPSE
 
-The [Phase 4 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4) contains the local console, demo intake and generated map calibration. The default branch contains the foundation. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The repository has no software license. Do not submit third-party material or assume permission to redistribute this work.
+The [Phase 5 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5) contains the local console, demo intake and generated map calibration. The default branch contains the foundation. Review of the proposed experiments, privacy boundaries and platform assumptions is welcome. The repository has no software license. Do not submit third-party material or assume permission to redistribute this work.
 
 ## Useful first reviews
 

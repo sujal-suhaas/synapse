@@ -58,8 +58,10 @@ const issues = {
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";
-const branch = `${repo}/blob/feat/phase-4/`;
+const branch = `${repo}/blob/feat/phase-5/`;
 const evidence = [
+  ["P5-M01-T001", "Match partitions", "specs/08-dataset-engineering.md"],
+  ["P3-M01-T003", "Approved package downloads", "docs/tutorials/download-hltv.md"],
   ["P4-M02-T001", "Check the coordinate grid", "docs/tutorials/calibration.md"],
   ["P4-M01-T001", "Parser review", "docs/research/parser-audit.md"],
   ["P3-M01-T001", "Review a source", "docs/tutorials/source-review.md"],
@@ -72,6 +74,7 @@ const evidence = [
   ["P1-M03-T001", "Why time ten minutes?", "docs/devlogs/003-batch-size.md"],
 ] as const;
 const reviewed: Record<string, string> = {
+  a5958ac90ddb5411d6edad11ed331109396377ac: "P4-M02-T001 · Generated calibration",
   ab0e29fcdf230ea38470ff6a8af551434e15a302: "P3-M02-T001 · Demo registry",
   a1e552d36883c703016ff78b5a9610a6ce8ca607: "P3-M01-T002 · Local import worker",
   "6ca5fd8ee268fa47aa9b6a54f28ae8f86621faaa": "P3-M01-T001 · Source permissions",
@@ -101,14 +104,14 @@ function Tasks({ items }: { items: Task[] }) {
 }
 
 function Milestones({ data }: { data: Tracker }) {
-  const current = data.tasks.filter((task) => task.id.startsWith("P4-"));
+  const current = data.tasks.filter((task) => task.id.startsWith("P5-"));
   const done = current.filter((task) => task.status === "COMPLETED").length;
   const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
   const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
   return (
     <section className="panel pad milestones">
       <div className="between">
-        <h2>Phase 4 · Replay review</h2>
+        <h2>Phase 5 · Dataset engineering</h2>
         {current.length > 0 && (
           <small>
             {done} complete · {current.filter((task) => task.status === "DEFERRED").length}{" "}

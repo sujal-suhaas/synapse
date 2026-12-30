@@ -10,6 +10,8 @@ Mirage professional demos are the preferred research target. HLTV is a potential
 
 Separate professional, personal and simulated namespaces. The [Phase 3 registry](../docs/devlogs/005-demo-intake.md) searches header fields, digests and origins, filters by category or integrity and sorts by date, size or map. Role, player and team filters need later authorized parsing. Treat names as optional local aliases. Never infer roles from fame or assume every demo contains the same roster. Keep source links stripped of tokens and private evidence outside Git.
 
+[Private direct downloads](../docs/tutorials/download-hltv.md) are a separate opt-in CLI. The operator verifies the written scope. Each file request requires a permitted route, checked again on redirect. Packages stay outside the inbox until reviewed. The results page and standard download path are excluded by current provider rules.
+
 ## Admission protocol
 
 The [implemented profile](../docs/tutorials/demo-intake.md) covers inbox selections, ordinary files and classic ZIP archives. See [ADR-009](../docs/decisions/ADR-009-local-intake.md) for the trust boundary and [the queue tests](../tests/acquisition/test_queue.py) for recovery. In P3 every candidate requires group review. No match identity is inferred from a filename or header.
