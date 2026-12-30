@@ -58,10 +58,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version-file: ".python-version"
+          # Bootstrap uv with the runner Python. Use the project pin for the tests.
+          python-version: "3.12"
       - run: |
           python -m pip install --only-binary=:all: --no-deps --require-hashes -r scripts/uv-bootstrap.txt
-      - run: uv sync --locked --extra cpu
+      - run: uv sync --locked --python 3.12.16 --extra cpu
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_controls.py
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_models.py --ci
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_scoring.py

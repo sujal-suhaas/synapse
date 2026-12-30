@@ -165,6 +165,8 @@ One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [register
 
 ## I. Failed approaches
 
+- The hosted Windows setup action had no Python 3.12.16 distribution. Bootstrap the pinned uv wheel under runner Python 3.12 and provision the exact project interpreter with uv as on the laptop.
+
 - An early timing tolerance changed the actual interval between endpoints. A straight-line forecast could incur error despite correct velocity. The primary pilot now requires exact endpoints. Revisit only through a separate measured coverage analysis.
 - The initial forecast picker lacked a past-only selection route. A spectator lookup could disclose the future. Added a separate observation index and missing-label behavior. Verify with future mutation in P7.
 - Several horizontal graphs parsed but rendered too small at a 960 px reading width. Vertical views split by destination phase fixed the issue. Keep visual review separate from syntax checks.
