@@ -31,6 +31,10 @@ Phase 8 used the same Windows CPU, development, browser and locked Parquet reade
 
 ## C. Current development status
 
+S020 · P9-M01-T001/T002 · `feat: build deterministic relay courses and checked partial observations`. Both courses passed Gymnasium's checker with the optional local wheels and 15 simulation tests passed. The short 1/2/4/8 worker sweep selected eight on this host. P9-M02-T001 continues with a fresh sweep, 600-second selected-count stability check, paired API and frontend verification. Keep raw traces and preview images local.
+
+S020 · 2026-12-31 · Codex, sole owner and integrator on `feat/phase-9` from `1760f9e`. Owner authorized Phase 9 and publication on this branch alone. One clean worktree, no active jobs, imports or holds, 26 prerequisite checks passed. P9-M01-T001 starts with original fixed-step geometry and trace replay in simulation, configs and tests. P9-M01-T002 adds masked observations and a checked environment. P9-M02-T001 covers measured worker counts, API, console lab, tracker and docs. Preserve all earlier branches, checkpoints and private data. No training, game integration or Phase 10.
+
 S019 · Codex · `feat/phase-8` · [All three tasks](IMPLEMENTATION_PLAN.md#p8--advanced-imitation) implemented. Protocol commit `ac22e73` and review checkpoint `feat: review paired speed and movement errors in Experiments`. The private weights, measurements and decision remain local. Next gate is owner authorization for Phase 9.
 
 S019 · P8-M01-T001 passed the [native audit](docs/research/speed-labels.md). Four development groups checked, no expansion. Five generated tests in `tests/ml/verify_behavior.py` passed. Checkpoint `feat: audit speed labels and freeze the matched behavior study` freezes the [experiment](docs/experiments/behavior.md) for P8-M01-T002 and P8-M02-T001. Next run the locked CPU comparison, verify costs and paired outcomes, then expose the local review.

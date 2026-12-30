@@ -135,6 +135,7 @@ tensorboard/
 .venv-*/
 venv/
 env/
+!src/synapse/simulation/env/
 __pycache__/
 *.py[cod]
 *.pyd
