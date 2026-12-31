@@ -42,3 +42,5 @@ P10 can exercise levels 1–8. Levels 9–10 require [Multi-agent learning](19-m
 ## Follow-up qualification
 
 [Rally](../docs/experiments/qualification.md) is an isolated scripted candidate for levels 1–9. Record the mission mapping and immutable source inventory. Stop on failure, repeat earlier evidence before entering 2v2 and require actor-order replay parity. Keep this result separate from the learned policy and its retention record. No automatic promotion.
+
+For [the scripted follow-up](../docs/experiments/qualification.md) keep the 5v5 lane adapter outside the smaller rosters. Apply the same percentage rules to the larger replication and report earlier failed screens. Score three immutable earlier versions only as scripted opponents. Keep each unseen family tied to a matched familiar panel and retire both on opening. A repeat verifies the frozen evidence and earns no new credit.

@@ -9,3 +9,7 @@ Keep the [matched sampling clocks](ADR-023-transfer.md) and restrict the new for
 Use the existing offline simulator to assess intervention outcomes. Freeze one scripted candidate, its public mission adapters, opponent scripts and schedules before scoring. Reusing a different candidate's retention history or pooling two panels would change the advancement rule. A script gives reproducible controls and cannot establish learned policy transfer. Keep these results separate from model evidence and any application promotion.
 
 Reconsider the formation statistic with better support across independent recordings. Revisit the controller only with a new version and a declared protocol after inspecting a failed trial. Preserve old reports. Larger experiments must first meet the [curriculum](../../specs/13-curriculum-learning.md).
+
+## Follow-up after screening
+
+Freeze lane corrections only for 5v5. Assign a role relative to initial facing and integrate local turns, with no roster ID or world state reaching the script. Test the original rule, straight approach, lane tracking and staggered arrivals. A near-threshold failure on 25 side pairs motivated one larger replication on 100 new pairs per panel. Retain the failures. The replication uses the same percentage thresholds and the same distance-based candidate. Testing several versions creates selection risk. Reserve level 12 for genuinely new layouts and report the result even on failure. The earlier scripted versions support a historical control comparison only. The duel league remains independent.

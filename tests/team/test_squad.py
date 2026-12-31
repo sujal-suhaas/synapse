@@ -51,3 +51,38 @@ def test_role_is_required_in_each_panel():
     assert not summarize(games, [1], 0)["passed"]
     with pytest.raises(ValueError):
         summarize(games[:-1], [1], 0)
+
+
+def test_lane_reset_and_local_observations():
+    from synapse.agents.lanes import Lane
+    from synapse.agents.rally import pair
+
+    cfg = arena(315)
+    local = view(cfg, start(cfg), 2)
+    a, b = Lane(0), Lane(0)
+    assert Lane(0, "shared").decide(local) == pair(local)
+    assert a.decide(local) == b.decide(local)
+    with pytest.raises(ValueError, match="stale"):
+        a.decide(local)
+    with pytest.raises(ValueError):
+        Lane(-3)
+
+
+@pytest.mark.parametrize(
+    ("wins", "passed"), [([20, 30, 33], True), ([19, 35, 35], False), ([25, 25, 32], False)]
+)
+def test_history_strata_and_score_limits(monkeypatch, wins, passed):
+    from synapse.evaluation import squad
+
+    def panel(base, check, version):
+        n = wins[squad.HISTORY.index(version)]
+        return dict(
+            wins=n,
+            draws=0,
+            games=[dict(outcome=1 if i < n else -1) for i in range(50)],
+            max_ns=20,
+            passed=False,
+        )
+
+    monkeypatch.setattr(squad, "panel", panel)
+    assert squad.historical(100, lambda: None)["passed"] is passed

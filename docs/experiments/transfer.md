@@ -2,6 +2,8 @@
 
 2027-01-01 · P14-M01-T001 completed · P14-M02-T001 blocked · [Run locally](../tutorials/transfer.md)
 
+The later [qualification study](qualification.md) reports separate simulator results and the remaining failure on unseen layouts. The report below describes the earlier recorded comparison.
+
 ## Scope and frozen choices
 
 How does a 4 Hz observation stream affect an 8 Hz movement forecaster? Use one previously inspected validation match from the approved HLTV pilot. The source is the recorded live replay. No simulated gameplay, generated motion, video samples or new training enter the study. The original training families, prior test and earlier [visual](beacon.md) and [behavior](behavior.md) studies supply no evaluation rows.

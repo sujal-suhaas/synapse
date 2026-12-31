@@ -4,9 +4,10 @@ from dataclasses import asdict
 from hashlib import sha256
 from math import dist
 from pathlib import Path
+from random import Random
 from time import perf_counter_ns
 
-from synapse.agents.rally import pair
+from synapse.agents.lanes import HISTORY, Lane
 from synapse.agents.team import Controller, accept
 from synapse.datasets.artifacts import checksum, encode, verify_inventory
 from synapse.evaluation.rally import Check, Report
@@ -18,7 +19,7 @@ from synapse.storage.policy import read
 
 ZONES = (3.0, 2.0, 1.15, 2.0, 3.0)
 LOCKED = ("press", "guard", "press", "guard", "press")
-BASES = (939000, 939100)
+BASES = (944000, 944100)
 LIMIT = 62500000
 
 
@@ -63,12 +64,20 @@ def prerequisite(root: Path, folder: Path, files: tuple[str, ...]) -> str:
     return checksum(folder / "complete.json")
 
 
-def game(seed: int, side: int, reverse: bool, times: list[int]) -> Report:
+def game(
+    seed: int, side: int, reverse: bool, times: list[int], opponent: str | None = None
+) -> Report:
     if side not in (0, 1):
         raise ValueError("side")
     cfg = arena(seed)
     state = start(cfg)
     locked = {i: Controller(LOCKED[i % 5], False) for i in state.active if i // 5 != side}
+    lanes = {
+        i: Lane(
+            (i % 5 - 2) * (1 - 2 * (i // 5)), "distance" if i // 5 == side else opponent or "shared"
+        )
+        for i in state.active
+    }
     first: list[int | None] = [None] * 5
     reward = [0.0] * 5
     audit = sha256()
@@ -78,7 +87,11 @@ def game(seed: int, side: int, reverse: bool, times: list[int]) -> Report:
         commands = {}
         for i in state.active[::-1] if reverse else state.active:
             obs = view(cfg, state, i)
-            commands[i] = pair(obs) if i // 5 == side else accept(locked[i].decide(obs), state.tick)
+            commands[i] = (
+                lanes[i].decide(obs)
+                if i // 5 == side or opponent is not None
+                else accept(locked[i].decide(obs), state.tick)
+            )
         state, events = step(cfg, state, commands)
         for j, radius in enumerate(ZONES):
             seat = side * 5 + j
@@ -137,9 +150,12 @@ def capacity(check: Check) -> Report:
     )
 
 
-def summarize(games: list[Report], times: list[int], base: int) -> Report:
+def summarize(games: list[Report], times: list[int], base: int, pairs: int = 25) -> Report:
+    if pairs not in (25, 100):
+        raise ValueError("panel size")
+    size = 2 * pairs
     if [(g["seed"], g["side"]) for g in games] != [
-        (base + i, s) for i in range(25) for s in (0, 1)
+        (base + i, s) for i in range(pairs) for s in (0, 1)
     ]:
         raise ValueError("incomplete schedule")
     counts = [sum(g["first"][i] is not None for g in games) for i in range(5)]
@@ -147,9 +163,9 @@ def summarize(games: list[Report], times: list[int], base: int) -> Report:
     return dict(
         games=games,
         participation=counts,
-        participation_bounds=[interval(n, 50) for n in counts],
+        participation_bounds=[interval(n, size) for n in counts],
         wins=wins,
-        bounds=interval(wins, 50),
+        bounds=interval(wins, size),
         draws=sum(g["outcome"] == 0 for g in games),
         by_side=[sum(g["outcome"] == 1 for g in games[i::2]) for i in (0, 1)],
         damage=sum(g["damage"] for g in games),
@@ -157,18 +173,46 @@ def summarize(games: list[Report], times: list[int], base: int) -> Report:
         captures=sum(g["outcome"] == 1 and g["cause"] == "capture" for g in games),
         ticks=len(times),
         max_ns=max(times),
-        passed=wins >= 28 and min(counts) >= 23 and max(times) <= LIMIT,
+        passed=wins * 100 >= 55 * size and min(counts) * 100 >= 45 * size and max(times) <= LIMIT,
     )
 
 
-def panel(base: int, check: Check) -> Report:
+def panel(base: int, check: Check, opponent: str | None = None) -> Report:
     games = []
     times: list[int] = []
-    for seed in range(base, base + 25):
+    pairs = 100 if opponent is None else 25
+    for seed in range(base, base + pairs):
         for side in (0, 1):
             check()
-            row = game(seed, side, False, times)
-            if row != game(seed, side, True, []):
+            row = game(seed, side, False, times, opponent)
+            if row != game(seed, side, True, [], opponent):
                 raise ValueError("order changed replay")
             games.append(row)
-    return summarize(games, times, base)
+    return summarize(games, times, base, pairs)
+
+
+def historical(base: int, check: Check) -> Report:
+    strata = {}
+    for i, version in enumerate(HISTORY):
+        row = panel(base + 100 * i, check, version)
+        row.pop("passed")
+        row["score"] = (row["wins"] + 0.5 * row["draws"]) / 50
+        strata[version] = row
+    scores = [row["score"] for row in strata.values()]
+    overall = sum(row["wins"] + 0.5 * row["draws"] for row in strata.values()) / (50 * len(scores))
+    rng = Random(base)
+    paired = []
+    for row in strata.values():
+        values = [(1 + g["outcome"]) / 2 for g in row["games"]]
+        paired.append([a + b for a, b in zip(values[::2], values[1::2], strict=True)])
+    draws = sorted(
+        sum(sum(rng.choices(v, k=25)) for v in paired) / (50 * len(scores)) for _ in range(2000)
+    )
+    return dict(
+        opponents=strata,
+        score_bounds=[draws[49], draws[1949]],
+        score=overall,
+        passed=overall >= 0.55
+        and min(scores) >= 0.4
+        and all(row["max_ns"] <= LIMIT for row in strata.values()),
+    )

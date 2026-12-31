@@ -5,10 +5,19 @@ import runpy
 from pathlib import Path
 from time import perf_counter
 
+from synapse.agents.lanes import HISTORY
 from synapse.core.jobs.domain import uid
 from synapse.core.resources import Request
 from synapse.datasets.artifacts import encode, inventory, verify_inventory
-from synapse.evaluation.squad import BASES, LOCKED, ZONES, capacity, panel, prerequisite
+from synapse.evaluation.squad import (
+    BASES,
+    LOCKED,
+    ZONES,
+    capacity,
+    historical,
+    panel,
+    prerequisite,
+)
 from synapse.monitoring.qualification import Device
 from synapse.monitoring.telemetry import Telemetry, guard
 from synapse.storage.catalog import Catalog
@@ -18,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PRIOR = runpy.run_path(str(ROOT / "scripts/bench/rally.py"))["FILES"]
 FILES = (
     *PRIOR,
+    "src/synapse/agents/lanes.py",
     "src/synapse/simulation/squad.py",
     "src/synapse/evaluation/squad.py",
     "scripts/bench/squad.py",
@@ -50,7 +60,20 @@ def run(book: Catalog, sensor: Telemetry) -> None:
     names = ["manifest.json", "capacity.json"]
     write_new(
         folder / names[0],
-        encode(dict(parent=prior, files=pins, roles=ZONES, styles=LOCKED, bases=BASES)),
+        encode(
+            dict(
+                parent=prior,
+                files=pins,
+                roles=ZONES,
+                styles=LOCKED,
+                bases=BASES,
+                fixed_pairs=100,
+                history_pairs=25,
+                history=HISTORY,
+                historical_bases=[941000, 942000],
+                candidate="distance",
+            )
+        ),
     )
     probe = capacity(check)
     check()
@@ -65,6 +88,15 @@ def run(book: Catalog, sensor: Telemetry) -> None:
             write_new(folder / names[-1], encode(row))
             passed.append(row["passed"])
             print(seed, {k: v for k, v in row.items() if k != "games"}, flush=True)
+    history = []
+    if passed == [True, True]:
+        for seed in (941000, 942000):
+            row = historical(seed, check)
+            check()
+            names.append(f"history-{seed}.json")
+            write_new(folder / names[-1], encode(row))
+            history.append(row["passed"])
+            print(seed, row["score"], [p["score"] for p in row["opponents"].values()], flush=True)
     verify_inventory(ROOT, FILES, pins)
     if prerequisite(ROOT, parent, PRIOR) != prior:
         raise ValueError("changed parent")
@@ -74,7 +106,8 @@ def run(book: Catalog, sensor: Telemetry) -> None:
         folder / names[-1],
         encode(
             dict(
-                passed=passed == [True, True],
+                level10=passed == [True, True],
+                level11=history == [True, True],
                 seconds=perf_counter() - begin,
                 peak_bytes=max(samples),
             )

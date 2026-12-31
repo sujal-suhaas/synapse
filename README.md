@@ -10,7 +10,7 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 > **Phase 14 · [Offline evaluation](docs/tutorials/transfer.md).** Open **Evidence → Transfer** to compare frozen 8 Hz and 4 Hz forecasts from the same HLTV validation match. Review [unsupported comparisons](docs/research/transfer.md) and the [independent evaluation blocker](docs/experiments/transfer.md).
 
-> **Phase 13 · [Teams](docs/tutorials/teams.md).** Open **Interaction → Teams → HLTV demos** for [recorded Mirage forecasts](docs/experiments/recorded-teams.md) and an anonymous 2v2 training replay. Private inputs are required. The [Crosswind archive](docs/experiments/crosswind.md) explains why 5v5 remains locked.
+> **Phase 13 · [Teams](docs/tutorials/teams.md).** Open **Interaction → Teams → HLTV demos** for [recorded Mirage forecasts](docs/experiments/recorded-teams.md) and an anonymous 2v2 training replay. Private inputs are required. The [separate scripted qualification](docs/experiments/qualification.md) passed through 5v5 and three historical opponents. One unseen layout panel failed. The console retains the [earlier archive](docs/experiments/crosswind.md).
 
 > **Phase 12 · [Computer vision](docs/tutorials/vision.md).** Open **Datasets → Vision** for private visual practice and the [generated comparison](docs/experiments/beacon.md). The selected model found the beacon on 128/128 held-out images. The private replay check exercised masked image reconstruction only.
 

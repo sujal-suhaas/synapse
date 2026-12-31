@@ -6,7 +6,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Team qualification
 
-- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. Initial 5v5 trials failed role participation.
+- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. The larger 5v5 replication and historical script panels passed after earlier role failures. One of two unseen layout panels failed the transfer limit. Independent recorded evidence is pending.
 
 ### Long-term research
 

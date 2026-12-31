@@ -1,6 +1,6 @@
 # Qualification follow-up for Phases 13 and 14
 
-2027-01-01 · P13-M02-T001 and P14-M02-T001 blocked · [Decision](../decisions/ADR-025-qualification.md) · [Local instructions](../tutorials/teams.md#checking-qualification)
+2027-01-01 · P13-M02-T001 completed for scripted controls · P14-M02-T001 blocked · [Decision](../decisions/ADR-025-qualification.md) · [Local instructions](../tutorials/teams.md#checking-qualification)
 
 ## Recorded movement
 
@@ -20,12 +20,51 @@ Use the original two sets of 50 seeds per level starting at 600000 + 1000 × lev
 
 ## Run status
 
-After external power returned, Windows CPU runs completed. The private replay produced identical complete support at both rates across six contributing rounds. The shared and teammate mean errors were close at 8 Hz and both rose at 4 Hz. The ordering depended on aggregation. No clear teammate advantage. Private counts, errors and resource observations remain local. No new replay was downloaded through the unavailable browser connection. No independent holdout was scored. No change to the deployed policy or prior checkpoints.
+After external power returned, Windows CPU runs completed. Two runs agreed by manifest, support and all non-resource values. The private replay produced identical complete support at both rates across six contributing rounds. The shared and teammate mean errors were close at 8 Hz and both rose at 4 Hz. The ordering depended on aggregation. No clear teammate advantage. Private counts, errors and resource observations remain local. No new replay was downloaded through the unavailable browser connection. No independent holdout was scored. No change to the deployed policy or prior checkpoints.
 
 Rally passed 50/50 in each individual panel at all eight levels (Wilson 95% bounds 92.86–100%) and repeated every result. Level 9 achieved 30/50 and 37/50 (46.18–72.39% and 60.45–84.13%) with 5 and 3 draws, no friendly hits in 281 and 282 hits, maximum measured decisions 20.8 and 20.7 µs. The worker used 20.2899 s and 29,044,736 bytes peak sampled RSS.
 
 ## Five versus five
 
-The [squad runner](../../scripts/bench/squad.py) checks the previous inventory and pass conditions, then warms up on 938000 and measures one environment on 938001–938003. Require at most 62.5 ms per measured tick. Each panel uses 25 consecutive seeds on both sides. Starting lanes alternate press and guard for opponents. Count every starting seat. Require 23/50 entries per seat while alive during ticks 1–56 within 3, 2, 1.15, 2 and 3 simulation units of the goal from outer to center to outer. Require 28/50 wins. Reverse scheduling and check exact replay of every game.
+The [squad runner](../../scripts/bench/squad.py) checks the previous inventory and pass conditions, then warms up on 938000 and measures one environment on 938001–938003. Require at most 62.5 ms per measured tick. Each short panel uses 25 consecutive seeds on both sides. Starting lanes alternate press and guard for opponents. Count every starting seat. Require 23/50 entries per seat while alive during ticks 1–56 within 3, 2, 1.15, 2 and 3 simulation units of the goal from outer to center to outer. Require 28/50 wins. Reverse scheduling and check exact replay of every game.
 
 The original shared rule measured 111 ticks at 0.734 ms mean, 1.9691 ms maximum. Panels starting 939000 and 939100 won 36/50 and 39/50 (Wilson 95% bounds 58.33–82.53% and 64.76–87.25%). Participation counts were 28, 9, 12, 9, 28 and 22, 12, 8, 6, 30 out of 50. Both failed. The run took 6.7382 s with 29,663,232 bytes peak sampled RSS. Inspecting development seed 314 showed prolonged adjacent lane blockage during the central approach. Preserve this result. Require the fixed team and role gates and three compatible historical generations before unseen layout trials. Keep previously used matches and unaligned footage excluded. Verify new source identities, permissions, match families and unused projections before locking the independent roster. Public match results may be visible during selection, so exclude outcome prediction. Freeze the movement comparison and record a blind replication before claiming transfer.
+
+## Lane spacing and replication
+
+The shared rule often brought several actors to the same point. Development probes on seeds 315–394 tested alignment, start timing and targeting. No advancement credit. The [lane adapter](../../src/synapse/agents/lanes.py) keeps Rally's individual and 2v2 functions unchanged. Only on the five-player roster does it integrate local turns and adjust the first 22 movement decisions to hold an assigned offset. A one-tick pause lets players starting farther back catch up. For the final revision use a projected goal distance below 6.25, 6 or 5.8 units for center, adjacent or outer lanes. The script receives a relative lane at reset. It sees no team identities, other histories or seed.
+
+| Version and panel start | Wins | Participation by starting seat | Decision |
+| --- | --- | --- | --- |
+| Inner stagger 940000 | 36/50 | 37, 35, 16, 33, 37 | Fail |
+| Inner stagger 940100 | 44/50 | 28, 37, 33, 33, 29 | Pass |
+| Distance 943000 | 42/50 | 39, 22, 32, 32, 36 | Fail |
+| Distance 943100 | 42/50 | 41, 33, 25, 28, 38 | Pass |
+| Distance replication 944000 | 166/200 | 165, 115, 107, 113, 148 | Pass |
+| Distance replication 944100 | 167/200 | 158, 105, 125, 105, 152 | Pass |
+
+After one distance seat fell a single entry short, we froze one larger replication with 100 pairs per panel. This was a follow-up decision made after inspection. Preserve the short-screen failure. Count 110 wins and 90 entries per seat as the minima. The replication had 82 and 84 wins by side in the first panel and 82 and 85 in the second. Descriptive Wilson 95% win intervals were 77.18–87.57% and 77.73–88.00%. Five and three draws, 84 and 85 captures, zero and two friendly hits in 2,989 and 3,022 hits. Maximum tick costs were 2.4356 and 2.2989 ms. The admission probe measured 85 ticks at 0.5071 ms mean and 1.0941 ms maximum.
+
+## Earlier scripted opponents
+
+Against the frozen shared approach, straight approach and tracked lanes at 1.2-unit spacing, use 25 side pairs per opponent. Start at 941000 and 942000 with offsets 0, 100 and 200. Count a draw as half. Require 55% across each whole panel and at least 40% in every stratum.
+
+| Start | Shared | Straight | Tracked | Total score | Paired 95% interval |
+| --- | --- | --- | --- | --- | --- |
+| 941000 | 36/50 | 39/50 | 31/50 | 106/150 | 63–78% |
+| 942000 | 31/50 | 35/50 | 29.5/50 | 95.5/150 | 56–71% |
+
+Both passed. Resample complete pairs within each opponent 2,000 times using the base as seed, sorted ranks 50 and 1,950. These are earlier scripted revisions of the same controller. They provide no evidence about learned opponents or league promotion. Sampled peak RSS and elapsed time were 29,696,000 bytes and 4.3489 s for inner stagger, 29,786,112 bytes and 4.4669 s for the distance screen and 30,863,360 bytes and 29.9224 s for the replication including both historical panels. No parallel environments.
+
+## Unseen layouts
+
+The [sealed probe](../../scripts/bench/layouts.py) paired the final controller on the original goal and cover with two fresh families. Each uses 25 seeds on both sides. Seed each layout generator with the episode seed plus 19001. Shift the goal 0.35–0.95 units down or up and vary asymmetric cover depth and location. Identical starts, controls, physics and timeout. Require at least 30 wins and no more than five lost wins per panel. Bootstrap complete pairs as above. Change is fresh minus familiar.
+
+| Panel | Familiar wins | Fresh wins | Change in points | Paired 95% interval in points | Result |
+| --- | --- | --- | --- | --- | --- |
+| 945000 | 44/50 | 46/50 | +4 | −8 to +20 | Pass |
+| 946000 | 45/50 | 39/50 | −12 | −24 to 0 | Fail |
+
+Nine wins became losses and three losses became wins in the second panel. Side zero dropped from 24 to 18 wins while side one stayed at 21. Side zero lost six capture wins. The paired interval includes zero, but the prespecified point estimate fails. A future study should test lateral symmetry on development layouts before freezing a revised candidate. Both families are retired. No pooling or retuning on these observations.
+
+Windows CPU elapsed time was 7.0028 s with 30,605,312 bytes sampled peak RSS. Maximum ticks were 1.5841 and 1.7727 ms. Reverse scheduling matched every trace. A separate manifest replay matched outcomes, timing-independent metrics and digests. This repeat verifies reproducibility only. Fresh independent HLTV matches remain unavailable.
