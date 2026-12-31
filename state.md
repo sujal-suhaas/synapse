@@ -1,6 +1,6 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 10 implemented on feat/phase-10. No curriculum level passed. The Phase 6 test split is spent. Wait for Phase 11 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 10 implemented on feat/phase-10. No curriculum level passed. The Phase 6 test split is spent. Phase 11 authorized on feat/phase-11. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
@@ -34,6 +34,8 @@ Phase 9 used the Windows development and CPU profiles on external power. Install
 Phase 10 used one CPU thread in the existing deterministic FP32 environment. No new packages or GPU work. The [study](docs/experiments/relay-policy.md) used separate 50 MB and 7 MB reservations.
 
 ## C. Current development status
+
+S022 · 2026-12-31 · Codex, sole owner and integrator on `feat/phase-11` from `aa5706a`. Owner authorized Phase 11 and publication on this branch only. Single clean worktree and 20 prerequisite tests passed. No interrupted local edits. P11-M01-T001 begins with frozen populations, deterministic original duels and restart tests. P11-M01-T002 covers paired league evaluation. P11-M02-T001 covers retention, atomic decisions, replay, API, frontend, tests and docs. Next checkpoint is the verified private simulator generation. No subagents, private demo reuse, release or merge.
 
 S021 · Codex · `feat/phase-10` · Four tasks implemented. Study revision `b587e70` and console checkpoint `feat: evaluate eight progression gates and inspect local policy results`. Advancement blocked at the first gate. No model promotion.
 
@@ -385,3 +387,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 - **S021 follow-up · P10-M01-T002 and P10-M02-T001/T002 · Codex · feat/phase-10.** `b587e70` corrected guard clearance and added the eight levels. `feat: evaluate eight progression gates and inspect local policy results` adds verified gates, read-only inspection, tracker and [journal](docs/devlogs/014-approach.md). With `.\.venv-cpu\Scripts\python.exe -I -B`, ran `scripts/bench/policy.py` and `scripts/bench/progression.py` including two full panel replays. Reproduced all 800 trial records. No advancement. The first comparison failed as recorded in I. Only aggregate simulator results published.
   - Development environment checks passed with `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` (285 tests, 15 subtests). Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing icon and size warnings remain. `python -B tests/ui/verify_simulation.py --study --preview` and `python -B tests/ui/verify_console.py` passed. The local browser fixture uses the source workspace for simulation, so verify actual aggregates there and check missing records separately in an isolated API test. Publication limited to this branch. Both documentation commands in J passed with 129 documents, 1,475 links and 19 tests. Rechecked `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` after the ledger update.
+
+- **S022 · 2026-12-31 · Codex · feat/phase-11 · P11-M01-T001/T002.** `feat: freeze a bounded self-play population and verify paired duel receipts`. [Meridian protocol](docs/experiments/meridian.md) fixed before the generation trial. `python -B -m pytest -q tests/rl tests/rewards tests/training/test_console.py` passed 20 prerequisites. `python -B -m pytest -q tests/selfplay --tb=short` passed six sampling, recovery, rating, evidence and decision tests. Next run and reconstruct the bounded league. No subagents or external data.
