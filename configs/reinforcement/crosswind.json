@@ -1,0 +1,10 @@
+{
+  "version": "crosswind-1",
+  "panels": [913000, 913100],
+  "pairs": 25,
+  "candidate": "shared",
+  "win_percent": 55,
+  "friendly_percent": 5,
+  "deadline_ms": 62.5,
+  "budget_seconds": 240
+}
