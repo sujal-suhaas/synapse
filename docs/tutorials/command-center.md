@@ -50,7 +50,7 @@ The top bar counts open diagnostic jobs and active import items. Open **Job moni
 - **Experiments → Speed study** opens the [private comparison](../experiments/behavior.md#private-review). Verify the view with `python -B tests/ui/verify_behavior.py` using generated evidence.
 - **Simulation** opens the [original relay lab](simulation.md). Choose a course and controller, inspect visibility and verify a saved trace.
 - **Simulation → Policy study** reads the [latest local comparison](../experiments/relay-policy.md) and its progression evidence. Refresh after a run completes.
-- **Self-play** opens the [arena](arena.md) for verified local studies, replay and comparison.
+- **Interaction** sits below **Workspace**. Choose **Self-play** under **Simulation** to open the [arena](arena.md) for verified local studies, replay and comparison. On a phone, use **Open navigation** in the top left. A tab left open during a frontend rebuild needs a refresh.
 - **Project** displays the three Phase 11 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build

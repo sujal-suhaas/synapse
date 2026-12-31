@@ -35,7 +35,7 @@ export function Sidebar({
         <Brand />
       </a>
       <nav aria-label="Workspaces">
-        {["Workspace", "Evidence", "Learning", "Interaction", "Monitor", "Preferences"].map(
+        {["Workspace", "Interaction", "Evidence", "Learning", "Monitor", "Preferences"].map(
           (group) => {
             const links = routes.filter(
               (r) =>

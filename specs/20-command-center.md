@@ -4,7 +4,7 @@
 
 ## Self-play arena
 
-The [arena](../docs/tutorials/arena.md) lists verified local studies, displays the paired decision and replays both sides from saved tactics. It offers frame stepping, speed, seeking, ratings, head-to-head intervals and training mix. Recovery and rollback use the worker CLI.
+Show Interaction directly after Workspace in both navigation menus. Verify the entire Self-play link is in view before a click can scroll it into view. The [arena](../docs/tutorials/arena.md) lists verified local studies, displays the paired decision and replays both sides from saved tactics. It offers frame stepping, speed, seeking, ratings, head-to-head intervals and training mix. Recovery and rollback use the worker CLI.
 
 ## Policy review
 

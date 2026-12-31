@@ -128,7 +128,15 @@ def reconnect(page: Page, origin: str) -> None:
 
 
 def keyboard(page: Page, preview: bool) -> None:
-    for width, height in ((1920, 1080), (1366, 768), (683, 384), (390, 844), (320, 568)):
+    for width, height in (
+        (1920, 1080),
+        (1366, 768),
+        (1280, 640),
+        (683, 384),
+        (390, 640),
+        (390, 844),
+        (320, 568),
+    ):
         page.set_viewport_size({"width": width, "height": height})
         assert_width(page)
         if width > 950:
@@ -142,6 +150,9 @@ def keyboard(page: Page, preview: bool) -> None:
             expect(menu).to_be_focused()
             page.keyboard.press("Enter")
             page.get_by_role("navigation").get_by_role("link", name="Jobs", exact=True).focus()
+        # Check before any click can scroll the link into view.
+        arena = page.get_by_role("navigation").get_by_role("link", name="Self-play", exact=True)
+        expect(arena).to_be_in_viewport(ratio=1)
         page.keyboard.press("Enter")
         expect(page.get_by_role("heading", name="Jobs", exact=True)).to_be_visible()
         expect(page.locator("#main")).to_be_focused()

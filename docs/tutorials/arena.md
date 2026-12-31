@@ -1,6 +1,6 @@
 # Inspect the self-play arena
 
-In the [paired command center](command-center.md), open **Interaction → Self-play**. A fresh checkout has no private studies. If a running console predates Phase 11, end it when idle, restart it and pair again. Use **Refresh** after a study finishes. Only verified reports appear. A selector is available for multiple leagues.
+In the [paired command center](command-center.md), open **Interaction → Self-play** or go directly to `/arena`. On narrow screens, open the top-left menu. Interaction follows Workspace. A fresh checkout has no private studies. If a running console predates Phase 11, end it when idle, restart it and pair again. Use **Refresh** after a study finishes. Only verified reports appear. A selector is available for multiple leagues.
 
 ## Watch the result
 

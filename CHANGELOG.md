@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Self-play
 
+- Moved Interaction directly below Workspace so Self-play is visible when opening the menu on shorter screens.
+
 - Added a three-generation local CPU league, immutable training checkpoints, paired tournament receipts, retention gates and transactional rollback.
 - Added [interactive replay](docs/tutorials/arena.md), comparison tables and a [generation report](docs/experiments/meridian.md).
 

@@ -37,6 +37,8 @@ Phase 11 used the development environment, CPU only, on external power. No new d
 
 ## C. Current development status
 
+S023 · Codex, sole owner on `feat/phase-11` from `51974af` · P11-M02-T001 navigation follow-up. The owner reported missing Self-play. Clean worktree and live server with Phase 11 assets. Update `frontend/src/Shell.tsx`, the console browser check and walkthrough. Verify the link is inside the visible menu before clicking at short desktop and phone heights.
+
 S022 · Codex · `feat/phase-11` · Three [self-play tasks](IMPLEMENTATION_PLAN.md#p11--self-play) implemented. Trial `5e0753d` and console checkpoint `feat: replay verified self-play duels and explain league decisions`. No other branch or release authorized.
 
 S022 · 2026-12-31 · Codex, sole owner and integrator on `feat/phase-11` from `aa5706a`. Owner authorized Phase 11 and publication on this branch only. Single clean worktree and 20 prerequisite tests passed. No interrupted local edits. P11-M01-T001 begins with frozen populations, deterministic original duels and restart tests. P11-M01-T002 covers paired league evaluation. P11-M02-T001 covers retention, atomic decisions, replay, API, frontend, tests and docs. Next checkpoint is the verified private simulator generation. No subagents, private demo reuse, release or merge.
@@ -275,6 +277,8 @@ The speed label can only be verified where a native predecessor and continuous e
 
 ## I. Failed approaches
 
+- S023 · The original arena check clicked a link that Chromium scrolled into view. On a 390 × 640 screen the link began at y=675. The new navigation check requires the whole link to be visible before activating a route.
+
 - S022 · A direct league reader check passed a relative folder to SQLite URI conversion. Resolving the folder to an absolute path before opening the read-only journal fixed the check. Initial narrow-view review also revealed a singular result rendered with a plural label. Corrected count labels and checked the production replay again.
 
 - S021 · `scripts/bench/policy.py` at `74e9c9f` stopped in C17 after two completed controls. Extreme goal offsets could violate the 1.95 m spawn exclusion at x=12.9. Move the active guard to 13.1 for every arm and verify the entire bounded seed space. Keep the first attempt separate. The two initial control scores were visible, so treat the corrected comparison as exploratory.
@@ -412,3 +416,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 - **S022 close · P11-M01-T001/T002 and P11-M02-T001 · Codex · feat/phase-11.** `feat: replay verified self-play duels and explain league decisions`. Added the read-only [arena API](docs/api/local-v1.md#arena), replay console, project tracker, tests, [journal](docs/devlogs/015-meridian.md) and decision. Ran `.\.venv\Scripts\python.exe -I -B scripts/bench/league.py` with `new`, `verify` and `resume`. The 1,000 matches, 21,046 evaluation decisions and promotion reproduced. On a disposable private copy, rollback preserved replay number 5. The original pointer stayed at G2. No power failure was induced.
   - Development checks passed with `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` (292 tests, 15 subtests). Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing template suggestions and Vite warnings remain. Both `python -B tests/ui/verify_arena.py` and `python -B tests/ui/verify_console.py` passed. Both documentation commands in J passed (133 documents, 1,518 local links, 19 tests). The plan label check passed via `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan`. Final staging check uses `git diff --cached --check`. No subagents. Publication only on `feat/phase-11`.
+
+- **S023 · 2026-12-31 · P11-M02-T001 · Codex · feat/phase-11.** `fix: keep Self-play visible in short navigation menus`. Moved Interaction below Workspace in both navigation surfaces. `npm.cmd --prefix frontend --cache .runtime/install/npm run build` passed with existing Vite warnings. `python -B tests/ui/verify_console.py` passed including full Self-play visibility at seven sizes down to 320 × 568 and 683 × 384. `python -B tests/ui/verify_arena.py` passed five widths, paired replay and recovery. The running server served the new bundle. No API, model, promotion or phase change. Next gate remains section J.
