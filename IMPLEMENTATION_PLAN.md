@@ -2,7 +2,9 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner authorized [Phase 15](#p15--long-term-research) preparation with real data and publication to `feat/phase-15` alone. Preserve main and earlier branches. P14-M02-T001 remains blocked. The CPU comparison and source checks neither promote a model nor authorize a release.
+**Current scope** · Local [qualification follow-up](docs/experiments/qualification.md) on `feat/qualification-13-14`. The owner approved real movement analysis and separate offline trials. Preserve prior branches. Both follow-up milestones remain blocked.
+
+**Previous scope** · The owner authorized [Phase 15](#p15--long-term-research) preparation with real data and publication to `feat/phase-15` alone. Preserve main and earlier branches. P14-M02-T001 remains blocked. The CPU comparison and source checks neither promote a model nor authorize a release.
 
 ## Find a phase
 
@@ -1252,7 +1254,7 @@ Test whether cooperation emerges under limited communication. The owner-requeste
 
 #### P13-M02-T001 · Qualify larger teams and historical panels
 
-Attempt levels 10–11 only after verified 2v2 skills and measured headroom.
+Attempt levels 10–11 only after verified 2v2 skills and measured headroom. The [Rally worker](scripts/bench/rally.py) first checks retained individual skills and two independent 2v2 panels.
 
 - **Status** BLOCKED
 - **Depends on** P13-M01-T002, P11-M02-T001
@@ -1288,7 +1290,7 @@ Identify which comparisons are valid across recording, simulation and demonstrat
 
 #### P14-M02-T001 · Evaluate unseen conditions
 
-Measure generalization and the transfer gap under frozen choices. P13-M02-T001 remains blocked. The inspected pilot and unaligned training clip cannot serve as independent evidence. No new panel has been opened.
+Measure generalization and the transfer gap under frozen choices. P13-M02-T001 remains blocked. The inspected pilot and unaligned training clip cannot serve as independent evidence. No new panel has been opened. The [qualification audit](scripts/bench/qualification.py) checks spent hashes and formation support on known validation only.
 
 - **Status** BLOCKED
 - **Depends on** P14-M01-T001, P13-M02-T001, P12-M02-T002

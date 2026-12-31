@@ -38,3 +38,25 @@ python -B tests/ui/verify_teams.py
 ```
 
 The browser check requires both completed studies, the built frontend and local Playwright. Each simulation run creates a private folder, reserves 8 MB and stops at the worker limits or a 240-second deadline. A completion receipt follows successful reverse-order replay and final source checks. Incomplete folders are ignored. A changed bound file or mismatched replay fails closed. Preserve the original evidence and recover the matching checkout or run a fresh study after addressing the cause.
+
+## Checking qualification
+
+Use the repository root and the prepared CPU and development environments. Keep all output private.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+.venv-cpu/Scripts/python.exe -I -B scripts/bench/qualification.py --status
+```
+
+Read validation and simulation separately. A new file hash means review is pending. Verify match identity, archives, reuse and scope before eligibility. The earlier pilot and its test remain spent. The command needs earlier completed studies but reads no replay rows.
+
+On external power run each worker separately. The first uses the known validation match. The second runs only the original simulator.
+
+```powershell
+.venv-cpu/Scripts/python.exe -I -B scripts/bench/qualification.py
+.venv/Scripts/python.exe -I -B scripts/bench/rally.py
+```
+
+Review the [protocol](../experiments/qualification.md) and the newest completed directory under `checkpoints/qualification` or `storage/simulation/rally`. An interrupted run lacks `complete.json`. Preserve it and start a fresh attempt after fixing the interruption. The deadlines are 180 and 240 seconds respectively, checked at work boundaries. A completed run may still report a failed gate. Inspect both panels, including reasons and resource measurements. Neither command updates the dashboard or unlocks larger teams.
+
+After successful level 9 run `.venv/Scripts/python.exe -I -B scripts/bench/squad.py` on external power. Review `storage/simulation/squad` for capacity, each role and the two independent panels. Missing, changed or incomplete parent evidence prevents admission.

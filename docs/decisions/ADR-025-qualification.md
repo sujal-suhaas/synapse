@@ -1,0 +1,11 @@
+# ADR-025 · Separate recorded formation error from team qualification
+
+Accepted 2027-01-01 for local evaluation · [Protocol and limitations](../experiments/qualification.md)
+
+Recorded Mirage trajectories let us check how a pair's relative displacement changes over a half second. A recorded player cannot respond to a different controller. The [recorded pilot](ADR-022-recorded-teams.md) also counted player windows, which need not include the future endpoints of every member of a 2v2.
+
+Keep the [matched sampling clocks](ADR-023-transfer.md) and restrict the new formation statistic to clocks with four valid labels. Keep the original individual metric alongside it. This costs support and favors surviving groups. A missing endpoint stays missing. Replacing a dead actor with a stationary one would change the quantity being estimated.
+
+Use the existing offline simulator to assess intervention outcomes. Freeze one scripted candidate, its public mission adapters, opponent scripts and schedules before scoring. Reusing a different candidate's retention history or pooling two panels would change the advancement rule. A script gives reproducible controls and cannot establish learned policy transfer. Keep these results separate from model evidence and any application promotion.
+
+Reconsider the formation statistic with better support across independent recordings. Revisit the controller only with a new version and a declared protocol after inspecting a failed trial. Preserve old reports. Larger experiments must first meet the [curriculum](../../specs/13-curriculum-learning.md).

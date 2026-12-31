@@ -4,6 +4,10 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Team qualification
+
+- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. Initial 5v5 trials failed role participation.
+
 ### Long-term research
 
 - Added a [real-data CPU comparison](docs/experiments/inference.md) with frozen checkpoints, batch and latency controls and paired trace validation. Added a [public source inventory](docs/development/readiness.md). No release or model promotion.

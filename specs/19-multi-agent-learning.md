@@ -33,3 +33,7 @@ A privileged critic may use simulator state during training only after a decentr
 ## Evaluation
 
 Pair seeds and sides against scripted, historical and held-out opponents. Report team objective completion, balanced win/draw rate, role coverage, coordination delay, per-agent outcomes, resource misuse, variance, inference latency and resident memory. Measure a single environment before increasing parallelism. Require [Curriculum learning](13-curriculum-learning.md) gates, replay parity and actor isolation at 2v2 before 5v5. Fall back to the last validated smaller setup under memory pressure.
+
+[Recorded formation scoring](../docs/decisions/ADR-025-qualification.md) requires both pairs at the same clock with continuous endpoints. Keep private player counts, complete clocks and contributing rounds distinct. Never convert observed trajectories to simulated wins or assign missing endpoints zero error.
+
+The [5v5 study](../docs/experiments/qualification.md#five-versus-five) extends the original physics, simultaneous collision resolution and reward normalization to ten active slots. Expose only the nearest visible teammate and two nearest visible opponents. Record every starting seat as eligible and report objective entry by seat.

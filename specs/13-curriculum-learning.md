@@ -38,3 +38,7 @@ The [progression evaluator](../scripts/bench/progression.py) saves ordered panel
 Save candidate, panel manifest, pass reasons and level before advancing. Automatic mode stops at unmet prerequisites. Manual mode records actor, reason and override without fabricating a pass. Re-evaluate earlier scenarios on retained controls. A success-rate drop above 10 percentage points from the previous promoted reference pauses advancement for rehearsal or rollback. Preserve previous levels for inspection.
 
 P10 can exercise levels 1–8. Levels 9–10 require [Multi-agent learning](19-multi-agent-learning.md), level 11 requires [Self-play](14-self-play.md) and the team gates, level 12 needs a new holdout. Build a simple duel league independently of the later team curriculum. Show progress, evidence and blocked dependencies in [Command center](20-command-center.md).
+
+## Follow-up qualification
+
+[Rally](../docs/experiments/qualification.md) is an isolated scripted candidate for levels 1–9. Record the mission mapping and immutable source inventory. Stop on failure, repeat earlier evidence before entering 2v2 and require actor-order replay parity. Keep this result separate from the learned policy and its retention record. No automatic promotion.
