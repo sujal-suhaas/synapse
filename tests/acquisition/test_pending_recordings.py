@@ -1,12 +1,15 @@
 """Exercise the recording metadata check against a temporary intake catalog."""
 
+import hashlib
+import json
+
 import pytest
 
 from synapse.acquisition import scheduler
 from synapse.acquisition.rights.ledger import append, register
 from synapse.acquisition.rights.policy import Review
 from synapse.core.jobs.domain import stamp, uid
-from synapse.evaluation.qualification import unseen
+from synapse.evaluation.qualification import retired_demos, unseen
 from tests.acquisition.test_queue import run, submit
 
 
@@ -46,3 +49,21 @@ def test_pending_review_respects_source_and_spent_hashes(book):
     inputs[1]["sha256"] = "0"
     with pytest.raises(ValueError, match="overlapping"):
         pending()
+
+
+def test_opened_panel_retires_even_before_completion(tmp_path):
+    assert retired_demos(tmp_path) == set()
+    digests = [str(i) * 64 for i in range(5)]
+    raw = json.dumps({"binding": {"inputs": [{"demo_sha": d} for d in digests]}}).encode()
+    version = hashlib.sha256(raw).hexdigest()
+    dataset = tmp_path / "datasets" / "independent" / version
+    dataset.mkdir(parents=True)
+    manifest = dataset / "manifest.json"
+    manifest.write_bytes(raw)
+    panel = tmp_path / "checkpoints" / "independent" / "panel-1"
+    panel.mkdir(parents=True)
+    (panel / "manifest.json").write_text(json.dumps({"version": version}), encoding="utf8")
+    assert retired_demos(tmp_path) == set(digests)
+    manifest.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="manifest changed"):
+        retired_demos(tmp_path)

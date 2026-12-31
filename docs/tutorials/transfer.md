@@ -16,3 +16,18 @@ The first two commands test small fixtures. The last reads only the reviewed val
 3. Open **Method, coverage and resource use** to check dropped endpoints and CPU costs. Review the [limits](../research/transfer.md) before interpreting the result.
 
 The reader ignores interrupted runs. A changed parent, source code, permission or output invalidates the comparison. Verify consent and restore the matching checkout or create a new authorized comparison. Never alter an old receipt. To check the built console with local Playwright and a private completed study, run `python -B tests/ui/verify_transfer.py`.
+
+## Independent recordings
+
+The Transfer console retains the original pilot. Use [the independent study](../experiments/independent.md) for the separate five-match evaluation. On the authorized host keep the original match list, reviewed private grant, download inventory, permit, cohort, vault objects, parser environments and frozen model in place. The worker checks these against the catalog. This workflow requires external power and an idle local worker.
+
+From the project root in PowerShell, verify the existing dataset receipts and replay the retired scores.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+rtk proxy .venv/Scripts/python.exe -I -B scripts/bench/prepare_independent.py
+rtk proxy .venv-cpu/Scripts/python.exe -I -B scripts/bench/independent.py --repeat
+rtk proxy .venv-cpu/Scripts/python.exe -I -B scripts/bench/qualification.py --status
+```
+
+Preparation runs Awpy and demoparser2 sequentially for missing match directories and verifies completed ones under `datasets/independent`. Inspect `scores.json` and `resources.json` under `checkpoints/independent/panel-1` locally. Only the initial invocation without `--repeat` reserves a new panel. It has already run. Never remove its manifest to reopen the cohort. A missing completion receipt requires investigation. The status count excludes every opened panel member. Keep all private material out of Git.

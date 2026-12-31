@@ -204,6 +204,22 @@ def _items(
 
 def prepare(book: Reservations, source: Path, replays: Path | None = None) -> tuple[int, int]:
     """One package per transaction. Repeated content is verified and skipped."""
+    added, _, count = _prepare(book, source, replays, None)
+    return added, count - added
+
+
+def prepare_member(book: Reservations, source: Path, name: str, archive_digest: str) -> str:
+    """Publish one exact RAR member after checking the entire directory and archive."""
+    if source.suffix.lower() != ".rar" or not name:
+        raise Fault("unsupported_package")
+    _, digests, _ = _prepare(book, source, None, (name, archive_digest))
+    (digest,) = digests
+    return digest
+
+
+def _prepare(
+    book: Reservations, source: Path, replays: Path | None, selection: tuple[str, str] | None
+) -> tuple[int, tuple[str, ...], int]:
     root = book.root
     if not source.is_absolute():
         source = source.absolute()
@@ -247,6 +263,15 @@ def prepare(book: Reservations, source: Path, replays: Path | None = None) -> tu
             total = sum(m.size for m, _ in items)
             if not 0 < total <= LIMITS.batch_bytes:
                 raise Fault("batch_limit")
+            if selection is not None:
+                target, expected = selection
+                with (folder / "source.rar").open("rb") as archive:
+                    if hashlib.file_digest(archive, "sha256").hexdigest() != expected:
+                        raise Fault("changed_input")
+                items = [(m, n) for m, n in items if n == target]
+                if len(items) != 1:
+                    raise Fault("missing_member")
+                total = items[0][0].size
             hold, _ = book.reserve(Request("demos", total), exclusive=True)
             try:
                 ready: dict[str, Path] = {}
@@ -274,7 +299,7 @@ def prepare(book: Reservations, source: Path, replays: Path | None = None) -> tu
                         os.link(part, final)
                         part.unlink()
                     added += 1
-                return added, len(items) - added
+                return added, tuple(ready), len(items)
             finally:
                 book.release(hold)
     finally:

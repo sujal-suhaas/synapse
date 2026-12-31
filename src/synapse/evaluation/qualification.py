@@ -1,5 +1,6 @@
 """Audit a frozen pilot and prior curriculum evidence without opening any test rows."""
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -16,10 +17,28 @@ from synapse.storage.files import directory
 from synapse.storage.policy import read
 
 
+def retired_demos(root: Path) -> set[str]:
+    """Opening a panel consumes it even if scoring is interrupted."""
+    parts = ("checkpoints", "independent", "panel-1")
+    if not root.joinpath(*parts, "manifest.json").exists():
+        return set()
+    panel = directory(root, *parts, create=False)
+    version = read(panel / "manifest.json")["version"]
+    if not re.fullmatch("[0-9a-f]{64}", version):
+        raise ValueError("invalid independent panel version")
+    manifest = directory(root, "datasets", "independent", version, create=False) / "manifest.json"
+    if checksum(manifest) != version:
+        raise ValueError("independent panel manifest changed")
+    digests = {row["demo_sha"] for row in read(manifest)["binding"]["inputs"]}
+    if len(digests) != 5 or not all(re.fullmatch("[0-9a-f]{64}", d) for d in digests):
+        raise ValueError("invalid independent panel inputs")
+    return digests
+
+
 def unseen(book: Catalog, groups: list[dict[str, Any]], inputs: list[dict[str, Any]]) -> int:
     """Count new analysis-authorized digests. Match identity and evaluation rights still need review."""
     validate_groups(groups, inputs)
-    spent = {g["sha256"] for g in inputs}
+    spent = {g["sha256"] for g in inputs} | retired_demos(book.root)
     available = set()
     with book.read() as db:
         rows = db.execute("""SELECT d.id,d.sha256,s.id FROM demos d

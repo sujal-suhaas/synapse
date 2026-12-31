@@ -1290,7 +1290,7 @@ Identify which comparisons are valid across recording, simulation and demonstrat
 
 #### P14-M02-T001 · Evaluate unseen conditions
 
-Measure generalization and the transfer gap under frozen choices. The inspected pilot and unaligned training clip cannot serve as independent evidence. The second unseen simulator panel exceeded the transfer loss limit. Both layout panels are retired. No fresh recorded panel has been opened. The [qualification audit](scripts/bench/qualification.py) checks spent hashes and formation support on known validation only.
+Measure generalization and the transfer gap under frozen choices. The inspected pilot and unaligned training clip cannot serve as independent evidence. The second unseen simulator panel exceeded the transfer loss limit. Both layout panels are retired. All five new recordings were scored and retired in the [independent movement comparison](docs/experiments/independent.md). Two repeats matched. The simulator gate remains open. The [qualification audit](scripts/bench/qualification.py) checks spent hashes and formation support on known validation only.
 
 - **Status** BLOCKED
 - **Depends on** P14-M01-T001, P13-M02-T001, P12-M02-T002

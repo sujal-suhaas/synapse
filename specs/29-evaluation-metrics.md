@@ -25,3 +25,7 @@ Five groups provide a pipeline pilot with one test group. No population inferenc
 ## Other domains
 
 Use coverage, field disagreement and valid-window yield for data. For simulation report goal rate, time, path excess, safety, side balance and independent opponent results alongside training reward. For vision measure classification/detection, alignment and latency on held-out sessions. For teams compare matched lineups, cooperation and retention. For hardware report sustained throughput, latency percentiles, memory peaks, failures and sensors available. Always attach units, sample count, version, split and comparator.
+
+## Independent Phase 14 recordings
+
+Freeze five evaluation-only matches disjoint from the pilot before scoring. Verify grants, parser profiles, archive and DEM identities, model and row receipts. Require identical anchor and target support for the 8 Hz and 4 Hz 500 ms forecasts. The primary statistic is the equal-match mean of horizontal Euclidean error. Report pooled scores separately. Pair comparisons within whole-match resamples. A missing stratum remains unavailable. Retire all five at manifest creation. Changed inputs invalidate verification. See [the protocol and interpretation](../docs/experiments/independent.md). Keep level 12 simulation acceptance independent.

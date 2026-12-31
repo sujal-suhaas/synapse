@@ -21,6 +21,6 @@ The [reader](../../src/synapse/acquisition/adapters/replays.py) streams into tem
 
 - Classic ZIP uses the [intake bounds](demo-intake.md). Use demo-only packages. A rejected member can prevent the whole package from being copied.
 - RAR requires the separately installed, hash-checked Windows x64 UnRAR 7.23 reader. The script supports English technical listings for simple, single-volume, unencrypted RAR5 archives with flat ASCII DEM names, CRC32 and dictionaries up to 256 MiB. Unsupported formats and reader changes stop processing. No native code is bundled.
-- Limits include 2 GiB per archive, 1 GiB per member, 128 members, 100× expansion, 4 GiB per package output and a 180-second processing budget checked between blocks. Use trusted packages only. A separate process does not sandbox native code.
+- Limits include 2 GiB per archive, 1.5 GiB per member, 128 members, 100× expansion, 4 GiB per package output and a 180-second processing budget checked between blocks. Use trusted packages only. A separate process does not sandbox native code.
 
 After copying into the inbox, follow [local intake](demo-intake.md) and retain separate decisions for analysis and training. Real replay playback and gameplay validity are unverified.

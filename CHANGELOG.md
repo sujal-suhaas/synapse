@@ -4,9 +4,14 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Independent Mirage evaluation
+
+- Raised the single DEM limit to 1.5 GiB while keeping package limits. Added exact selection of a reviewed RAR member.
+- Evaluated frozen movement predictors on [five separate recordings](docs/experiments/independent.md) with matched sampling rates. The local audit excludes opened recordings from future counts. The console still shows the pilot.
+
 ### Team qualification
 
-- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. The larger 5v5 replication and historical script panels passed after earlier role failures. One of two unseen layout panels failed the transfer limit. Independent recorded evidence is pending.
+- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. The larger 5v5 replication and historical script panels passed after earlier role failures. One of two unseen layout panels failed the transfer limit. The simulator gate remains blocked.
 
 ### Long-term research
 

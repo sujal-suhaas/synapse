@@ -1,0 +1,13 @@
+{
+  "profile": "mirage-independent-1",
+  "partition": "evaluation",
+  "matches": 5,
+  "horizon_ms": 500,
+  "reference_hz": 8,
+  "probe_hz": 4,
+  "source_hz": 64,
+  "models": ["velocity", "shared", "team"],
+  "build_protocol": [[10680, 14141], [10752, 14141], [10772, 14155], [10772, 14164], [10772, 14165]],
+  "seed": 1402,
+  "match_draws": 10000
+}

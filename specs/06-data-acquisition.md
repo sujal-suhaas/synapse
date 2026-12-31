@@ -27,3 +27,7 @@ The [implemented profile](../docs/tutorials/demo-intake.md) covers inbox selecti
 Store demo ID, sanitized source, checksum, bytes, import UTC, status, processing version, quality, match ID/date, tournament, teams, roster, map, build, rounds and split membership through the dataset version. Unknowns stay null with reasons. Model rights withdrawal as an eligibility change that invalidates future use of affected derivatives pending review.
 
 Stage growth at 1, 5, 25, 100, 250, 500 and 1,000+ independent demos, conditional on rights, diversity, quality, measured time and [Storage management](27-storage-management.md). Test duplicate races, invalid headers, canceled scans, untrusted archives, revoked grants, stale partial files and low space. No double counting or silent deletion.
+
+## Long Mirage recordings
+
+The maximum individual DEM size is 1.5 GiB for direct intake, downloads and archive members. Preserve the 2 GiB container, 4 GiB expanded package, 128 member and 100× expansion limits. Exact RAR selection requires a verified package digest and one matching entry after full directory checks. Verify decoded size, CRC, header and content digest before publishing. See [ADR-026](../docs/decisions/ADR-026-independent.md).
