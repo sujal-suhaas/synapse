@@ -34,7 +34,7 @@ SYNAPSE begins with one testable question. Can a short history of a player's own
 | v0.9.0 | P11 · Self-play | Watch historical generations compete and roll back changes. | Paired matches, retention checks and reversible promotion. |
 | v0.9.0 | P12 · Vision | Evaluate what a permitted viewpoint adds. | Explicit consent, aligned sessions, privacy audit and held-out results. |
 | v1.0.0 candidate | P13 · Teams | Compare recorded teammate forecasts and study shared policies in small teams. | Actor isolation, partner swaps and evidence before scaling. |
-| v1.0.0 candidate | P14 · Offline evaluation | Compare unfamiliar layouts and authorized recordings. | Independent transfer evaluation with unsupported cases listed. |
+| v1.0.0 candidate | P14 · Offline evaluation | [Recorded clock comparison](docs/experiments/transfer.md) implemented. | Unseen layout evaluation awaits qualification and a fresh panel. |
 | v1.0.0 and beyond | P15 · Research releases | Reproduce and extend the verified platform. | Clean setup, restore drill, reviewed rights and explicit release approval. |
 
 ## Why this order

@@ -1,5 +1,7 @@
 # Experiment index
 
+[Recorded rate sensitivity](transfer.md) · Frozen motion predictions on the same Mirage moments.
+
 [Recorded Mirage teams](recorded-teams.md) · Private HLTV forecasts and actual 2v2 windows.
 
 [Crosswind](crosswind.md) · Two teammates, nine controllers and a failed first panel.

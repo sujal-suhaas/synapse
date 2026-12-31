@@ -20,6 +20,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-014 · Movement comparison](ADR-014-movement.md) | Accepted for Phase 6 |
 | [ADR-015 · Interactive learning](ADR-015-training.md) | Accepted for Phase 7 |
 | [ADR-016 · Speed and movement](ADR-016-behavior.md) | Accepted for Phase 8 |
+| [ADR-023 · Recorded rate comparison](ADR-023-transfer.md) | Accepted for Phase 14 |
 | [ADR-022 · Recorded teammate forecasts](ADR-022-recorded-teams.md) | Accepted for Phase 13 |
 | [ADR-021 · Separate teammate decisions](ADR-021-crosswind.md) | Accepted for Phase 13 |
 | [ADR-020 · Separate practice and training](ADR-020-beacon.md) | Accepted for Phase 12 |

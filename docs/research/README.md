@@ -4,6 +4,8 @@
 
 ## Evidence and decisions
 
+[Phase 14 compatibility review](transfer.md) covers offline clocks, coordinate systems, perspectives and unsupported interactions.
+
 | Research question and sources | Finding | Local decision and test |
 | --- | --- | --- |
 | [What is available in an authorized demo?](demos-and-rights.md) | File structure and candidate parsers are documented. Professional data rights and per-build fields remain open. | Require clearance and one real field audit before scaling. |

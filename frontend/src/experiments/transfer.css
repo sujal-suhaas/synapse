@@ -1,0 +1,136 @@
+.transfer {
+  font-variant-numeric: tabular-nums;
+  max-width: 1120px;
+}
+.transfer p,
+.transfer small,
+.rate-axis {
+  color: var(--sub);
+  line-height: 1.55;
+}
+.transfer p {
+  margin-top: 6px;
+}
+.rate-head,
+.rate-switch,
+.rate-series > div:first-child,
+.rate-axis,
+.rate-limits h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rate-head,
+.rate-series > div:first-child,
+.rate-axis {
+  justify-content: space-between;
+}
+.rate-head {
+  margin: 0 0 18px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.rate-switch button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #102935;
+}
+.rate-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.rate-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+.rate-layout :is(th, td) {
+  padding: 12px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.rate-layout th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.rate-layout thead {
+  color: var(--sub);
+}
+.rate-layout tbody td {
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.rate-layout tbody tr:first-child {
+  color: var(--accent);
+}
+.rate-finding {
+  margin-top: 18px;
+  border-left: 3px solid var(--warn);
+  padding-left: 12px;
+}
+.rate-series {
+  margin: 16px 6px 0;
+}
+.rate-series b {
+  color: var(--accent);
+}
+.rate-track {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+  margin: 10px 0 6px;
+}
+.rate-track > * {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.rate-track i {
+  height: 14px;
+  width: 1px;
+  background: var(--sub);
+}
+.rate-track span {
+  height: 4px;
+  background: var(--accent);
+}
+.rate-track b {
+  border-radius: 50%;
+  height: 12px;
+  width: 12px;
+  background: var(--surface);
+  border: 3px solid currentColor;
+  margin-left: -6px;
+}
+.rate-axis {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+  font-size: 12px;
+}
+.transfer summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.rate-limits {
+  margin-top: 22px;
+  max-width: 78ch;
+}
+.rate-limits svg {
+  color: var(--warn);
+  flex-shrink: 0;
+}
+@media (max-width: 960px) {
+  .rate-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .rate-layout :is(th, td),
+  .rate-switch button {
+    font-size: 13px;
+  }
+}

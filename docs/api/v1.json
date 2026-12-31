@@ -3132,6 +3132,93 @@
         "minimum": 0.0,
         "type": "number"
       },
+      "RateCount": {
+        "minimum": 0.0,
+        "type": "integer"
+      },
+      "RateNonnegative": {
+        "minimum": 0.0,
+        "type": "number"
+      },
+      "RateScore": {
+        "additionalProperties": false,
+        "properties": {
+          "interval": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval"
+          },
+          "model": {
+            "enum": [
+              "velocity",
+              "shared",
+              "team"
+            ],
+            "title": "Model",
+            "type": "string"
+          },
+          "probe": {
+            "$ref": "#/components/schemas/RateNonnegative"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/RateNonnegative"
+          },
+          "round_gap": {
+            "title": "Round Gap",
+            "type": "number"
+          },
+          "worse": {
+            "$ref": "#/components/schemas/RateCount"
+          }
+        },
+        "required": [
+          "model",
+          "reference",
+          "probe",
+          "round_gap",
+          "worse",
+          "interval"
+        ],
+        "title": "RateScore",
+        "type": "object"
+      },
+      "RateSlice": {
+        "additionalProperties": false,
+        "properties": {
+          "rounds": {
+            "$ref": "#/components/schemas/RateCount"
+          },
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/RateScore"
+            },
+            "maxItems": 3,
+            "title": "Scores",
+            "type": "array"
+          },
+          "windows": {
+            "$ref": "#/components/schemas/RateCount"
+          }
+        },
+        "required": [
+          "windows",
+          "rounds",
+          "scores"
+        ],
+        "title": "RateSlice",
+        "type": "object"
+      },
       "Receipt": {
         "additionalProperties": false,
         "properties": {
@@ -4845,6 +4932,47 @@
           "spans"
         ],
         "title": "Track",
+        "type": "object"
+      },
+      "TransferReport": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "$ref": "#/components/schemas/RateCount"
+          },
+          "eligible": {
+            "$ref": "#/components/schemas/RateCount"
+          },
+          "overall": {
+            "$ref": "#/components/schemas/RateSlice"
+          },
+          "pairs": {
+            "$ref": "#/components/schemas/RateSlice"
+          },
+          "peak_bytes": {
+            "$ref": "#/components/schemas/RateCount"
+          },
+          "probe_seconds": {
+            "$ref": "#/components/schemas/RateNonnegative"
+          },
+          "reference_seconds": {
+            "$ref": "#/components/schemas/RateNonnegative"
+          },
+          "seconds": {
+            "$ref": "#/components/schemas/RateNonnegative"
+          }
+        },
+        "required": [
+          "candidates",
+          "eligible",
+          "overall",
+          "pairs",
+          "seconds",
+          "peak_bytes",
+          "reference_seconds",
+          "probe_seconds"
+        ],
+        "title": "TransferReport",
         "type": "object"
       },
       "Trial": {
@@ -7664,6 +7792,32 @@
           }
         },
         "summary": "Validate"
+      }
+    },
+    "/api/v1/transfer": {
+      "get": {
+        "operationId": "transfer_api_v1_transfer_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TransferReport"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Transfer Api V1 Transfer Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Transfer"
       }
     },
     "/api/v1/vision/study": {

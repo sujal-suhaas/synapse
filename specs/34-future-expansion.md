@@ -15,6 +15,8 @@
 
 ## Transfer boundaries
 
+[ADR-023](../docs/decisions/ADR-023-transfer.md) permits a [private recording check](../docs/experiments/transfer.md) on the previously inspected validation split. Require the same actor, round, timestamp, observer perspective, coordinate frame, endpoint and live support. Reject incompatible clocks, changed grants and unsupported fields under the [compatibility table](../docs/research/transfer.md). Freeze model and preprocessing parameters before the 4 Hz comparison. Require paired round estimates and expose uncertainty, unavailable cells and resource limits. This check does not qualify level 12. Hold P14-M02-T001 until P13-M02-T001, new unseen families and the applicable permissions are verified.
+
 P14 compares authorized offline recordings and new simulated conditions using documented coordinate, timing, visibility and action mappings. Treat domain randomization as a hypothesis. A representation may transfer even if the action vocabulary cannot. Report the gap to in-domain baselines and retain failures. A supported interface investigation is documentary. No commercial game automation is authorized.
 
 ## Maintenance horizon

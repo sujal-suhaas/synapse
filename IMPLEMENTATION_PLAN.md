@@ -1272,9 +1272,9 @@ Attempt levels 10–11 only after verified 2v2 skills and measured headroom.
 
 #### P14-M01-T001 · Define offline transfer tests
 
-Identify which comparisons are valid across recording, simulation and demonstration domains.
+Identify which comparisons are valid across recording, simulation and demonstration domains. The [compatibility table](docs/research/transfer.md) and [real match check](docs/experiments/transfer.md) cover the approved mapping.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P10-M02-T001, P12-M02-T001
 - **Specifications** [09](specs/09-feature-engineering.md), [15](specs/15-computer-vision.md), [17](specs/17-simulation-engine.md), [30](specs/30-security-and-privacy.md), [34](specs/34-future-expansion.md)
 - **Deliverables** src/synapse/evaluation/transfer/, docs/research/
@@ -1288,9 +1288,9 @@ Identify which comparisons are valid across recording, simulation and demonstrat
 
 #### P14-M02-T001 · Evaluate unseen conditions
 
-Measure generalization and the transfer gap under frozen choices.
+Measure generalization and the transfer gap under frozen choices. P13-M02-T001 remains blocked. The inspected pilot and unaligned training clip cannot serve as independent evidence. No new panel has been opened.
 
-- **Status** NOT_STARTED
+- **Status** BLOCKED
 - **Depends on** P14-M01-T001, P13-M02-T001, P12-M02-T002
 - **Specifications** [13](specs/13-curriculum-learning.md), [19](specs/19-multi-agent-learning.md), [24](specs/24-experiment-management.md), [29](specs/29-evaluation-metrics.md), [34](specs/34-future-expansion.md)
 - **Deliverables** configs/evaluation/, src/synapse/evaluation/, docs/experiments/

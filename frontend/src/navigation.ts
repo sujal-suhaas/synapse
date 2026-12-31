@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowLeftRight,
   Archive,
   Boxes,
   BrainCircuit,
@@ -96,6 +97,7 @@ export const routes: Route[] = [
     icon: Swords,
     group: "Interaction",
   },
+  { path: "/transfer", name: "Transfer", icon: ArrowLeftRight, group: "Evidence" },
   { path: "/teams", name: "Teams", icon: UsersRound, group: "Interaction" },
 ];
 export function routeFor(path: string): Route {

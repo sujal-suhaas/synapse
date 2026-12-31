@@ -4,6 +4,10 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Offline evaluation
+
+- Added [Transfer](docs/tutorials/transfer.md) for private, paired sampling-rate checks on a real HLTV replay. The console shows support, round-level uncertainty, 2v2 results and the independent evaluation blocker.
+
 ### Teams
 
 - Made [recorded HLTV demos](docs/experiments/recorded-teams.md) the default Teams view. Added private movement fitting, a 2v2-only comparison, replay controls and receipt checks. Preserved Crosswind under Simulation archive.

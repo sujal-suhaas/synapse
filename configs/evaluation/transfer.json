@@ -1,0 +1,12 @@
+{
+  "profile": "mirage-private-v1",
+  "partition": "validation",
+  "source_hz": 64,
+  "reference_hz": 8,
+  "probe_hz": 4,
+  "phase_ticks": 0,
+  "horizon_ms": 500,
+  "bootstrap_rounds": 2000,
+  "seed": 1401,
+  "models": ["velocity", "shared", "team"]
+}
