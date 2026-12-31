@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · The owner authorized [Phase 9](#p9--original-simulation) and publication to `feat/phase-9` alone. Keep main and earlier branches unchanged. Use only original simulated episodes. No training, real game interaction, release or Phase 10.
+**Current scope** · The owner authorized [Phase 15](#p15--long-term-research) preparation with real data and publication to `feat/phase-15` alone. Preserve main and earlier branches. P14-M02-T001 remains blocked. The CPU comparison and source checks neither promote a model nor authorize a release.
 
 ## Find a phase
 
@@ -1308,9 +1308,9 @@ Measure generalization and the transfer gap under frozen choices. P13-M02-T001 r
 
 #### P15-M01-T001 · Select an evidence-led extension
 
-Investigate one measured obstacle such as new maps, continual learning or inference cost.
+Investigate one measured obstacle such as new maps, continual learning or inference cost. The [frozen CPU comparison](docs/experiments/inference.md) is a preparatory measurement on known data. Independent replication waits for P14-M02-T001.
 
-- **Status** NOT_STARTED
+- **Status** BLOCKED
 - **Depends on** P14-M02-T001
 - **Specifications** [01](specs/01-project-vision.md), [24](specs/24-experiment-management.md), [29](specs/29-evaluation-metrics.md), [34](specs/34-future-expansion.md)
 - **Deliverables** docs/research/, configs/evaluation/, docs/experiments/
@@ -1324,9 +1324,9 @@ Investigate one measured obstacle such as new maps, continual learning or infere
 
 #### P15-M02-T001 · Rehearse a reproducible release
 
-Validate an integrated build and public evidence without exposing private artifacts.
+Validate an integrated build and public evidence without exposing private artifacts. [Source and recovery checks](docs/development/readiness.md) can run independently. Final release qualification needs P14-M02-T001.
 
-- **Status** NOT_STARTED
+- **Status** BLOCKED
 - **Depends on** P14-M02-T001, P7-M02-T002, P1-M03-T001
 - **Specifications** [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md), [31](specs/31-github-workflow.md), [32](specs/32-documentation-strategy.md), [35](specs/35-agent-workflow.md)
 - **Deliverables** README.md, CHANGELOG.md, docs/development/, .github/workflows/
@@ -1338,9 +1338,9 @@ Validate an integrated build and public evidence without exposing private artifa
 
 #### P15-M02-T002 · Publish only an authorized version
 
-Separate a tested local milestone from permission to distribute it.
+Separate a tested local milestone from permission to distribute it. No release or tag is authorized.
 
-- **Status** NOT_STARTED
+- **Status** BLOCKED
 - **Depends on** P15-M02-T001
 - **Specifications** [30](specs/30-security-and-privacy.md), [31](specs/31-github-workflow.md), [32](specs/32-documentation-strategy.md)
 - **Deliverables** CHANGELOG.md, docs/development/, approved remote and release metadata

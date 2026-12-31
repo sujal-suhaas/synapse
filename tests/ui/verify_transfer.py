@@ -13,6 +13,30 @@ def main():
         navigate(page, "Transfer")
         page.get_by_role("button", name="Retry").click()
         expect(page.locator(".rate-series")).to_have_count(3)
+        timing = local.origin + "/api/v1/inference"
+        page.route(timing, lambda route: route.fulfill(status=409, json={}), times=1)
+        page.get_by_role("button", name="CPU inference").click()
+        page.get_by_role("button", name="Retry").click()
+        bars = page.locator(".cpu-row")
+        expect(bars).to_have_count(4)
+        initial = bars.first.inner_text()
+        page.get_by_label("Batch size").select_option("256")
+        page.get_by_label("Latency statistic").select_option("p95")
+        assert bars.first.inner_text() != initial
+        for width in (1366, 1024, 768, 390, 320):
+            page.set_viewport_size({"width": width, "height": 900})
+            assert_width(page)
+            if width in (1366, 390):
+                screenshot(page, f"inference-{width}")
+        page.get_by_role("button", name="Sampling rate").click()
+        page.route(
+            timing,
+            lambda route: route.fulfill(status=200, body="null", content_type="application/json"),
+            times=1,
+        )
+        page.get_by_role("button", name="CPU inference").click()
+        expect(page.get_by_text("No CPU timings yet")).to_be_visible()
+        page.get_by_role("button", name="Sampling rate").click()
         before = page.locator(".rate-layout table").inner_text()
         page.get_by_role("button", name="2v2 only").click()
         assert page.locator(".rate-layout table").inner_text() != before

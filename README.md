@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 15 · [CPU inference](docs/experiments/inference.md).** Open **Evidence → Transfer → CPU inference** to compare two implementations of the same recorded forecasts. The [readiness review](docs/development/readiness.md) lists recovery checks and outstanding release requirements.
+
 > **Phase 14 · [Offline evaluation](docs/tutorials/transfer.md).** Open **Evidence → Transfer** to compare frozen 8 Hz and 4 Hz forecasts from the same HLTV validation match. Review [unsupported comparisons](docs/research/transfer.md) and the [independent evaluation blocker](docs/experiments/transfer.md).
 
 > **Phase 13 · [Teams](docs/tutorials/teams.md).** Open **Interaction → Teams → HLTV demos** for [recorded Mirage forecasts](docs/experiments/recorded-teams.md) and an anonymous 2v2 training replay. Private inputs are required. The [Crosswind archive](docs/experiments/crosswind.md) explains why 5v5 remains locked.

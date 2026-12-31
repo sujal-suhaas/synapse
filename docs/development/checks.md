@@ -1,5 +1,7 @@
 # Checking the documentation
 
+See [source and recovery checks](readiness.md) for the separate tracked-file review and offline installation drill.
+
 Run both commands from the repository root with Python 3.12. They need only the standard library. No game installation, GPU, network, credentials, real demo or training environment is involved.
 
 ```powershell

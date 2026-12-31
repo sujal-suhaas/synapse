@@ -34,6 +34,7 @@ jobs:
         run: |
           uv lock --check
           uv sync --locked --group dev
+          .venv/bin/python tools/check_public_tree.py
           .venv/bin/python tools/check_lock.py
       - name: Lint, types and CPU tests
         run: |
@@ -68,4 +69,5 @@ jobs:
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_scoring.py
       - run: .\.venv\Scripts\python.exe -I -B tests/ml/verify_behavior.py
       - run: .\.venv\Scripts\python.exe -I -B tests/transfer/verify_transfer.py
+      - run: .\.venv\Scripts\python.exe -I -B tests/inference/verify_inference.py
       - run: .\.venv\Scripts\python.exe -I -B tests/rl/verify_ppo.py

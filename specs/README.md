@@ -2,6 +2,8 @@
 
 Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [plan](../IMPLEMENTATION_PLAN.md) owns delivery status. These specifications describe target behavior, proposed settings and how to verify them. They do not certify implementation.
 
+For Phase 15 read [inference constraints](34-future-expansion.md), [timing evidence](../docs/experiments/inference.md) and [readiness](../docs/development/readiness.md).
+
 For Phase 14 read [offline boundaries](34-future-expansion.md), the [compatibility table](../docs/research/transfer.md) and [recorded comparison](../docs/experiments/transfer.md).
 
 For Phase 13 read [team isolation](19-multi-agent-learning.md), [Crosswind](../docs/experiments/crosswind.md) and [team replay](../docs/tutorials/teams.md).

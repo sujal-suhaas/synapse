@@ -19,6 +19,7 @@ from synapse.acquisition.intake import Intake
 from synapse.api import arena, simulation, teams, training
 from synapse.api.behavior import BehaviorStudy, behavior
 from synapse.api.forecast import Comparison, comparison
+from synapse.api.inference import InferenceSummary, inference_report
 from synapse.api.transfer import TransferReport, transfer_report
 from synapse.api.vision import VisionStudy, latest_vision
 from synapse.core.cli import distribution
@@ -164,6 +165,10 @@ def build(
     @api.get("/pilot")
     def pilot() -> Summary | None:
         return summary(book)
+
+    @api.get("/inference")
+    def inference() -> InferenceSummary | None:
+        return inference_report(root)
 
     @api.get("/transfer")
     def transfer() -> TransferReport | None:

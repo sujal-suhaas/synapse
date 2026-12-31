@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { PageTitle } from "../components";
 import { ask } from "../connection";
+import { Inference } from "./Inference";
 import "./transfer.css";
 
 const names = { team: "With teammates", shared: "Self only", velocity: "Constant velocity" };
@@ -150,6 +151,7 @@ function Results({ data }: { data: Study }) {
 }
 
 export function Transfer() {
+  const [inference, showInference] = useState(false);
   const [data, set] = useState<Study | null>();
   const [failed, fail] = useState(false);
   const [retry, again] = useState(0);
@@ -171,8 +173,19 @@ export function Transfer() {
       <PageTitle
         title="Transfer"
         description="Mirage · One previously reviewed HLTV validation match"
-      />
-      {failed ? (
+      >
+        <div className="rate-switch">
+          <button type="button" aria-pressed={!inference} onClick={() => showInference(false)}>
+            Sampling rate
+          </button>
+          <button type="button" aria-pressed={inference} onClick={() => showInference(true)}>
+            CPU inference
+          </button>
+        </div>
+      </PageTitle>
+      {inference ? (
+        <Inference />
+      ) : failed ? (
         <div className="notice" role="alert">
           Could not verify the private report. Check the source permissions and recorded model.
           <button

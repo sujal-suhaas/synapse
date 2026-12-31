@@ -4,7 +4,7 @@ The console runs a CPU motion check on generated paths and [imports approved loc
 
 ## Build on Windows
 
-Use a trusted checkout of [feat/phase-14](https://github.com/sujal-suhaas/synapse/tree/feat/phase-14). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
+Use a trusted checkout of [feat/phase-15](https://github.com/sujal-suhaas/synapse/tree/feat/phase-15). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
 
 ```powershell
 python -B -m src.synapse.core.provision dev
@@ -52,9 +52,10 @@ The top bar counts open diagnostic jobs and active import items. Open **Job moni
 - **Simulation → Policy study** reads the [latest local comparison](../experiments/relay-policy.md) and its progression evidence. Refresh after a run completes.
 - **Interaction** sits below **Workspace**. Choose **Self-play** under **Simulation** to open the [arena](arena.md) for verified local studies, replay and comparison. On a phone, use **Open navigation** in the top left. A tab left open during a frontend rebuild needs a refresh.
 - **Datasets → Vision** opens [Beacon Lane](vision.md) for voluntary local review and the generated comparison.
-- **Interaction → Teams** opens the [Crosswind arena](teams.md). Inspect strategies and the two advancement panels separately.
+- **Interaction → Teams** opens the [recorded team study](teams.md). The simulation archive preserves the two earlier advancement panels.
 - **Evidence → Transfer** compares frozen forecasts on the same real match. Switch between all windows and 2v2 moments in the [walkthrough](transfer.md).
-- **Project** displays the two Phase 14 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
+- **Evidence → Transfer → CPU inference** opens the [private CPU comparison](../experiments/inference.md). Choose a batch size and timing statistic.
+- **Project** displays the three Phase 15 tasks, the next open task and the full plan. Check the source revision and whether the plan and ledger match it. If the local documents have changed, review the files directly. The tracker reads only approved fields. Public GitHub references open separately when selected. Planned workspaces explain their prerequisites.
 
 ## Verify a build
 

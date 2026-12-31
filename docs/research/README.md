@@ -4,6 +4,8 @@
 
 ## Evidence and decisions
 
+[CPU inference](inference.md) examines a lower-cost predictor while holding the input histories fixed.
+
 [Phase 14 compatibility review](transfer.md) covers offline clocks, coordinate systems, perspectives and unsupported interactions.
 
 | Research question and sources | Finding | Local decision and test |

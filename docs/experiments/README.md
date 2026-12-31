@@ -1,5 +1,7 @@
 # Experiment index
 
+[CPU inference](inference.md) · Paired predictions and timing with frozen models.
+
 [Recorded rate sensitivity](transfer.md) · Frozen motion predictions on the same Mirage moments.
 
 [Recorded Mirage teams](recorded-teams.md) · Private HLTV forecasts and actual 2v2 windows.

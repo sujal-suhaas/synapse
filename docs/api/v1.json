@@ -803,6 +803,11 @@
         "minItems": 4,
         "type": "array"
       },
+      "CoordinateDrift": {
+        "maximum": 1e-09,
+        "minimum": 0.0,
+        "type": "number"
+      },
       "Count": {
         "maximum": 128.0,
         "minimum": 0.0,
@@ -880,6 +885,10 @@
         ],
         "title": "Course",
         "type": "object"
+      },
+      "CpuMicros": {
+        "exclusiveMinimum": 0.0,
+        "type": "number"
       },
       "Decision": {
         "enum": [
@@ -2117,6 +2126,130 @@
           "warnings"
         ],
         "title": "Inbox",
+        "type": "object"
+      },
+      "InferenceRow": {
+        "additionalProperties": false,
+        "properties": {
+          "batch": {
+            "enum": [
+              1,
+              256
+            ],
+            "title": "Batch",
+            "type": "integer"
+          },
+          "folded_p95_us": {
+            "$ref": "#/components/schemas/CpuMicros"
+          },
+          "folded_us": {
+            "$ref": "#/components/schemas/CpuMicros"
+          },
+          "full_error": {
+            "$ref": "#/components/schemas/CoordinateDrift"
+          },
+          "max_error": {
+            "$ref": "#/components/schemas/CoordinateDrift"
+          },
+          "model": {
+            "enum": [
+              "shared",
+              "team"
+            ],
+            "title": "Model",
+            "type": "string"
+          },
+          "rate": {
+            "enum": [
+              8,
+              4
+            ],
+            "title": "Rate",
+            "type": "integer"
+          },
+          "reference_p95_us": {
+            "$ref": "#/components/schemas/CpuMicros"
+          },
+          "reference_us": {
+            "$ref": "#/components/schemas/CpuMicros"
+          },
+          "setup_us": {
+            "$ref": "#/components/schemas/CpuMicros"
+          }
+        },
+        "required": [
+          "model",
+          "rate",
+          "batch",
+          "setup_us",
+          "reference_us",
+          "reference_p95_us",
+          "folded_us",
+          "folded_p95_us",
+          "full_error",
+          "max_error"
+        ],
+        "title": "InferenceRow",
+        "type": "object"
+      },
+      "InferenceStudy": {
+        "additionalProperties": false,
+        "properties": {
+          "peak_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Peak Bytes",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/InferenceRow"
+            },
+            "maxItems": 8,
+            "minItems": 8,
+            "title": "Rows",
+            "type": "array"
+          },
+          "seconds": {
+            "exclusiveMinimum": 0.0,
+            "title": "Seconds",
+            "type": "number"
+          },
+          "windows": {
+            "minimum": 256.0,
+            "title": "Windows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "windows",
+          "rows",
+          "seconds",
+          "peak_bytes"
+        ],
+        "title": "InferenceStudy",
+        "type": "object"
+      },
+      "InferenceSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "repeats": {
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "retained": {
+            "title": "Retained",
+            "type": "boolean"
+          },
+          "study": {
+            "$ref": "#/components/schemas/InferenceStudy"
+          }
+        },
+        "required": [
+          "study",
+          "repeats",
+          "retained"
+        ],
+        "title": "InferenceSummary",
         "type": "object"
       },
       "Interval": {
@@ -6277,6 +6410,32 @@
           }
         },
         "summary": "Inbox"
+      }
+    },
+    "/api/v1/inference": {
+      "get": {
+        "operationId": "inference_api_v1_inference_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/InferenceSummary"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Inference Api V1 Inference Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Inference"
       }
     },
     "/api/v1/jobs": {

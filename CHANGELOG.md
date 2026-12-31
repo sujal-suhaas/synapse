@@ -4,6 +4,10 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Long-term research
+
+- Added a [real-data CPU comparison](docs/experiments/inference.md) with frozen checkpoints, batch and latency controls and paired trace validation. Added a [public source inventory](docs/development/readiness.md). No release or model promotion.
+
 ### Offline evaluation
 
 - Added [Transfer](docs/tutorials/transfer.md) for private, paired sampling-rate checks on a real HLTV replay. The console shows support, round-level uncertainty, 2v2 results and the independent evaluation blocker.

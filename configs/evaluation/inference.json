@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "models": ["shared", "team"],
+  "rates": [8, 4],
+  "batch_sizes": [1, 256],
+  "warmup": 40,
+  "repeats": 400,
+  "absolute_tolerance": 1e-9,
+  "minimum_median_speedup": 1.1,
+  "maximum_p95_ratio": 1.05,
+  "seed": 1501
+}

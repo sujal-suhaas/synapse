@@ -138,3 +138,7 @@ Paired `GET /api/v1/teams` reads the latest complete local Crosswind folder. It 
 ## Recorded transfer
 
 Paired `GET /api/v1/transfer` returns `null` without a complete private [comparison](../experiments/transfer.md). A changed grant, parent checkpoint, protocol, inventory or invalid report yields 409. The response includes eligible and candidate counts, matched overall and 2v2 slices, CPU timings in seconds and parent RSS in bytes. Scores follow constant velocity, self-only and teammate order. Each includes the mean 8 Hz and 4 Hz errors, equal-round gap, count of worse rounds and optional 95% interval. An empty slice has no scores. The endpoint accepts no data source or model parameters and exposes no frame, identifier, digest or path.
+
+## Private CPU inference
+
+Paired `GET /api/v1/inference` returns `null` when no completed study exists. A stale transfer parent, revoked permission, changed source or invalid timings return 409. The [inference view](../experiments/inference.md) includes support, eight model, rate and batch combinations, median and p95 microseconds, setup time, maximum coordinate differences, elapsed seconds and sampled parent memory in bytes. The reader recomputes the timing decision from the saved traces. Raw samples, features, identifiers and coefficients remain private. A read never launches a job.
