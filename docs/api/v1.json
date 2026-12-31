@@ -22,6 +22,28 @@
         "title": "Accepted",
         "type": "object"
       },
+      "Archive": {
+        "additionalProperties": false,
+        "properties": {
+          "incomplete": {
+            "title": "Incomplete",
+            "type": "integer"
+          },
+          "studies": {
+            "items": {
+              "$ref": "#/components/schemas/League"
+            },
+            "title": "Studies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "studies",
+          "incomplete"
+        ],
+        "title": "Archive",
+        "type": "object"
+      },
       "Arm": {
         "additionalProperties": false,
         "properties": {
@@ -356,6 +378,15 @@
           }
         ],
         "type": "array"
+      },
+      "Bucket": {
+        "enum": [
+          "recent",
+          "older",
+          "script",
+          "random"
+        ],
+        "type": "string"
       },
       "Calibration": {
         "properties": {
@@ -715,6 +746,45 @@
         "title": "Confirm",
         "type": "object"
       },
+      "Contribution": {
+        "additionalProperties": false,
+        "properties": {
+          "draws": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Bucket"
+            },
+            "title": "Draws",
+            "type": "object"
+          },
+          "mass": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Mass",
+            "type": "array"
+          },
+          "steps": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Bucket"
+            },
+            "title": "Steps",
+            "type": "object"
+          }
+        },
+        "required": [
+          "draws",
+          "steps",
+          "mass"
+        ],
+        "title": "Contribution",
+        "type": "object"
+      },
       "Controls": {
         "items": {
           "maximum": 1.0,
@@ -1046,6 +1116,126 @@
           "channels"
         ],
         "title": "Draft",
+        "type": "object"
+      },
+      "DuelPair": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "b": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "draws": {
+            "title": "Draws",
+            "type": "integer"
+          },
+          "high": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "left": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "losses": {
+            "title": "Losses",
+            "type": "integer"
+          },
+          "low": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "right": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "wins",
+          "draws",
+          "losses",
+          "low",
+          "high",
+          "left",
+          "right"
+        ],
+        "title": "DuelPair",
+        "type": "object"
+      },
+      "DuelReplay": {
+        "additionalProperties": false,
+        "properties": {
+          "cause": {
+            "enum": [
+              "capture",
+              "elimination",
+              "timeout"
+            ],
+            "title": "Cause",
+            "type": "string"
+          },
+          "frames": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Position"
+              },
+              "type": "array"
+            },
+            "title": "Frames",
+            "type": "array"
+          },
+          "left": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "integer"
+          },
+          "right": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "walls": {
+            "items": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Walls",
+            "type": "array"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "seed",
+          "outcome",
+          "cause",
+          "walls",
+          "frames"
+        ],
+        "title": "DuelReplay",
         "type": "object"
       },
       "ErrorSlice": {
@@ -2169,6 +2359,97 @@
         "title": "Jobs",
         "type": "object"
       },
+      "League": {
+        "additionalProperties": false,
+        "properties": {
+          "cycles": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Player"
+              },
+              "type": "array"
+            },
+            "title": "Cycles",
+            "type": "array"
+          },
+          "decisions": {
+            "items": {
+              "enum": [
+                "promote",
+                "retain",
+                "rollback"
+              ],
+              "type": "string"
+            },
+            "title": "Decisions",
+            "type": "array"
+          },
+          "matrix": {
+            "items": {
+              "$ref": "#/components/schemas/DuelPair"
+            },
+            "title": "Matrix",
+            "type": "array"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "confidence",
+                "retention",
+                "regression"
+              ],
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "retention": {
+            "additionalProperties": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "G1",
+                "G2"
+              ]
+            },
+            "title": "Retention",
+            "type": "object"
+          },
+          "stats": {
+            "items": {
+              "$ref": "#/components/schemas/Standing"
+            },
+            "title": "Stats",
+            "type": "array"
+          },
+          "tag": {
+            "$ref": "#/components/schemas/Tag"
+          },
+          "training": {
+            "items": {
+              "$ref": "#/components/schemas/Contribution"
+            },
+            "title": "Training",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tag",
+          "decisions",
+          "reasons",
+          "stats",
+          "matrix",
+          "retention",
+          "cycles",
+          "training"
+        ],
+        "title": "League",
+        "type": "object"
+      },
       "Logs": {
         "additionalProperties": false,
         "properties": {
@@ -2494,6 +2775,65 @@
         "title": "Permission",
         "type": "object"
       },
+      "Player": {
+        "enum": [
+          "G1",
+          "G2",
+          "Sprinter",
+          "Anchor",
+          "Flanker"
+        ],
+        "type": "string"
+      },
+      "Position": {
+        "additionalProperties": false,
+        "properties": {
+          "ammo": {
+            "title": "Ammo",
+            "type": "integer"
+          },
+          "angle": {
+            "title": "Angle",
+            "type": "number"
+          },
+          "fired": {
+            "title": "Fired",
+            "type": "boolean"
+          },
+          "hold": {
+            "title": "Hold",
+            "type": "integer"
+          },
+          "hp": {
+            "title": "Hp",
+            "type": "integer"
+          },
+          "move": {
+            "title": "Move",
+            "type": "string"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "angle",
+          "hp",
+          "ammo",
+          "hold",
+          "move",
+          "fired"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
       "PreviewView": {
         "additionalProperties": false,
         "properties": {
@@ -2736,6 +3076,11 @@
           "disclosure"
         ],
         "type": "string"
+      },
+      "Rate": {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
       },
       "Receipt": {
         "additionalProperties": false,
@@ -3503,6 +3848,39 @@
         "title": "Source",
         "type": "object"
       },
+      "Standing": {
+        "additionalProperties": false,
+        "properties": {
+          "captures": {
+            "title": "Captures",
+            "type": "integer"
+          },
+          "entropy": {
+            "title": "Entropy",
+            "type": "number"
+          },
+          "lanes": {
+            "title": "Lanes",
+            "type": "integer"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "rating": {
+            "title": "Rating",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "rating",
+          "entropy",
+          "lanes",
+          "captures"
+        ],
+        "title": "Standing",
+        "type": "object"
+      },
       "Status": {
         "enum": [
           "allowed",
@@ -3805,6 +4183,10 @@
         ],
         "title": "System",
         "type": "object"
+      },
+      "Tag": {
+        "pattern": "^[a-f0-9]{16}$",
+        "type": "string"
       },
       "Task": {
         "additionalProperties": false,
@@ -4411,6 +4793,75 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/arena": {
+      "get": {
+        "operationId": "archive_api_v1_arena_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Archive"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Archive"
+      }
+    },
+    "/api/v1/arena/{tag}/{index}": {
+      "get": {
+        "operationId": "match_api_v1_arena__tag___index__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tag",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-f0-9]{16}$",
+              "title": "Tag",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "index",
+            "required": true,
+            "schema": {
+              "exclusiveMaximum": 1000,
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuelReplay"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Match"
+      }
+    },
     "/api/v1/demos": {
       "get": {
         "operationId": "demos_api_v1_demos_get",

@@ -118,3 +118,9 @@ Send the result's trace as the next source to reconstruct the stream. It include
 ## Policy study
 
 Paired `GET /api/v1/simulation/study` returns null when no study exists. Partial studies include only finished arms. A complete study checks its eleven result files. Gates require a separate verified inventory of all eight records. The reader rechecks each panel from trial rows and enforces ordered advancement. Inconsistent records produce HTTP 409. The response includes training update statistics in points, seconds and decisions per second, evaluation counts, panel intervals, side scores and blocking reasons. This read never loads tensor weights or exposes filenames or observations. See [local reproduction](../experiments/relay-policy.md#local-reproduction).
+
+## Arena
+
+Paired `GET /api/v1/arena` lists completed local league summaries and a count of excluded studies. It reads pinned reports, validates the decision journal and recomputes gate conditions. The public projection includes a short report identifier, aggregated counts, rates, bounds, training contributions, behavior summaries and decision history. It omits paths, model tables and training receipts.
+
+`GET /api/v1/arena/{tag}/{index}` takes a 16-character lowercase hexadecimal identifier from the list and a zero-based match number under 1000. Select the matchup in report order, multiply its index by 100, then add twice the zero-based seed offset and one for a side swap. A replay requires the complete schedule and matching state digest. It returns spectator frames, walls, tactic names and outcomes. Missing or unverifiable playback gives 409. Invalid parameters give 422. Neither read mutates league state. [Rollback](../tutorials/arena.md#explicit-rollback) runs locally.

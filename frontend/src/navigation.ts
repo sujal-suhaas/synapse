@@ -94,8 +94,6 @@ export const routes: Route[] = [
     name: "Self-play",
     icon: Swords,
     group: "Interaction",
-    phase: 11,
-    reason: "Self-play needs an original environment and two verified policies.",
   },
 ];
 export function routeFor(path: string): Route {

@@ -1102,13 +1102,15 @@ Make progression measurable and preserve earlier skills.
 
 **Epic** · Compare generations against stable, diverse opposition.
 
+See the [paired tournament](docs/experiments/meridian.md) and [arena walkthrough](docs/tutorials/arena.md).
+
 ### P11-M01 · Local opponent population
 
 #### P11-M01-T001 · Train against a frozen opponent pool
 
 Support reproducible training against diverse, bounded opponents.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P10-M01-T002, P7-M01-T002
 - **Specifications** [14](specs/14-self-play.md), [25](specs/25-model-management.md), [27](specs/27-storage-management.md)
 - **Deliverables** src/synapse/selfplay/population/, src/synapse/selfplay/training/, tests/selfplay/
@@ -1122,7 +1124,7 @@ Support reproducible training against diverse, bounded opponents.
 
 Detect cycling or collapse that a single rating can conceal.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P11-M01-T001
 - **Specifications** [13](specs/13-curriculum-learning.md), [14](specs/14-self-play.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/selfplay/league/, tests/selfplay/
@@ -1138,7 +1140,7 @@ Detect cycling or collapse that a single rating can conceal.
 
 Make the policy lineage understandable through the arena.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P11-M01-T002, P10-M02-T002
 - **Specifications** [14](specs/14-self-play.md), [20](specs/20-command-center.md), [25](specs/25-model-management.md)
 - **Deliverables** frontend/src/arena/, src/synapse/api/, tests/integration/

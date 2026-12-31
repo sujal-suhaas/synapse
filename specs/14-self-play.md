@@ -2,6 +2,8 @@
 
 [Index](README.md) · P11 · bounded local league · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+The [implemented trial](../docs/experiments/meridian.md) uses three bounded tabular generations, an original simultaneous duel and three evaluation scripts. [ADR-019](../docs/decisions/ADR-019-meridian.md) separates the study pointer and curriculum. [Operator commands](../docs/tutorials/arena.md) cover training, replay and rollback. Pin every generation, draw list and evidence file, cap studies at eight and refuse an incompatible resume. G1 is the initial incumbent of this independent league. G2 must also pass fresh destination panels because no earlier curriculum level was earned.
+
 ## Population and selection
 
 Freeze a policy, preprocessing, environment contract, reward version, seed set and digest together. Keep immutable references to the current candidate, champion, prior champion, a bounded set of historical opponents, fixed scripts and randomized controls. Reject incompatible observations or action vocabularies before scheduling. Pin references used in reports.

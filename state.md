@@ -1,12 +1,12 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 10 implemented on feat/phase-10. No curriculum level passed. The Phase 6 test split is spent. Phase 11 authorized on feat/phase-11. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Wait for Phase 12 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-31 · v0.8.0 reinforcement target, unreleased · [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-31 · v0.9.0 self-play target, unreleased · [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -33,7 +33,11 @@ Phase 9 used the Windows development and CPU profiles on external power. Install
 
 Phase 10 used one CPU thread in the existing deterministic FP32 environment. No new packages or GPU work. The [study](docs/experiments/relay-policy.md) used separate 50 MB and 7 MB reservations.
 
+Phase 11 used the development environment, CPU only, on external power. No new dependencies. [Measurements](docs/experiments/meridian.md#measured-results) include timing and memory. Simulation holds released.
+
 ## C. Current development status
+
+S022 · Codex · `feat/phase-11` · Three [self-play tasks](IMPLEMENTATION_PLAN.md#p11--self-play) implemented. Trial `5e0753d` and console checkpoint `feat: replay verified self-play duels and explain league decisions`. No other branch or release authorized.
 
 S022 · 2026-12-31 · Codex, sole owner and integrator on `feat/phase-11` from `aa5706a`. Owner authorized Phase 11 and publication on this branch only. Single clean worktree and 20 prerequisite tests passed. No interrupted local edits. P11-M01-T001 begins with frozen populations, deterministic original duels and restart tests. P11-M01-T002 covers paired league evaluation. P11-M02-T001 covers retention, atomic decisions, replay, API, frontend, tests and docs. Next checkpoint is the verified private simulator generation. No subagents, private demo reuse, release or merge.
 
@@ -190,13 +194,21 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P10-M02-T001 | [Treatment table](docs/experiments/relay-policy.md) | Short pilot, shared evaluation panel. |
 | P10-M02-T002 | [Gates](tests/rl/test_progress.py) and [replay](scripts/bench/progression.py) | No level earned. |
 
+### Phase 11
+
+| Task | Evidence | Limits |
+| --- | --- | --- |
+| P11-M01-T001 | [Population and recovery checks](tests/selfplay/test_league.py) | Three generations, tabular CPU learning. |
+| P11-M01-T002 | [Paired results](docs/experiments/meridian.md) | One original field, independent evaluation scripts. |
+| P11-M02-T001 | [Replay](docs/tutorials/arena.md) and [decision checks](tests/integration/test_arena.py) | Explicit worker rollback. No changes to other studies. |
+
 ## E. Pending work
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P11-M01-T001 | 11 · L · NOT_STARTED | Owner approval, P10-M01-T002 and P7-M01-T002. | Verify a frozen opponent pool and bounded training. |
+| P12-M01-T001 | 12 · L · NOT_STARTED | Owner approval, P6-M02-T002 and P2-M02-T002. | Qualify consent-bound recording with scope and privacy controls. |
 
 ## F. Important architectural decisions
 
@@ -228,7 +240,11 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 [ADR-018](docs/decisions/ADR-018-approach.md) keeps forecast weights outside the simulator study and preselects C17 for evaluation.
 
+[ADR-019](docs/decisions/ADR-019-meridian.md) uses a separate local league with immutable evidence and transactional champion history.
+
 ## G. Machine learning state
+
+P11 · G2 won 11, drew 88 and lost once versus G1. The 55% paired score cleared the gates. New destination-entry panels passed for both. No advancement on the Phase 10 curriculum. No neural weight transfer. Keep all generated checkpoints and match traces private.
 
 P10 trained 11 simulator-only treatments on generated episodes. Each cloned or warm-started candidate captured 20/32, each scratch run 0/32. No additional gain from short PPO fine-tuning. C17 reached 36/50 on each first-level panel. All eight replayed exactly. Keep checkpoints and trial files local.
 
@@ -241,6 +257,8 @@ Interactive feedforward and GRU runs used the reviewed train and validation grou
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
+
+Meridian used a single lineage and many simultaneous eliminations. Neither learned policy won by capture. Recheck on fresh seeds before wider claims. Reproduction requires the recorded interpreter and workload. No screen recording or new source rights granted.
 
 The approach result is exploratory after a placement correction. Reusing this panel for tuning would invalidate a fresh comparison. No general course navigation or team readiness demonstrated. See the [level 7 capacity limit](specs/13-curriculum-learning.md#phase-10-implementation).
 
@@ -256,6 +274,8 @@ The speed label can only be verified where a native predecessor and continuous e
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
+
+- S022 · A direct league reader check passed a relative folder to SQLite URI conversion. Resolving the folder to an absolute path before opening the read-only journal fixed the check. Initial narrow-view review also revealed a singular result rendered with a plural label. Corrected count labels and checked the production replay again.
 
 - S021 · `scripts/bench/policy.py` at `74e9c9f` stopped in C17 after two completed controls. Extreme goal offsets could violate the 1.95 m spawn exclusion at x=12.9. Move the active guard to 13.1 for every arm and verify the entire bounded seed space. Keep the first attempt separate. The two initial control scores were visible, so treat the corrected comparison as exploratory.
 
@@ -326,7 +346,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
 6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. Check [local training](docs/tutorials/training.md) via `python -B tests/ui/verify_training.py` in a disposable console. Verify the [speed comparison](docs/experiments/behavior.md) using generated `tests/ml/verify_behavior.py` and `tests/ui/verify_behavior.py`. Keep private weights and the spent test marker intact.
 7. Follow [the simulation walkthrough](docs/tutorials/simulation.md) to verify the lab, headless equality and replay. Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/simulation tests/api/test_simulation.py` and `python -B tests/ui/verify_simulation.py`.
-8. Verify [the policy study](docs/experiments/relay-policy.md#local-reproduction) with `python -B tests/ui/verify_simulation.py --study` on a prepared machine. After owner approval start [P11-M01-T001](IMPLEMENTATION_PLAN.md#p11--self-play) with specs 14, 25 and 27. Work in `src/synapse/selfplay/population/` and `src/synapse/selfplay/training/`. Check snapshot immutability, opponent selection and recovery before a duel trial. No new training, branch publication, merge or release authority carries forward.
+8. Verify [arena replay](docs/tutorials/arena.md) with `python -B tests/ui/verify_arena.py` on a prepared machine. After owner approval begin [P12-M01-T001](IMPLEMENTATION_PLAN.md#p12--computer-vision) with specifications 15, 20, 27 and 30. Review authorized source and capture scope before working in `src/synapse/vision/capture/`, `frontend/src/datasets/` and `tests/privacy/`. Use synthetic fixtures for automatic stops, cropping and consent withdrawal. No authority for recording, new training, branch publication, merge or release carries forward.
 
 ## K. Session history
 
@@ -389,3 +409,6 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
   - Development environment checks passed with `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` (285 tests, 15 subtests). Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing icon and size warnings remain. `python -B tests/ui/verify_simulation.py --study --preview` and `python -B tests/ui/verify_console.py` passed. The local browser fixture uses the source workspace for simulation, so verify actual aggregates there and check missing records separately in an isolated API test. Publication limited to this branch. Both documentation commands in J passed with 129 documents, 1,475 links and 19 tests. Rechecked `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` after the ledger update.
 
 - **S022 · 2026-12-31 · Codex · feat/phase-11 · P11-M01-T001/T002.** `feat: freeze a bounded self-play population and verify paired duel receipts`. [Meridian protocol](docs/experiments/meridian.md) fixed before the generation trial. `python -B -m pytest -q tests/rl tests/rewards tests/training/test_console.py` passed 20 prerequisites. `python -B -m pytest -q tests/selfplay --tb=short` passed six sampling, recovery, rating, evidence and decision tests. Next run and reconstruct the bounded league. No subagents or external data.
+
+- **S022 close · P11-M01-T001/T002 and P11-M02-T001 · Codex · feat/phase-11.** `feat: replay verified self-play duels and explain league decisions`. Added the read-only [arena API](docs/api/local-v1.md#arena), replay console, project tracker, tests, [journal](docs/devlogs/015-meridian.md) and decision. Ran `.\.venv\Scripts\python.exe -I -B scripts/bench/league.py` with `new`, `verify` and `resume`. The 1,000 matches, 21,046 evaluation decisions and promotion reproduced. On a disposable private copy, rollback preserved replay number 5. The original pointer stayed at G2. No power failure was induced.
+  - Development checks passed with `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` (292 tests, 15 subtests). Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing template suggestions and Vite warnings remain. Both `python -B tests/ui/verify_arena.py` and `python -B tests/ui/verify_console.py` passed. Both documentation commands in J passed (133 documents, 1,518 local links, 19 tests). The plan label check passed via `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan`. Final staging check uses `git diff --cached --check`. No subagents. Publication only on `feat/phase-11`.

@@ -20,6 +20,7 @@ Records capture why a choice currently fits, what it costs and which observation
 | [ADR-014 · Movement comparison](ADR-014-movement.md) | Accepted for Phase 6 |
 | [ADR-015 · Interactive learning](ADR-015-training.md) | Accepted for Phase 7 |
 | [ADR-016 · Speed and movement](ADR-016-behavior.md) | Accepted for Phase 8 |
+| [ADR-019 · Independent duel league](ADR-019-meridian.md) | Accepted for Phase 11 |
 | [ADR-018 · Approach policy comparison](ADR-018-approach.md) | Accepted for Phase 10 |
 | [ADR-017 · Relay physics and replay](ADR-017-relay.md) | Accepted for Phase 9 |
 

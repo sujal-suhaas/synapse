@@ -2,6 +2,10 @@
 
 [Index](README.md) · P2 onward · product contract · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Self-play arena
+
+The [arena](../docs/tutorials/arena.md) lists verified local studies, displays the paired decision and replays both sides from saved tactics. It offers frame stepping, speed, seeking, ratings, head-to-head intervals and training mix. Recovery and rollback use the worker CLI.
+
 ## Policy review
 
 Use **Simulation → Policy study** for the [latest local experiment](../docs/experiments/relay-policy.md). The page separates training rewards and update diagnostics from held-out captures and paired curriculum trials. It has no promotion or training controls.

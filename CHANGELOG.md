@@ -4,6 +4,11 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Self-play
+
+- Added a three-generation local CPU league, immutable training checkpoints, paired tournament receipts, retention gates and transactional rollback.
+- Added [interactive replay](docs/tutorials/arena.md), comparison tables and a [generation report](docs/experiments/meridian.md).
+
 ### Reinforcement learning
 
 - Added event-level reward accounting, CPU PPO with update-boundary restore, simulator cloning and a [paired comparison](docs/experiments/relay-policy.md).
