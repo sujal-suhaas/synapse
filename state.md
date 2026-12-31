@@ -38,6 +38,8 @@ Phase 11 used the development environment, CPU only, on external power. No new d
 
 ## C. Current development status
 
+S025 · 2026-12-31 · Codex, sole owner of P12-M02-T001/T002 on `feat/phase-12` from `1221c56`. Owner requested local fitting on the manual recording. Private run ledger opened before preparation. Scope includes the existing replay worker, plan, ledger, walkthrough and status documents. Private run verified. Original preserved and local files excluded from Git. No other pending edits, branch changes or subagents.
+
 S024 checkpoint · `18873d3` and `feat: add private practice controls and report the corrected vision study`. Two P12 consent and alignment tasks verified for the scoped source. Both perception tasks in TESTING while manual replay compatibility is unresolved. No gameplay frames processed.
 
 S024 follow-up · The owner approved one isolated practice session, completed and cleared locally, then requested rendered training gameplay. Additional P12-M02-T001 work in `scripts/bench/replay_clip.py` and `tests/vision/` covers a separate private offline training smoke test. Game control stays excluded. Await an owner-recorded permitted training clip. Check the registered training partition, scope, constrained decoding and synthetic run before any private fit.
@@ -217,6 +219,8 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | --- | --- | --- |
 | P12-M01-T001 | [Controls](docs/tutorials/vision.md), [privacy](tests/privacy/test_practice.py) and [browser check](tests/ui/verify_vision.py) | Only the generated lane. Approved private review completed and withdrawn. |
 | P12-M01-T002 | [Clock checks](tests/vision/test_clock.py) and [anchor results](docs/experiments/beacon.md) | Generated sessions only. |
+| P12-M02-T001 | [Encoder results](docs/experiments/beacon.md) and [private reconstruction procedure](docs/tutorials/vision.md) | Separate training-only replay check passed. |
+| P12-M02-T002 | [Matched probes](docs/experiments/beacon.md) and [input checks](tests/vision/verify_inputs.py) | Generated domain only. No common gameplay label or personal mixture. |
 
 ## E. Pending work
 
@@ -224,8 +228,7 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P12-M02-T001 | 12 · L · TESTING | Generated comparisons passed. Manual recording unavailable. | Verify the separate private replay training check on a permitted recording. |
-| P12-M02-T002 | 12 · L · TESTING | P12-M02-T001 extension pending. | Preserve [matched probes](docs/experiments/beacon.md). No personal opt-in or common gameplay label. |
+| P13-M01-T001 | 13 · L · NOT_STARTED | Owner authorization, P9-M01-T002 and P10-M02-T002. | Isolate shared 2v2 actors and test independent memory. |
 
 ## F. Important architectural decisions
 
@@ -263,7 +266,7 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 ## G. Machine learning state
 
-P12 · [Beacon](docs/experiments/beacon.md) selected the tiny 160 × 90 CNN. Four generated test sessions scored 128/128 versus 64/128 for time and yaw. Side changes coincide with retained frames. No deployment, private gameplay fit or personal training.
+P12 · [Beacon](docs/experiments/beacon.md) selected the tiny 160 × 90 CNN. Four generated test sessions scored 128/128 versus 64/128 for time and yaw. Side changes coincide with retained frames. The separate private reconstruction fit used training data only. No retained model, deployment, personal mixture or cross-domain score.
 
 P11 · G2 won 11, drew 88 and lost once versus G1. The 55% paired score cleared the gates. New destination-entry panels passed for both. No advancement on the Phase 10 curriculum. No neural weight transfer. Keep all generated checkpoints and match traces private.
 
@@ -279,7 +282,7 @@ One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [register
 
 ## H. Known issues and technical debt
 
-The installed game rejected the requested demo version. No official compatible playback verified. Obtain a permitted manually recorded first-person segment. Keep recordings and any scores local. A single clip can exercise reconstruction only.
+Manual playback succeeded with a compatible version. Keep the original, prepared clip and run receipt private. Estimating gameplay generalization requires an independently authorized held-out match and a new evaluation protocol.
 
 Meridian used a single lineage and many simultaneous eliminations. Neither learned policy won by capture. Recheck on fresh seeds before wider claims. Reproduction requires the recorded interpreter and workload. No screen recording or new source rights granted.
 
@@ -297,6 +300,8 @@ The speed label can only be verified where a native predecessor and continuous e
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
+
+- S025 · A recording can include an audio stream even with audio inputs disabled. Preserve the original, isolate a reviewed uninterrupted first-person segment, remove the audio stream and verify the derived file before training.
 
 - S024 · Odd-frame reuse incorrectly passed time to the visual probe. The stronger tensor check compares whole rows. Both runs repeated with unchanged scores. The browser harness initially passed milliseconds to a seconds-based clock API, detaching the controls. A UTC datetime fixed the test. A keyboard regression test intermittently pressed Tab before the action was enabled. Wait for availability before Tab and retain the focus assertion. The intake test expected the old active count wording. It now checks the visible jobs count. All three browser suites passed on rerun.
 
@@ -373,7 +378,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
 6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. Check [local training](docs/tutorials/training.md) via `python -B tests/ui/verify_training.py` in a disposable console. Verify the [speed comparison](docs/experiments/behavior.md) using generated `tests/ml/verify_behavior.py` and `tests/ui/verify_behavior.py`. Keep private weights and the spent test marker intact.
 7. Follow [the simulation walkthrough](docs/tutorials/simulation.md) to verify the lab, headless equality and replay. Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/simulation tests/api/test_simulation.py` and `python -B tests/ui/verify_simulation.py`.
-8. Review [visual practice](docs/tutorials/vision.md), [Beacon results](docs/experiments/beacon.md) and specifications 15, 20, 27, 30. Verify with `python -B tests/ui/verify_vision.py` on a prepared machine. Next P12-M02-T001 requires compatible manual playback, owner confirmation of rendered use and a reviewed silent clip for [the private CPU worker](scripts/bench/replay_clip.py). Follow the walkthrough. Never assume a filename establishes consent or source identity. Revisit P12-M02-T002 after that task. No authority for game control, personal mixture, further publication, merge, release or Phase 13 carries forward.
+8. Preserve [visual study boundaries](docs/decisions/ADR-020-beacon.md). Run `python -B -m pytest -q tests/privacy tests/vision tests/api/test_vision.py` for regression checks. After owner authorization, start [P13-M01-T001](IMPLEMENTATION_PLAN.md#p13--multi-agent-intelligence) with specifications 13, 17, 18 and 19. Inspect `src/synapse/simulation/` and add actor-order and hidden-observation tests under `tests/team/`. No authority for further training, publication, merge or release carries forward.
 
 ## K. Session history
 
@@ -446,3 +451,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 
 - **S024 · 2026-12-31 · Codex · feat/phase-12 · P12-M01-T001/T002 and P12-M02-T001/T002.** `feat: add private practice controls and report the corrected vision study`. Followed the exact [study and isolated runtime commands](docs/tutorials/vision.md). Corrected [measurements](docs/experiments/beacon.md) supersede the initial comparison. The generated clip test rejected audio and short inputs, 120 images reduced masked training MAE from 0.266501 to 0.153969. No real gameplay fit. After exclusion tests, completed one owner-approved isolated real-time practice review and cleared it. No private artifacts tracked.
 - S024 checks in the development environment · `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse` and `mypy --platform linux src/synapse` passed. `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 302 tests and 15 subtests. `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test and build passed, 26 tests, five informational suggestions and existing bundler warnings. `python -B tests/ui/verify_vision.py`, `python -B tests/ui/verify_console.py` and `python -B tests/ui/verify_intake.py` passed on Chromium. Documentation commands in J passed with 137 documents, 1,562 links and 19 tests. `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` passed.
+
+- **S025 · 2026-12-31 · Codex · feat/phase-12 · P12-M02-T001/T002.** `docs: close the private replay training check for phase 12`. The [walkthrough](docs/tutorials/vision.md) commands `.\.venv-cpu\Scripts\python.exe -I -B tests/vision/verify_replay_clip.py` and `.\.venv-cpu\Scripts\python.exe -I -B scripts/bench/replay_clip.py --reviewed-train-01` passed, including generated negative tests, a private CPU fit, unchanged source digest and release of the worker reservation. Timing, memory and losses remain only in the local run ledger. No saved weights or held-out gameplay evaluation. `python -B -W error tools/check_docs.py` passed and `python -B -m pytest -q tests/privacy tests/vision tests/api/test_vision.py tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` passed 11 tests. Local documentation update only.

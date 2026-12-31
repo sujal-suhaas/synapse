@@ -28,6 +28,8 @@ No game control or desktop capture is implemented. Review [source use](../resear
 
 Record one uninterrupted normal-speed first-person segment of 15–30 seconds with a game-only recorder. Exclude spectator x-ray, HUD identifiers, chat, overlays, notifications, other windows and audio. Stop and discard any uncertain take. Save a silent, single-stream H.264, HEVC or AV1 MP4 under `recordings/train-01.mp4` in the ignored project folder. Use 320 × 180 through 3840 × 2160 and at most 256 MiB. Never commit recordings.
 
+For an OBS source, inspect the video streams and review the intended segment. A muted recording can still contain an audio track. Make a separate video-only copy with audio and metadata removed, preserving the original. Trim away camera switches and overlays. Review every retained crop and reject ambiguous views. Keep the frame geometry unchanged when masking the outer HUD because the worker crops the center again. Keep the source identity, permission check, preparation settings and results in the private run ledger.
+
 With trusted local FFmpeg and FFprobe on PATH, run the generated decoder test first. The second command affirms the source, review and permission for one fit. Omit it without that approval.
 
 ```powershell

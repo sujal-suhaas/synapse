@@ -1152,7 +1152,7 @@ Make the policy lineage understandable through the arena.
 
 ## P12 · Computer vision
 
-**Epic** · Measure what an authorized viewpoint adds. [Practice, consent and offline clips](docs/tutorials/vision.md) and [Beacon results](docs/experiments/beacon.md) cover the generated domain. The separate requested gameplay fit awaits a reviewed, manually recorded training clip. Keep perception and its dependent comparison in TESTING until that extension is resolved.
+**Epic** · Measure what an authorized viewpoint adds. [Practice, consent and offline clips](docs/tutorials/vision.md) and [Beacon results](docs/experiments/beacon.md) cover the generated domain. The separate private replay reconstruction check passed. Its training loss cannot be compared with generated classification accuracy.
 
 ### P12-M01 · Consenting data and alignment
 
@@ -1190,7 +1190,7 @@ Create clock-aware, domain-separated visual data with traceable validity.
 
 Select a compact encoder from measured quality and latency.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P12-M01-T002, P1-M03-T001
 - **Specifications** [15](specs/15-computer-vision.md), [26](specs/26-hardware-optimization.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/vision/encoders/, configs/models/, tests/vision/
@@ -1204,7 +1204,7 @@ Select a compact encoder from measured quality and latency.
 
 Determine whether visual history or optional personal data adds value.
 
-- **Status** TESTING
+- **Status** COMPLETED
 - **Depends on** P12-M02-T001, P8-M01-T002
 - **Specifications** [11](specs/11-imitation-learning.md), [15](specs/15-computer-vision.md), [18](specs/18-agent-intelligence.md), [24](specs/24-experiment-management.md)
 - **Deliverables** src/synapse/models/fusion/, docs/experiments/, tests/vision/

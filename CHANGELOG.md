@@ -8,7 +8,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 - Added [Beacon Lane](docs/tutorials/vision.md) in Datasets with voluntary labels, local review and withdrawal.
 - Compared three encoders at four sizes and corrected the half-rate control. [Results](docs/experiments/beacon.md) cover generated frames only.
-- Added a separate local training check for a manually reviewed silent replay file. Real footage remains unverified.
+- Added a separate local training check for a manually reviewed silent replay file. Verified the private reconstruction path without retaining model weights.
 
 ### Self-play
 
