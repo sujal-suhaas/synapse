@@ -2,6 +2,12 @@
 
 [Index](README.md) · P13 · decentralized execution · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Recorded team movement
+
+The default Teams view follows [ADR-022](../docs/decisions/ADR-022-recorded-teams.md). Only verified HLTV matches with current analysis and training grants may supply the [recorded comparison](../docs/experiments/recorded-teams.md). Preserve the fixed split before projection. Never open the test replay for this study. An empty or invalid study must never fall back to generated scenes. Use the separate archive for the original controls.
+
+Compute all same-side observations before checking future target eligibility. Treat opponent count solely as a study filter. Exclude player identifiers and enemy tracks from predictors. Use only training statistics and save coefficients before opening validation. Report support and per-round differences. Label exploratory fits and observer-only assumptions. Playback is restricted to a bounded, anonymous training example. The recorded study grants no control, retention credit or curriculum advancement.
+
 ## Implemented · Crosswind
 
 [ADR-021](../docs/decisions/ADR-021-crosswind.md) bounds the first study to a shared rule, independently specified controls and one-factor comparisons. The [actor export](../src/synapse/agents/team/__init__.py) takes an integer tick, masked relative distance and bearing to the objective, one partner and two nearest visible enemy slots, pulse readiness and a delivered bit. Hidden slots are all zero. The actor has no roster ID or critic input. Its role is assigned at reset. The world keeps identities in the scheduler. Each episode creates fresh per-seat controllers. Inactive seats have no command, message delivery or further updates. No respawns. A remembered turn expires after three ticks. Observations out of sequence are rejected. A command from another tick resolves to idle.

@@ -4,6 +4,7 @@ import { PageTitle } from "../components";
 import { ask } from "../connection";
 import "./arena.css";
 import "./teams.css";
+import { RecordedTeams, type RecordedStudy } from "./RecordedTeams";
 
 type Score = {
   name: string;
@@ -397,22 +398,52 @@ function Comparison({ study }: { study: Study }) {
 }
 
 export function Teams() {
+  const [archive, open] = useState(false);
   return (
     <div className="arena team-view">
-      <PageTitle title="Teams" description="Crosswind · 2v2 relay against fixed scripts" />
-      <Fetch<Study | null>
-        url="/teams"
-        show={(study) =>
-          study ? (
-            <Comparison study={study} />
-          ) : (
-            <section className="panel pad">
-              <h2>No team study yet</h2>
-              <p>Run the local Crosswind benchmark to unlock paired replays.</p>
-            </section>
-          )
-        }
-      />
+      <PageTitle
+        title="Teams"
+        description={archive ? "Crosswind · Generated 2v2 relay" : "Private HLTV demos · Mirage"}
+      >
+        <div className="ar-buttons">
+          <button type="button" aria-pressed={!archive} onClick={() => open(false)}>
+            HLTV demos
+          </button>
+          <button type="button" aria-pressed={archive} onClick={() => open(true)}>
+            Simulation archive
+          </button>
+        </div>
+      </PageTitle>
+      {!archive ? (
+        <Fetch<RecordedStudy | null>
+          key="recorded"
+          url="/teams/recorded"
+          show={(study) =>
+            study ? (
+              <RecordedTeams study={study} />
+            ) : (
+              <section className="panel pad">
+                <h2>No recorded study yet</h2>
+                <p>Run the private team comparison on the approved Mirage dataset.</p>
+              </section>
+            )
+          }
+        />
+      ) : (
+        <Fetch<Study | null>
+          url="/teams"
+          show={(study) =>
+            study ? (
+              <Comparison study={study} />
+            ) : (
+              <section className="panel pad">
+                <h2>No team study yet</h2>
+                <p>Run the local Crosswind benchmark to unlock paired replays.</p>
+              </section>
+            )
+          }
+        />
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-"""Exercise a built console with an existing, private Crosswind receipt."""
+"""Exercise a built console with existing private HLTV and Crosswind receipts."""
 
 from browser_support import assert_width, browser_session, navigate, screenshot, server
 from playwright.sync_api import expect
@@ -15,6 +15,24 @@ def main():
         def click(label):
             page.get_by_role("button", name=label, exact=True).click()
 
+        track = page.get_by_role("slider", name="Recorded frame")
+        expect(track).to_have_value("0")
+        click("Play")
+        expect(track).not_to_have_value("0")
+        click("Pause")
+        track.press("End")
+        click("Full map")
+        page.get_by_label("Recorded comparison").select_option("specialist")
+        page.get_by_text("Training and limits").click()
+        expect(page.get_by_text("Three private HLTV", exact=False)).to_be_visible()
+        for w in (1366, 1024, 768, 390, 320):
+            page.set_viewport_size({"width": w, "height": 900})
+            assert_width(page)
+            page.evaluate("window.scrollTo(0,0)")
+            if w in (1366, 390):
+                screenshot(page, f"recorded-teams-{w}")
+        page.set_viewport_size({"width": 1366, "height": 900})
+        click("Simulation archive")
         click("Retry")
         slider = page.get_by_role("slider", name="Team frame")
         expect(slider).to_have_value("0")
@@ -47,7 +65,13 @@ def main():
             endpoint,
             lambda route: route.fulfill(status=200, body="null", content_type="application/json"),
         )
+        page.route(
+            endpoint + "/recorded",
+            lambda route: route.fulfill(status=200, body="null", content_type="application/json"),
+        )
         page.reload()
+        expect(page.get_by_text("No recorded study yet")).to_be_visible()
+        click("Simulation archive")
         expect(page.get_by_text("No team study yet")).to_be_visible()
         print(
             "Teams, retry, play, pause, scrub, side swap, partner change, empty state and five widths passed."

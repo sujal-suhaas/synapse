@@ -1222,7 +1222,7 @@ Determine whether visual history or optional personal data adds value.
 
 #### P13-M01-T001 · Isolate shared 2v2 actors
 
-Establish decentralized team behavior and per-agent memory.
+Establish decentralized team behavior and per-agent memory. For the recorded follow-up, isolate current teammate features from future endpoints, enemy positions and identities under [ADR-022](docs/decisions/ADR-022-recorded-teams.md).
 
 - **Status** COMPLETED
 - **Depends on** P9-M01-T002, P10-M02-T002
@@ -1236,7 +1236,7 @@ Establish decentralized team behavior and per-agent memory.
 
 #### P13-M01-T002 · Compare coordination mechanisms
 
-Test whether cooperation emerges under limited communication.
+Test whether cooperation emerges under limited communication. The owner-requested [HLTV comparison](docs/experiments/recorded-teams.md) is now the primary Teams view. Fit and replay private forecasts separately from the archived simulation. Validate whole-match splits, restricted 2v2 support and stale evidence. Recorded predictions cannot satisfy promotion gates.
 
 - **Status** COMPLETED
 - **Depends on** P13-M01-T001, P11-M01-T002

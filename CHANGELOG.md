@@ -6,6 +6,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Teams
 
+- Made [recorded HLTV demos](docs/experiments/recorded-teams.md) the default Teams view. Added private movement fitting, a 2v2-only comparison, replay controls and receipt checks. Preserved Crosswind under Simulation archive.
+
 - Added simultaneous 2v2 relay actions, per-life controllers and [paired evidence](docs/experiments/crosswind.md) across nine fixed lineups.
 - Added **Interaction → Teams** with verified side swaps, frame controls and the smaller-team gate. No 5v5 run or promotion.
 - Extended keyboard coverage to check Teams before navigation and follow visible resource warning links in tab order.

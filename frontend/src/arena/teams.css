@@ -89,3 +89,54 @@
     min-width: 34px;
   }
 }
+
+.recorded-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.recorded-grid .ar-pick {
+  justify-content: space-between;
+}
+.recorded-map {
+  aspect-ratio: 1;
+  max-height: 55vh;
+}
+.team-cross {
+  color: #ff8abc;
+}
+.recorded-results {
+  min-width: 0;
+}
+.recorded-results select,
+.recorded-results table {
+  width: 100%;
+  max-width: 100%;
+}
+.recorded-results table {
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.recorded-results :is(th, td) {
+  padding: 8px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.recorded-results :is(th, td):last-child {
+  text-align: right;
+}
+.recorded-results details {
+  margin-top: 18px;
+  line-height: 1.45;
+}
+.recorded-results summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+@media (max-width: 960px) {
+  .recorded-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

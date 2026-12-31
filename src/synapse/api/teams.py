@@ -1,4 +1,4 @@
-"""Project only generated aggregates and verified spectator frames."""
+"""Separate private recorded forecasts from the Crosswind simulation archive."""
 
 from dataclasses import asdict
 from pathlib import Path
@@ -8,6 +8,7 @@ from fastapi import APIRouter
 from fastapi import Path as Parameter
 from pydantic import Field
 
+from synapse.agents.team.receipts import current_folder
 from synapse.agents.team.study import find, reasons, schedule
 from synapse.agents.team.trials import ARMS, play
 from synapse.api.models import Strict
@@ -19,6 +20,77 @@ from synapse.storage.policy import read
 type TeamCount = Annotated[int, Field(ge=0)]
 type SeatCounts = Annotated[list[TeamCount], Field(min_length=2, max_length=2)]
 type Tag = Annotated[str, Field(pattern="^[a-f0-9]{16}$")]
+
+
+type Distance = Annotated[float, Field(ge=0)]
+
+
+class MovementErrors(Strict):
+    velocity: Distance
+    independent: Distance
+    shared: Distance
+    team: Distance
+    delayed: Distance
+    dropped: Distance
+
+
+class RecordedSlice(Strict):
+    windows: TeamCount
+    rounds: TeamCount
+    improved: TeamCount
+    mean: MovementErrors | None
+    round_delta: float | None
+
+
+class TeamPosition(Strict):
+    x: float
+    y: float
+    dx: float
+    dy: float
+    tx: float
+    ty: float
+
+
+type RecordedFrame = Annotated[list[TeamPosition], Field(min_length=4, max_length=4)]
+
+
+class RecordedStudy(Strict):
+    train_windows: TeamCount
+    train_pairs: TeamCount
+    candidates: TeamCount
+    folds: Annotated[list[RecordedSlice], Field(min_length=3, max_length=3)]
+    overall: RecordedSlice
+    pairs: RecordedSlice
+    specialist: RecordedSlice
+    sides: Annotated[list[RecordedSlice], Field(min_length=2, max_length=2)]
+    frames: Annotated[list[RecordedFrame], Field(max_length=96)]
+    peak_bytes: TeamCount
+    forecast_seconds: Distance
+    seconds: Distance
+
+
+def recorded(root: Path) -> RecordedStudy | None:
+    folder = current_folder(root)
+    if folder is None:
+        return None
+    study = RecordedStudy.model_validate(read(folder / "report.json"))
+    if (
+        not 0 < study.train_pairs <= study.train_windows
+        or not 0 < study.overall.windows <= study.candidates
+        or study.pairs.windows != study.specialist.windows
+        or study.pairs.windows > study.overall.windows
+        or sum(s.windows for s in study.sides) != study.overall.windows
+    ):
+        raise ValueError("team support mismatch")
+    for row in [study.overall, study.pairs, study.specialist, *study.sides, *study.folds]:
+        if (
+            not row.improved <= row.rounds <= row.windows
+            or bool(row.windows) != bool(row.rounds)
+            or bool(row.windows) != (row.mean is not None)
+            or bool(row.windows) != (row.round_delta is not None)
+        ):
+            raise ValueError("invalid comparison")
+    return study
 
 
 class TeamPanel(Strict):
@@ -153,6 +225,13 @@ ERRORS = (Fault, ValueError, KeyError, TypeError, OSError, IndexError, OverflowE
 
 def router(root: Path) -> APIRouter:
     api = APIRouter()
+
+    @api.get("/teams/recorded")
+    def recorded_study() -> RecordedStudy | None:
+        try:
+            return recorded(root)
+        except ERRORS:
+            raise Fault("output_mismatch", 409) from None
 
     @api.get("/teams")
     def study() -> TeamStudy | None:

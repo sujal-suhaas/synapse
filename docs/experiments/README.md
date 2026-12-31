@@ -1,5 +1,7 @@
 # Experiment index
 
+[Recorded Mirage teams](recorded-teams.md) · Private HLTV forecasts and actual 2v2 windows.
+
 [Crosswind](crosswind.md) · Two teammates, nine controllers and a failed first panel.
 
 [Beacon Lane](beacon.md) · Three visual encoders, independent clock anchors and matched probes on generated images.

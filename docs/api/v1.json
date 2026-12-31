@@ -1022,6 +1022,10 @@
         "pattern": "^[a-f0-9]{64}$",
         "type": "string"
       },
+      "Distance": {
+        "minimum": 0.0,
+        "type": "number"
+      },
       "Draft": {
         "additionalProperties": false,
         "properties": {
@@ -2564,6 +2568,39 @@
         "title": "Metric",
         "type": "object"
       },
+      "MovementErrors": {
+        "additionalProperties": false,
+        "properties": {
+          "delayed": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "dropped": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "independent": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "shared": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "team": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "velocity": {
+            "$ref": "#/components/schemas/Distance"
+          }
+        },
+        "required": [
+          "velocity",
+          "independent",
+          "shared",
+          "team",
+          "delayed",
+          "dropped"
+        ],
+        "title": "MovementErrors",
+        "type": "object"
+      },
       "Origin": {
         "additionalProperties": false,
         "properties": {
@@ -3140,6 +3177,132 @@
           "accepted_revision"
         ],
         "title": "Receipt",
+        "type": "object"
+      },
+      "RecordedFrame": {
+        "items": {
+          "$ref": "#/components/schemas/TeamPosition"
+        },
+        "maxItems": 4,
+        "minItems": 4,
+        "type": "array"
+      },
+      "RecordedSlice": {
+        "additionalProperties": false,
+        "properties": {
+          "improved": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "mean": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MovementErrors"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "round_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round Delta"
+          },
+          "rounds": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "windows": {
+            "$ref": "#/components/schemas/TeamCount"
+          }
+        },
+        "required": [
+          "windows",
+          "rounds",
+          "improved",
+          "mean",
+          "round_delta"
+        ],
+        "title": "RecordedSlice",
+        "type": "object"
+      },
+      "RecordedStudy": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "folds": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedSlice"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Folds",
+            "type": "array"
+          },
+          "forecast_seconds": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedFrame"
+            },
+            "maxItems": 96,
+            "title": "Frames",
+            "type": "array"
+          },
+          "overall": {
+            "$ref": "#/components/schemas/RecordedSlice"
+          },
+          "pairs": {
+            "$ref": "#/components/schemas/RecordedSlice"
+          },
+          "peak_bytes": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "seconds": {
+            "$ref": "#/components/schemas/Distance"
+          },
+          "sides": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedSlice"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Sides",
+            "type": "array"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/RecordedSlice"
+          },
+          "train_pairs": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "train_windows": {
+            "$ref": "#/components/schemas/TeamCount"
+          }
+        },
+        "required": [
+          "train_windows",
+          "train_pairs",
+          "candidates",
+          "folds",
+          "overall",
+          "pairs",
+          "specialist",
+          "sides",
+          "frames",
+          "peak_bytes",
+          "forecast_seconds",
+          "seconds"
+        ],
+        "title": "RecordedStudy",
         "type": "object"
       },
       "Recording": {
@@ -4501,6 +4664,45 @@
           "passed"
         ],
         "title": "TeamPanel",
+        "type": "object"
+      },
+      "TeamPosition": {
+        "additionalProperties": false,
+        "properties": {
+          "dx": {
+            "title": "Dx",
+            "type": "number"
+          },
+          "dy": {
+            "title": "Dy",
+            "type": "number"
+          },
+          "tx": {
+            "title": "Tx",
+            "type": "number"
+          },
+          "ty": {
+            "title": "Ty",
+            "type": "number"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "dx",
+          "dy",
+          "tx",
+          "ty"
+        ],
+        "title": "TeamPosition",
         "type": "object"
       },
       "TeamRunner": {
@@ -7316,6 +7518,32 @@
           }
         },
         "summary": "Study"
+      }
+    },
+    "/api/v1/teams/recorded": {
+      "get": {
+        "operationId": "recorded_study_api_v1_teams_recorded_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RecordedStudy"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Recorded Study Api V1 Teams Recorded Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Recorded Study"
       }
     },
     "/api/v1/teams/{tag}/{arm}/{index}": {

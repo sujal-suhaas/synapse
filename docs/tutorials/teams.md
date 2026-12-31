@@ -1,13 +1,33 @@
-# Watching two teammates in Crosswind
+# Review team movement
 
 Start the [command center](command-center.md). If a server is still using an earlier branch, wait for idle jobs, quit with `q` and start `.\.venv\Scripts\synapse.exe console` again. Pair and open **Interaction → Teams**. Self-play retains the original duel league.
+
+## HLTV demos
+
+Teams opens on a [private study](../experiments/recorded-teams.md). Press **Play** to watch four recorded players in a training match. **Full map** shows the wider area. The circle marks where each player actually moved over half a second. The cross marks the exploratory 2v2 model’s forecast. The map uses locally available credited artwork or a coordinate view. Scrub to compare trajectories. This clip always uses the specialist fit.
+
+The **Validation match** selector changes the metrics independently. Compare the general fit on 2v2 windows, the 2v2-only fit on those same windows, all team situations or one side. Lower errors are better. A positive round difference means the teammate model did worse. **Training and limits** explains the split. The recording contains game states, with no need for broadcast footage.
+
+### Run the recorded study
+
+Use the authorized private pilot, original demos, locked CPU and parser environments, external power and an idle worker. The study reserves 42 MB including staging and recovery. No test replay or simulator is needed. Preserve old checkpoints. After a changed input or grant, verify the original review before starting any new run.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = "1"
+.\.venv-cpu\Scripts\python.exe -I -B tests/team/check_recorded.py
+.\.venv-cpu\Scripts\python.exe -I -B scripts/bench/recorded_teams.py
+```
+
+## Simulation archive
+
+Select **Simulation archive** for the earlier Crosswind experiment.
 
 1. Choose a strategy and starting seed. Cyan players start west and amber players east. The numbered markers show upper and lower starters, the arrows show heading and three bars indicate health. A faded marker has been eliminated.
 2. Press **Play** or step through individual frames. A tick is 1/16 second. Trails show recent positions. Short lines indicate a pulse. Hold the center for eight uninterrupted ticks or eliminate the other team. This is a spectator view. Each controller receives only masked contacts.
 3. **Swap sides** moves the chosen lineup to the opposite side of the same field. Outcome labels follow that lineup. Change strategies to compare matched starting positions. The bars below show wins, draws and losses over 100 games each. The gate always describes the shared candidate.
 4. Look at the two panels separately. Each requires 28 wins and at most 5% friendly impacts. [Full results](../experiments/crosswind.md) explain the first-panel miss, retention and limits on larger trials.
 
-## Reproduction
+### Run the archive
 
 Use the locked development environment on external power with an idle worker, the existing complete Phase 10 progression receipts and adequate headroom. No GPU, game client or recording is needed. An absent study produces an empty state. Missing progression evidence stops the benchmark. Keep the earlier policy and league checkouts for reproducing their exact source inventories. A new simulation module changes the set of Python files in a full tree scan.
 
@@ -17,4 +37,4 @@ Use the locked development environment on external power with an idle worker, th
 python -B tests/ui/verify_teams.py
 ```
 
-The browser check requires the built frontend and local Playwright. Each run creates a private folder, reserves 8 MB and stops at the worker limits or a 240-second deadline. A completion receipt follows successful reverse-order replay and final source checks. Incomplete folders are ignored. A changed bound file or mismatched replay fails closed. Preserve the original evidence and recover the matching checkout or run a fresh study after addressing the cause.
+The browser check requires both completed studies, the built frontend and local Playwright. Each simulation run creates a private folder, reserves 8 MB and stops at the worker limits or a 240-second deadline. A completion receipt follows successful reverse-order replay and final source checks. Incomplete folders are ignored. A changed bound file or mismatched replay fails closed. Preserve the original evidence and recover the matching checkout or run a fresh study after addressing the cause.

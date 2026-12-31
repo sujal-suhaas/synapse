@@ -1,17 +1,18 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). S027 on feat/phase-13 uses private HLTV recordings for team movement. Larger teams remain blocked. Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-31 · v1.0.0 team candidate, unreleased · [Phase 13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13) follows [Phase 12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12) follows [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2027-01-01 · v1.0.0 team candidate, unreleased · [Phase 13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13) follows [Phase 12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12) follows [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
 | Source | Current knowledge |
 | --- | --- |
+| Recorded team study | Windows CPU profile, NumPy 2.6.0, one OpenBLAS thread, private 8 Hz replay extraction in the parser environment. No video acquisition or new dependencies. |
 | Owner report | Windows 11, AMD Ryzen 5 7000 series, RTX 3050 Laptop with 6 GB dedicated VRAM, 24 GB RAM, roughly 300 GB free with a possible extra 60–150 GB. Steam and CS2 reported installed. |
 | Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for the foundation checks. |
 | [P1 inventory](docs/benchmarks/host-inventory.md) | Windows 11 x64 26300.10253, Ryzen 5 7235HS (4 cores, 8 logical), 24 GiB installed RAM, RTX 3050 Laptop 6 GiB, 356.740 GB free on project volume. NVIDIA 617.42 reports CUDA 13.4, nvcc 13.4.92. Existing PyTorch metadata 2.15.0+cpu, no framework execution during inventory. |
@@ -38,6 +39,10 @@ Phase 10 used one CPU thread in the existing deterministic FP32 environment. No 
 Phase 11 used the development environment, CPU only, on external power. No new dependencies. [Measurements](docs/experiments/meridian.md#measured-results) include timing and memory. Simulation holds released.
 
 ## C. Current development status
+
+S027 checkpoint · `feat: fit and replay private HLTV team movement on Mirage`. The recorded fit and local replay passed. Keep these movement regressions separate from policy promotion. Source and output evidence is private.
+
+S027 · 2027-01-01 · Codex, sole owner on `feat/phase-13` from `a3772fe`. Owner requested P13-M01-T001/T002 redone with actual HLTV demos. Inspect the authorized pilot projections, freeze an offline teammate comparison, fit on training matches and verify on validation. Scope covers agents/team, scripts/bench, API, Teams view, tests, docs and contracts. Next checkpoint is a private real-data fit with verified inputs. Preserve the prior simulation separately. P13-M02-T001 remains blocked.
 
 S026 verification follow-up · 2027-01-01 · Codex on `feat/phase-13` from `7d9a694`. All three GitHub workflows passed on the implementation commit. The local console recovery check passed after the host recovered. Only P13-M02-T001 remains blocked in this phase.
 
@@ -234,9 +239,11 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | Task | Evidence | Limit |
 | --- | --- | --- |
 | P13-M01-T001 | [Actor isolation](tests/team/test_team.py) and [world](src/synapse/simulation/team/__init__.py) | One original relay. Only masked views and dated signals. |
-| P13-M01-T002 | [Paired comparisons](docs/experiments/crosswind.md) and [replay](docs/tutorials/teams.md) | Nine fixed lineups. No learned team policy. |
+| P13-M01-T002 | [Recorded study](docs/experiments/recorded-teams.md), [archived comparisons](docs/experiments/crosswind.md) and [replay](docs/tutorials/teams.md) | Private movement models and nine fixed lineups. No learned team policy. |
 
 ## E. Pending work
+
+S027 · No new source permissions assumed. The owner-approved five-match training scope covers this local run. Any new recording requires a separate review. P13-M02-T001 stays blocked.
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
 
@@ -279,11 +286,15 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 [ADR-020](docs/decisions/ADR-020-beacon.md) separates ephemeral practice, generated training and private replay reconstruction.
 
+[ADR-022](docs/decisions/ADR-022-recorded-teams.md) distinguishes observer movement fitting from interaction and gates.
+
 [ADR-021](docs/decisions/ADR-021-crosswind.md) keeps simultaneous execution, matched comparisons and earlier evidence separate.
 
 ## G. Machine learning state
 
-P13 · [Crosswind](docs/experiments/crosswind.md) ran 900 CPU trials and 900 reversed reconstructions. Shared earned 57 wins. Cover assignments reduced wins by 27 percentage points. No communication gain, new model fitting or promotion.
+P13 · [Recorded team study](docs/experiments/recorded-teams.md) completed privately. Separate side, shared and teammate ridge models fitted on training demos, plus exploratory 2v2 fits. Validation only. No test replay access, simulator inputs or video training in this study.
+
+P13 archive · [Crosswind](docs/experiments/crosswind.md) ran 900 CPU trials and 900 reversed reconstructions. Shared earned 57 wins. Cover assignments reduced wins by 27 percentage points. No communication gain, new model fitting or promotion.
 
 P12 · [Beacon](docs/experiments/beacon.md) selected the tiny 160 × 90 CNN. Four generated test sessions scored 128/128 versus 64/128 for time and yaw. Side changes coincide with retained frames. The separate private reconstruction fit used training data only. No retained model, deployment, personal mixture or cross-domain score.
 
@@ -300,6 +311,8 @@ Interactive feedforward and GRU runs used the reviewed train and validation grou
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
+
+S027 · Reused validation, correlated windows, survival conditioning and observer visibility limit the team forecast. A recorded match cannot verify alternate team actions.
 
 Crosswind's two-seat panels cannot estimate 5v5 cost. No verified 5v5 or historical team result. Reproduce older full-tree manifests from the corresponding pinned checkout because the simulation package now includes a new module. The console's job lifecycle browser check needs a cool host with RAM headroom. The resource warning cleared before the successful S026 retry.
 
@@ -321,6 +334,8 @@ The speed label can only be verified where a native predecessor and continuous e
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
+
+- S027 · The broader training fit did not establish a robust 2v2 benefit. An exploratory specialist cannot replace independent replication. A numerical death test initially omitted four pre-horizon candidates. Count live observation support separately from surviving endpoints and verify both.
 
 - S026 · Initial audit encoding included a decision object that JSON cannot encode. Hash ordered physical actions and events, count transmissions separately. The first console check tabbed into the real Hardware notice. Focus tracing confirmed the link. Follow visible warning links in tab order and still require focus on the job action. The subsequent workflow waited for a job that was held during thermal throttling and low memory. Keep the dispatch guard. The link checker omits reinforcement configs, so reference the checked-in study driver and show the config name as text.
 
@@ -401,7 +416,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
 6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. Check [local training](docs/tutorials/training.md) via `python -B tests/ui/verify_training.py` in a disposable console. Verify the [speed comparison](docs/experiments/behavior.md) using generated `tests/ml/verify_behavior.py` and `tests/ui/verify_behavior.py`. Keep private weights and the spent test marker intact.
 7. Follow [the simulation walkthrough](docs/tutorials/simulation.md) to verify the lab, headless equality and replay. Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/simulation tests/api/test_simulation.py` and `python -B tests/ui/verify_simulation.py`.
-8. Review [team evidence](docs/experiments/crosswind.md), `python -B -m pytest -q tests/team` and `python -B tests/ui/verify_teams.py` on a prepared host. Use `python -B tests/ui/verify_console.py` with adequate memory and no thermal slowdown for the full console regression. Hold P13-M02-T001 pending retained and paired passes. After owner approval P14-M01-T001 can independently review specifications 09, 15, 17, 30 and 34. Define mappings in `src/synapse/evaluation/transfer/` and `docs/research/`, test mismatched frames and clocks on fixtures. No authority for new workload scaling, training, publication, merge or release carries forward.
+8. Recheck [recorded evidence](docs/tutorials/teams.md) with `.venv-cpu/Scripts/python.exe -I -B tests/team/check_recorded.py`. Keep private checkpoints. Review [team evidence](docs/experiments/crosswind.md), `python -B -m pytest -q tests/team` and `python -B tests/ui/verify_teams.py` on a prepared host. Use `python -B tests/ui/verify_console.py` with adequate memory and no thermal slowdown for the full console regression. Hold P13-M02-T001 pending retained and paired passes. After owner approval P14-M01-T001 can independently review specifications 09, 15, 17, 30 and 34. Define mappings in `src/synapse/evaluation/transfer/` and `docs/research/`, test mismatched frames and clocks on fixtures. No authority for new workload scaling, training, publication, merge or release carries forward.
 
 ## K. Session history
 
@@ -482,3 +497,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S026 · 2026-12-31 · Codex · feat/phase-13 · P13-M01-T001/T002 and P13-M02-T001.** `feat: replay paired 2v2 teams and explain blocked progression`. `python -B scripts/bench/teams.py` produced [900 paired results](docs/experiments/crosswind.md), complete replay parity, 13.1476 s, 28,893,184 bytes peak sampled RSS and zero remaining holds. No larger runs. `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse` and `python -B scripts/check_protocol.py` passed in the development environment. `python -B -m pytest -q --tb=short` passed 310 tests plus 15 subtests. `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test and build passed after updating the 17-route expectation. 26 tests, five informational suggestions and existing bundler notices. `python -B tests/ui/verify_teams.py` and `python -B tests/ui/verify_arena.py` passed five widths, replay, swap and recovery. `python -B tests/ui/verify_console.py` verified keyboard navigation including both links, preferences, storage, tracker and sensors. Host resource conditions blocked the job check on this attempt. See the subsequent verification entry. Documentation commands in J and `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` passed.
 
 - **S026 follow-up · 2027-01-01 · Codex · feat/phase-13 · P13-M02-T001.** `docs: record successful phase 13 console recovery check`. Verified the Environment, Frontend and Documentation workflows for `7d9a694`. After external power, memory headroom, no thermal slowdown and zero worker holds were confirmed, `python -B tests/ui/verify_console.py` exited successfully on Chromium 158.0.8127.18. Keyboard access, navigation, job lifecycle, recovery, output and sign-out passed with the dispatch guard intact. No change to the 2v2 result or larger-team prerequisites.
+
+- **S027 · 2027-01-01 · Codex · feat/phase-13 · P13-M01-T001/T002 and P13-M02-T001.** `feat: fit and replay private HLTV team movement on Mirage`. [Recorded study](docs/experiments/recorded-teams.md) and [walkthrough](docs/tutorials/teams.md) cover the estimator, private CPU runs and locked test replay. Ran `.venv-cpu/Scripts/python.exe -I -B scripts/bench/recorded_teams.py` with `OPENBLAS_NUM_THREADS=1`, then verified the completed report through the paired API. The initial fit and follow-up with specialist arms retained separate checkpoints. Repeating the final command gave byte-identical weights and matching support, errors and clip frames after excluding runtime and memory measurements. `.venv-cpu/Scripts/python.exe -I -B tests/team/check_recorded.py` passed five checks. Development environment `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` after `--write` and `python -B -m pytest -q --tb=short` passed, 311 tests plus 15 subtests. `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test and build passed, 26 tests with existing informational and bundler notices. `python -B tests/ui/verify_teams.py` passed on Chromium 158 at five widths including empty states, playback, model selection and archive recovery. `python -B -W error tools/check_docs.py`, `python -B -W error -m unittest discover -s tools -p "test_*.py"` (19 tests) and `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` passed. Preserve the blocked gate in E.
