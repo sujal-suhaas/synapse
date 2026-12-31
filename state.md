@@ -1,6 +1,6 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Wait for Phase 12 authorization. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
 
@@ -36,6 +36,8 @@ Phase 10 used one CPU thread in the existing deterministic FP32 environment. No 
 Phase 11 used the development environment, CPU only, on external power. No new dependencies. [Measurements](docs/experiments/meridian.md#measured-results) include timing and memory. Simulation holds released.
 
 ## C. Current development status
+
+S024 · 2026-12-31 · Codex, sole owner and integrator of `feat/phase-12` from `27f7b39`. Single clean worktree, zero holds, no interrupted changes, 23 resource and operations tests plus 15 subtests passed. Owner authorized Phase 12 and publishing only this branch. P12-M01-T001 starts with consent, private source preview, stop and exclusion tests before a session. P12-M01-T002 covers alignment. P12-M02-T001/T002 cover bounded generated perception and fusion experiments. Scope includes vision, fusion, datasets UI, local API, configs, tests and docs. No subagents, desktop capture, private demo rendering or personal mixture.
 
 S023 · Codex, sole owner on `feat/phase-11` from `51974af` · P11-M02-T001 navigation follow-up. The owner reported missing Self-play. Clean worktree and live server with Phase 11 assets. Update `frontend/src/Shell.tsx`, the console browser check and walkthrough. Verify the link is inside the visible menu before clicking at short desktop and phone heights.
 
@@ -418,3 +420,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
   - Development checks passed with `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse`, `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` (292 tests, 15 subtests). Ran `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test (26 passed) and build. Existing template suggestions and Vite warnings remain. Both `python -B tests/ui/verify_arena.py` and `python -B tests/ui/verify_console.py` passed. Both documentation commands in J passed (133 documents, 1,518 local links, 19 tests). The plan label check passed via `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan`. Final staging check uses `git diff --cached --check`. No subagents. Publication only on `feat/phase-11`.
 
 - **S023 · 2026-12-31 · P11-M02-T001 · Codex · feat/phase-11.** `fix: keep Self-play visible in short navigation menus`. Moved Interaction below Workspace in both navigation surfaces. `npm.cmd --prefix frontend --cache .runtime/install/npm run build` passed with existing Vite warnings. `python -B tests/ui/verify_console.py` passed including full Self-play visibility at seven sizes down to 320 × 568 and 683 × 384. `python -B tests/ui/verify_arena.py` passed five widths, paired replay and recovery. The running server served the new bundle. No API, model, promotion or phase change. Next gate remains section J.
+
+- **S024 · 2026-12-31 · Codex · feat/phase-12 · P12-M01-T001/T002 and P12-M02-T001/T002.** `feat: isolate visual sessions and freeze the generated beacon comparison`. [Generated comparison protocol](docs/experiments/beacon.md) and scoped session tools. `python -B -m pytest -q tests/privacy tests/vision --tb=short` passed seven tests. `.\.venv-cpu\Scripts\python.exe -I -B tests/vision/verify_inputs.py` checked device refusal, CPU fallback, cache corruption, frame skipping, missing pixels and split support. No personal recording or imported frames. Next measure the existing isolated profiles.

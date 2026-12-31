@@ -1,0 +1,9 @@
+{
+  "version": "beacon-lane-v1",
+  "seed": 17,
+  "widths": [160, 224, 320, 416],
+  "batch": 8,
+  "epochs": 3,
+  "learning_rate": 0.001,
+  "architectures": ["tiny", "mobile", "residual"]
+}
