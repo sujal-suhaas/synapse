@@ -70,7 +70,8 @@ describe("durable stream", () => {
 });
 describe("operator views", () => {
   it("resolves all workspaces and explains unavailable deep links", () => {
-    expect(new Set(routes.map((r) => r.path)).size).toBe(16);
+    expect(new Set(routes.map((r) => r.path)).size).toBe(17);
+    expect(routeFor("/teams")).toMatchObject({ name: "Teams", group: "Interaction" });
     for (const r of routes) {
       expect(known(r.path)).toBe(true);
       expect(routeFor(r.path)).toBe(r);

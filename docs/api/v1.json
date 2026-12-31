@@ -3616,6 +3616,14 @@
         ],
         "type": "string"
       },
+      "SeatCounts": {
+        "items": {
+          "$ref": "#/components/schemas/TeamCount"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
       "SessionView": {
         "additionalProperties": false,
         "properties": {
@@ -4282,6 +4290,326 @@
           "status"
         ],
         "title": "Task",
+        "type": "object"
+      },
+      "TeamComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "string"
+          },
+          "calls": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "captures": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "credit": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Credit",
+            "type": "array"
+          },
+          "deaths": {
+            "$ref": "#/components/schemas/SeatCounts"
+          },
+          "delay": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "draws": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "entries": {
+            "$ref": "#/components/schemas/SeatCounts"
+          },
+          "friendly": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "hits": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "median_us": {
+            "title": "Median Us",
+            "type": "number"
+          },
+          "misses": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "p95_us": {
+            "title": "P95 Us",
+            "type": "number"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          },
+          "sends": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "shots": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "together": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "west": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "wins": {
+            "$ref": "#/components/schemas/TeamCount"
+          }
+        },
+        "required": [
+          "name",
+          "baseline",
+          "wins",
+          "draws",
+          "captures",
+          "west",
+          "shots",
+          "hits",
+          "friendly",
+          "sends",
+          "entries",
+          "deaths",
+          "credit",
+          "together",
+          "delay",
+          "delta",
+          "low",
+          "high",
+          "seconds",
+          "calls",
+          "p95_us",
+          "median_us",
+          "misses"
+        ],
+        "title": "TeamComparison",
+        "type": "object"
+      },
+      "TeamCount": {
+        "minimum": 0.0,
+        "type": "integer"
+      },
+      "TeamGame": {
+        "additionalProperties": false,
+        "properties": {
+          "cause": {
+            "enum": [
+              "elimination",
+              "capture",
+              "timeout"
+            ],
+            "title": "Cause",
+            "type": "string"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/TeamSnapshot"
+            },
+            "title": "Frames",
+            "type": "array"
+          },
+          "outcome": {
+            "enum": [
+              -1,
+              0,
+              1
+            ],
+            "title": "Outcome",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "side": {
+            "title": "Side",
+            "type": "integer"
+          },
+          "walls": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Walls",
+            "type": "array"
+          }
+        },
+        "required": [
+          "seed",
+          "side",
+          "outcome",
+          "cause",
+          "walls",
+          "frames"
+        ],
+        "title": "TeamGame",
+        "type": "object"
+      },
+      "TeamPanel": {
+        "additionalProperties": false,
+        "properties": {
+          "damage": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "friendly": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "wins": {
+            "$ref": "#/components/schemas/TeamCount"
+          }
+        },
+        "required": [
+          "wins",
+          "damage",
+          "friendly",
+          "passed"
+        ],
+        "title": "TeamPanel",
+        "type": "object"
+      },
+      "TeamRunner": {
+        "additionalProperties": false,
+        "properties": {
+          "ammo": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "number"
+          },
+          "hp": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "heading",
+          "hp",
+          "ammo"
+        ],
+        "title": "TeamRunner",
+        "type": "object"
+      },
+      "TeamSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "holds": {
+            "$ref": "#/components/schemas/SeatCounts"
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/TeamRunner"
+            },
+            "title": "Players",
+            "type": "array"
+          }
+        },
+        "required": [
+          "players",
+          "holds"
+        ],
+        "title": "TeamSnapshot",
+        "type": "object"
+      },
+      "TeamStudy": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Blocked",
+            "type": "array"
+          },
+          "panels": {
+            "items": {
+              "$ref": "#/components/schemas/TeamPanel"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Panels",
+            "type": "array"
+          },
+          "peak_bytes": {
+            "$ref": "#/components/schemas/TeamCount"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/TeamComparison"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          },
+          "tag": {
+            "$ref": "#/components/schemas/Tag"
+          }
+        },
+        "required": [
+          "tag",
+          "rows",
+          "panels",
+          "blocked",
+          "reasons",
+          "seconds",
+          "peak_bytes"
+        ],
+        "title": "TeamStudy",
         "type": "object"
       },
       "Timing": {
@@ -6962,6 +7290,94 @@
           }
         },
         "summary": "System"
+      }
+    },
+    "/api/v1/teams": {
+      "get": {
+        "operationId": "study_api_v1_teams_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TeamStudy"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Study Api V1 Teams Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Study"
+      }
+    },
+    "/api/v1/teams/{tag}/{arm}/{index}": {
+      "get": {
+        "operationId": "replay_api_v1_teams__tag___arm___index__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tag",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-f0-9]{16}$",
+              "title": "Tag",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "arm",
+            "required": true,
+            "schema": {
+              "maximum": 8,
+              "minimum": 0,
+              "title": "Arm",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "index",
+            "required": true,
+            "schema": {
+              "maximum": 99,
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamGame"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Replay"
       }
     },
     "/api/v1/training/validate": {

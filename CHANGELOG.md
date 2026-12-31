@@ -4,6 +4,12 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Teams
+
+- Added simultaneous 2v2 relay actions, per-life controllers and [paired evidence](docs/experiments/crosswind.md) across nine fixed lineups.
+- Added **Interaction → Teams** with verified side swaps, frame controls and the smaller-team gate. No 5v5 run or promotion.
+- Extended keyboard coverage to check Teams before navigation and follow visible resource warning links in tab order.
+
 ### Computer vision
 
 - Added [Beacon Lane](docs/tutorials/vision.md) in Datasets with voluntary labels, local review and withdrawal.

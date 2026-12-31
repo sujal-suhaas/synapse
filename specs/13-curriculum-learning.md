@@ -29,6 +29,10 @@ The [approach panels](../docs/experiments/relay-policy.md#curriculum-evidence) u
 
 The [progression evaluator](../scripts/bench/progression.py) saves ordered panels and checks exact replay on restart. Earlier panels must still pass when rechecked and cannot regress by more than ten wins per hundred. Manual override and reset are local library operations with actor and reason recorded in session history. They cannot produce a passing receipt. The console is read-only.
 
+## Phase 13 diagnostic
+
+[Crosswind](../docs/experiments/crosswind.md) records two side-balanced diagnostic panels for the fixed shared actor. Draws consume trials. The friendly fraction counts friendly impacts among all successful pulses by that team. Report each panel separately. Failure of either panel, missing comparable retention evidence or unqualified larger-team resources blocks escalation. This study cannot advance the earlier candidate.
+
 ## Operation and retention
 
 Save candidate, panel manifest, pass reasons and level before advancing. Automatic mode stops at unmet prerequisites. Manual mode records actor, reason and override without fabricating a pass. Re-evaluate earlier scenarios on retained controls. A success-rate drop above 10 percentage points from the previous promoted reference pauses advancement for rehearsal or rollback. Preserve previous levels for inspection.

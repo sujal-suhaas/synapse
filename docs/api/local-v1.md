@@ -128,3 +128,7 @@ Paired `GET /api/v1/arena` lists completed local league summaries and a count of
 ## Generated visual study
 
 Paired `GET /api/v1/vision/study` returns `null` without a complete local CUDA run. Otherwise it checks the current workload inventory and projects the latest completed study into validation counts, times, GPU peaks, selected encoder and size, held-out correct count, probe counts and cache bytes. An inconsistent selection, incompatible source inventory or invalid support yields HTTP 409. There is no endpoint for recording, uploading or fetching images, model weights, consent events or personal clips. See [practice controls](../tutorials/vision.md).
+
+## Team evidence
+
+Paired `GET /api/v1/teams` reads the latest complete local Crosswind folder. It verifies the exact source and output inventories, returns `null` when no complete study exists, and reports a short receipt tag, nine aggregates, gate counts, blockers and CPU measurements. `GET /api/v1/teams/{tag}/{arm}/{index}` reconstructs one trial, checks the stored result and action trace digest, then returns spectator positions, heading, health, ammunition and hold counts. The zero-based arm follows the returned row order. Indices 0–99 alternate west and east for each seed. A stale tag or evidence mismatch returns 409. Unsupported indices return 422. Neither route starts a workload, updates the league or accepts user files. See [team replay](../tutorials/teams.md).

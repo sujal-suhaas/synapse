@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 13 · [Teams](docs/tutorials/teams.md).** Open **Interaction → Teams** for side-swapped 2v2 replays. Shared runners won 27 and 30 games in two panels requiring 28 each. [Crosswind results](docs/experiments/crosswind.md) explain why 5v5 remains locked.
+
 > **Phase 12 · [Computer vision](docs/tutorials/vision.md).** Open **Datasets → Vision** for private visual practice and the [generated comparison](docs/experiments/beacon.md). The selected model found the beacon on 128/128 held-out images. The private replay check exercised masked image reconstruction only.
 
 > **Phase 11 · [Self-play arena](docs/tutorials/arena.md).** Open **Interaction → Self-play** to replay paired duels and inspect the promotion decision. G2 scored 55% against G1 with 88 draws in 100 matches. See the [full results](docs/experiments/meridian.md).

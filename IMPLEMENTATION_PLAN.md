@@ -1216,7 +1216,7 @@ Determine whether visual history or optional personal data adds value.
 
 ## P13 · Multi-agent intelligence
 
-**Epic** · Test cooperation without giving actors privileged knowledge.
+**Epic** · Test cooperation without giving actors privileged knowledge. [Crosswind](docs/experiments/crosswind.md) compares fixed controllers in one CPU environment. [Team replay](docs/tutorials/teams.md) exposes the failed first panel and the retained curriculum block. No larger run or historical team promotion is authorized by this evidence.
 
 ### P13-M01 · Independent team actors
 
@@ -1224,7 +1224,7 @@ Determine whether visual history or optional personal data adds value.
 
 Establish decentralized team behavior and per-agent memory.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P9-M01-T002, P10-M02-T002
 - **Specifications** [13](specs/13-curriculum-learning.md), [17](specs/17-simulation-engine.md), [18](specs/18-agent-intelligence.md), [19](specs/19-multi-agent-learning.md)
 - **Deliverables** src/synapse/agents/, src/synapse/simulation/team/, tests/team/
@@ -1238,7 +1238,7 @@ Establish decentralized team behavior and per-agent memory.
 
 Test whether cooperation emerges under limited communication.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P13-M01-T001, P11-M01-T002
 - **Specifications** [14](specs/14-self-play.md), [18](specs/18-agent-intelligence.md), [19](specs/19-multi-agent-learning.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/agents/team/, configs/reinforcement/, tests/team/
@@ -1254,7 +1254,7 @@ Test whether cooperation emerges under limited communication.
 
 Attempt levels 10–11 only after verified 2v2 skills and measured headroom.
 
-- **Status** NOT_STARTED
+- **Status** BLOCKED
 - **Depends on** P13-M01-T002, P11-M02-T001
 - **Specifications** [13](specs/13-curriculum-learning.md), [14](specs/14-self-play.md), [19](specs/19-multi-agent-learning.md), [26](specs/26-hardware-optimization.md)
 - **Deliverables** src/synapse/simulation/team/, frontend/src/arena/, docs/experiments/

@@ -59,8 +59,10 @@ const issues = {
   K14: "The repository is public with no license or release tag. Licensing is still an owner decision.",
 };
 const repo = "https://github.com/sujal-suhaas/synapse";
-const branch = `${repo}/blob/feat/phase-12/`;
+const branch = `${repo}/blob/feat/phase-13/`;
 const evidence = [
+  ["P13-M01-T002", "Team results", "docs/experiments/crosswind.md"],
+  ["P13-M02-T001", "Team replay", "docs/tutorials/teams.md"],
   ["P12-M01-T001", "Practice controls", "docs/tutorials/vision.md"],
   ["P12-M02-T001", "Beacon comparison", "docs/experiments/beacon.md"],
   ["P11-M01-T002", "Duel tournament", "docs/experiments/meridian.md"],
@@ -117,14 +119,14 @@ function Tasks({ items }: { items: Task[] }) {
 }
 
 function Milestones({ data }: { data: Tracker }) {
-  const current = data.tasks.filter((task) => task.id.startsWith("P12-"));
+  const current = data.tasks.filter((task) => task.id.startsWith("P13-"));
   const done = current.filter((task) => task.status === "COMPLETED").length;
   const total = data.tasks.filter((task) => task.status === "COMPLETED").length;
   const pending = data.tasks.find((t) => t.status !== "COMPLETED" && t.status !== "DEFERRED");
   return (
     <section className="panel pad milestones">
       <div className="between">
-        <h2>Phase 12 · Computer vision</h2>
+        <h2>Phase 13 · Multi-agent intelligence</h2>
         {current.length > 0 && (
           <small>
             {done} complete · {current.filter((task) => task.status === "DEFERRED").length}{" "}

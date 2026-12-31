@@ -17,6 +17,7 @@ A chronological account of decisions, measurements and mistakes. Each article re
 | [010 ? First forecast](../experiments/movement-review.md) | 2026-12-31 | Verified restart, locked the comparison and reviewed endpoint errors privately. |
 | [011 · What does a pause receipt mean?](011-training.md) | 2026-12-31 | Resumed a CPU worker and tested what the browser receives before reveal. |
 | [012 · What is a missing speed?](012-behavior.md) | 2026-12-31 | Checked missing endpoints and the private specialist review. |
+| [017 · Why did 57 wins fall short?](017-crosswind.md) | 2026-12-31 | Replayed 900 paired trials and held progression. |
 | [016 · Why did half the frames work?](016-beacon.md) | 2026-12-31 | Corrected the skipped-frame comparison and identified a timing limitation. |
 | [015 · How can eleven wins earn promotion?](015-meridian.md) | 2026-12-31 | Scored side-swapped duels and verified promotion recovery. |
 | [014 · Did four PPO updates help?](014-approach.md) | 2026-12-31 | Measured held-out captures and blocked advancement. |

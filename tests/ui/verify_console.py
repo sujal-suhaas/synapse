@@ -28,8 +28,8 @@ def monitoring(page: Page, preview: bool) -> None:
     page.wait_for_timeout(300)
     assert region.evaluate("element=>element.scrollLeft>0")
     navigate(page, "Project")
-    expect(page.locator(".milestones h2")).to_contain_text("Phase 12")
-    expect(page.locator(".milestones > .task-list > li")).to_have_count(4)
+    expect(page.locator(".milestones h2")).to_contain_text("Phase 13")
+    expect(page.locator(".milestones > .task-list > li")).to_have_count(3)
     page.locator(".all-phases > summary").click()
     expect(page.locator(".all-phases .task-list li")).to_have_count(63)
     assert_width(page)
@@ -153,12 +153,19 @@ def keyboard(page: Page, preview: bool) -> None:
         # Check before any click can scroll the link into view.
         arena = page.get_by_role("navigation").get_by_role("link", name="Self-play", exact=True)
         expect(arena).to_be_in_viewport(ratio=1)
+        teams = page.get_by_role("navigation").get_by_role("link", name="Teams", exact=True)
+        expect(teams).to_be_in_viewport(ratio=1)
         page.keyboard.press("Enter")
         expect(page.get_by_role("heading", name="Jobs", exact=True)).to_be_visible()
         expect(page.locator("#main")).to_be_focused()
         start = page.get_by_role("button", name="New motion check")
         expect(start).to_be_enabled()
         page.keyboard.press("Tab")
+        # Active resource warnings precede the job form in keyboard order.
+        notices = page.locator('#main > .notice[role="alert"] a')
+        for link in notices.all():
+            if link.evaluate("a => a === document.activeElement"):
+                page.keyboard.press("Tab")
         expect(start).to_be_focused()
         page.keyboard.press("Enter")
         expect(page.get_by_role("dialog")).to_be_visible()

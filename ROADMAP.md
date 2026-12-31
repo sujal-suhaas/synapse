@@ -2,6 +2,8 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
+**Phase 13 on [feat/phase-13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13)** · [Team replay](docs/tutorials/teams.md) and [nine policy comparisons](docs/experiments/crosswind.md). Level 9 missed one panel. Levels 10 and 11 remain blocked.
+
 **Phase 12 on [feat/phase-12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12)** · [Visual practice](docs/tutorials/vision.md) and [generated encoder results](docs/experiments/beacon.md). The private reconstruction check passed. Gameplay generalization remains untested.
 
 **Phase 11 on [feat/phase-11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11)** · [Meridian duel league](docs/experiments/meridian.md) and [replay walkthrough](docs/tutorials/arena.md). G2 promoted in its independent league.

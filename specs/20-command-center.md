@@ -2,6 +2,10 @@
 
 [Index](README.md) · P2 onward · product contract · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Team arena
+
+Both navigation surfaces expose **Teams** in Interaction alongside Self-play. The [walkthrough](../docs/tutorials/teams.md) describes paired spectator playback and the fixed candidate gate. Keep spectator state out of actor decisions. Always show panel-specific wins, damage and scaling blockers even when another lineup is selected.
+
 ## Self-play arena
 
 Show Interaction directly after Workspace in both navigation menus. Verify the entire Self-play link is in view before a click can scroll it into view. The [arena](../docs/tutorials/arena.md) lists verified local studies, displays the paired decision and replays both sides from saved tactics. It offers frame stepping, speed, seeking, ratings, head-to-head intervals and training mix. Recovery and rollback use the worker CLI.

@@ -2,6 +2,8 @@
 
 Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [plan](../IMPLEMENTATION_PLAN.md) owns delivery status. These specifications describe target behavior, proposed settings and how to verify them. They do not certify implementation.
 
+For Phase 13 read [team isolation](19-multi-agent-learning.md), [Crosswind](../docs/experiments/crosswind.md) and [team replay](../docs/tutorials/teams.md).
+
 For Phase 12 read the [visual contract](15-computer-vision.md), [study](../docs/experiments/beacon.md) and [recording boundaries](../docs/decisions/ADR-020-beacon.md).
 
 For Phase 11 read [the league contract](14-self-play.md), [paired results](../docs/experiments/meridian.md) and [operator walkthrough](../docs/tutorials/arena.md).
@@ -66,7 +68,7 @@ Phase 6 uses the [predeclared experiment](../docs/experiments/phase-6.md) and [o
 
 | Spec | Read for |
 | --- | --- |
-| [20 · Command center](20-command-center.md) | Fifteen workspaces and end-to-end outcomes |
+| [20 · Command center](20-command-center.md) | Console workspaces and end-to-end outcomes |
 | [21 · Frontend design](21-frontend-design.md) | Design tokens, laptop layouts and accessibility |
 | [22 · Backend API](22-backend-api.md) | Versioned commands, durable jobs and event recovery |
 | [23 · Database design](23-database-design.md) | Metadata invariants, transactions and migration |

@@ -1,5 +1,7 @@
 # Experiment index
 
+[Crosswind](crosswind.md) · Two teammates, nine controllers and a failed first panel.
+
 [Beacon Lane](beacon.md) · Three visual encoders, independent clock anchors and matched probes on generated images.
 
 [Meridian duel league](meridian.md) · 384 training episodes, 1,000 held-out duels and paired promotion evidence.

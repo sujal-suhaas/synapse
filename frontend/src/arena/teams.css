@@ -1,0 +1,91 @@
+.team-panel {
+  padding: 4px 0 14px;
+}
+.team-panel small {
+  color: var(--sub);
+}
+.team-bar {
+  position: relative;
+  background: var(--line);
+  height: 7px;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+.team-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.team-bar:after {
+  content: "";
+  position: absolute;
+  left: 56%;
+  top: -3px;
+  width: 2px;
+  height: 13px;
+  background: currentColor;
+}
+.team-list {
+  display: grid;
+  gap: 5px;
+}
+.team-list button {
+  display: grid;
+  grid-template-columns: 170px minmax(55px, 1fr) 145px;
+  gap: 14px;
+  padding: 10px 14px;
+  align-items: center;
+  text-align: left;
+}
+.team-list button > span:last-child {
+  text-align: right;
+  font-size: 13px;
+}
+.team-list .ar-band {
+  margin: 0;
+  width: 100%;
+}
+.team-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.team-view .ar-teams > div {
+  max-width: 49%;
+}
+.team-view .ar-teams strong {
+  font-size: 15px;
+}
+.team-view .ar-decision p {
+  font-size: 14px;
+}
+@media (max-width: 680px) {
+  .team-list button {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 10px;
+  }
+  .team-list .ar-band {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .team-list button > span:last-child {
+    font-size: 12px;
+  }
+  .team-view .ar-teams strong {
+    font-size: 13px;
+  }
+  .team-view .ar-pick select:first-child {
+    flex-basis: 100%;
+  }
+  .team-view .ar-transport {
+    padding: 10px;
+  }
+  .team-view .ar-buttons {
+    gap: 5px;
+  }
+  .team-view .ar-buttons button {
+    padding: 6px;
+    min-width: 34px;
+  }
+}

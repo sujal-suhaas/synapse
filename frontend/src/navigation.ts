@@ -15,6 +15,7 @@ import {
   Network,
   Settings2,
   Swords,
+  UsersRound,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -95,6 +96,7 @@ export const routes: Route[] = [
     icon: Swords,
     group: "Interaction",
   },
+  { path: "/teams", name: "Teams", icon: UsersRound, group: "Interaction" },
 ];
 export function routeFor(path: string): Route {
   return (

@@ -16,7 +16,7 @@ from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
 from synapse.acquisition.intake import Intake
-from synapse.api import arena, simulation, training
+from synapse.api import arena, simulation, teams, training
 from synapse.api.behavior import BehaviorStudy, behavior
 from synapse.api.forecast import Comparison, comparison
 from synapse.api.vision import VisionStudy, latest_vision
@@ -263,6 +263,7 @@ def build(
     api.include_router(training.router(book, root))
     api.include_router(simulation.router(root))
     api.include_router(arena.router(root))
+    api.include_router(teams.router(root))
     app.include_router(api)
     mount_client(app, root)
     return app

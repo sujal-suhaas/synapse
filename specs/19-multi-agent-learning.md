@@ -2,6 +2,12 @@
 
 [Index](README.md) · P13 · decentralized execution · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Implemented · Crosswind
+
+[ADR-021](../docs/decisions/ADR-021-crosswind.md) bounds the first study to a shared rule, independently specified controls and one-factor comparisons. The [actor export](../src/synapse/agents/team/__init__.py) takes an integer tick, masked relative distance and bearing to the objective, one partner and two nearest visible enemy slots, pulse readiness and a delivered bit. Hidden slots are all zero. The actor has no roster ID or critic input. Its role is assigned at reset. The world keeps identities in the scheduler. Each episode creates fresh per-seat controllers. Inactive seats have no command, message delivery or further updates. No respawns. A remembered turn expires after three ticks. Observations out of sequence are rejected. A command from another tick resolves to idle.
+
+[Simulation](../src/synapse/simulation/team/__init__.py) uses Relay movement and visibility, a fixed center goal and 56 decisions at 16 Hz. Each pulse selects the nearest visible target within 0.24 radians, breaking exact distance ties by stable seat ID. Damage is simultaneous. Elimination precedes capture and timeout. A team holds while any surviving member is inside the goal. Individual credit is +1 for an opponent hit, −1 for a friendly hit and +0.1 per occupied tick. Each eligible actor receives 25% of its own credit plus 75% of the team terminal outcome, divided by the pre-step active team size. No explicit resource transfer. A cover actor stops when it sees an opponent. An optional bit requests cover near the goal, at most once per four ticks per sender. Delivery requires both actors alive at the designated tick. The [study](../docs/experiments/crosswind.md) distinguishes attempted sends, loss and delay.
+
 ## Minimal team experiment
 
 Graduate from single-agent objectives to two cooperating agents against frozen scripts. Start with one shared policy, explicit agent/role embeddings only if an ablation warrants them, and independent hidden state keyed by episode, team and agent. Compare independent actors, shared parameters and role-conditioned policies before attempting five versus five.
