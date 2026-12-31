@@ -19,6 +19,7 @@ from synapse.acquisition.intake import Intake
 from synapse.api import arena, simulation, training
 from synapse.api.behavior import BehaviorStudy, behavior
 from synapse.api.forecast import Comparison, comparison
+from synapse.api.vision import VisionStudy, latest_vision
 from synapse.core.cli import distribution
 from synapse.core.jobs.domain import Fault, Object, stamp
 from synapse.core.jobs.supervisor import Supervisor
@@ -112,6 +113,10 @@ def build(
         sessions.revoke(request.state.owner)
         response.delete_cookie(sessions.name, path=PREFIX, httponly=True, samesite="strict")
         return {"signed_out": True}
+
+    @api.get("/vision/study")
+    def vision_study() -> VisionStudy | None:
+        return latest_vision(root)
 
     @api.get("/system", response_model=m.System)
     def system() -> Object:

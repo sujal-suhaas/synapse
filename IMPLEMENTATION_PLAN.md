@@ -1152,7 +1152,7 @@ Make the policy lineage understandable through the arena.
 
 ## P12 · Computer vision
 
-**Epic** · Measure what an authorized viewpoint adds.
+**Epic** · Measure what an authorized viewpoint adds. [Practice, consent and offline clips](docs/tutorials/vision.md) and [Beacon results](docs/experiments/beacon.md) cover the generated domain. The separate requested gameplay fit awaits a reviewed, manually recorded training clip. Keep perception and its dependent comparison in TESTING until that extension is resolved.
 
 ### P12-M01 · Consenting data and alignment
 
@@ -1160,7 +1160,7 @@ Make the policy lineage understandable through the arena.
 
 Allow authorized personal sessions without collecting unrelated content.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P6-M02-T002, P2-M02-T002
 - **Specifications** [15](specs/15-computer-vision.md), [20](specs/20-command-center.md), [27](specs/27-storage-management.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/vision/capture/, frontend/src/datasets/, tests/privacy/
@@ -1174,7 +1174,7 @@ Allow authorized personal sessions without collecting unrelated content.
 
 Create clock-aware, domain-separated visual data with traceable validity.
 
-- **Status** NOT_STARTED
+- **Status** COMPLETED
 - **Depends on** P12-M01-T001
 - **Specifications** [08](specs/08-dataset-engineering.md), [09](specs/09-feature-engineering.md), [15](specs/15-computer-vision.md), [30](specs/30-security-and-privacy.md)
 - **Deliverables** src/synapse/vision/alignment/, tests/vision/
@@ -1190,7 +1190,7 @@ Create clock-aware, domain-separated visual data with traceable validity.
 
 Select a compact encoder from measured quality and latency.
 
-- **Status** NOT_STARTED
+- **Status** TESTING
 - **Depends on** P12-M01-T002, P1-M03-T001
 - **Specifications** [15](specs/15-computer-vision.md), [26](specs/26-hardware-optimization.md), [29](specs/29-evaluation-metrics.md)
 - **Deliverables** src/synapse/vision/encoders/, configs/models/, tests/vision/
@@ -1198,13 +1198,13 @@ Select a compact encoder from measured quality and latency.
 - **Steps** Compare lightweight CNN and matched backbones at staged resolutions. Evaluate frozen features, cached storage and batch-one latency.
 - **Accept** Report held-out metrics by class, preprocessing time, peak RAM/VRAM and cache invalidation. No private frames appear in public results.
 - **Verify** Check class balance, alignment sensitivity, frame skipping, digest changes, throughput and device fallback.
-- **Document** Record a resource-quality comparison.
+- **Document** Record a resource-quality comparison. Track the private replay reconstruction smoke test separately under this task. It cannot supply aligned action labels.
 
 #### P12-M02-T002 · Measure multimodal and personal transfer
 
 Determine whether visual history or optional personal data adds value.
 
-- **Status** NOT_STARTED
+- **Status** TESTING
 - **Depends on** P12-M02-T001, P8-M01-T002
 - **Specifications** [11](specs/11-imitation-learning.md), [15](specs/15-computer-vision.md), [18](specs/18-agent-intelligence.md), [24](specs/24-experiment-management.md)
 - **Deliverables** src/synapse/models/fusion/, docs/experiments/, tests/vision/

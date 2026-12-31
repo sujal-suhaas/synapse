@@ -31,7 +31,7 @@ def inputs(torch: Any, rows: list[Example], features: Any, mode: str) -> Any:
     cues = torch.tensor(
         [
             [
-                r.tick / 31 if mode != "visual" else 0.0,
+                r.tick / 31 if mode not in ("visual", "skip") else 0.0,
                 r.cue if mode in ("structured", "fusion", "missing") else 0.0,
             ]
             for r in rows

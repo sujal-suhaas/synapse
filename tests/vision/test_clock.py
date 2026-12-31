@@ -50,3 +50,16 @@ def test_families():
     assert partitions(entries)["test"] == "test"
     with pytest.raises(ValueError):
         partitions(entries + [(Scope("variant", "train", "fixture"), "test")])
+
+
+def test_half_interval_sensitivity():
+    anchors = [(i, i) for i in range(8)]
+    clock = calibrate(anchors[::2], anchors[1::2])
+    pts = [i * 125000 for i in range(1, 33)]
+    for age in (-1, 0, 62500, 62501):
+        labels = [Label(t - age, i % 2) for i, t in enumerate(pts)]
+        rows = align(clock, pts, labels, allowed=True)
+        if 0 <= age <= 62500:
+            assert [r.label for r in rows] == [i % 2 for i in range(32)]
+        else:
+            assert all(r.label is None and r.reason == "stale" for r in rows)

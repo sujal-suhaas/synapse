@@ -6,6 +6,8 @@ SYNAPSE is a local research project about learning from authorized Counter-Strik
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
+> **Phase 12 · [Computer vision](docs/tutorials/vision.md).** Open **Datasets → Vision** for private visual practice and the [generated comparison](docs/experiments/beacon.md). The selected model found the beacon on 128/128 held-out images. Gameplay training awaits a compatible, reviewed recording.
+
 > **Phase 11 · [Self-play arena](docs/tutorials/arena.md).** Open **Interaction → Self-play** to replay paired duels and inspect the promotion decision. G2 scored 55% against G1 with 88 draws in 100 matches. See the [full results](docs/experiments/meridian.md).
 
 > **Phase 10 · [CPU policy study](docs/experiments/relay-policy.md).** Open **Interaction → Simulation → Policy study**. Cloning and warm starts each captured 20 of 32 goals per seed. Short PPO from scratch captured none. No curriculum level passed.

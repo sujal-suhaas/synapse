@@ -22,6 +22,14 @@
         "title": "Accepted",
         "type": "object"
       },
+      "Architecture": {
+        "enum": [
+          "tiny",
+          "mobile",
+          "residual"
+        ],
+        "type": "string"
+      },
       "Archive": {
         "additionalProperties": false,
         "properties": {
@@ -794,6 +802,11 @@
         "maxItems": 4,
         "minItems": 4,
         "type": "array"
+      },
+      "Count": {
+        "maximum": 128.0,
+        "minimum": 0.0,
+        "type": "integer"
       },
       "Course": {
         "additionalProperties": false,
@@ -3531,6 +3544,15 @@
         "title": "Request",
         "type": "object"
       },
+      "Resolution": {
+        "enum": [
+          160,
+          224,
+          320,
+          416
+        ],
+        "type": "integer"
+      },
       "Retention": {
         "enum": [
           "until_review",
@@ -3722,6 +3744,44 @@
           }
         },
         "title": "Setup",
+        "type": "object"
+      },
+      "SizeResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correct": {
+            "$ref": "#/components/schemas/Count"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Architecture"
+          },
+          "p50_ms": {
+            "$ref": "#/components/schemas/Timing"
+          },
+          "p95_ms": {
+            "$ref": "#/components/schemas/Timing"
+          },
+          "peak_gpu": {
+            "title": "Peak Gpu",
+            "type": "integer"
+          },
+          "pre_ms": {
+            "$ref": "#/components/schemas/Timing"
+          },
+          "width": {
+            "$ref": "#/components/schemas/Resolution"
+          }
+        },
+        "required": [
+          "name",
+          "width",
+          "correct",
+          "p50_ms",
+          "p95_ms",
+          "pre_ms",
+          "peak_gpu"
+        ],
+        "title": "SizeResult",
         "type": "object"
       },
       "Snapshot": {
@@ -4224,6 +4284,10 @@
         "title": "Task",
         "type": "object"
       },
+      "Timing": {
+        "exclusiveMinimum": 0.0,
+        "type": "number"
+      },
       "Track": {
         "properties": {
           "name": {
@@ -4451,6 +4515,58 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VisionStudy": {
+        "additionalProperties": false,
+        "properties": {
+          "cache_bytes": {
+            "title": "Cache Bytes",
+            "type": "integer"
+          },
+          "correct": {
+            "$ref": "#/components/schemas/Count"
+          },
+          "encoder": {
+            "$ref": "#/components/schemas/Architecture"
+          },
+          "probes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "propertyNames": {
+              "enum": [
+                "time",
+                "structured",
+                "visual",
+                "fusion",
+                "skip",
+                "missing"
+              ]
+            },
+            "title": "Probes",
+            "type": "object"
+          },
+          "validation": {
+            "items": {
+              "$ref": "#/components/schemas/SizeResult"
+            },
+            "title": "Validation",
+            "type": "array"
+          },
+          "width": {
+            "$ref": "#/components/schemas/Resolution"
+          }
+        },
+        "required": [
+          "encoder",
+          "width",
+          "validation",
+          "probes",
+          "correct",
+          "cache_bytes"
+        ],
+        "title": "VisionStudy",
         "type": "object"
       },
       "synapse__acquisition__rights__policy__Category": {
@@ -6904,6 +7020,32 @@
           }
         },
         "summary": "Validate"
+      }
+    },
+    "/api/v1/vision/study": {
+      "get": {
+        "operationId": "vision_study_api_v1_vision_study_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/VisionStudy"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Vision Study Api V1 Vision Study Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Vision Study"
       }
     }
   },

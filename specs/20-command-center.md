@@ -16,6 +16,8 @@ Use **Simulation → Policy study** for the [latest local experiment](../docs/ex
 
 ## Implemented learning profile
 
+**Datasets → Vision** contains [source preview and local review](../docs/tutorials/vision.md), voluntary labels, visible stop, withdrawal and a separate [read-only generated study](../docs/api/local-v1.md#generated-visual-study). No browser storage of practice frames. An absent study displays an empty state.
+
 The [Phase 7 console](../docs/tutorials/training.md) offers two fixed-shape CPU architectures and keeps model history separate from diagnostic jobs. [ADR-015](../docs/decisions/ADR-015-training.md) bounds configuration, sampling and disclosure. The [local protocol](../docs/api/local-v1.md#interactive-learning) keeps validation labels out of preview and commit responses. The broader screen goals below include later work.
 
 ## The central question on each screen

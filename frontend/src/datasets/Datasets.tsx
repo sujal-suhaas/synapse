@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Database, Files, FileSearch, ListChecks, Plus, RefreshCw, Split, X } from "lucide-react";
+import { Practice } from "./Practice";
 import { Pilot } from "./Pilot";
 import { PageTitle } from "../components";
 import { ask } from "../connection";
@@ -18,7 +19,7 @@ type Result = { data: Preview; revision: number; expires: number };
 export function Datasets(workspace: Workspace) {
   const { service, info } = workspace;
   const { rows, now, updated, stale, fault, refresh, hasMore, loadMore } = useLibrary(workspace);
-  const [section, go] = useState<Section | "Pilot">(
+  const [section, go] = useState<Section | "Pilot" | "Vision">(
     info.active_imports ? "Intake queue" : "Sources",
   );
   const [mode, show] = useState<"choose" | "review" | null>(null);
@@ -38,7 +39,7 @@ export function Datasets(workspace: Workspace) {
       selected &&
       !rows.sources.some((s) => s.id === selected)) ||
       (section === "Registry" && demo && !rows.demos.some((d) => d.id === demo)));
-  const navigate = (tab: Section | "Pilot") => {
+  const navigate = (tab: Section | "Pilot" | "Vision") => {
     go(tab);
     show("review");
     setPreview(null);
@@ -117,7 +118,7 @@ export function Datasets(workspace: Workspace) {
           <RefreshCw />
           Refresh
         </button>
-        {section !== "Pilot" && !(section === "Sources" && choosing) && (
+        {section !== "Vision" && section !== "Pilot" && !(section === "Sources" && choosing) && (
           <button className="primary" type="button" onClick={openPicker} disabled={busy}>
             <Plus />
             Add source
@@ -153,17 +154,28 @@ export function Datasets(workspace: Workspace) {
             <Split aria-hidden />
             Pilot
           </button>
+          <button
+            type="button"
+            disabled={!!pending}
+            aria-pressed={section === "Vision"}
+            onClick={() => navigate("Vision")}
+          >
+            Vision
+          </button>
         </nav>
         {updated > 0 && !stale && <small>Checked {when(new Date(updated).toISOString())}</small>}
       </div>
-      {section !== "Pilot" && Object.values(hasMore).some(Boolean) && rows && (
-        <div className="notice">
-          Showing a limited history. Load more to search older records.
-          <button type="button" onClick={loadMore}>
-            Load more
-          </button>
-        </div>
-      )}
+      {section !== "Vision" &&
+        section !== "Pilot" &&
+        Object.values(hasMore).some(Boolean) &&
+        rows && (
+          <div className="notice">
+            Showing a limited history. Load more to search older records.
+            <button type="button" onClick={loadMore}>
+              Load more
+            </button>
+          </div>
+        )}
       {error && (
         <div role="alert" className="notice">
           {error}
@@ -191,6 +203,8 @@ export function Datasets(workspace: Workspace) {
             Cancel preview
           </button>
         </section>
+      ) : section === "Vision" ? (
+        <Practice online={!busy && service.state === "connected"} />
       ) : missing ? (
         <p className="notice" role="status">
           {hasMore[section]

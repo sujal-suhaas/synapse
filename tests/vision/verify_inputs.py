@@ -23,7 +23,9 @@ if __name__ == "__main__":
     x = t.randn(len(group), 4)
     for mode in ("structured", "time", "missing"):
         assert t.equal(inputs(t, group, x, mode), inputs(t, group, x * 4, mode))
-    assert t.equal(inputs(t, group, x, "skip")[1, :4], x[0])
+    skipped = inputs(t, group, x, "skip")
+    assert t.equal(skipped[1::2], skipped[::2])
+    assert t.equal(skipped[::2], inputs(t, group, x, "visual")[::2])
     reject(lambda: inputs(t, group[1:], x[1:], "skip"))
     reject(lambda: inputs(t, group, x[:-1], "visual"))
     reject(lambda: inputs(t, group, x * float("nan"), "fusion"))

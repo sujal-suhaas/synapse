@@ -4,6 +4,12 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Computer vision
+
+- Added [Beacon Lane](docs/tutorials/vision.md) in Datasets with voluntary labels, local review and withdrawal.
+- Compared three encoders at four sizes and corrected the half-rate control. [Results](docs/experiments/beacon.md) cover generated frames only.
+- Added a separate local training check for a manually reviewed silent replay file. Real footage remains unverified.
+
 ### Self-play
 
 - Moved Interaction directly below Workspace so Self-play is visible when opening the menu on shorter screens.

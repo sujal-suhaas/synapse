@@ -6,7 +6,7 @@
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2026-12-31 · v0.9.0 self-play target, unreleased · [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2026-12-31 · v0.9.0 vision target, unreleased · [Phase 12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12) follows [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
 
@@ -16,6 +16,7 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 | Verified for documentation | Windows PowerShell session, Git 2.55.0.windows.5, Python 3.12.10 and Node.js 26.13.1 used for the foundation checks. |
 | [P1 inventory](docs/benchmarks/host-inventory.md) | Windows 11 x64 26300.10253, Ryzen 5 7235HS (4 cores, 8 logical), 24 GiB installed RAM, RTX 3050 Laptop 6 GiB, 356.740 GB free on project volume. NVIDIA 617.42 reports CUDA 13.4, nvcc 13.4.92. Existing PyTorch metadata 2.15.0+cpu, no framework execution during inventory. |
 | Project runtime | [Locked development profile](docs/tutorials/local-setup.md) uses CPython 3.12.16 x64, SQLite 3.55.0, uv 0.14.0, Ruff 0.17.8, mypy 2.5.0 and pytest 9.2.0. The locked frontend uses Node.js 26.13.1, npm 11.20.0, React 19.3.1, TypeScript 7.1.2 and Vite 8.4.6. Chromium 158.0.8127.18 was exercised with local Playwright 1.65.1. |
+| Visual study | Existing CPU and CUDA profiles. Local FFmpeg 9.0.2 and FFprobe exercised on generated video. No new package required by the console. |
 | [Qualified profiles](docs/benchmarks/qualification.md) | Separate CPU and CUDA 13.4 PyTorch 2.16.0 wheels, compute capability 8.6, 6,441,926,656 bytes visible to CUDA. Combined managed dependencies 4,116,731,095 bytes at qualification. |
 | [Measured workload](docs/benchmarks/phase-1.md) | Seed 17, 32 steps, 16 channels, batch 32, FP32. One GPU trial averaged 7,993.6 sequences/s over 600.025 timed seconds. Peak GPU temperature 72 °C. CPU temperature unavailable. |
 | [Console measurements](docs/benchmarks/phase-2.md) | 50 verified quick jobs, 900 keyboard changes and 300 snapshot reads. Slowest keyboard p95 of 38.7 ms on the two headless viewports. Across 737 samples, peak GPU temperature was 64 °C with no vendor warning. |
@@ -36,6 +37,10 @@ Phase 10 used one CPU thread in the existing deterministic FP32 environment. No 
 Phase 11 used the development environment, CPU only, on external power. No new dependencies. [Measurements](docs/experiments/meridian.md#measured-results) include timing and memory. Simulation holds released.
 
 ## C. Current development status
+
+S024 checkpoint · `18873d3` and `feat: add private practice controls and report the corrected vision study`. Two P12 consent and alignment tasks verified for the scoped source. Both perception tasks in TESTING while manual replay compatibility is unresolved. No gameplay frames processed.
+
+S024 follow-up · The owner approved one isolated practice session, completed and cleared locally, then requested rendered training gameplay. Additional P12-M02-T001 work in `scripts/bench/replay_clip.py` and `tests/vision/` covers a separate private offline training smoke test. Game control stays excluded. Await an owner-recorded permitted training clip. Check the registered training partition, scope, constrained decoding and synthetic run before any private fit.
 
 S024 · 2026-12-31 · Codex, sole owner and integrator of `feat/phase-12` from `27f7b39`. Single clean worktree, zero holds, no interrupted changes, 23 resource and operations tests plus 15 subtests passed. Owner authorized Phase 12 and publishing only this branch. P12-M01-T001 starts with consent, private source preview, stop and exclusion tests before a session. P12-M01-T002 covers alignment. P12-M02-T001/T002 cover bounded generated perception and fusion experiments. Scope includes vision, fusion, datasets UI, local API, configs, tests and docs. No subagents, desktop capture, private demo rendering or personal mixture.
 
@@ -206,13 +211,21 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P11-M01-T002 | [Paired results](docs/experiments/meridian.md) | One original field, independent evaluation scripts. |
 | P11-M02-T001 | [Replay](docs/tutorials/arena.md) and [decision checks](tests/integration/test_arena.py) | Explicit worker rollback. No changes to other studies. |
 
+### Phase 12
+
+| Task | Evidence | Limit |
+| --- | --- | --- |
+| P12-M01-T001 | [Controls](docs/tutorials/vision.md), [privacy](tests/privacy/test_practice.py) and [browser check](tests/ui/verify_vision.py) | Only the generated lane. Approved private review completed and withdrawn. |
+| P12-M01-T002 | [Clock checks](tests/vision/test_clock.py) and [anchor results](docs/experiments/beacon.md) | Generated sessions only. |
+
 ## E. Pending work
 
 The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intake. Five developer examples were retrieved with notices and verified locally. One was registered. Keep all originals, packages, private reviews, measurements and source locations out of Git. The [fixture review](docs/research/demos-and-rights.md#developer-fixtures-for-intake) covers no gameplay analysis, training or disclosure. No game interaction, remote intake service, redistribution or merge is authorized.
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P12-M01-T001 | 12 · L · NOT_STARTED | Owner approval, P6-M02-T002 and P2-M02-T002. | Qualify consent-bound recording with scope and privacy controls. |
+| P12-M02-T001 | 12 · L · TESTING | Generated comparisons passed. Manual recording unavailable. | Verify the separate private replay training check on a permitted recording. |
+| P12-M02-T002 | 12 · L · TESTING | P12-M02-T001 extension pending. | Preserve [matched probes](docs/experiments/beacon.md). No personal opt-in or common gameplay label. |
 
 ## F. Important architectural decisions
 
@@ -246,7 +259,11 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 [ADR-019](docs/decisions/ADR-019-meridian.md) uses a separate local league with immutable evidence and transactional champion history.
 
+[ADR-020](docs/decisions/ADR-020-beacon.md) separates ephemeral practice, generated training and private replay reconstruction.
+
 ## G. Machine learning state
+
+P12 · [Beacon](docs/experiments/beacon.md) selected the tiny 160 × 90 CNN. Four generated test sessions scored 128/128 versus 64/128 for time and yaw. Side changes coincide with retained frames. No deployment, private gameplay fit or personal training.
 
 P11 · G2 won 11, drew 88 and lost once versus G1. The 55% paired score cleared the gates. New destination-entry panels passed for both. No advancement on the Phase 10 curriculum. No neural weight transfer. Keep all generated checkpoints and match traces private.
 
@@ -261,6 +278,8 @@ Interactive feedforward and GRU runs used the reviewed train and validation grou
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
+
+The installed game rejected the requested demo version. No official compatible playback verified. Obtain a permitted manually recorded first-person segment. Keep recordings and any scores local. A single clip can exercise reconstruction only.
 
 Meridian used a single lineage and many simultaneous eliminations. Neither learned policy won by capture. Recheck on fresh seeds before wider claims. Reproduction requires the recorded interpreter and workload. No screen recording or new source rights granted.
 
@@ -278,6 +297,8 @@ The speed label can only be verified where a native predecessor and continuous e
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
+
+- S024 · Odd-frame reuse incorrectly passed time to the visual probe. The stronger tensor check compares whole rows. Both runs repeated with unchanged scores. The browser harness initially passed milliseconds to a seconds-based clock API, detaching the controls. A UTC datetime fixed the test. A keyboard regression test intermittently pressed Tab before the action was enabled. Wait for availability before Tab and retain the focus assertion. The intake test expected the old active count wording. It now checks the visible jobs count. All three browser suites passed on rerun.
 
 - S023 · The original arena check clicked a link that Chromium scrolled into view. On a 390 × 640 screen the link began at y=675. The new navigation check requires the whole link to be visible before activating a route.
 
@@ -352,7 +373,7 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 5. To verify P3, use `python -B tests/ui/verify_intake.py` on the built client. Review the [intake guide](docs/tutorials/demo-intake.md), [contract](docs/api/local-v1.md#review-and-import), [source review](docs/research/demos-and-rights.md) and [recovery policy](docs/decisions/ADR-009-local-intake.md). Use generated inputs for regressions. Preserve original files, notices, the private catalog and any review evidence.
 6. Read [the pilot review](docs/experiments/movement-review.md) and [operator guide](docs/tutorials/forecasting.md). Verify selection with Datasets, Pilot, Review results. Do not run score again. Use generated regression checks with the locked CPU interpreter and tests/ml/verify_scoring.py. Check [local training](docs/tutorials/training.md) via `python -B tests/ui/verify_training.py` in a disposable console. Verify the [speed comparison](docs/experiments/behavior.md) using generated `tests/ml/verify_behavior.py` and `tests/ui/verify_behavior.py`. Keep private weights and the spent test marker intact.
 7. Follow [the simulation walkthrough](docs/tutorials/simulation.md) to verify the lab, headless equality and replay. Run `.\.venv\Scripts\python.exe -B -m pytest -q tests/simulation tests/api/test_simulation.py` and `python -B tests/ui/verify_simulation.py`.
-8. Verify [arena replay](docs/tutorials/arena.md) with `python -B tests/ui/verify_arena.py` on a prepared machine. After owner approval begin [P12-M01-T001](IMPLEMENTATION_PLAN.md#p12--computer-vision) with specifications 15, 20, 27 and 30. Review authorized source and capture scope before working in `src/synapse/vision/capture/`, `frontend/src/datasets/` and `tests/privacy/`. Use synthetic fixtures for automatic stops, cropping and consent withdrawal. No authority for recording, new training, branch publication, merge or release carries forward.
+8. Review [visual practice](docs/tutorials/vision.md), [Beacon results](docs/experiments/beacon.md) and specifications 15, 20, 27, 30. Verify with `python -B tests/ui/verify_vision.py` on a prepared machine. Next P12-M02-T001 requires compatible manual playback, owner confirmation of rendered use and a reviewed silent clip for [the private CPU worker](scripts/bench/replay_clip.py). Follow the walkthrough. Never assume a filename establishes consent or source identity. Revisit P12-M02-T002 after that task. No authority for game control, personal mixture, further publication, merge, release or Phase 13 carries forward.
 
 ## K. Session history
 
@@ -422,3 +443,6 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S023 · 2026-12-31 · P11-M02-T001 · Codex · feat/phase-11.** `fix: keep Self-play visible in short navigation menus`. Moved Interaction below Workspace in both navigation surfaces. `npm.cmd --prefix frontend --cache .runtime/install/npm run build` passed with existing Vite warnings. `python -B tests/ui/verify_console.py` passed including full Self-play visibility at seven sizes down to 320 × 568 and 683 × 384. `python -B tests/ui/verify_arena.py` passed five widths, paired replay and recovery. The running server served the new bundle. No API, model, promotion or phase change. Next gate remains section J.
 
 - **S024 · 2026-12-31 · Codex · feat/phase-12 · P12-M01-T001/T002 and P12-M02-T001/T002.** `feat: isolate visual sessions and freeze the generated beacon comparison`. [Generated comparison protocol](docs/experiments/beacon.md) and scoped session tools. `python -B -m pytest -q tests/privacy tests/vision --tb=short` passed seven tests. `.\.venv-cpu\Scripts\python.exe -I -B tests/vision/verify_inputs.py` checked device refusal, CPU fallback, cache corruption, frame skipping, missing pixels and split support. No personal recording or imported frames. Next measure the existing isolated profiles.
+
+- **S024 · 2026-12-31 · Codex · feat/phase-12 · P12-M01-T001/T002 and P12-M02-T001/T002.** `feat: add private practice controls and report the corrected vision study`. Followed the exact [study and isolated runtime commands](docs/tutorials/vision.md). Corrected [measurements](docs/experiments/beacon.md) supersede the initial comparison. The generated clip test rejected audio and short inputs, 120 images reduced masked training MAE from 0.266501 to 0.153969. No real gameplay fit. After exclusion tests, completed one owner-approved isolated real-time practice review and cleared it. No private artifacts tracked.
+- S024 checks in the development environment · `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse` and `mypy --platform linux src/synapse` passed. `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 302 tests and 15 subtests. `npm.cmd --prefix frontend --cache .runtime/install/npm run` with format, typecheck, lint, test and build passed, 26 tests, five informational suggestions and existing bundler warnings. `python -B tests/ui/verify_vision.py`, `python -B tests/ui/verify_console.py` and `python -B tests/ui/verify_intake.py` passed on Chromium. Documentation commands in J passed with 137 documents, 1,562 links and 19 tests. `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` passed.

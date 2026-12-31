@@ -1,5 +1,7 @@
 # Experiment index
 
+[Beacon Lane](beacon.md) · Three visual encoders, independent clock anchors and matched probes on generated images.
+
 [Meridian duel league](meridian.md) · 384 training episodes, 1,000 held-out duels and paired promotion evidence.
 
 [Original relay comparison](relay-policy.md) · CPU PPO, cloning, warm starts and evidence for eight curriculum gates.

@@ -2,6 +2,8 @@
 
 Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [plan](../IMPLEMENTATION_PLAN.md) owns delivery status. These specifications describe target behavior, proposed settings and how to verify them. They do not certify implementation.
 
+For Phase 12 read the [visual contract](15-computer-vision.md), [study](../docs/experiments/beacon.md) and [recording boundaries](../docs/decisions/ADR-020-beacon.md).
+
 For Phase 11 read [the league contract](14-self-play.md), [paired results](../docs/experiments/meridian.md) and [operator walkthrough](../docs/tutorials/arena.md).
 
 For Phase 10 read [the CPU study](../docs/experiments/relay-policy.md) and [its decision](../docs/decisions/ADR-018-approach.md) with specifications 12 and 13.

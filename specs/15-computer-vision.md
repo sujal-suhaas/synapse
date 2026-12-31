@@ -2,6 +2,10 @@
 
 [Index](README.md) · P12 · opt-in offline research · [Delivery plan](../IMPLEMENTATION_PLAN.md)
 
+## Delivered scope
+
+[ADR-020](../docs/decisions/ADR-020-beacon.md) restricts the recorder to a single original generated lane. Practice buffers expire on withdrawal or exit and never enter training. [Beacon Lane](../docs/experiments/beacon.md) compares left and right classification on a separate generated cohort. [Manual replay files](../docs/tutorials/vision.md) may undergo an independent, private masked reconstruction check only after review. No direct game control, desktop capture, label inference or personal mixture. Broader tasks below require new evidence.
+
 ## Consent and stream boundaries
 
 Enable only after a validated structured baseline and an authorization review. Prefer a local, user-supplied recording with explicit permission. For optional capture require a named source window, visible preview, explicit start, continuous recording indicator, immediate stop and voluntary labels from the scoped research session. Never subscribe to system-wide input, microphone, unrelated windows, notifications or private messaging. Reject a capture method that cannot enforce this boundary. Stop on focus loss, target replacement, consent withdrawal or uncertain source. Require a new explicit start.
