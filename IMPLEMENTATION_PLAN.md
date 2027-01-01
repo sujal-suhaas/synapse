@@ -2,7 +2,9 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · Local [qualification follow-up](docs/experiments/qualification.md) on `feat/qualification-13-14`. The owner approved real movement analysis and separate offline trials. Preserve prior branches. The revised scripted team passed level 12 on two fresh panels. Phase 14 is complete for the scoped offline studies.
+**Current scope** · Source-only v1.0.0 on `feat/phase-15-qualification`. See the [support matrix](docs/development/readiness.md) and [negative optimization result](docs/experiments/inference.md#five-match-replication). Preserve main.
+
+**Previous scope** · Local [qualification follow-up](docs/experiments/qualification.md) on `feat/qualification-13-14`. The owner approved real movement analysis and separate offline trials. Preserve prior branches. The revised scripted team passed level 12 on two fresh panels. Phase 14 is complete for the scoped offline studies.
 
 **Previous scope** · The owner authorized [Phase 15](#p15--long-term-research) preparation with real data and publication to `feat/phase-15` alone. Preserve main and earlier branches. P14-M02-T001 was blocked at that checkpoint. The CPU comparison and source checks neither promote a model nor authorize a release.
 
@@ -1326,9 +1328,9 @@ Investigate one measured obstacle such as new maps, continual learning or infere
 
 #### P15-M02-T001 · Rehearse a reproducible release
 
-Validate an integrated build and public evidence without exposing private artifacts. [Source and recovery checks](docs/development/readiness.md) can run independently. Final release qualification still needs a clean hardware rehearsal and explicit approval.
+Validate an integrated build and public evidence without exposing private artifacts. [Source and recovery checks](docs/development/readiness.md) can run independently. The Windows clean checkout and private recovery rehearsal passed. The owner approved a source-only release.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P14-M02-T001, P7-M02-T002, P1-M03-T001
 - **Specifications** [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md), [31](specs/31-github-workflow.md), [32](specs/32-documentation-strategy.md), [35](specs/35-agent-workflow.md)
 - **Deliverables** README.md, CHANGELOG.md, docs/development/, .github/workflows/
@@ -1342,7 +1344,7 @@ Validate an integrated build and public evidence without exposing private artifa
 
 Owner approved only the public source release v1.0.0 from feat/phase-15-qualification after verification. Preserve main and the existing licensing decision.
 
-- **Status** BLOCKED
+- **Status** IN_PROGRESS
 - **Depends on** P15-M02-T001
 - **Specifications** [30](specs/30-security-and-privacy.md), [31](specs/31-github-workflow.md), [32](specs/32-documentation-strategy.md)
 - **Deliverables** CHANGELOG.md, docs/development/, approved remote and release metadata

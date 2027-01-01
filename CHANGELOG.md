@@ -2,7 +2,13 @@
 
 This log records changes to the repository. Proposed milestones live in the [roadmap](ROADMAP.md). Releases will follow [Semantic Versioning](https://semver.org/) when a tested, authorized version exists.
 
-## Unreleased
+## v1.0.0 · 2027-01-01
+
+First integrated source release. The Git tag identifies the source tree. The internal Python and npm development versions remain pinned for compatibility with local evidence. No installable package is published.
+
+- Replicated CPU inference on five separate real Mirage recordings. Faster prediction calls missed the full forecasting time target. The original predictor remains active.
+- Verified exact CPU checkpoint recovery in another process using the original approved training partition. Added [support, limitations and rollback instructions](docs/development/readiness.md).
+- No new database migration. Preserve private workspace data and pair the matching client and server after upgrading.
 
 - The console now continues checking authorized recordings after startup. Transfer retries pending checks and keeps the simulator result available separately.
 

@@ -1,8 +1,10 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). S033 verified live restart recovery after S032 completed Phase 14 on feat/qualification-13-14. Two revised level 12 panels passed and replayed. All five independent recordings appear in Transfer. S029 on feat/phase-15 measured CPU inference on the approved HLTV validation windows. No release authorized. Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). S034 qualified source-only v1.0.0 for publication on feat/phase-15-qualification. S033 verified live restart recovery after S032 completed Phase 14 on feat/qualification-13-14. Two revised level 12 panels passed and replayed. All five independent recordings appear in Transfer. S029 on feat/phase-15 measured CPU inference on the approved HLTV validation windows. Authorizations are version-specific. Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
+
+S034 · Source milestone v1.0.0 on `feat/phase-15-qualification`. Original package locks preserved.
 
 S033 · Local console recovery for the completed Phase 14 study.
 
@@ -14,9 +16,11 @@ S030 · Local evaluation follow-up on the unreleased Phase 15 base. [Scope and e
 
 SYNAPSE studies tactical FPS behavior through authorized offline demonstrations, supervised learning and later original simulations. The first question is whether 32 observations at 16 Hz can predict horizontal movement 0.5 seconds ahead on an unseen Mirage match better than simple controls. Make the comparison inspectable and reproducible on a laptop.
 
-**2027-01-01 · v1.0.0 team candidate, unreleased · [Phase 15](https://github.com/sujal-suhaas/synapse/tree/feat/phase-15) follows [Phase 14](https://github.com/sujal-suhaas/synapse/tree/feat/phase-14) follows [Phase 13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13) follows [Phase 12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12) follows [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
+**2027-01-01 · v1.0.0 source candidate · [Phase 15](https://github.com/sujal-suhaas/synapse/tree/feat/phase-15) follows [Phase 14](https://github.com/sujal-suhaas/synapse/tree/feat/phase-14) follows [Phase 13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13) follows [Phase 12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12) follows [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
+
+S034 · Windows AMD64, CPython 3.12.16, uv 0.14.0, Node 26.13.1, npm 11.20.0, Chromium 158, CPU-only qualification. [Rehearsal](docs/development/readiness.md).
 
 S033 · Verified on Windows with the paired local console and Chromium 158.0.8127.18. No new dependencies.
 
@@ -56,6 +60,8 @@ Phase 10 used one CPU thread in the existing deterministic FP32 environment. No 
 Phase 11 used the development environment, CPU only, on external power. No new dependencies. [Measurements](docs/experiments/meridian.md#measured-results) include timing and memory. Simulation holds released.
 
 ## C. Current development status
+
+S034 · P15-M01-T001 and P15-M02-T001 passed their acceptance checks. P15-M02-T002 is authorized for the verified source only. Confirm remote branch, automation, tag and both downloaded source archives before closing.
 
 S034 checkpoint · `feat: replicate Mirage inference costs and verify real CPU recovery`. Both independent CPU processes passed all call comparisons and missed the pipeline target for every match. Two new private CPU processes using only the original training partition matched the full optimizer and model state exactly after restart. Lock drift refusal and recovery passed, as did training and Transfer browser tests. Clean checkout rehearsal follows.
 
@@ -317,11 +323,14 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P13-M01-T002 | [Recorded study](docs/experiments/recorded-teams.md), [archived comparisons](docs/experiments/crosswind.md) and [replay](docs/tutorials/teams.md) | Private movement models and nine fixed lineups. No learned team policy. |
 | P13-M02-T001 | [Local scripted qualification](docs/experiments/qualification.md) | Retained controls, 2v2, single-environment timing, 5v5 and three historical scripted iterations. |
 | P14-M01-T001 | [Compatibility table](docs/research/transfer.md), [paired check](docs/experiments/transfer.md) and [console](docs/tutorials/transfer.md) | Previously used validation only. |
+| P15-M02-T001 | [Integrated rehearsal](docs/development/readiness.md#integrated-windows-rehearsal) | Clean offline clone, browser flows, catalog recovery, real optimizer restart and source inventory. |
 | P15-M01-T001 | [Five-match replication](docs/experiments/inference.md#five-match-replication) | Verified numerical retention and rejected adoption on total cost. |
 | P14-M02-T001 | [Independent matches](docs/experiments/independent.md) and [unseen layouts](docs/experiments/qualification.md#objective-priority) | Separate real and scripted evaluations. All five recordings and both final simulator panels replayed. |
 | P15 preparation | [CPU comparison](docs/experiments/inference.md) and [source review](docs/development/readiness.md) | Partial evidence only. See E for formal task gates. |
 
 ## E. Pending work
+
+S034 · The owner approved the v1.0.0 source distribution only. Preserve main and no license. Older handoffs below describe earlier decisions.
 
 S033 · Phase 15 scope unchanged. Older tabs require a reload after a client update.
 
@@ -335,10 +344,11 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P15-M02-T001 | 15 · L · IN_PROGRESS | Integrated hardware rehearsal. | Verify clean installation, recovery and permissions for a specific candidate. |
-| P15-M02-T002 | 15 · S · BLOCKED | P15-M02-T001 and explicit distribution approval. | Verify exact contents, version and rollback before any tag. |
+| P15-M02-T002 | 15 · S · IN_PROGRESS | Owner approved v1.0.0 from the qualification branch. | Verify exact contents, version and rollback before any tag. |
 
 ## F. Important architectural decisions
+
+S034 · [ADR-024](docs/decisions/ADR-024-inference.md) preserves the original predictor and uses a separate Git source identity.
 
 S033 · [ADR-009](docs/decisions/ADR-009-local-intake.md#startup-verification) records bounded deferred checks.
 
@@ -390,6 +400,8 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 ## G. Machine learning state
 
+S034 · The two-process CPU drill used the original authorized training partition only. The five later matches remain evaluation-only. No deployment or new held-out accuracy claim.
+
 S033 · Verified existing evidence only. No fitting, checkpoint changes or new holdouts.
 
 S032 · The scripted squad passed level 12. No change to learned weights or to the evidence for movement prediction. The five recordings are still spent.
@@ -421,6 +433,8 @@ Interactive feedforward and GRU runs used the reviewed train and validation grou
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
+
+S034 · Short p95 estimates are descriptive. Performance on other hardware, GPU recovery and a physical outage were not established. The private benchmark and recovery files are excluded from distribution.
 
 S033 · Queued work and resource holds can outlast the client retry window. Use Retry after the worker is idle.
 
@@ -456,6 +470,8 @@ The speed label can only be verified where a native predecessor and continuous e
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
+
+S034 · Folding failed the pipeline acceptance criterion on every match in both runs. An initial catalog rehearsal assumed the wrong SQLite directory and stopped before copying. Using the catalog path and a consistent temporary snapshot passed.
 
 S033 · The previous five-second startup scan left earlier model inputs unchecked. A later successful raw-file check restored access. A refresh alone would not have resolved the missing verification.
 
@@ -532,6 +548,8 @@ S033 · The previous five-second startup scan left earlier model inputs unchecke
 - S020 · `git status -uall` initially omitted the simulation environment source. `git check-ignore -v` showed the generic Python env exclusion. Added an exception for this package only and repeated format and type checks. The first checker pass also exposed an optional dependency typing error, resolved at the adapter boundary.
 
 ## J. Next session instructions
+
+S034 · Verify public source references and rollback to `89a51ab` in a separate checkout if needed. Check [readiness](docs/development/readiness.md), `python -B tools/check_public_tree.py` and `python -B tools/check_docs.py`. Do not move a published tag. Future versions, package distribution, new studies and additional data require separate scope. Earlier handoffs below are historical.
 
 S033 · For recurrence check the running bundle, demo availability counts, dispatch holds and [recovery instructions](docs/tutorials/transfer.md#restart-recovery). Run `python -B tests/ui/verify_transfer.py` and `.venv/Scripts/python.exe -B -m pytest -q tests/acquisition/test_queue.py`. Phase 15 remains subject to the prior handoff.
 
@@ -658,3 +676,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S032 · 2027-01-01 · Codex solo · feat/qualification-13-14 · P14-M02-T001.** `feat: qualify objective-aware squads and display five independent Mirage matches` follows `c12c34d` and `3334e11`. The [experiment log](docs/experiments/qualification.md#objective-priority) records both controller revisions, development comparison, exact results, seeds and costs. Repeated `.venv/Scripts/python.exe -I -B scripts/bench/squad.py` for each revision, followed by `scripts/bench/layouts.py` and its `--repeat` check. Final panels won 42/50 and 38/50 with eight points lost each. Using the project venv, `ruff check .` and `ruff format --check src tests scripts/bench` passed (261 files), `mypy src/synapse` and `mypy --platform linux src/synapse` passed (158 sources), `python -B scripts/check_protocol.py` passed after reviewed regeneration with `--write`. `python -B -m pytest -q --tb=short` passed 346 tests and 15 subtests in 40.32 s. Frontend `npm run typecheck`, `npm run lint`, `npm test` (26 tests) and `npm run build` passed. Build reported a large bundle and existing icon directives. `python -B tests/ui/verify_transfer.py` passed on real evidence at five widths (320–1366 px) with empty, error and recovery cases. `python -B -W error -m unittest discover -s tools -p "test_*.py"` passed 21 tests. `python -B -W error tools/check_docs.py` passed. Private labels and screenshots remain ignored.
 
 - **S033 · 2027-01-01 · Codex solo · feat/qualification-13-14 · P14-M02-T001.** `fix: resume deferred demo verification after console startup` follows `2c1b6c4`. Startup verification stopped at its time limit. Verified the affected copies under the worker gate, then reproduced automatic completion after restarting the idle live console. All three Transfer tabs worked. In the project venv `ruff check .`, `ruff format --check src tests scripts/bench`, `mypy src/synapse`, `mypy --platform linux src/synapse` and `python -B scripts/check_protocol.py` passed. `python -B -m pytest -q --tb=short` passed 348 tests and 15 subtests in 41.76 s. Frontend `npm run typecheck`, `npm run lint`, `npm test` (26 tests), `npm run build` and `python -B tests/ui/verify_transfer.py` passed including a transient 503 and manual recovery at five widths. `python -B -W error tools/check_docs.py` checked the handoff. No publication.
+
+- **S034 · 2027-01-01 · Codex solo · feat/phase-15-qualification · P15-M01-T001 and P15-M02-T001.** `ae80d36` follows `89a51ab`. `docs: qualify the SYNAPSE v1.0.0 source release` records qualification. [Replication](docs/experiments/inference.md#five-match-replication) and [recovery](docs/development/readiness.md#recovery-drill-on-the-authorized-host) include commands and resource limits. `.venv-cpu/Scripts/python.exe -I -B tests/inference/verify_inference.py` passed 3 tests. `.venv/Scripts/python.exe -B tools/check_lock.py` and `python -B tests/ui/verify_training.py` and `python -B tests/ui/verify_transfer.py` passed. Single-branch clone ran `uv lock --check --offline`, `uv sync --locked --offline --group dev`, `synapse doctor`, `python -B tools/check_public_tree.py`, `python -B -W error tools/check_docs.py`, `python -B -W error -m unittest discover -s tools`, `python -B scripts/check_protocol.py`, `python -B scripts/prepare_console.py`, Ruff check and format, mypy for Windows and Linux, `python -B -m pytest -q --tb=short` (348 tests and 15 subtests in 42.49 s), `npm ci --offline --ignore-scripts --strict-peer-deps --no-audit --no-fund`, lint, typecheck, test and build, and `python -B tests/ui/verify_console.py`. All passed. No tracked changes. The history audit of 61 commits at `ae80d36` covered 1,254 distinct path and blob pairs with zero rejected entries. Transfer sources were already present. No additional download or model publication.

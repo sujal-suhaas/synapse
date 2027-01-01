@@ -1,16 +1,18 @@
 # SYNAPSE
 
+**[v1.0.0 source release](docs/development/readiness.md)** · Windows local research console. Start with the [setup guide](docs/tutorials/command-center.md). Model weights and match recordings stay private. The Python and npm packages retain their internal development versions to preserve signed-off dependency inventories.
+
 **Can two seconds of movement tell us where a player will be half a second later?**
 
 SYNAPSE is a local research project about learning from authorized Counter-Strike 2 demonstrations and original simulations. The first experiment starts with a player moving across Mirage. Hide the next half-second. Mark where the player would end up by continuing at the same speed. Give a small neural network the same history. Then reveal the path and measure both misses.
 
 [Try the pencil-and-paper example](docs/tutorials/first-prediction.md) · [Read the roadmap](ROADMAP.md) · [Follow the journal](docs/devlogs/README.md)
 
-> **Phase 15 · [CPU inference](docs/experiments/inference.md).** Open **Evidence → Transfer → CPU inference** to compare two implementations of the same recorded forecasts. The [readiness review](docs/development/readiness.md) lists recovery checks and outstanding release requirements.
+> **Phase 15 · [CPU inference](docs/experiments/inference.md).** Open **Evidence → Transfer → CPU inference** to compare two implementations of the same recorded forecasts. The [five-match replication](docs/experiments/inference.md#five-match-replication) found that faster prediction calls did not justify replacing the existing predictor.
 
 > **Phase 14 · [Offline evaluation](docs/tutorials/transfer.md).** Open **Evidence → Transfer** to inspect five independent Mirage matches and compare 8 Hz and 4 Hz forecasts. The original pilot remains under **Sampling rate**. Review [unsupported comparisons](docs/research/transfer.md) and the [separate five-match evaluation](docs/experiments/independent.md). The [scripted squad](docs/experiments/qualification.md#objective-priority) passed both final simulator panels after earlier misses.
 
-> **Phase 13 · [Teams](docs/tutorials/teams.md).** Open **Interaction → Teams → HLTV demos** for [recorded Mirage forecasts](docs/experiments/recorded-teams.md) and an anonymous 2v2 training replay. Private inputs are required. The [separate scripted qualification](docs/experiments/qualification.md) passed through 5v5 and three historical opponents. One unseen layout panel failed. The console retains the [earlier archive](docs/experiments/crosswind.md).
+> **Phase 13 · [Teams](docs/tutorials/teams.md).** Open **Interaction → Teams → HLTV demos** for [recorded Mirage forecasts](docs/experiments/recorded-teams.md) and an anonymous 2v2 training replay. Private inputs are required. The [separate scripted qualification](docs/experiments/qualification.md) passed through 5v5 and three historical opponents. The first layout study missed one panel. A later controller passed on fresh layouts. The console retains the [earlier archive](docs/experiments/crosswind.md).
 
 > **Phase 12 · [Computer vision](docs/tutorials/vision.md).** Open **Datasets → Vision** for private visual practice and the [generated comparison](docs/experiments/beacon.md). The selected model found the beacon on 128/128 held-out images. The private replay check exercised masked image reconstruction only.
 
@@ -72,7 +74,7 @@ Explore [system and learning diagrams](docs/diagrams/README.md), [the fifteen wo
 The default branch contains the foundation. For a checkout with the hardware tools, console and demo registry, run these commands from the directory where you want to keep the project.
 
 ```powershell
-git clone --branch feat/phase-5 --single-branch https://github.com/sujal-suhaas/synapse.git
+git clone --branch v1.0.0 --single-branch https://github.com/sujal-suhaas/synapse.git
 Set-Location synapse
 ```
 

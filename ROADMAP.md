@@ -2,7 +2,9 @@
 
 SYNAPSE begins with one testable question. Can a short history of a player's own movement predict their location half a second later better than current velocity alone? Each stage should leave something a learner can inspect, even if the answer is no.
 
-**Phase 13 on [feat/phase-13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13)** · [Team replay](docs/tutorials/teams.md) and [nine policy comparisons](docs/experiments/crosswind.md). Level 9 missed one panel. Levels 10 and 11 remain blocked.
+**[Phase 15](docs/development/readiness.md)** · The [five-match study](docs/experiments/inference.md#five-match-replication) retained the original predictor. The source release excludes private artifacts.
+
+**Phase 13 on [feat/phase-13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13)** · [Team replay](docs/tutorials/teams.md) and [nine policy comparisons](docs/experiments/crosswind.md). Level 9 missed one panel. Later [scripted trials](docs/experiments/qualification.md#objective-priority) passed through level 12.
 
 **Phase 12 on [feat/phase-12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12)** · [Visual practice](docs/tutorials/vision.md) and [generated encoder results](docs/experiments/beacon.md). The private reconstruction check passed. Gameplay generalization remains untested.
 
@@ -34,8 +36,8 @@ SYNAPSE begins with one testable question. Can a short history of a player's own
 | v0.9.0 | P11 · Self-play | Watch historical generations compete and roll back changes. | Paired matches, retention checks and reversible promotion. |
 | v0.9.0 | P12 · Vision | Evaluate what a permitted viewpoint adds. | Explicit consent, aligned sessions, privacy audit and held-out results. |
 | v1.0.0 candidate | P13 · Teams | Compare recorded teammate forecasts and study shared policies in small teams. | Actor isolation, partner swaps and evidence before scaling. |
-| v1.0.0 candidate | P14 · Offline evaluation | [Recorded clock comparison](docs/experiments/transfer.md) implemented. | Unseen layout evaluation awaits qualification and a fresh panel. |
-| v1.0.0 and beyond | P15 · Research releases | [CPU inference pilot](docs/experiments/inference.md) and [source review](docs/development/readiness.md). | Independent evaluation, integrated release rehearsal, rights review and explicit release approval pending. |
+| v1.0.0 candidate | P14 · Offline evaluation | [Recorded clock comparison](docs/experiments/transfer.md) implemented. | Revised scripted controller passed two fresh panels. |
+| v1.0.0 and beyond | P15 · Research releases | [CPU inference pilot](docs/experiments/inference.md) and [source review](docs/development/readiness.md). | Source-only distribution. Future optimization requires new evidence. |
 
 ## Why this order
 

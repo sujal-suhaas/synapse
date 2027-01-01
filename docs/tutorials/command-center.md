@@ -4,7 +4,7 @@ The console runs a CPU motion check on generated paths and [imports approved loc
 
 ## Build on Windows
 
-Use a trusted checkout of [feat/phase-15](https://github.com/sujal-suhaas/synapse/tree/feat/phase-15). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
+Use a trusted checkout of [v1.0.0](https://github.com/sujal-suhaas/synapse/tree/v1.0.0). Follow [local setup](local-setup.md) to review the host, choose a volume and provision the development environment. Use 64-bit Node.js 26.13.1 with npm 11.20.0. From the project root, run the following in PowerShell.
 
 ```powershell
 python -B -m src.synapse.core.provision dev

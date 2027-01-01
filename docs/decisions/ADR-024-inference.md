@@ -13,3 +13,7 @@ P14-M02-T001 remains a prerequisite for closing the long-term study. A private e
 ## Replication decision
 
 After P14 qualification, compare total saved-row to forecast time on the separate five-match cohort. Preserve the original gates on all calls and require the same thresholds on the complete forecasting path. Both processes missed the pipeline target even though isolated calls passed. Retain the current predictor and keep folding experimental. [Evidence and limitations](../experiments/inference.md#five-match-replication).
+
+## Release identity
+
+The owner authorized a source-only v1.0.0 GitHub release. Changing package versions would alter the locks pinned by model and simulation manifests and prevent verification of prior studies. Use the Git tag and exact commit for source identity. Preserve both development package versions and publish no registry package. A future package version change needs a reviewed migration for those manifests.
