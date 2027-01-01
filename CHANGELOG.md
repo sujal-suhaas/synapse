@@ -4,6 +4,11 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+### Phase 14 qualification
+
+- Added all five matches to [Transfer](docs/tutorials/transfer.md#independent-recordings) with per-match scores, sampling controls and an equal-match average.
+- Revised local movement and visible objective targeting in scripted 5v5. Both fresh [level 12 panels](docs/experiments/qualification.md#objective-priority) passed. The dashboard reads simulator decisions separately.
+
 ### Independent Mirage evaluation
 
 - Raised the single DEM limit to 1.5 GiB while keeping package limits. Added exact selection of a reviewed RAR member.
@@ -11,7 +16,7 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ### Team qualification
 
-- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. The larger 5v5 replication and historical script panels passed after earlier role failures. One of two unseen layout panels failed the transfer limit. The simulator gate remains blocked.
+- Added a [recorded 2v2 formation check and a separate offline qualification runner](docs/experiments/qualification.md). Retained individual skills and paired 2v2 trials passed for the script. The larger 5v5 replication and historical script panels passed after earlier role failures. One of two unseen layout panels failed the transfer limit. The later objective revision is reported separately.
 
 ### Long-term research
 

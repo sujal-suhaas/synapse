@@ -1,6 +1,6 @@
 # Independent Mirage movement evaluation
 
-On 2027-01-01 all five approved HLTV matches contributed to the Phase 14 comparison. Each was disjoint from the pilot by reviewed match identity and DEM digest. The team model had a small equal-match advantage over constant velocity at 8 Hz, driven by one match. The paired interval included zero. Sampling at 4 Hz increased team error in every match. Keep the current model decision. The [separate simulator study](qualification.md) still fails the second level 12 panel.
+On 2027-01-01 all five approved HLTV matches contributed to the Phase 14 comparison. Each was disjoint from the pilot by reviewed match identity and DEM digest. The team model had a small equal-match advantage over constant velocity at 8 Hz, driven by one match. The paired interval included zero. Sampling at 4 Hz increased team error in every match. Keep the current model decision. The [separate simulator study](qualification.md) passed both fresh level 12 panels after two earlier failed attempts.
 
 ## What was measured
 
@@ -19,4 +19,4 @@ Use 10,000 paired whole-match draws with seed 1402 and the 2.5th and 97.5th perc
 
 The Windows CPU preparation used sequential isolated readers. The first score and two independent executions of the repeat command agreed on anchors, predictions and statistics. These runs used the same panel. Exact results, support and resource observations remain private. Worker memory samples at match boundaries can miss short peaks. The development audit also sampled the process tree during a repeat.
 
-Follow [the local instructions](../tutorials/transfer.md#independent-recordings). Further transfer qualification requires a new simulator design reviewed against the original criteria. Preserve both failed and successful evidence.
+Follow [the local instructions](../tutorials/transfer.md#independent-recordings). The dashboard keeps the simulator verdict separate from match errors. Preserve both failed and successful evidence.

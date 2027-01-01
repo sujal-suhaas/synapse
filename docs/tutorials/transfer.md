@@ -11,7 +11,7 @@ $env:OPENBLAS_NUM_THREADS = "1"
 
 The first two commands test small fixtures. The last reads only the reviewed validation replay and verifies its original demo. It uses the existing Phase 13 weights, one OpenBLAS thread, a 41 MB reservation including recovery and a 180-second deadline. Private reports and manifests live under `checkpoints/transfer`. Keep terminal output private. Reload Transfer after a run. If your console predates the route, quit the idle console with `q` and restart the updated build.
 
-1. **All situations** shows mean error for the same player windows at both sampling rates. Lower is better. **2v2 only** filters to moments with two players alive per side.
+1. Under **Sampling rate**, **All situations** shows mean error for the same player windows at both sampling rates. Lower is better. **2v2 only** filters to moments with two players alive per side.
 2. **Change at 4 Hz** gives every round equal weight. The dots show change in error. The lines show within-match bootstrap intervals. Weighting can make the chart differ from subtraction of the table columns.
 3. Open **Method, coverage and resource use** to check dropped endpoints and CPU costs. Review the [limits](../research/transfer.md) before interpreting the result.
 
@@ -19,7 +19,7 @@ The reader ignores interrupted runs. A changed parent, source code, permission o
 
 ## Independent recordings
 
-The Transfer console retains the original pilot. Use [the independent study](../experiments/independent.md) for the separate five-match evaluation. On the authorized host keep the original match list, reviewed private grant, download inventory, permit, cohort, vault objects, parser environments and frozen model in place. The worker checks these against the catalog. This workflow requires external power and an idle local worker.
+Open **Evidence → Transfer → Independent**. Select a match to compare the three frozen predictors at both rates. The 8 Hz and 4 Hz buttons switch the teammate error shown in the list. Choose **All matches** for the equal-match mean. The offline simulator results below use wins. Choose **Sampling rate** for the original validation pilot or **CPU inference** for timings. Match labels come from optional local `configs/private/holdout-labels.json`, a mapping of reviewed match numbers to short display names. Without it, the console numbers the matches. Use [the independent study](../experiments/independent.md) for the separate five-match evaluation. On the authorized host keep the original match list, reviewed private grant, download inventory, permit, cohort, vault objects, parser environments and frozen model in place. The worker checks these against the catalog. This workflow requires external power and an idle local worker.
 
 From the project root in PowerShell, verify the existing dataset receipts and replay the retired scores.
 

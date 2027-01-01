@@ -45,7 +45,7 @@ def eligible() -> str:
     verify_inventory(ROOT, SQUAD, source["files"])
     status = read(parent / "summary.json")
     if (
-        source["candidate"] != "approach"
+        source["candidate"] != "objective"
         or not status["level10"]
         or not status["level11"]
         or not all(read(parent / n)["passed"] for n in names)
@@ -78,7 +78,7 @@ def run(book: Catalog, sensor: Telemetry, repeat: bool) -> None:
             for base, k in zip(BASES, (-1, 1), strict=True)
         ],
     )
-    folder = directory(ROOT, "storage", "simulation", "layouts", "probe-2")
+    folder = directory(ROOT, "storage", "simulation", "layouts", "probe-3")
     if repeat:
         verify_inventory(folder, OUTPUTS, read(folder / "complete.json"))
         if encode(plan) != encode(read(folder / "manifest.json")):

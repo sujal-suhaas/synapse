@@ -4,7 +4,7 @@ Read [state.md](../state.md) first and follow [AGENTS.md](../AGENTS.md). The [pl
 
 For Phase 15 read [inference constraints](34-future-expansion.md), [timing evidence](../docs/experiments/inference.md) and [readiness](../docs/development/readiness.md).
 
-For Phase 14 read [offline boundaries](34-future-expansion.md), the [compatibility table](../docs/research/transfer.md) and [recorded comparison](../docs/experiments/transfer.md).
+For Phase 14 read [offline boundaries](34-future-expansion.md), the [compatibility table](../docs/research/transfer.md) and [recorded comparison](../docs/experiments/transfer.md). The follow-up covers [five independent matches](../docs/experiments/independent.md) and [scripted simulator qualification](../docs/experiments/qualification.md#objective-priority).
 
 For Phase 13 read [team isolation](19-multi-agent-learning.md), [Crosswind](../docs/experiments/crosswind.md) and [team replay](../docs/tutorials/teams.md).
 

@@ -1,8 +1,10 @@
 # SYNAPSE · Project ledger
 
-**Read this first, then [AGENTS.md](AGENTS.md). S031 on feat/qualification-13-14 evaluated and retired all five new Mirage recordings. Scripted levels 1–11 passed after replication. One retired level 12 panel failed. S029 on feat/phase-15 measured CPU inference on the approved HLTV validation windows. No release authorized. Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
+**Read this first, then [AGENTS.md](AGENTS.md). S032 on feat/qualification-13-14 completed Phase 14. Two revised level 12 panels passed and replayed. All five independent recordings appear in Transfer. S029 on feat/phase-15 measured CPU inference on the approved HLTV validation windows. No release authorized. Phase 11 implemented on feat/phase-11. G2 is the Meridian league champion. Curriculum unchanged. The Phase 6 test split is spent. Phase 12 authorized on feat/phase-12. Separate source consent required. Read the source limits in E.** Check Git, files and test evidence whenever resuming. [Next session](#j-next-session-instructions) · [Plan](IMPLEMENTATION_PLAN.md) · [Specs](specs/README.md) · [Roadmap](ROADMAP.md)
 
 ## A. Project identity
+
+S032 · P14-M02-T001 completed locally. The original simulator study and the real movement study have distinct endpoints and decisions.
 
 S031 · Private [independent movement evaluation](docs/experiments/independent.md) on the same local branch. No publication authorized.
 
@@ -13,6 +15,8 @@ SYNAPSE studies tactical FPS behavior through authorized offline demonstrations,
 **2027-01-01 · v1.0.0 team candidate, unreleased · [Phase 15](https://github.com/sujal-suhaas/synapse/tree/feat/phase-15) follows [Phase 14](https://github.com/sujal-suhaas/synapse/tree/feat/phase-14) follows [Phase 13](https://github.com/sujal-suhaas/synapse/tree/feat/phase-13) follows [Phase 12](https://github.com/sujal-suhaas/synapse/tree/feat/phase-12) follows [Phase 11](https://github.com/sujal-suhaas/synapse/tree/feat/phase-11) follows [Phase 10](https://github.com/sujal-suhaas/synapse/tree/feat/phase-10) follows [Phase 9](https://github.com/sujal-suhaas/synapse/tree/feat/phase-9) follows [Phase 8](https://github.com/sujal-suhaas/synapse/tree/feat/phase-8) follows [Phase 7](https://github.com/sujal-suhaas/synapse/tree/feat/phase-7) follows [Phase 6](https://github.com/sujal-suhaas/synapse/tree/feat/phase-6) follows [Phase 5](https://github.com/sujal-suhaas/synapse/tree/feat/phase-5), [Phase 4](https://github.com/sujal-suhaas/synapse/tree/feat/phase-4), [Phase 3](https://github.com/sujal-suhaas/synapse/tree/feat/phase-3) and [Phase 2](https://github.com/sujal-suhaas/synapse/tree/feat/phase-2).** [GitHub](https://github.com/sujal-suhaas/synapse) is public with licensing undecided. The foundation remains on `main`. The [Phase 1 branch](https://github.com/sujal-suhaas/synapse/tree/feat/phase-1) is preserved.
 
 ## B. Environment information
+
+S032 · Windows CPU, existing isolated environments, Node 26.13.1 and Chromium 158.0.8127.18. The updated client is built. An existing interactive service requires a restart to load new API routes.
 
 S031 · Windows CPU with isolated Awpy and demoparser2 environments, two parser threads and one BLAS thread. External power required. Local private report includes wall times and process-tree samples.
 
@@ -48,6 +52,10 @@ Phase 10 used one CPU thread in the existing deterministic FP32 environment. No 
 Phase 11 used the development environment, CPU only, on external power. No new dependencies. [Measurements](docs/experiments/meridian.md#measured-results) include timing and memory. Simulation holds released.
 
 ## C. Current development status
+
+S032 final · Both fresh scripted layout panels passed and repeated. The Transfer page verifies five local recordings, original pilot, CPU timings and a separate simulator comparison. No new training, download, promotion, publication or change to main.
+
+S032 second freeze · On development seeds 2200–2219, prioritizing the visible contact nearest the objective from tick zero won 34/40 in each of two shifted groups and the familiar group. Delay until tick 14 or 22 was weaker. Use this correction for the 5v5 candidate only. Repeat unchanged retention then test 949000 and 950000 once with additional independent longitudinal displacement of the second barrier. Keep all gates and sizes. Do not use earlier families to qualify.
 
 S032 first attempt · `fix: distribute squad lateral corrections across the approach`. On Windows CPU, `.venv/Scripts/python.exe -B -m pytest tests/team tests/transfer/test_layout_probe.py -q --tb=short` passed 30 tests. `.venv/Scripts/python.exe -I -B scripts/bench/squad.py` passed levels 10 and 11. `.venv/Scripts/python.exe -I -B scripts/bench/layouts.py` failed the first panel (42 to 34 wins), passed the second (41 to 40). `--repeat` agreed. Retire both. Ten capture losses on the first panel prompted a goal-priority development comparison.
 
@@ -291,9 +299,12 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P13-M01-T002 | [Recorded study](docs/experiments/recorded-teams.md), [archived comparisons](docs/experiments/crosswind.md) and [replay](docs/tutorials/teams.md) | Private movement models and nine fixed lineups. No learned team policy. |
 | P13-M02-T001 | [Local scripted qualification](docs/experiments/qualification.md) | Retained controls, 2v2, single-environment timing, 5v5 and three historical scripted iterations. |
 | P14-M01-T001 | [Compatibility table](docs/research/transfer.md), [paired check](docs/experiments/transfer.md) and [console](docs/tutorials/transfer.md) | Previously used validation only. |
+| P14-M02-T001 | [Independent matches](docs/experiments/independent.md) and [unseen layouts](docs/experiments/qualification.md#objective-priority) | Separate real and scripted evaluations. All five recordings and both final simulator panels replayed. |
 | P15 preparation | [CPU comparison](docs/experiments/inference.md) and [source review](docs/development/readiness.md) | Partial evidence only. See E for formal task gates. |
 
 ## E. Pending work
+
+S032 · Remaining items belong to Phase 15. Preserve the evaluation-only grants and all retired evidence.
 
 S030 · Browser host and desktop pipe unavailable. The private list is permission-scoped, with no training or redistribution grant for new matches. No new archives. Review each source and duplicate family before opening evaluation rows. No spent test reuse.
 
@@ -303,12 +314,13 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P14-M02-T001 | 14 · L · BLOCKED | Second layout panel lost 12 points. All five independent recordings scored. | Keep both layouts and all recordings retired. Qualify a revised controller on fresh layouts. |
-| P15-M01-T001 | 15 · XL · BLOCKED | P14-M02-T001 and independent replication. | Reassess end-to-end benefit and retention on eligible new conditions. |
-| P15-M02-T001 | 15 · L · BLOCKED | P14-M02-T001 and integrated hardware rehearsal. | Verify clean installation, recovery and permissions for a specific candidate. |
+| P15-M01-T001 | 15 · XL · BLOCKED | Independent inference replication. | Reassess end-to-end benefit and retention on eligible new conditions. |
+| P15-M02-T001 | 15 · L · BLOCKED | Integrated hardware rehearsal and approval. | Verify clean installation, recovery and permissions for a specific candidate. |
 | P15-M02-T002 | 15 · S · BLOCKED | P15-M02-T001 and explicit distribution approval. | Verify exact contents, version and rollback before any tag. |
 
 ## F. Important architectural decisions
+
+S032 · [ADR-025](docs/decisions/ADR-025-qualification.md) records the visible objective rule. The two [read-only endpoints](docs/api/local-v1.md#independent-transfer-evidence) verify separate manifests.
 
 S031 · [ADR-026](docs/decisions/ADR-026-independent.md) bounds the larger intake and retires the entire recorded cohort when the scoring manifest is created.
 
@@ -356,6 +368,8 @@ See [ADR-014](docs/decisions/ADR-014-movement.md) for validation selection and o
 
 ## G. Machine learning state
 
+S032 · The scripted squad passed level 12. No change to learned weights or to the evidence for movement prediction. The five recordings are still spent.
+
 S031 · Evaluation only. No training, promotion or additional test access. The paired advantage over velocity was inconclusive at 8 Hz. Team errors rose at 4 Hz on each recording.
 
 S030 · Frozen models unchanged. No new training, independent recorded evaluation or promotion. The private complete-clock estimate covers only the existing validation replay. The scripted lane controller passed historical opponents. No trained team weights were created.
@@ -383,6 +397,8 @@ Interactive feedforward and GRU runs used the reviewed train and validation grou
 One private [pilot](docs/experiments/mirage-pilot.md) is selected. The [registered comparison](docs/experiments/phase-6.md) uses the frozen transform, model states and local metrics in the private checkpoint journal. Earlier hardware and console diagnostics used generated inputs.
 
 ## H. Known issues and technical debt
+
+S032 · The paired intervals include losses exceeding the gate. Several revisions were tried. The final point estimates meet the preregistered thresholds for the script only. Older console processes lack both new endpoints.
 
 S031 · Five matches provide limited precision. Formation measurements condition on survival. The Transfer console shows the pilot. Review the independent scores privately using [these instructions](docs/tutorials/transfer.md#independent-recordings).
 
@@ -414,6 +430,8 @@ The speed label can only be verified where a native predecessor and continuous e
 | K14 · medium · initial hosting resolved | The owner confirmed public visibility and no license for now. The private reporting API returned enabled. | Keep future licensing, release, funding and LFS decisions separate. |
 
 ## I. Failed approaches
+
+- S032 · [Two earlier layout attempts](docs/experiments/qualification.md#objective-priority) missed one panel each. Retain both. The first dashboard reader missed two pinned dependency entries and correctly rejected the run. The corrected reader checks the full inventory. Type checking required fixed-size score tuples. A transient Windows socket reset during a successful browser check did not recur on the final build.
 
 - S031 · The former single-file and native tick limits excluded a long match. Restarted rounds and nullable team metadata blocked later attempts. [Recovery and scope](docs/experiments/independent.md#intake-and-recovery) preserve the original live row limit and require reference agreement.
 
@@ -486,6 +504,8 @@ The speed label can only be verified where a native predecessor and continuous e
 - S020 · `git status -uall` initially omitted the simulation environment source. `git check-ignore -v` showed the generic Python env exclusion. Added an exception for this package only and repeated format and type checks. The first checker pass also exposed an optional dependency typing error, resolved at the adapter boundary.
 
 ## J. Next session instructions
+
+S032 · P14-M02-T001 is closed. Check `python -B tests/ui/verify_transfer.py` after any change to the console. For an older interactive server, restart when idle and pair again. Verify the current saved probe with `.venv/Scripts/python.exe -I -B scripts/bench/layouts.py --repeat` before any new squad work. All six panels are retired. For P15-M01-T001 first review [readiness](docs/development/readiness.md) and [inference](docs/experiments/inference.md). New independent data or broader use requires review. No release or push authorized. Older handoffs below are historical.
 
 S031 · Resume only the simulator portion of P14-M02-T001. Review [the prior results](docs/experiments/qualification.md), `scripts/bench/layouts.py` and `tests/team`. Inspect side-specific losses before proposing changes. Use `.venv/Scripts/python.exe -I -B scripts/bench/layouts.py --repeat` for verification only. Test any revision against prerequisite retention checks, then freeze fresh layouts under the original gates. Retire 945000 and 946000 permanently. All five new recordings are spent and cleared only for private evaluation and preparation. Preserve main. No push authorized for this follow-up. Earlier acquisition instructions below are historical.
 
@@ -604,3 +624,5 @@ python -B -W error -m unittest discover -s tools -p "test_*.py"
 - **S030 follow-up · 2027-01-01 · Codex · feat/qualification-13-14 · P13-M02-T001 and P14-M02-T001.** `feat: verify scripted squad history and measure transfer on retired layouts` follows `24fa251`. [All screens, resources and reproduction](docs/experiments/qualification.md). `.venv/Scripts/python.exe -I -B scripts/bench/squad.py` passed both 200-game fixed panels and both 150-game historical panels for the scripted candidate. `.venv/Scripts/python.exe -I -B scripts/bench/layouts.py` and `--repeat` agreed on one pass and one failure. Two `.venv-cpu/Scripts/python.exe -I -B scripts/bench/qualification.py` runs with `OPENBLAS_NUM_THREADS=1` matched by manifest and all non-resource values. No remaining holds. `ruff check .` and `ruff format --check src tests scripts/bench` passed. `mypy src/synapse` and `mypy --platform linux src/synapse` passed on 153 sources. `python -B scripts/check_protocol.py` and `python -B -m pytest -q --tb=short` passed with 337 tests and 15 subtests. `python -B -W error tools/check_docs.py`, `python -B -W error -m unittest discover -s tools -p "test_*.py"` (21), `python -B -m pytest -q tests/integration/test_operations.py::test_checked_in_labels_agree_with_plan` and `python -B tools/check_public_tree.py --staged` passed. No changes to the console, prior models, main or remote branches. See J for the remaining independent study.
 
 - **S031 · 2027-01-01 · Codex solo · feat/qualification-13-14 · P14-M02-T001.** `feat: evaluate five independent Mirage recordings with bounded replay intake` follows `1145695`. [Preparation, repeat and audit commands](docs/tutorials/transfer.md#independent-recordings) passed on the private host. Initial scoring omitted `--repeat`. Two verification executions agreed. `.venv-cpu/Scripts/python.exe -I -B tests/transfer/verify_independent.py` passed two checks. From `.venv/Scripts` executables at repository root, `ruff check .` and `ruff format --check src tests scripts/bench` passed (258 files), `mypy src/synapse` and `mypy --platform linux src/synapse` passed (156 sources each), `python -B scripts/check_protocol.py` passed and `python -B -m pytest -q --tb=short` passed 342 tests and 15 subtests in 33.70 s. `python -B -W error -m unittest discover -s tools -p "test_*.py"` passed 21 tests. `python -B -W error tools/check_docs.py` initially rejected a link to a configuration outside the documentation scan. Replaced it with the literal configuration path. Recheck passed 155 documents and 1,788 links with zero errors. No data published. Level 12 remains blocked.
+
+- **S032 · 2027-01-01 · Codex solo · feat/qualification-13-14 · P14-M02-T001.** `feat: qualify objective-aware squads and display five independent Mirage matches` follows `c12c34d` and `3334e11`. The [experiment log](docs/experiments/qualification.md#objective-priority) records both controller revisions, development comparison, exact results, seeds and costs. Repeated `.venv/Scripts/python.exe -I -B scripts/bench/squad.py` for each revision, followed by `scripts/bench/layouts.py` and its `--repeat` check. Final panels won 42/50 and 38/50 with eight points lost each. Using the project venv, `ruff check .` and `ruff format --check src tests scripts/bench` passed (261 files), `mypy src/synapse` and `mypy --platform linux src/synapse` passed (158 sources), `python -B scripts/check_protocol.py` passed after reviewed regeneration with `--write`. `python -B -m pytest -q --tb=short` passed 346 tests and 15 subtests in 40.32 s. Frontend `npm run typecheck`, `npm run lint`, `npm test` (26 tests) and `npm run build` passed. Build reported a large bundle and existing icon directives. `python -B tests/ui/verify_transfer.py` passed on real evidence at five widths (320–1366 px) with empty, error and recovery cases. `python -B -W error -m unittest discover -s tools -p "test_*.py"` passed 21 tests. `python -B -W error tools/check_docs.py` passed. Private labels and screenshots remain ignored.

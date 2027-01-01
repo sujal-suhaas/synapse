@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LockKeyhole } from "lucide-react";
+import { Independent } from "./Independent";
 import { PageTitle } from "../components";
 import { ask } from "../connection";
 import { Inference } from "./Inference";
@@ -137,7 +137,8 @@ function Results({ data }: { data: Study }) {
         <p>
           The 4 Hz input estimates recent velocity over 250 ms instead of 125 ms. The same frozen
           models predict both groups. The intervals resample full rounds 2,000 times within this
-          match. They describe variation here. Generalization to new matches remains untested.
+          match. They describe variation here. See Independent for the separate five-match
+          comparison.
         </p>
         <p>
           CPU run · {data.seconds.toFixed(2)} s · {(data.peak_bytes / 1048576).toFixed(1)} MiB
@@ -150,8 +151,7 @@ function Results({ data }: { data: Study }) {
   );
 }
 
-export function Transfer() {
-  const [inference, showInference] = useState(false);
+function Pilot() {
   const [data, set] = useState<Study | null>();
   const [failed, fail] = useState(false);
   const [retry, again] = useState(0);
@@ -168,56 +168,63 @@ export function Transfer() {
       });
     return () => ctrl.abort();
   }, [retry]);
+  return failed ? (
+    <div className="notice" role="alert">
+      Could not verify the private report. Check the source permissions and recorded model.
+      <button
+        type="button"
+        onClick={() => {
+          fail(false);
+          again(retry + 1);
+        }}
+      >
+        Retry
+      </button>
+    </div>
+  ) : data === undefined ? (
+    <p role="status">Verifying private evidence…</p>
+  ) : data ? (
+    <Results data={data} />
+  ) : (
+    <section className="panel pad">
+      <h2>No comparison yet</h2>
+      <p>Run the offline transfer check with a verified HLTV team checkpoint.</p>
+    </section>
+  );
+}
+
+export function Transfer() {
+  const [tab, choose] = useState("Independent");
   return (
     <div className="transfer">
       <PageTitle
         title="Transfer"
-        description="Mirage · One previously reviewed HLTV validation match"
+        description={
+          tab === "Independent"
+            ? "Mirage · Private evaluation and separate simulator trials"
+            : "Mirage · Original HLTV validation match"
+        }
       >
         <div className="rate-switch">
-          <button type="button" aria-pressed={!inference} onClick={() => showInference(false)}>
-            Sampling rate
-          </button>
-          <button type="button" aria-pressed={inference} onClick={() => showInference(true)}>
-            CPU inference
-          </button>
+          {["Independent", "Sampling rate", "CPU inference"].map((name) => (
+            <button
+              type="button"
+              key={name}
+              aria-pressed={tab === name}
+              onClick={() => choose(name)}
+            >
+              {name}
+            </button>
+          ))}
         </div>
       </PageTitle>
-      {inference ? (
-        <Inference />
-      ) : failed ? (
-        <div className="notice" role="alert">
-          Could not verify the private report. Check the source permissions and recorded model.
-          <button
-            type="button"
-            onClick={() => {
-              fail(false);
-              again(retry + 1);
-            }}
-          >
-            Retry
-          </button>
-        </div>
-      ) : data === undefined ? (
-        <p role="status">Verifying private evidence…</p>
-      ) : data ? (
-        <Results data={data} />
+      {tab === "Independent" ? (
+        <Independent />
+      ) : tab === "Sampling rate" ? (
+        <Pilot />
       ) : (
-        <section className="panel pad">
-          <h2>No comparison yet</h2>
-          <p>Run the offline transfer check with a verified HLTV team checkpoint.</p>
-        </section>
+        <Inference />
       )}
-      <section className="rate-limits">
-        <h2>
-          <LockKeyhole size={16} /> Independent evaluation is blocked
-        </h2>
-        <p>
-          Level 12 requires team qualification and fresh layouts. The reviewed video has no
-          verified clock alignment with the demo. Simulation uses different coordinates and
-          actions. The test match remains closed.
-        </p>
-      </section>
     </div>
   );
 }

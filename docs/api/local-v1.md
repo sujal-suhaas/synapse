@@ -142,3 +142,9 @@ Paired `GET /api/v1/transfer` returns `null` without a complete private [compari
 ## Private CPU inference
 
 Paired `GET /api/v1/inference` returns `null` when no completed study exists. A stale transfer parent, revoked permission, changed source or invalid timings return 409. The [inference view](../experiments/inference.md) includes support, eight model, rate and batch combinations, median and p95 microseconds, setup time, maximum coordinate differences, elapsed seconds and sampled parent memory in bytes. The reader recomputes the timing decision from the saved traces. Raw samples, features, identifiers and coefficients remain private. A read never launches a job.
+
+## Independent transfer evidence
+
+Paired `GET /api/v1/transfer/independent` verifies the completed private panel, source reviews, model, projection receipts and score inventory. It returns five local display labels, round and window counts, 2v2 support, mean errors at both rates in velocity, self-only and teammate order, the equal-match summary, gain interval and sampled costs. It excludes source URLs, raw rows, identifiers, digests and model data.
+
+Paired `GET /api/v1/transfer/layouts` checks the current simulator probe against the frozen parent and source inventories. It recomputes both gate decisions from seat outcomes and returns familiar wins, unseen wins and pass flags. Each endpoint returns null without a completion marker and 409 for invalid evidence. Reads do not start workers.

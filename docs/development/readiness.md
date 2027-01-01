@@ -8,8 +8,9 @@
 | Base CLI | Help, version, CPU diagnostic, lock drift failure and recovery | Requires the pinned interpreter, trusted package manager and populated local cache for offline setup. |
 | Console | Build, navigation, session recovery, job control, two sampling rates and CPU timing views | Private studies need matching local receipts. Public CI receives only fixtures. |
 | Frozen HLTV inference | Private [evaluation](../experiments/inference.md) with equivalent predictions on a previously reviewed match | No claim of unseen-match accuracy, GPU speedup or end-to-end production latency. |
-| Larger teams, new layouts, gameplay video fusion and personal adaptation | [Transfer boundaries](../research/transfer.md) | Unsupported or blocked. No new panel, camera alignment or permission inferred. |
-| Release | No release prepared | P14-M02-T001, integrated hardware qualification, rights and owner approval remain outstanding. |
+| Scripted squads and unseen layouts | [Two final simulator panels passed](../experiments/qualification.md#objective-priority). [Independent recordings](../experiments/independent.md) appear separately in Transfer. | Scripted policy only. Earlier misses retained. |
+| Gameplay video fusion and personal adaptation | [Transfer boundaries](../research/transfer.md) | Unsupported or blocked. No new panel, camera alignment or permission inferred. |
+| Release | No release prepared | Integrated hardware qualification, rights and owner approval remain outstanding. |
 
 ## Source and recovery checks
 

@@ -1264,6 +1264,10 @@
         "title": "DuelReplay",
         "type": "object"
       },
+      "Error": {
+        "minimum": 0.0,
+        "type": "number"
+      },
       "ErrorSlice": {
         "additionalProperties": false,
         "properties": {
@@ -2128,6 +2132,51 @@
         "title": "Inbox",
         "type": "object"
       },
+      "Independent": {
+        "additionalProperties": false,
+        "properties": {
+          "gain_interval": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Gain Interval",
+            "type": "array"
+          },
+          "hz4": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "hz8": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/MatchErrors"
+            },
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Matches",
+            "type": "array"
+          },
+          "sampled_bytes": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "seconds": {
+            "$ref": "#/components/schemas/Error"
+          }
+        },
+        "required": [
+          "matches",
+          "hz8",
+          "hz4",
+          "gain_interval",
+          "seconds",
+          "sampled_bytes"
+        ],
+        "title": "Independent",
+        "type": "object"
+      },
       "InferenceRow": {
         "additionalProperties": false,
         "properties": {
@@ -2509,6 +2558,30 @@
         "title": "Jobs",
         "type": "object"
       },
+      "LayoutScore": {
+        "additionalProperties": false,
+        "properties": {
+          "familiar": {
+            "title": "Familiar",
+            "type": "integer"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "familiar",
+          "wins",
+          "passed"
+        ],
+        "title": "LayoutScore",
+        "type": "object"
+      },
       "League": {
         "additionalProperties": false,
         "properties": {
@@ -2665,6 +2738,43 @@
           "cooldown"
         ],
         "title": "Marker",
+        "type": "object"
+      },
+      "MatchErrors": {
+        "additionalProperties": false,
+        "properties": {
+          "hz4": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "hz8": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "label": {
+            "pattern": "^[A-Za-z0-9 -]{1,64}$",
+            "title": "Label",
+            "type": "string"
+          },
+          "pairs": {
+            "minimum": 0.0,
+            "title": "Pairs",
+            "type": "integer"
+          },
+          "rounds": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "windows": {
+            "$ref": "#/components/schemas/Positive"
+          }
+        },
+        "required": [
+          "label",
+          "rounds",
+          "windows",
+          "pairs",
+          "hz8",
+          "hz4"
+        ],
+        "title": "MatchErrors",
         "type": "object"
       },
       "Metric": {
@@ -3016,6 +3126,10 @@
         ],
         "title": "Position",
         "type": "object"
+      },
+      "Positive": {
+        "exclusiveMinimum": 0.0,
+        "type": "integer"
       },
       "PreviewView": {
         "additionalProperties": false,
@@ -3998,6 +4112,14 @@
           "project_agent"
         ],
         "type": "string"
+      },
+      "Scores": {
+        "items": {
+          "$ref": "#/components/schemas/Error"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
       },
       "SeatCounts": {
         "items": {
@@ -7977,6 +8099,61 @@
           }
         },
         "summary": "Transfer"
+      }
+    },
+    "/api/v1/transfer/independent": {
+      "get": {
+        "operationId": "recordings_api_v1_transfer_independent_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Independent"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Recordings Api V1 Transfer Independent Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Recordings"
+      }
+    },
+    "/api/v1/transfer/layouts": {
+      "get": {
+        "operationId": "layouts_api_v1_transfer_layouts_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/components/schemas/LayoutScore"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Layouts Api V1 Transfer Layouts Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Layouts"
       }
     },
     "/api/v1/vision/study": {

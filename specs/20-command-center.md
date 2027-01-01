@@ -61,3 +61,5 @@ The signature interaction is a synchronized history, forecast and reveal timelin
 ## Acceptance path
 
 Use [workspace contracts](../docs/architecture/command-center.md) and [Frontend design](21-frontend-design.md). Verify first-use, no-permission, successful, incomplete, stale, failed, reconnect and restart paths. Closing the browser leaves ordinary jobs running. Loss of capture supervision stops personal recording. No data means no graph and no invented values. Exports require a review of sensitive fields. All high-cost or irreversible choices show their scope before confirmation.
+
+Transfer opens with the [independent comparison](../docs/tutorials/transfer.md#independent-recordings). Keep per-match and equal-match results separate from pilot measurements. Show each verified simulator panel independently. Missing or invalid evidence must never appear as a passing decision.

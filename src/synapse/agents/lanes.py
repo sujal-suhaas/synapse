@@ -1,10 +1,10 @@
 """Scoped 5v5 movement adaptations with actor-private turn integration."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import atan2, cos, pi, sin
 
 from synapse.agents.rally import pair
-from synapse.agents.team import Action, View
+from synapse.agents.team import UNKNOWN, Action, Contact, View
 
 HISTORY = ("shared", "straight", "tracked")
 
@@ -26,6 +26,16 @@ class Lane:
         if self.tick != local.tick:
             raise ValueError("stale view")
         self.tick += 1
+        if self.version == "distance" and local.goal[0] and local.enemies[1][0]:
+            # Rank the two visible contacts in the same local coordinate frame.
+            _, radius, course = local.goal
+
+            def threat(contact: Contact) -> float:
+                _, distance, angle = contact
+                return distance**2 - 2 * radius * distance * cos(angle - course)
+
+            target = min(local.enemies, key=threat)
+            local = replace(local, enemies=(target, UNKNOWN))
         f, lateral, t, b = pair(local)
         if self.version == "shared":
             return f, lateral, t, b

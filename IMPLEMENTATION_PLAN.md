@@ -2,9 +2,9 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · Local [qualification follow-up](docs/experiments/qualification.md) on `feat/qualification-13-14`. The owner approved real movement analysis and separate offline trials. Preserve prior branches. The scripted team study passed through level 11. Phase 14 remains blocked.
+**Current scope** · Local [qualification follow-up](docs/experiments/qualification.md) on `feat/qualification-13-14`. The owner approved real movement analysis and separate offline trials. Preserve prior branches. The revised scripted team passed level 12 on two fresh panels. Phase 14 is complete for the scoped offline studies.
 
-**Previous scope** · The owner authorized [Phase 15](#p15--long-term-research) preparation with real data and publication to `feat/phase-15` alone. Preserve main and earlier branches. P14-M02-T001 remains blocked. The CPU comparison and source checks neither promote a model nor authorize a release.
+**Previous scope** · The owner authorized [Phase 15](#p15--long-term-research) preparation with real data and publication to `feat/phase-15` alone. Preserve main and earlier branches. P14-M02-T001 was blocked at that checkpoint. The CPU comparison and source checks neither promote a model nor authorize a release.
 
 ## Find a phase
 
@@ -1290,9 +1290,9 @@ Identify which comparisons are valid across recording, simulation and demonstrat
 
 #### P14-M02-T001 · Evaluate unseen conditions
 
-Measure generalization and the transfer gap under frozen choices. The inspected pilot and unaligned training clip cannot serve as independent evidence. The second unseen simulator panel exceeded the transfer loss limit. Both layout panels are retired. All five new recordings were scored and retired in the [independent movement comparison](docs/experiments/independent.md). Two repeats matched. The simulator gate remains open. The [qualification audit](scripts/bench/qualification.py) checks spent hashes and formation support on known validation only.
+Measure generalization and the transfer gap under frozen choices. The inspected pilot and unaligned training clip cannot serve as independent evidence. The first two scripted attempts missed the transfer limit. A revised controller passed fresh paired panels. All layouts are retired. All five new recordings were scored and retired in the [independent movement comparison](docs/experiments/independent.md). Two repeats matched. The [simulator result](docs/experiments/qualification.md#objective-priority) is separate from the recorded scores. The [qualification audit](scripts/bench/qualification.py) checks spent hashes and formation support on known validation only.
 
-- **Status** BLOCKED
+- **Status** COMPLETED
 - **Depends on** P14-M01-T001, P13-M02-T001, P12-M02-T002
 - **Specifications** [13](specs/13-curriculum-learning.md), [19](specs/19-multi-agent-learning.md), [24](specs/24-experiment-management.md), [29](specs/29-evaluation-metrics.md), [34](specs/34-future-expansion.md)
 - **Deliverables** configs/evaluation/, src/synapse/evaluation/, docs/experiments/
@@ -1310,7 +1310,7 @@ Measure generalization and the transfer gap under frozen choices. The inspected 
 
 #### P15-M01-T001 · Select an evidence-led extension
 
-Investigate one measured obstacle such as new maps, continual learning or inference cost. The [frozen CPU comparison](docs/experiments/inference.md) is a preparatory measurement on known data. Independent replication waits for P14-M02-T001.
+Investigate one measured obstacle such as new maps, continual learning or inference cost. The [frozen CPU comparison](docs/experiments/inference.md) is a preparatory measurement on known data. Independent inference replication still requires an eligible comparison.
 
 - **Status** BLOCKED
 - **Depends on** P14-M02-T001
@@ -1326,7 +1326,7 @@ Investigate one measured obstacle such as new maps, continual learning or infere
 
 #### P15-M02-T001 · Rehearse a reproducible release
 
-Validate an integrated build and public evidence without exposing private artifacts. [Source and recovery checks](docs/development/readiness.md) can run independently. Final release qualification needs P14-M02-T001.
+Validate an integrated build and public evidence without exposing private artifacts. [Source and recovery checks](docs/development/readiness.md) can run independently. Final release qualification still needs a clean hardware rehearsal and explicit approval.
 
 - **Status** BLOCKED
 - **Depends on** P14-M02-T001, P7-M02-T002, P1-M03-T001

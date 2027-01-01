@@ -13,3 +13,7 @@ Reconsider the formation statistic with better support across independent record
 ## Follow-up after screening
 
 Freeze lane corrections only for 5v5. Assign a role relative to initial facing and integrate local turns, with no roster ID or world state reaching the script. Test the original rule, straight approach, lane tracking and staggered arrivals. A near-threshold failure on 25 side pairs motivated one larger replication on 100 new pairs per panel. Retain the failures. The replication uses the same percentage thresholds and the same distance-based candidate. Testing several versions creates selection risk. Reserve level 12 for genuinely new layouts and report the result even on failure. The earlier scripted versions support a historical control comparison only. The duel league remains independent.
+
+## 2027-01-01 · Level 12 follow-up
+
+The first transfer failure was concentrated on one side. Spreading lateral correction over the approach preserved retention but missed the loss criterion on another fresh panel. Compare delayed and immediate prioritization of the visible contact closest to the visible objective. The immediate rule performed best across the three development groups. Adopt it only for the scripted 5v5 candidate. No actor receives hidden coordinates or a layout identifier. Preserve original thresholds, qualification chain, historical opponents and failed trials. [Evidence](../experiments/qualification.md#objective-priority) supports the scripted gate only. Require new qualification on a change of policy or environment.

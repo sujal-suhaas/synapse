@@ -15,7 +15,7 @@ from synapse.simulation.squad import start, step, view
 from synapse.simulation.team import arena
 from synapse.simulation.world.scenario import Scenario
 
-BASES = (947000, 948000)
+BASES = (949000, 950000)
 
 
 def layout(seed: int, family: int) -> Scenario:
@@ -34,11 +34,13 @@ def layout(seed: int, family: int) -> Scenario:
     # Independent depths for each barrier and a longitudinal objective shift.
     near = rng.uniform(1.25, 1.75)
     far = rng.uniform(2.75, 3.25)
+    # Shift the second barrier independently along the approach.
+    opposite = 27.0 - x + rng.uniform(-0.5, 0.5)
     return replace(
         cfg,
         goal=goal,
         route=(goal,),
-        walls=((x - near, 1.0, x + near, low), (27.0 - x - far, high, 27.0 - x + far, 15.0)),
+        walls=((x - near, 1.0, x + near, low), (opposite - far, high, opposite + far, 15.0)),
     )
 
 

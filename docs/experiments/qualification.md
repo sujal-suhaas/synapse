@@ -68,3 +68,24 @@ The [sealed probe](../../scripts/bench/layouts.py) paired the final controller o
 Nine wins became losses and three losses became wins in the second panel. Side zero dropped from 24 to 18 wins while side one stayed at 21. Side zero lost six capture wins. The paired interval includes zero, but the prespecified point estimate fails. A future study should test lateral symmetry on development layouts before freezing a revised candidate. Both families are retired. No pooling or retuning on these observations.
 
 Windows CPU elapsed time was 7.0028 s with 30,605,312 bytes sampled peak RSS. Maximum ticks were 1.5841 and 1.7727 ms. Reverse scheduling matched every trace. A separate manifest replay matched outcomes, timing-independent metrics and digests. This repeat verifies reproducibility only. The subsequent [independent recorded study](independent.md) covered five new matches. The layout result stands.
+
+## Objective priority
+
+The original scripted comparison remains a failure. All six evaluated panels are retired. These trials used the same opposing team, 25 seeds per panel with both seats, matching familiar controls, a 30/50 minimum and a maximum loss of five wins. Each panel had to pass. Reverse scheduling verified traces. Each attempt was replayed by manifest. Results describe the original offline simulator only.
+
+| Controller | Base | Familiar | Unseen | Change in points | Paired 95% interval | Gate |
+| --- | --- | --- | --- | --- | --- | --- |
+| Approach | 947000 | 42/50 | 34/50 | −16 | −32 to 0 | Failed |
+| Approach | 948000 | 41/50 | 40/50 | −2 | −14 to +10 | Passed |
+| Objective | 949000 | 46/50 | 42/50 | −8 | −16 to 0 | Passed |
+| Objective | 950000 | 42/50 | 38/50 | −8 | −22 to +6 | Passed |
+
+The approach revision at `c12c34d` spreads a lateral correction over 40% of remaining forward distance if initial displacement exceeds 0.22 units. The panels add independent barrier depths and a longitudinal objective offset. The first panel lost ten games to captures. This motivated a local target selection change. Given a visible goal and two visible contacts, choose the contact closest to the goal using relative ranges and bearings. Leave the three historical strategies unchanged.
+
+For development only, substitute a Lane subclass that selects this contact from a specified tick using the approach revision and the same paired evaluator on seeds 2200–2219. Use both seats and the layout families −1, +1 and familiar, in that order. The unchanged approach won 29, 34 and 33 of 40. Starting at tick 14 won 33, 32 and 33. Starting at tick 22 won 31, 34 and 34. Starting immediately won 34, 34 and 34. Freeze the immediate rule. The final layouts also shift the opposite barrier independently by up to half a unit. Reusing a benchmark design and selecting after failures limits generalization. The intervals use 2,000 paired seed resamples. They cross the loss limit. The point estimates determine the prespecified gate.
+
+### Retention and cost
+
+On Windows CPU the approach revision won 166 and 167 of 200 with minimum role participation 107 and 105 of 200. Historical scores were 70.67% and 63.67%, minimum stratum 59%. The squad run took 45.4631 s with 30,961,664 bytes sampled peak RSS. Layouts took 12.0887 s with 30,724,096 bytes peak and maximum ticks 3.1220 and 2.8224 ms.
+
+The final revision revalidated levels 1–9 from the unchanged parent. It won 165 and 176 of 200 on 944000 and 944100 with minimum participation 105/200 on both. Historical scores on 941000 and 942000 were 66.33% and 64.33%. In shared, straight and tracked order the strata were 75%, 65%, 59% and 65%, 63%, 65%. The 91-tick capacity check averaged 0.8664 ms with a maximum of 1.7987 ms. Squad time was 56.8869 s with 30,896,128 bytes sampled peak RSS. Layout time was 16.2495 s with 30,687,232 bytes peak and maximum ticks 12.4923 and 22.2570 ms under the 62.5 ms ceiling. See [replay instructions](../tutorials/teams.md#checking-qualification). Preserve the original squad receipts. A new squad run changes the parent for the manifest.
