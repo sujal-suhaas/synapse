@@ -9,3 +9,7 @@ For the two general linear predictors, move per-feature standardization into the
 The protocol in `configs/evaluation/inference.json` changes arithmetic order alone. Keep this optimization experimental. The timing target applies to the prediction call on a single host. A different model, feature width, numerical precision or processor needs new measurements. Production replacement would require an end-to-end benefit, retained correctness on qualifying independent evidence, and a separately reviewed rollout.
 
 P14-M02-T001 remains a prerequisite for closing the long-term study. A private engineering trial on known data and a public source inventory can proceed without opening any new evaluation family. Neither qualifies a release.
+
+## Replication decision
+
+After P14 qualification, compare total saved-row to forecast time on the separate five-match cohort. Preserve the original gates on all calls and require the same thresholds on the complete forecasting path. Both processes missed the pipeline target even though isolated calls passed. Retain the current predictor and keep folding experimental. [Evidence and limitations](../experiments/inference.md#five-match-replication).

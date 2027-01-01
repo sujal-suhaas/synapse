@@ -57,6 +57,14 @@ Phase 11 used the development environment, CPU only, on external power. No new d
 
 ## C. Current development status
 
+S034 checkpoint · `feat: replicate Mirage inference costs and verify real CPU recovery`. Both independent CPU processes passed all call comparisons and missed the pipeline target for every match. Two new private CPU processes using only the original training partition matched the full optimizer and model state exactly after restart. Lock drift refusal and recovery passed, as did training and Transfer browser tests. Clean checkout rehearsal follows.
+
+S034 owner decision · After verification, push only `feat/phase-15-qualification` to public `sujal-suhaas/synapse` and publish a source-only `v1.0.0` GitHub release from that branch. No license, default branch change, data, binary attachment or model publication. The source version is distinct from the development package versions whose lockfiles are pinned in historical evidence.
+
+S034 protocol · Use the five previously scored matches as an independent replication of the timing pilot only. No new holdout accuracy claim. Retain both old linear models, both rates, both batch sizes and original call thresholds in every match. Measure six alternating paired full runs per match from saved rows through features, coefficient setup and four forecast arrays. Two separate processes must each achieve 1.10× median speedup and p95 ratio at most 1.05 per match, plus all original call gates and 1e-9 coordinate parity. Keep the original predictors if any gate fails. Verify old pilot evidence and keep the retired test closed.
+
+S034 · 2027-01-01 · Codex solo on `feat/phase-15-qualification` from clean `89a51ab`. Owner requests real-data Phase 15 completion. Scope covers P15-M01-T001 and P15-M02-T001, CPU inference evaluation, release rehearsal, tests, docs and ledger. P15-M02-T002 requires explicit distribution approval. First checkpoint verifies the two independent lineages and host. Freeze protocol before timing. No training on the evaluation cohort. Keep main and earlier branches unchanged.
+
 S033 · Complete. The idle worker finished the pending checks after a real restart. The connected console displayed the independent matches, both simulator results, sampling comparison and CPU timings.
 
 S033 · 2027-01-01 · Codex solo · P14-M02-T001 recovery follow-up on `feat/qualification-13-14` from `2c1b6c4`. Owner reported Transfer verification failure and outdated level 12 text. The live build includes the current routes. Startup left seven authorized copies pending, so both recorded reports fail the origin check. Scope covers acquisition audit, supervisor, recovery tests and documentation. Restore verified access through the ordinary digest and rights checks, then verify restart and browser refresh.
@@ -309,6 +317,7 @@ All eight Phase 0 tasks closed together on 2026-12-29 in S003 under the root com
 | P13-M01-T002 | [Recorded study](docs/experiments/recorded-teams.md), [archived comparisons](docs/experiments/crosswind.md) and [replay](docs/tutorials/teams.md) | Private movement models and nine fixed lineups. No learned team policy. |
 | P13-M02-T001 | [Local scripted qualification](docs/experiments/qualification.md) | Retained controls, 2v2, single-environment timing, 5v5 and three historical scripted iterations. |
 | P14-M01-T001 | [Compatibility table](docs/research/transfer.md), [paired check](docs/experiments/transfer.md) and [console](docs/tutorials/transfer.md) | Previously used validation only. |
+| P15-M01-T001 | [Five-match replication](docs/experiments/inference.md#five-match-replication) | Verified numerical retention and rejected adoption on total cost. |
 | P14-M02-T001 | [Independent matches](docs/experiments/independent.md) and [unseen layouts](docs/experiments/qualification.md#objective-priority) | Separate real and scripted evaluations. All five recordings and both final simulator panels replayed. |
 | P15 preparation | [CPU comparison](docs/experiments/inference.md) and [source review](docs/development/readiness.md) | Partial evidence only. See E for formal task gates. |
 
@@ -326,8 +335,7 @@ The [Phase 3 plan](IMPLEMENTATION_PLAN.md#p3--demo-intake) covered private intak
 
 | Task · milestone | Priority · size · status | Dependencies and blockers | Acceptance |
 | --- | --- | --- | --- |
-| P15-M01-T001 | 15 · XL · BLOCKED | Independent inference replication. | Reassess end-to-end benefit and retention on eligible new conditions. |
-| P15-M02-T001 | 15 · L · BLOCKED | Integrated hardware rehearsal and approval. | Verify clean installation, recovery and permissions for a specific candidate. |
+| P15-M02-T001 | 15 · L · IN_PROGRESS | Integrated hardware rehearsal. | Verify clean installation, recovery and permissions for a specific candidate. |
 | P15-M02-T002 | 15 · S · BLOCKED | P15-M02-T001 and explicit distribution approval. | Verify exact contents, version and rollback before any tag. |
 
 ## F. Important architectural decisions

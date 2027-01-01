@@ -19,9 +19,9 @@
 
 P14 compares authorized offline recordings and new simulated conditions using documented coordinate, timing, visibility and action mappings. Treat domain randomization as a hypothesis. A representation may transfer even if the action vocabulary cannot. Report the gap to in-domain baselines and retain failures. A supported interface investigation is documentary. No commercial game automation is authorized.
 
-## Phase 15 preparation
+## Phase 15 replication
 
-[ADR-024](../docs/decisions/ADR-024-inference.md) permits an engineering comparison using the known validation replay and frozen parent evidence. Verify complete coordinate parity and matched input support before measuring cached reference and transformed CPU prediction calls. Keep the original predictors intact and verify the raw timing summaries before display. The [private pilot](../docs/experiments/inference.md) and [public source checks](../docs/development/readiness.md) provide preliminary evidence only. P14-M02-T001 remains a prerequisite for the full extension and integrated release rehearsal.
+[ADR-024](../docs/decisions/ADR-024-inference.md) permits an engineering comparison using the known validation replay and frozen parent evidence. Verify complete coordinate parity and matched input support before measuring cached reference and transformed CPU prediction calls. Keep the original predictors intact and verify the raw timing summaries before display. The [private pilot](../docs/experiments/inference.md) and [public source checks](../docs/development/readiness.md) provide preliminary evidence only. After P14-M02-T001 the [five-match replication](../docs/experiments/inference.md#five-match-replication) required the same latency gates on the complete saved-row forecasting path. Its negative finding retains the original arithmetic. Keep CPU recovery drills on the original training partition, separate from the evaluation cohort.
 
 ## Maintenance horizon
 

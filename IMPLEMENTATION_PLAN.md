@@ -1310,9 +1310,9 @@ Measure generalization and the transfer gap under frozen choices. The inspected 
 
 #### P15-M01-T001 · Select an evidence-led extension
 
-Investigate one measured obstacle such as new maps, continual learning or inference cost. The [frozen CPU comparison](docs/experiments/inference.md) is a preparatory measurement on known data. Independent inference replication still requires an eligible comparison.
+Investigate one measured obstacle such as new maps, continual learning or inference cost. The [frozen CPU comparison](docs/experiments/inference.md) is a preparatory measurement on known data. The [five-match replication](docs/experiments/inference.md#five-match-replication) reproduced the forecasts and missed the full-pipeline target. Retain the existing predictor.
 
-- **Status** BLOCKED
+- **Status** COMPLETED
 - **Depends on** P14-M02-T001
 - **Specifications** [01](specs/01-project-vision.md), [24](specs/24-experiment-management.md), [29](specs/29-evaluation-metrics.md), [34](specs/34-future-expansion.md)
 - **Deliverables** docs/research/, configs/evaluation/, docs/experiments/
@@ -1328,7 +1328,7 @@ Investigate one measured obstacle such as new maps, continual learning or infere
 
 Validate an integrated build and public evidence without exposing private artifacts. [Source and recovery checks](docs/development/readiness.md) can run independently. Final release qualification still needs a clean hardware rehearsal and explicit approval.
 
-- **Status** BLOCKED
+- **Status** IN_PROGRESS
 - **Depends on** P14-M02-T001, P7-M02-T002, P1-M03-T001
 - **Specifications** [28](specs/28-testing-strategy.md), [30](specs/30-security-and-privacy.md), [31](specs/31-github-workflow.md), [32](specs/32-documentation-strategy.md), [35](specs/35-agent-workflow.md)
 - **Deliverables** README.md, CHANGELOG.md, docs/development/, .github/workflows/
@@ -1340,7 +1340,7 @@ Validate an integrated build and public evidence without exposing private artifa
 
 #### P15-M02-T002 · Publish only an authorized version
 
-Separate a tested local milestone from permission to distribute it. No release or tag is authorized.
+Owner approved only the public source release v1.0.0 from feat/phase-15-qualification after verification. Preserve main and the existing licensing decision.
 
 - **Status** BLOCKED
 - **Depends on** P15-M02-T001
