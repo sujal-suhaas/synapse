@@ -16,6 +16,7 @@ class Lane:
     heading: float = 0.0
     delay: int = 0
     tick: int = 0
+    offset: bool = False
 
     def __post_init__(self) -> None:
         if self.role not in range(-2, 3) or self.version not in (*HISTORY, "stagger", "distance"):
@@ -32,6 +33,9 @@ class Lane:
         if self.version == "stagger" and local.tick == 0 and known and abs(self.role) < 2:
             self.delay = int(distance * cos(bearing) < 6.0)
         if self.version == "distance" and local.tick == 0 and known:
+            # A displaced target can send all five roles sideways on the first tick.
+            # Distribute the correction over the available approach distance.
+            self.offset = abs(distance * sin(bearing) + self.role * 1.15) > 0.22
             self.delay = int(distance * cos(bearing) < (6.25, 6.0, 5.8)[abs(self.role)])
         if local.tick < self.delay:
             f, lateral = 0, 0
@@ -40,7 +44,9 @@ class Lane:
             if known and self.version != "straight":
                 spacing = 1.2 if self.version == "tracked" else 1.15
                 error = distance * sin(bearing + self.heading) + self.role * spacing
-                travel = atan2(2 * error, 1.0)
+                forward = distance * cos(bearing + self.heading)
+                lead = max(0.5, forward * 0.4) if self.offset else 0.5
+                travel = atan2(error, lead)
             angle = round((travel - self.heading - 0.18 * t) / (pi / 4)) * pi / 4
             f, lateral = round(cos(angle)), round(sin(angle))
         self.heading += t * 0.18

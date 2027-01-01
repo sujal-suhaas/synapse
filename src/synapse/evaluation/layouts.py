@@ -15,7 +15,7 @@ from synapse.simulation.squad import start, step, view
 from synapse.simulation.team import arena
 from synapse.simulation.world.scenario import Scenario
 
-BASES = (945000, 946000)
+BASES = (947000, 948000)
 
 
 def layout(seed: int, family: int) -> Scenario:
@@ -27,15 +27,18 @@ def layout(seed: int, family: int) -> Scenario:
     rng = Random(seed + 19001)
     # Vary cover depth, footprint and objective, keeping the two spawns fixed.
     y = 8 + family * rng.uniform(0.35, 0.95)
-    goal = (13.5, y)
+    goal = (13.5 + rng.uniform(-0.4, 0.4), y)
     x = 13.5 + rng.uniform(-1.0, 1.0)
     low = 5.3 + family * 0.4 + rng.uniform(-0.25, 0.25)
     high = 10.7 + family * 0.4 + rng.uniform(-0.25, 0.25)
+    # Independent depths for each barrier and a longitudinal objective shift.
+    near = rng.uniform(1.25, 1.75)
+    far = rng.uniform(2.75, 3.25)
     return replace(
         cfg,
         goal=goal,
         route=(goal,),
-        walls=((x - 1.5, 1.0, x + 1.5, low), (24.0 - x, high, 30.0 - x, 15.0)),
+        walls=((x - near, 1.0, x + near, low), (27.0 - x - far, high, 27.0 - x + far, 15.0)),
     )
 
 

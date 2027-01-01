@@ -49,6 +49,12 @@ Phase 11 used the development environment, CPU only, on external power. No new d
 
 ## C. Current development status
 
+S032 first attempt · `fix: distribute squad lateral corrections across the approach`. On Windows CPU, `.venv/Scripts/python.exe -B -m pytest tests/team tests/transfer/test_layout_probe.py -q --tb=short` passed 30 tests. `.venv/Scripts/python.exe -I -B scripts/bench/squad.py` passed levels 10 and 11. `.venv/Scripts/python.exe -I -B scripts/bench/layouts.py` failed the first panel (42 to 34 wins), passed the second (41 to 40). `--repeat` agreed. Retire both. Ten capture losses on the first panel prompted a goal-priority development comparison.
+
+S032 freeze · Original probe repeated with 46/50 and 39/50. Retain archived revision `3334e11`. For the revised distance rule, use a lookahead of 40% of forward distance on initial lateral errors over 0.22. Repeat level 10 and 11 schedules unchanged. If eligible, run once on 947000 and 948000 (25 mirrored pairs each), with independent wall depths and longitudinal goal displacement in addition to the previous shifts. Same opponents, 30 wins required and at most five lost wins per panel. No pooling.
+
+S032 · 2027-01-01 · Codex solo · P14-M02-T001 on `feat/qualification-13-14` from `3334e11`. Owner requests simulator correction and dashboard coverage for all five recorded matches. Scope covers scripted controller, squad and layout evaluators, local workers, API, Transfer view, tests and documentation. On the second retired panel seat side 0 fell from 24 to 18 wins while side 1 held at 21. Next inspect local movement on development seeds, verify retention and reserve fresh layouts. Preserve all prior attempts. No push.
+
 S031 final checkpoint · The real-data portion of P14-M02-T001 is complete. All five matches contributed. Repeat scoring agreed twice. The qualification audit reports no fresh hashes. No change to level 12.
 
 S031 · 2027-01-01 · Codex solo on `feat/qualification-13-14` from `1145695`. P14-M02-T001 and intake follow-up. Five permitted archives downloaded and verified. The owner requested a higher intake limit and all five new matches for evaluation. Raise the single DEM limit to 1.5 GiB. Keep all other bounds. Work covers acquisition, evaluation, bench and dataset workers, tests and docs. First checkpoint verifies archive hashes and selects only the five Mirage members. Freeze all five as evaluation only before projection. No training or push.

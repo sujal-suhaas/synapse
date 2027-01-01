@@ -71,7 +71,7 @@ def run(book: Catalog, sensor: Telemetry) -> None:
                 history_pairs=25,
                 history=HISTORY,
                 historical_bases=[941000, 942000],
-                candidate="distance",
+                candidate="approach",
             )
         ),
     )
