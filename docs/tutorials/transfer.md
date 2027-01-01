@@ -17,6 +17,10 @@ The first two commands test small fixtures. The last reads only the reviewed val
 
 The reader ignores interrupted runs. A changed parent, source code, permission or output invalidates the comparison. Verify consent and restore the matching checkout or create a new authorized comparison. Never alter an old receipt. To check the built console with local Playwright and a private completed study, run `python -B tests/ui/verify_transfer.py`.
 
+## Restart recovery
+
+After updating the console, reload the page to fetch the new client. A tab that still says independent evaluation is blocked uses an older build. On startup the console first checks stored recordings for up to five seconds. The idle worker then continues one copy at a time. The Transfer tabs retry pending verification for roughly 30 seconds. If it takes longer, wait for the checks to finish and choose **Retry**. For persistent failures check the [intake status](demo-intake.md), grant history and matching checkpoint. The simulator has its own evidence.
+
 ## Independent recordings
 
 Open **Evidence → Transfer → Independent**. Select a match to compare the three frozen predictors at both rates. The 8 Hz and 4 Hz buttons switch the teammate error shown in the list. Choose **All matches** for the equal-match mean. The offline simulator results below use wins. Choose **Sampling rate** for the original validation pilot or **CPU inference** for timings. Match labels come from optional local `configs/private/holdout-labels.json`, a mapping of reviewed match numbers to short display names. Without it, the console numbers the matches. Use [the independent study](../experiments/independent.md) for the separate five-match evaluation. On the authorized host keep the original match list, reviewed private grant, download inventory, permit, cohort, vault objects, parser environments and frozen model in place. The worker checks these against the catalog. This workflow requires external power and an idle local worker.

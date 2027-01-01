@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ask } from "../connection";
+import { useState } from "react";
+import { useReport } from "./useReport";
 
 type Row = {
   model: "shared" | "team";
@@ -115,38 +115,8 @@ function Timings({ data }: { data: Study }) {
 }
 
 export function Inference() {
-  const [data, set] = useState<Study | null>();
-  const [failed, fail] = useState(false);
-  const [retry, again] = useState(0);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    ask<Study | null>("/inference", {
-      signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(retry ? 15000 : 10000)]),
-    })
-      .then((value) => {
-        if (!ctrl.signal.aborted) set(value);
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) fail(true);
-      });
-    return () => ctrl.abort();
-  }, [retry]);
-  if (failed)
-    return (
-      <div role="alert" className="notice">
-        Could not verify the timings or the parent comparison.
-        <button
-          type="button"
-          onClick={() => {
-            fail(false);
-            again(retry + 1);
-          }}
-        >
-          Retry
-        </button>
-      </div>
-    );
-  if (data === undefined) return <p role="status">Verifying saved timings…</p>;
+  const { data, status } = useReport<Study>("/inference");
+  if (status) return status;
   if (!data)
     return (
       <section className="panel pad">

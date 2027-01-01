@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import sqlite3
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
@@ -168,9 +168,17 @@ def build(
     def pilot() -> Summary | None:
         return summary(book)
 
+    def recorded[T](reader: Callable[[Path], T]) -> T:
+        try:
+            return reader(root)
+        except Fault as exc:
+            if exc.code == "output_mismatch" and owner.deferred and not owner.fault:
+                raise Fault("verifying_demos", 503) from None
+            raise
+
     @api.get("/inference")
     def inference() -> InferenceSummary | None:
-        return inference_report(root)
+        return recorded(inference_report)
 
     @api.get("/transfer/layouts")
     def layouts() -> list[LayoutScore] | None:
@@ -178,11 +186,11 @@ def build(
 
     @api.get("/transfer/independent")
     def recordings() -> Independent | None:
-        return independent_report(root)
+        return recorded(independent_report)
 
     @api.get("/transfer")
     def transfer() -> TransferReport | None:
-        return transfer_report(root)
+        return recorded(transfer_report)
 
     @api.get("/pilot/behavior")
     def behavior_study() -> BehaviorStudy | None:

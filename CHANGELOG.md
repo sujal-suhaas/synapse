@@ -4,6 +4,8 @@ This log records changes to the repository. Proposed milestones live in the [roa
 
 ## Unreleased
 
+- The console now continues checking authorized recordings after startup. Transfer retries pending checks and keeps the simulator result available separately.
+
 ### Phase 14 qualification
 
 - Added all five matches to [Transfer](docs/tutorials/transfer.md#independent-recordings) with per-match scores, sampling controls and an equal-match average.

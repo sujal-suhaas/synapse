@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 import sqlite3
+from collections.abc import Callable
 from time import monotonic
 
 from synapse.core.jobs.domain import Fault
@@ -32,8 +33,10 @@ def _grant(db: sqlite3.Connection, demo: str) -> Grant | None:
     return None
 
 
-def _status(book: Book, row: sqlite3.Row, deadline: float) -> str:
-    if monotonic() > deadline:
+def _status(
+    book: Book, row: sqlite3.Row, deadline: float, cancelled: Callable[[], bool] = lambda: False
+) -> str:
+    if cancelled() or monotonic() > deadline:
         return "recheck"
     with book.read() as db:
         grant = _grant(db, row["id"])
@@ -50,7 +53,7 @@ def _status(book: Book, row: sqlite3.Row, deadline: float) -> str:
                 return "damaged"
             left = row["size"]
             while left:
-                if monotonic() > deadline:
+                if cancelled() or monotonic() > deadline:
                     return "recheck"
                 with book.read() as db:
                     recheck(db, [grant], "intake")
@@ -74,7 +77,7 @@ def _status(book: Book, row: sqlite3.Row, deadline: float) -> str:
 
 
 def reconcile(book: Book) -> None:
-    """The startup budget limits eager verification. A later re-import can recheck a copy."""
+    """Bound eager verification. The owner resumes deferred objects when idle."""
     deadline = monotonic() + LIMITS.scan_seconds
     with book.read() as db:
         rows = db.execute("SELECT * FROM demos ORDER BY imported DESC,id").fetchall()
@@ -84,3 +87,26 @@ def reconcile(book: Book) -> None:
             with book.write() as db:
                 db.execute("UPDATE demos SET availability=? WHERE id=?", (status, row["id"]))
                 book.event(db, "intake.audit", code=status)
+
+
+def resume(book: Book, demo: str, cancelled: Callable[[], bool]) -> None:
+    """Verify one deferred object under the caller's worker lock."""
+    with book.read() as db:
+        row = db.execute(
+            "SELECT * FROM demos WHERE id=? AND availability='recheck'", (demo,)
+        ).fetchone()
+    if row is None:
+        return
+    status = _status(book, row, monotonic() + LIMITS.item_seconds, cancelled)
+    if status == "recheck" or cancelled():
+        return
+    with book.write() as db:
+        if _grant(db, demo) is None:
+            return
+        changed = db.execute(
+            """UPDATE demos SET availability=? WHERE id=? AND availability='recheck'
+               AND object_id=? AND sha256=? AND size=?""",
+            (status, demo, row["object_id"], row["sha256"], row["size"]),
+        )
+        if changed.rowcount:
+            book.event(db, "intake.audit", code=status)

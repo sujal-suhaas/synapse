@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Independent } from "./Independent";
 import { PageTitle } from "../components";
-import { ask } from "../connection";
+import { useReport } from "./useReport";
 import { Inference } from "./Inference";
 import "./transfer.css";
 
@@ -152,38 +152,9 @@ function Results({ data }: { data: Study }) {
 }
 
 function Pilot() {
-  const [data, set] = useState<Study | null>();
-  const [failed, fail] = useState(false);
-  const [retry, again] = useState(0);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    ask<Study | null>("/transfer", {
-      signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(retry ? 15000 : 10000)]),
-    })
-      .then((value) => {
-        if (!ctrl.signal.aborted) set(value);
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) fail(true);
-      });
-    return () => ctrl.abort();
-  }, [retry]);
-  return failed ? (
-    <div className="notice" role="alert">
-      Could not verify the private report. Check the source permissions and recorded model.
-      <button
-        type="button"
-        onClick={() => {
-          fail(false);
-          again(retry + 1);
-        }}
-      >
-        Retry
-      </button>
-    </div>
-  ) : data === undefined ? (
-    <p role="status">Verifying private evidence…</p>
-  ) : data ? (
+  const { data, status } = useReport<Study>("/transfer");
+  if (status) return status;
+  return data ? (
     <Results data={data} />
   ) : (
     <section className="panel pad">

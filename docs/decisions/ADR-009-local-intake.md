@@ -43,3 +43,9 @@ The [browser checks](../../tests/ui/verify_intake.py) exercise a lost acknowledg
 ## Reconsideration criteria
 
 Revisit the inbox when an independently scoped native picker can preserve exact identity across restarts. Consider another reader only with reviewed terms, isolation, equivalent resource bounds and a corpus that justifies its maintenance. Require stronger OS confinement before loading untrusted native parser extensions.
+
+## Startup verification
+
+2027-01-01
+
+A larger vault can exhaust the five-second startup budget before the original model inputs are checked. Extending synchronous startup ties availability to vault size. Retaining unchecked availability would weaken provenance. Instead, defer unfinished checks to the idle owner, with a bounded single pass, the same authorization and digest checks, and no HTTP access to raw bytes. A restricted or damaged copy cannot qualify through a timeout. Transfer waits briefly for verification and offers a manual retry after that.

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import multiprocessing as mp
 import sqlite3
+from collections import deque
 from collections.abc import Callable
 from contextlib import ExitStack
 from multiprocessing.process import BaseProcess
@@ -11,7 +12,7 @@ from threading import Event, Lock, Thread
 from time import monotonic
 from types import TracebackType
 
-from synapse.acquisition import scheduler, worker
+from synapse.acquisition import audit, scheduler, worker
 from synapse.acquisition.inspection import Candidate
 from synapse.acquisition.rights.ledger import Grant, recheck
 from synapse.core.jobs import runner
@@ -35,6 +36,7 @@ class Supervisor:
         self.closing = Event()
         self.dispatch = Lock()
         self.prefer_import = False
+        self.deferred: deque[str] = deque()
         self.active: BaseProcess | None = None
         self.fault: str | None = None
         self._locks = ExitStack()
@@ -46,6 +48,13 @@ class Supervisor:
             self.book.initialize()
             self.book.recover()
             scheduler.recover(self.book)
+            with self.book.read() as db:
+                self.deferred.extend(
+                    r[0]
+                    for r in db.execute(
+                        "SELECT id FROM demos WHERE availability='recheck' ORDER BY imported DESC,id"
+                    )
+                )
             self.thread.start()
             return self
         except BaseException:
@@ -71,11 +80,15 @@ class Supervisor:
                     pending = db.execute(
                         "SELECT 1 FROM import_items WHERE state='queued' LIMIT 1"
                     ).fetchone()
-                if not (queued or pending) or not self.dispatch.acquire(blocking=False):
+                if not (queued or pending or self.deferred) or not self.dispatch.acquire(
+                    blocking=False
+                ):
                     self.closing.wait(0.2)
                     continue
                 try:
                     hold = self.dispatch_hold()
+                    if not (queued or pending) and not hold:
+                        self._resume_audit()
                     if pending and (self.prefer_import or not queued):
                         self.prefer_import = False
                         job = scheduler.claim(self.book, hold)
@@ -95,6 +108,16 @@ class Supervisor:
                 # A failed commit or uncertain owner leaves its reservation in place.
                 self.fault = "recovery_required"
                 return
+
+    def _resume_audit(self) -> None:
+        """One bounded attempt per deferred copy. Never interrupt another worker."""
+        try:
+            with gate(self.book.root, "worker"):
+                audit.resume(self.book, self.deferred[0], self.closing.is_set)
+                self.deferred.popleft()
+        except Fault as exc:
+            if exc.code != "worker_busy":
+                raise
 
     def inspect(
         self, ids: list[str], grant: Grant, cancelled: Callable[[], bool]

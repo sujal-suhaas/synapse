@@ -12,7 +12,13 @@ def main():
         page.route(endpoint, lambda route: route.fulfill(status=409, json={}), times=1)
         recorded = endpoint + "/independent"
         page.route(recorded, lambda route: route.fulfill(status=409, json={}), times=1)
+        page.route(
+            recorded,
+            lambda route: route.fulfill(status=503, json={"code": "verifying_demos"}),
+            times=1,
+        )
         navigate(page, "Transfer")
+        expect(page.get_by_text("Verifying private evidence…").first).to_be_visible()
         page.get_by_role("button", name="Retry").click()
         choices = page.locator(".match-pick")
         expect(choices).to_have_count(6, timeout=15000)

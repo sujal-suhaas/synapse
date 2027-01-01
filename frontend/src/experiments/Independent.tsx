@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ApiError, ask, message } from "../connection";
+import { useState } from "react";
+import { useReport } from "./useReport";
 
 type Triple = [number, number, number];
 type Errors = { hz8: Triple; hz4: Triple };
@@ -11,47 +11,6 @@ type Cohort = Errors & {
   sampled_bytes: number;
 };
 type Panel = { familiar: number; wins: number; passed: boolean };
-
-function useReport<T>(path: string) {
-  const [data, set] = useState<T | null>();
-  const [failed, fail] = useState("");
-  const [attempt, retry] = useState(0);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    ask<T | null>(path, {
-      signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(attempt ? 20000 : 15000)]),
-    })
-      .then((value) => {
-        if (!ctrl.signal.aborted) set(value);
-      })
-      .catch((error) => {
-        if (!ctrl.signal.aborted)
-          fail(
-            error instanceof ApiError && error.status === 404
-              ? "The console is running an older version. Restart the idle SYNAPSE console and pair again to load the new Transfer results."
-              : message(error),
-          );
-      });
-    return () => ctrl.abort();
-  }, [path, attempt]);
-  const status = failed ? (
-    <div role="alert" className="notice">
-      {failed}
-      <button
-        type="button"
-        onClick={() => {
-          fail("");
-          retry(attempt + 1);
-        }}
-      >
-        Retry
-      </button>
-    </div>
-  ) : data === undefined ? (
-    <p role="status">Verifying private evidence…</p>
-  ) : null;
-  return { data, status };
-}
 
 const arms = ["Constant velocity", "Self only", "With teammates"];
 

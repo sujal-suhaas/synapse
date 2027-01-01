@@ -31,3 +31,5 @@ Stage growth at 1, 5, 25, 100, 250, 500 and 1,000+ independent demos, conditiona
 ## Long Mirage recordings
 
 The maximum individual DEM size is 1.5 GiB for direct intake, downloads and archive members. Preserve the 2 GiB container, 4 GiB expanded package, 128 member and 100× expansion limits. Exact RAR selection requires a verified package digest and one matching entry after full directory checks. Verify decoded size, CRC, header and content digest before publishing. See [ADR-026](../docs/decisions/ADR-026-independent.md).
+
+On restart, keep the initial verification window bounded. Queue one idle verification attempt per remaining copy, under the worker lock and with fresh intake authorization. Respect resource holds and shutdown. Publish only after validating content and the current catalog reference. Denied or incomplete items must remain unavailable.

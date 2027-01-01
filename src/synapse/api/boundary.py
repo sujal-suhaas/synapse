@@ -43,6 +43,7 @@ MESSAGES = {
     "revision_required": "Include the current revision in If-Match.",
     "invalid_key": "Supply a unique Idempotency-Key for this command.",
     "unsupported_operation": "This operation is unavailable in the current phase.",
+    "verifying_demos": "Startup verification is still pending. Retry after the demo checks finish.",
     "training_runtime": "Set up the locked CPU tensor environment first.",
     "training_capacity": "Check the disk reserve, saved versions and 64-run limit.",
     "training_permission": "Check the selected pilot and current training permissions.",

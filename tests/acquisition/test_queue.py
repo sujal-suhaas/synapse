@@ -217,3 +217,60 @@ def test_startup_verifies_authorized_bytes_only(book: Catalog) -> None:
     with patch("synapse.acquisition.audit.location", side_effect=AssertionError):
         scheduler.recover(book)
     assert registry.page(book, "demos", 1, 0)["items"][0]["status"] == "restricted"
+
+
+def test_deferred_startup_waits_and_verifies(book: Catalog) -> None:
+    from dataclasses import replace
+    from threading import Event
+    from time import monotonic, sleep
+
+    from synapse.acquisition import audit
+
+    submit(book)
+    job = scheduler.claim(book)
+    assert job
+    run(book, job)
+    scheduler.finish(book, job, None)
+    ready = Event()
+    with (
+        patch.object(audit, "LIMITS", replace(audit.LIMITS, scan_seconds=-1)),
+        Supervisor(
+            book, dispatch_hold=lambda: None if ready.is_set() else "monitor_starting"
+        ) as owner,
+    ):
+        assert len(owner.deferred) == 1
+        with gate(book.root, "worker"):
+            owner._resume_audit()
+            assert len(owner.deferred) == 1
+        assert registry.page(book, "demos", 1, 0)["items"][0]["status"] == "recheck"
+        ready.set()
+        deadline = monotonic() + 5
+        while owner.deferred and monotonic() < deadline:
+            sleep(0.02)
+        assert not owner.deferred and not owner.fault
+        assert registry.page(book, "demos", 1, 0)["items"][0]["status"] == "verified"
+
+
+def test_deferred_audit_rechecks_rights_and_damage(book: Catalog) -> None:
+    from synapse.acquisition import audit
+
+    source, _ = submit(book)
+    job = scheduler.claim(book)
+    assert job
+    run(book, job)
+    scheduler.finish(book, job, None)
+    with book.write() as db:
+        demo_id = db.execute("SELECT id FROM demos").fetchone()[0]
+        db.execute("UPDATE demos SET availability='recheck'")
+    audit.resume(book, demo_id, lambda: True)
+    assert registry.page(book, "demos", 1, 0)["items"][0]["status"] == "recheck"
+    path = location(book.root, job.attempt)
+    path.write_bytes(path.read_bytes()[:-1] + b"x")
+    audit.resume(book, demo_id, lambda: False)
+    assert registry.page(book, "demos", 1, 0)["items"][0]["status"] == "damaged"
+    with book.write() as db:
+        db.execute("UPDATE demos SET availability='recheck'")
+        append(db, source, 2, Review("intake", "withdraw", "rescinded", uid()))
+    with patch("synapse.acquisition.audit.location", side_effect=AssertionError):
+        audit.resume(book, demo_id, lambda: False)
+    assert registry.page(book, "demos", 1, 0)["items"][0]["status"] == "restricted"
