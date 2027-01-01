@@ -2,7 +2,7 @@
 
 [Project ledger](state.md) · [Specification index](specs/README.md) · [Public roadmap](ROADMAP.md) · [Decision log](docs/decisions/README.md)
 
-**Current scope** · Source-only v1.0.0 on `feat/phase-15-qualification`. See the [support matrix](docs/development/readiness.md) and [negative optimization result](docs/experiments/inference.md#five-match-replication). Preserve main.
+**Current scope** · [Source-only v1.0.0](https://github.com/sujal-suhaas/synapse/releases/tag/v1.0.0) published from `feat/phase-15-qualification` at `8d8d701`. See the [support matrix](docs/development/readiness.md) and [negative optimization result](docs/experiments/inference.md#five-match-replication). Preserve main.
 
 **Previous scope** · Local [qualification follow-up](docs/experiments/qualification.md) on `feat/qualification-13-14`. The owner approved real movement analysis and separate offline trials. Preserve prior branches. The revised scripted team passed level 12 on two fresh panels. Phase 14 is complete for the scoped offline studies.
 
@@ -1344,7 +1344,7 @@ Validate an integrated build and public evidence without exposing private artifa
 
 Owner approved only the public source release v1.0.0 from feat/phase-15-qualification after verification. Preserve main and the existing licensing decision.
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Depends on** P15-M02-T001
 - **Specifications** [30](specs/30-security-and-privacy.md), [31](specs/31-github-workflow.md), [32](specs/32-documentation-strategy.md)
 - **Deliverables** CHANGELOG.md, docs/development/, approved remote and release metadata
